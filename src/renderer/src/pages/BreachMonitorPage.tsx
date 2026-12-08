@@ -304,7 +304,7 @@ export function BreachMonitorPage() {
                 window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
               }
               className="rounded-lg px-5 py-2.5 text-[13px] font-medium text-black transition-colors"
-              style={{ background: 'linear-gradient(135deg, #ffffff, #f4f4f5)' }}
+              style={{ background: 'linear-gradient(135deg, var(--p-white), var(--p-text))' }}
             >
               {t('emptyState.goToCloud')}
             </button>
@@ -382,7 +382,7 @@ export function BreachMonitorPage() {
                 background:
                   addingEmail || !emailInput.trim() || (usage >= limit && limit > 0)
                     ? 'var(--bg-subtle-2)'
-                    : 'linear-gradient(135deg, #ffffff, #f4f4f5)',
+                    : 'linear-gradient(135deg, var(--p-white), var(--p-text))',
                 border: '1px solid var(--border-medium)'
               }}
             >

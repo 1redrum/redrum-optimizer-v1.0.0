@@ -250,8 +250,8 @@ export function CloudPage() {
             <div
               className="flex h-12 w-12 items-center justify-center rounded-2xl"
               style={{
-                background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                boxShadow: '0 0 24px rgba(244, 244, 245,0.25)'
+                background: 'linear-gradient(135deg, var(--p-white), var(--p-muted))',
+                boxShadow: '0 0 24px rgba(255, 255, 255, 0.22)'
               }}
             >
               <Cloud className="h-6 w-6 text-black" strokeWidth={2} />
@@ -607,7 +607,10 @@ function PlanCard({
       {highlight && (
         <div
           className="absolute -top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-          style={{ background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)', color: '#000' }}
+          style={{
+            background: 'linear-gradient(135deg, var(--p-white), var(--p-muted))',
+            color: '#000'
+          }}
         >
           <Crown className="h-3 w-3" strokeWidth={2.5} />
           PRO

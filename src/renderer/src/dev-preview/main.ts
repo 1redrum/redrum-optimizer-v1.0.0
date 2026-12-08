@@ -445,7 +445,10 @@ const reads: Record<string, (...args: any[]) => unknown> = {
       localStorage.setItem('kudu-preview-dashboard-view', partial.dashboardView)
     return settings
   },
-  onboardingGet: () => true,
+  // `?onboarding=1` shows the first-run wizard, which is otherwise unreachable
+  // in the preview — it is not a route, so nothing navigates to it, and it is
+  // the first screen anyone sees after installing.
+  onboardingGet: () => new URLSearchParams(location.search).get('onboarding') !== '1',
   elevationCheck: () => ({ isAdmin: true, isElevated: true }),
   updaterGetStatus: () => ({ state: 'idle' }),
   historyGet: () => history,
@@ -631,6 +634,6 @@ const badge = document.createElement('div')
 badge.setAttribute('role', 'status')
 badge.textContent = 'PRODUCT PREVIEW · SAMPLE DATA · NO SYSTEM CHANGES'
 badge.style.cssText =
-  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:var(--text-dim);pointer-events:none;'
+  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:var(--text-primary);background:var(--card-bg);padding:2px 6px;border-radius:4px;border:1px solid var(--border-default);pointer-events:none;'
 document.body.append(badge)
 await import('../main')

@@ -175,7 +175,7 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
 
         <button
           onClick={onNext}
-          className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
+          className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-[var(--text-on-accent)] transition-opacity hover:opacity-90"
           style={{ background: 'var(--accent)' }}
         >
           {t('continue')} <ChevronRight className="h-4 w-4" />
@@ -212,7 +212,7 @@ function WelcomeStep({ onBack, onNext }: { onBack: () => void; onNext: () => voi
           </button>
           <button
             onClick={onNext}
-            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-[var(--text-on-accent)] transition-opacity hover:opacity-90"
             style={{ background: 'var(--accent)' }}
           >
             {t('getStarted')} <ChevronRight className="h-4 w-4" />
@@ -291,7 +291,7 @@ function SettingsStep({
           </button>
           <button
             onClick={onNext}
-            className="flex items-center gap-2 rounded-xl px-6 py-2.5 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 rounded-xl px-6 py-2.5 text-[14px] font-semibold text-[var(--text-on-accent)] transition-opacity hover:opacity-90"
             style={{ background: 'var(--accent)' }}
           >
             {t('continue')} <ChevronRight className="h-4 w-4" />
@@ -386,7 +386,7 @@ function FinishStep({
           </button>
           <button
             onClick={onFinish}
-            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
+            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-[var(--text-on-accent)] transition-opacity hover:opacity-90"
             style={{ background: 'var(--accent)' }}
           >
             {t('startCleaning')} <Rocket className="h-4 w-4" />
