@@ -203,6 +203,43 @@ export const SYSTEM_TWEAKS: TweakDef[] = [
     ]
   },
   {
+    id: 'resetsecuritypolicy',
+    group: 'tools',
+    risk: 'high',
+    labelKey: 'tweaks.resetsecuritypolicy.label',
+    /**
+     * `secedit /configure /cfg %SystemRoot%\inf\defltbase.inf /db defltbase.sdb`
+     * — resets the machine's entire local security policy to Windows defaults:
+     * password and lockout policy, audit policy, user rights assignment, service
+     * and registry permissions.
+     *
+     * This ran as the last line of v1.0.1's `defaultupdate`, so clicking the
+     * "default" update radio also wiped the machine's security policy. Here it is
+     * its own tweak, named for what it does, because that is the only way a user
+     * can choose it on purpose — and it wipes anything the System Hardening page
+     * has applied, which is worth knowing before rather than after.
+     */
+    descriptionKey: 'tweaks.resetsecuritypolicy.description',
+    requiresAdmin: true,
+    requiresReboot: true,
+    excludeFromPresets: true,
+    actions: [
+      {
+        kind: 'run',
+        command: 'secedit',
+        args: [
+          '/configure',
+          '/cfg',
+          '%SystemRoot%\\inf\\defltbase.inf',
+          '/db',
+          'defltbase.sdb',
+          '/verbose'
+        ],
+        timeoutMs: 300_000
+      }
+    ]
+  },
+  {
     id: 'adobetelemetry',
     group: 'telemetry',
     risk: 'medium',

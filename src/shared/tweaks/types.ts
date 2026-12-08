@@ -112,6 +112,28 @@ export type TweakAction =
    */
   | { kind: 'env-var'; name: string; value: string; scope: 'user' | 'machine' }
   /**
+   * Moves a folder's contents elsewhere and then removes the empty folder.
+   *
+   * Only used to pull files out of the OneDrive folder before OneDrive goes.
+   * v1.0.1 did this with `robocopy /mov` followed by an unconditional
+   * `Remove-Item -Recurse -Force`, with no check that the move had worked and no
+   * check for cloud-only placeholders — on an account with "Files On-Demand"
+   * that deletes files whose only copy is in the cloud the user is about to lose
+   * access to. Both guards are part of the action, not optional extras:
+   *
+   *  - `requireNoCloudOnly` aborts before moving anything if any file under
+   *    `from` is a placeholder rather than a local file.
+   *  - `verifyBeforeDelete` re-walks both sides and refuses to remove `from`
+   *    unless every file arrived at `to`.
+   */
+  | {
+      kind: 'migrate-folder'
+      from: string
+      to: string
+      requireNoCloudOnly: boolean
+      verifyBeforeDelete: boolean
+    }
+  /**
    * Escape hatch for the handful of v1.0.1 entries that are genuinely procedural
    * (SFC, DISM, cleanmgr, netsh reset). One-shot operations with nothing to read
    * and nothing to undo, so they are modelled as a run, not a state.

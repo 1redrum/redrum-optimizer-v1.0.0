@@ -211,16 +211,26 @@ export const APPX_TWEAKS: TweakDef[] = [
      * cloud-only placeholders. On an account with online-only files that deletes
      * data the user still has, and it runs unattended from a checkbox.
      *
-     * So the port does not move or delete anything in the user's profile. It runs
-     * Microsoft's own uninstaller and stops there: OneDrive goes, the files stay
-     * exactly where they are, and moving them out of the OneDrive folder is left
-     * to the user, who can see what is cloud-only and what is not. Uninstalling
-     * without touching the data is the whole of the feature people actually want.
+     * The migration is kept — moving the files out is the point of the tweak, or
+     * they end up stranded in a folder nothing syncs — but it is guarded. The
+     * `migrate-folder` action refuses to start if any file under the OneDrive
+     * folder is a cloud-only placeholder, and refuses to delete the folder until
+     * it has verified every file arrived. v1.0.1 checked neither.
+     *
+     * Order matters: the files move first, because uninstalling OneDrive while
+     * placeholders exist is what makes them unrecoverable.
      */
     descriptionKey: 'tweaks.onedrive.description',
     requiresAdmin: true,
     excludeFromPresets: true,
     actions: [
+      {
+        kind: 'migrate-folder',
+        from: '%USERPROFILE%\\OneDrive',
+        to: '%USERPROFILE%',
+        requireNoCloudOnly: true,
+        verifyBeforeDelete: true
+      },
       {
         kind: 'run',
         command: '%SystemRoot%\\System32\\OneDriveSetup.exe',

@@ -349,6 +349,46 @@ export const SERVICE_TWEAKS: TweakDef[] = [
     ]
   },
   {
+    id: 'manualservicesfull',
+    group: 'performance',
+    risk: 'high',
+    labelKey: 'tweaks.manualservicesfull.label',
+    /**
+     * The v1.0.1 list applied exactly as v1.0.1 applied it — all 190 services,
+     * no safety filter. Offered because it is the user's machine and their call,
+     * and `manualservices` above is the filtered version for everyone else.
+     *
+     * What the filter was protecting against, so the UI can say it plainly:
+     * `VSS` and `swprv` are what System Restore uses, so the restore point this
+     * app takes before a batch stops working; `Appinfo` is what shows UAC
+     * prompts; `PlugPlay` is device enumeration; `TrustedInstaller` services
+     * Windows Update; `NgcSvc` is Windows Hello PIN sign-in. Set to manual they
+     * start on demand and mostly recover — but "mostly" is doing real work in
+     * that sentence, and a machine that cannot elevate or cannot take a restore
+     * point is a machine this app can no longer help fix.
+     *
+     * Excluded from presets and mutually exclusive with the filtered version.
+     */
+    descriptionKey: 'tweaks.manualservicesfull.description',
+    requiresAdmin: true,
+    requiresReboot: true,
+    excludeFromPresets: true,
+    actions: [
+      ...V101_MANUAL_SERVICES.map((name) => ({
+        kind: 'service-start' as const,
+        name,
+        start: START.manual,
+        running: false
+      })),
+      ...V101_DISABLED_SERVICES.map((name) => ({
+        kind: 'service-start' as const,
+        name,
+        start: START.disabled,
+        running: false
+      }))
+    ]
+  },
+  {
     id: 'wtelemetry',
     group: 'telemetry',
     risk: 'medium',

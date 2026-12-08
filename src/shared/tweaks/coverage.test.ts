@@ -172,11 +172,54 @@ describe('coverage of redrum-optimizer-v1.0.1', () => {
     expect(OMITTED.installmas).toMatch(/activation/i)
   })
 
+  /**
+   * Three of these exist because a v1.0.1 behaviour was split out rather than
+   * dropped: the destructive half of a tweak became its own, labelled entry so it
+   * can be chosen deliberately instead of arriving as a side effect.
+   */
   it('adds nothing to the catalogue that v1.0.1 did not have, bar the documented extras', () => {
-    // `dnsautomatic` is new: v1.0.1 offered five DNS providers and no way back to
-    // DHCP, so choosing one was a one-way door.
-    const extras = ALL_TWEAKS.map((t) => t.id).filter((id) => !V101_TWEAK_IDS.includes(id))
-    expect(extras).toEqual(['dnsautomatic'])
+    const extras = ALL_TWEAKS.map((t) => t.id)
+      .filter((id) => !V101_TWEAK_IDS.includes(id))
+      .sort()
+    expect(extras).toEqual([
+      // v1.0.1 offered five DNS providers and no way back to DHCP, so choosing
+      // one was a one-way door.
+      'dnsautomatic',
+      // The unfiltered 190-service list, as v1.0.1 applied it. `manualservices`
+      // is the same list minus the services the app itself depends on.
+      'manualservicesfull',
+      // The `secedit /configure` that v1.0.1 ran as the last line of
+      // `defaultupdate`, where it silently reset the whole local security policy.
+      'resetsecuritypolicy'
+    ])
+  })
+
+  it('offers both the filtered and unfiltered service lists, and says which is which', () => {
+    const filtered = TWEAKS_BY_ID.get('manualservices')
+    const full = TWEAKS_BY_ID.get('manualservicesfull')
+    expect(filtered?.actions.length).toBeLessThan(full!.actions.length)
+    // The unfiltered one is the only place the app-critical services appear.
+    const fullNames = full!.actions.flatMap((a) => (a.kind === 'service-start' ? [a.name] : []))
+    for (const name of ['VSS', 'PlugPlay', 'Appinfo', 'TrustedInstaller']) {
+      expect(fullNames, name).toContain(name)
+    }
+    expect(full?.excludeFromPresets).toBe(true)
+  })
+
+  it('keeps the OneDrive migration guarded rather than dropped', () => {
+    const onedrive = TWEAKS_BY_ID.get('onedrive')
+    const migrate = onedrive?.actions.find((a) => a.kind === 'migrate-folder')
+    expect(migrate).toBeDefined()
+    // Both guards are what separate this from v1.0.1's unconditional robocopy
+    // /mov followed by a forced recursive delete.
+    if (migrate?.kind === 'migrate-folder') {
+      expect(migrate.requireNoCloudOnly).toBe(true)
+      expect(migrate.verifyBeforeDelete).toBe(true)
+    }
+    // The files must move before OneDrive is uninstalled.
+    const migrateAt = onedrive!.actions.findIndex((a) => a.kind === 'migrate-folder')
+    const uninstallAt = onedrive!.actions.findIndex((a) => a.kind === 'run')
+    expect(migrateAt).toBeLessThan(uninstallAt)
   })
 
   it('has unique ids across every catalogue file', () => {
