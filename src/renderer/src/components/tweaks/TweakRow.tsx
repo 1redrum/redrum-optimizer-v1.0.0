@@ -44,12 +44,12 @@ function StateIcon({ state }: { state: TweakState | undefined }) {
 
   const { Icon, tone, labelKey } =
     !state || state.applied === null
-      ? { Icon: CircleHelp, tone: 'text-zinc-600', labelKey: 'state.unknown' }
+      ? { Icon: CircleHelp, tone: 'text-[var(--text-dim)]', labelKey: 'state.unknown' }
       : state.applied === true
-        ? { Icon: CircleCheck, tone: 'text-emerald-500', labelKey: 'state.applied' }
+        ? { Icon: CircleCheck, tone: 'text-[var(--success)]', labelKey: 'state.applied' }
         : state.applied === 'partial'
-          ? { Icon: CircleDashed, tone: 'text-amber-500', labelKey: 'state.partial' }
-          : { Icon: CircleDashed, tone: 'text-zinc-600', labelKey: 'state.notApplied' }
+          ? { Icon: CircleDashed, tone: 'text-[var(--warning)]', labelKey: 'state.partial' }
+          : { Icon: CircleDashed, tone: 'text-[var(--text-dim)]', labelKey: 'state.notApplied' }
 
   const label = t(labelKey)
 
@@ -89,8 +89,9 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
     <div
       className={cn(
         'rounded-lg border transition-colors',
-        selected ? 'border-zinc-600 bg-zinc-900/60' : 'border-zinc-800/80 bg-zinc-900/20',
-        blocked && 'opacity-60'
+        selected
+          ? 'border-[var(--border-strong)] bg-[var(--bg-subtle-2)]'
+          : 'border-[var(--border-default)] bg-[var(--bg-subtle)]'
       )}
     >
       <div className="flex items-center gap-3 px-3 py-2.5">
@@ -99,7 +100,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
           checked={selected}
           disabled={blocked}
           onChange={() => onToggle(tweak.id)}
-          className="size-4 shrink-0 cursor-pointer accent-zinc-400"
+          className="size-4 shrink-0 cursor-pointer accent-[var(--accent)]"
           aria-label={t(tweak.labelKey)}
         />
         <StateIcon state={state} />
@@ -107,14 +108,17 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span
-              className={cn('truncate text-sm', alreadyApplied ? 'text-zinc-400' : 'text-zinc-200')}
+              className={cn(
+                'truncate text-sm',
+                alreadyApplied ? 'text-[var(--text-muted)]' : 'text-[var(--text-primary)]'
+              )}
             >
               {t(tweak.labelKey)}
             </span>
             <RiskBadge risk={tweak.risk} />
             {tweak.requiresReboot && (
               <span
-                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-zinc-400"
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-[var(--text-muted)]"
                 title={t('needsRebootHint')}
               >
                 <RotateCcw size={11} aria-hidden />
@@ -123,7 +127,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
             )}
             {blocked && (
               <span
-                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-amber-500"
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-[var(--warning)]"
                 title={t('needsAdminHint')}
               >
                 <Shield size={11} aria-hidden />
@@ -132,10 +136,12 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
             )}
           </div>
           {tweak.descriptionKey && (
-            <p className="mt-0.5 truncate text-xs text-zinc-400">{t(tweak.descriptionKey)}</p>
+            <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+              {t(tweak.descriptionKey)}
+            </p>
           )}
           {state?.error && (
-            <p className="mt-0.5 truncate text-xs text-amber-600" title={state.error}>
+            <p className="mt-0.5 truncate text-xs text-[var(--warning)]" title={state.error}>
               {t('state.unreadable')}
             </p>
           )}
@@ -144,7 +150,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="shrink-0 rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-300"
+          className="shrink-0 rounded p-1 text-[var(--text-dim)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)]"
           aria-expanded={expanded}
           aria-label={t('showChanges')}
         >
@@ -157,8 +163,8 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
       </div>
 
       {expanded && (
-        <div className="border-t border-zinc-800/80 px-3 py-2">
-          <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+        <div className="border-t border-[var(--border-default)] px-3 py-2">
+          <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
             {t('changesHeading', { count: tweak.changes.length })}
           </p>
           <ul className="space-y-1">
@@ -167,7 +173,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
                 key={i}
                 // Registry paths are long and must not be re-wrapped into
                 // something that looks like a different path.
-                className="break-all font-mono text-[11px] leading-relaxed text-zinc-400"
+                className="break-all font-mono text-[11px] leading-relaxed text-[var(--text-muted)]"
               >
                 {change}
               </li>

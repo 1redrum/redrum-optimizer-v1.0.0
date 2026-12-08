@@ -38,17 +38,23 @@ import { useHistoryStore } from '@/stores/history-store'
 import { useSettingsStore } from '@/stores/settings-store'
 import type { StartupItem, StartupBootTrace } from '@shared/types'
 
+/**
+ * Through the semantic tokens rather than fixed hexes: these chips are drawn
+ * with inline styles, so a hardcoded colour stays the same in both themes. The
+ * red at #ef4444 measured 4.3:1 on its own tint, just under the 4.5:1 floor, and
+ * did it identically in light mode where the tint is wrong anyway.
+ */
 const impactStyles: Record<StartupItem['impact'], { bg: string; text: string }> = {
-  high: { bg: 'rgba(239,68,68,0.08)', text: '#ef4444' },
-  medium: { bg: 'rgba(244, 244, 245,0.08)', text: '#f4f4f5' },
-  low: { bg: 'rgba(34,197,94,0.08)', text: '#22c55e' },
+  high: { bg: 'var(--risk-irreversible-bg)', text: 'var(--danger)' },
+  medium: { bg: 'var(--bg-subtle-2)', text: 'var(--text-primary)' },
+  low: { bg: 'var(--state-ok-bg)', text: 'var(--success)' },
   none: { bg: 'var(--bg-subtle-2)', text: 'var(--text-muted)' }
 }
 
 const impactBarColors: Record<string, string> = {
-  high: '#ef4444',
-  medium: '#f4f4f5',
-  low: '#22c55e'
+  high: 'var(--danger)',
+  medium: 'var(--text-primary)',
+  low: 'var(--success)'
 }
 
 const sourceKeys: Record<StartupItem['source'], string> = {
@@ -65,10 +71,10 @@ const sourceKeys: Record<StartupItem['source'], string> = {
 }
 
 function safetyScoreColor(score: number): { bg: string; text: string } {
-  if (score >= 8) return { bg: 'rgba(34,197,94,0.10)', text: '#22c55e' }
-  if (score >= 5) return { bg: 'rgba(244, 244, 245,0.10)', text: '#f4f4f5' }
-  if (score >= 3) return { bg: 'rgba(249,115,22,0.10)', text: '#f97316' }
-  return { bg: 'rgba(239,68,68,0.10)', text: '#ef4444' }
+  if (score >= 8) return { bg: 'var(--state-ok-bg)', text: 'var(--success)' }
+  if (score >= 5) return { bg: 'var(--bg-subtle-2)', text: 'var(--text-primary)' }
+  if (score >= 3) return { bg: 'var(--risk-high-bg)', text: 'var(--risk-high)' }
+  return { bg: 'var(--risk-irreversible-bg)', text: 'var(--danger)' }
 }
 
 function safetyIcon(score: number) {

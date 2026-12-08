@@ -631,6 +631,6 @@ const badge = document.createElement('div')
 badge.setAttribute('role', 'status')
 badge.textContent = 'PRODUCT PREVIEW · SAMPLE DATA · NO SYSTEM CHANGES'
 badge.style.cssText =
-  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:#9ba7af;pointer-events:none;'
+  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:var(--text-dim);pointer-events:none;'
 document.body.append(badge)
 await import('../main')

@@ -7,22 +7,54 @@
   --color-overlay: var(--bg-overlay);
   --color-subtle: var(--bg-subtle);
 
-  --color-accent: #f4f4f5;
+  --color-accent: #d9d9d9;
   --color-accent-hover: #ffffff;
-  --color-accent-muted: #27272a;
+  --color-accent-muted: #262626;
+
+  /* REDRUM: la escala "zinc" de Tailwind pasa a la paleta neutra de la marca.
+     zinc es la escala que usa toda la app (536 usos), asi que remapearla es lo
+     que aplica la paleta de verdad en todas partes.
+
+     Los seis tonos de la paleta son los anclajes; los pasos intermedios se
+     interpolan sobre el mismo eje neutro para que ninguna utilidad existente se
+     quede sin valor. zinc tiene 11 pasos y la paleta seis.
+
+     Contraste sobre el fondo #0B0B0B, que es lo que decide donde puede ir cada
+     tono (WCAG AA pide 4.5:1 para texto normal y 3:1 para bordes e iconos):
+
+       zinc-700 #333333   1.6:1   solo bordes
+       zinc-600 #4F4F4F   2.4:1   solo bordes y separadores
+       zinc-500 #6B6B6B   3.7:1   iconos, deshabilitados, texto grande
+       zinc-400 #8F8F8F   6.1:1   texto secundario  <- el primero que vale
+       zinc-300 #B4B4B4   9.5:1   texto
+       zinc-200 #D9D9D9  14.0:1   texto principal
+
+     Es decir: #6B6B6B no vale para texto pequeño sobre el fondo. Esa es la unica
+     restriccion que impone la paleta, y por eso el texto secundario usa 400. */
+  --color-zinc-50: #ffffff;
+  --color-zinc-100: #ececec;
+  --color-zinc-200: #d9d9d9;
+  --color-zinc-300: #b4b4b4;
+  --color-zinc-400: #8f8f8f;
+  --color-zinc-500: #6b6b6b;
+  --color-zinc-600: #4f4f4f;
+  --color-zinc-700: #333333;
+  --color-zinc-800: #262626;
+  --color-zinc-900: #1a1a1a;
+  --color-zinc-950: #0b0b0b;
 
   /* REDRUM: la escala "amber" de Tailwind pasa a grises (zinc) */
-  --color-amber-50: #fafafa;
-  --color-amber-100: #f4f4f5;
-  --color-amber-200: #e4e4e7;
-  --color-amber-300: #d4d4d8;
-  --color-amber-400: #a1a1aa;
-  --color-amber-500: #71717a;
-  --color-amber-600: #52525b;
-  --color-amber-700: #3f3f46;
-  --color-amber-800: #27272a;
-  --color-amber-900: #18181b;
-  --color-amber-950: #09090b;
+  --color-amber-50: #ffffff;
+  --color-amber-100: #ececec;
+  --color-amber-200: #d9d9d9;
+  --color-amber-300: #b4b4b4;
+  --color-amber-400: #b4b4b4;
+  --color-amber-500: #8f8f8f;
+  --color-amber-600: #4f4f4f;
+  --color-amber-700: #333333;
+  --color-amber-800: #262626;
+  --color-amber-900: #1a1a1a;
+  --color-amber-950: #0b0b0b;
 
   --color-success: #22c55e;
   --color-warning: #eab308;

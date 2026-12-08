@@ -17,12 +17,20 @@ import type { LicenseReport, LicenseState, LicensedProduct } from '@shared/licen
  * fix it.
  */
 
+/**
+ * Each state maps to a theme token, not a hex. The same four colours have to
+ * read on #0B0B0B and on #FFFFFF, and no single value does both.
+ */
 const STATE_STYLE: Record<LicenseState, { icon: typeof BadgeCheck; text: string; bg: string }> = {
-  licensed: { icon: BadgeCheck, text: '#10b981', bg: 'rgba(16,185,129,0.1)' },
-  grace: { icon: ShieldAlert, text: '#eab308', bg: 'rgba(234,179,8,0.1)' },
-  notification: { icon: ShieldAlert, text: '#f97316', bg: 'rgba(249,115,22,0.1)' },
-  unlicensed: { icon: ShieldAlert, text: '#ef4444', bg: 'rgba(239,68,68,0.1)' },
-  unknown: { icon: CircleHelp, text: '#94a3b8', bg: 'rgba(100,116,139,0.1)' }
+  licensed: { icon: BadgeCheck, text: 'var(--state-ok)', bg: 'var(--state-ok-bg)' },
+  grace: { icon: ShieldAlert, text: 'var(--risk-medium)', bg: 'var(--risk-medium-bg)' },
+  notification: { icon: ShieldAlert, text: 'var(--risk-high)', bg: 'var(--risk-high-bg)' },
+  unlicensed: {
+    icon: ShieldAlert,
+    text: 'var(--risk-irreversible)',
+    bg: 'var(--risk-irreversible-bg)'
+  },
+  unknown: { icon: CircleHelp, text: 'var(--risk-low)', bg: 'var(--risk-low-bg)' }
 }
 
 function ProductRow({ product }: { product: LicensedProduct }) {
@@ -31,7 +39,7 @@ function ProductRow({ product }: { product: LicensedProduct }) {
   const Icon = style.icon
 
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-zinc-800/80 bg-zinc-900/30 px-3 py-2.5">
+    <div className="flex items-start gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2.5">
       <span
         className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full"
         style={{ background: style.bg, color: style.text }}
@@ -39,16 +47,21 @@ function ProductRow({ product }: { product: LicensedProduct }) {
         <Icon size={15} aria-hidden />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm text-zinc-200" title={product.name}>
+        <p className="truncate text-sm text-[var(--text-primary)]" title={product.name}>
           {product.name}
         </p>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
           <span style={{ color: style.text }}>{t(`license.state.${product.state}`)}</span>
           {product.channel !== 'unknown' && (
-            <span className="text-zinc-400">{t(`license.channel.${product.channel}`)}</span>
+            <span className="text-[var(--text-muted)]">
+              {t(`license.channel.${product.channel}`)}
+            </span>
           )}
           {product.partialKey && (
-            <span className="font-mono text-zinc-400" title={t('license.partialKeyHint')}>
+            <span
+              className="font-mono text-[var(--text-muted)]"
+              title={t('license.partialKeyHint')}
+            >
               •••••-{product.partialKey}
             </span>
           )}
@@ -63,7 +76,7 @@ function ProductRow({ product }: { product: LicensedProduct }) {
           </p>
         )}
         {product.statusReason && (
-          <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
+          <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
             {t('license.reasonCode', { code: product.statusReason })}
           </p>
         )}
@@ -101,22 +114,22 @@ export function LicensePanel() {
   }, [load])
 
   return (
-    <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
+    <section className="rounded-xl border border-[var(--border-default)] bg-[var(--card-bg)] p-4">
       <header className="mb-3 flex items-center gap-2">
-        <KeyRound size={15} className="text-zinc-500" aria-hidden />
-        <h2 className="text-sm font-medium text-zinc-300">{t('license.title')}</h2>
+        <KeyRound size={15} className="text-[var(--text-dim)]" aria-hidden />
+        <h2 className="text-sm font-medium text-[var(--text-secondary)]">{t('license.title')}</h2>
         <button
           type="button"
           onClick={() => void load()}
           disabled={loading}
-          className="ml-auto text-xs text-zinc-500 transition-colors hover:text-zinc-300 disabled:opacity-50"
+          className="ml-auto text-xs text-[var(--text-dim)] transition-colors hover:text-[var(--text-secondary)] disabled:opacity-50"
         >
           {loading ? t('license.checking') : t('license.recheck')}
         </button>
       </header>
 
       {report?.error && (
-        <p className="mb-3 rounded-lg border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs text-zinc-400">
+        <p className="mb-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2 text-xs text-[var(--text-muted)]">
           {t('license.unavailable')}
         </p>
       )}
@@ -126,7 +139,9 @@ export function LicensePanel() {
           {report?.windows ? (
             <ProductRow product={report.windows} />
           ) : (
-            !loading && <p className="text-xs text-zinc-400">{t('license.windowsNotFound')}</p>
+            !loading && (
+              <p className="text-xs text-[var(--text-muted)]">{t('license.windowsNotFound')}</p>
+            )
           )}
           {report?.office.map((product) => (
             <ProductRow key={product.name} product={product} />
@@ -142,7 +157,7 @@ export function LicensePanel() {
         <button
           type="button"
           onClick={() => void api.licenseOpenActivation()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
         >
           <ExternalLink size={12} aria-hidden />
           {t('license.openSettings')}
@@ -150,7 +165,7 @@ export function LicensePanel() {
         <button
           type="button"
           onClick={() => void api.licenseOpenActivation(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
         >
           <Wrench size={12} aria-hidden />
           {t('license.troubleshoot')}

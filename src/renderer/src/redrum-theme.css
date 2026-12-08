@@ -1,117 +1,213 @@
-/* REDRUM theme — paleta minimalista (negro suave + zinc), sin colores de acento.
+/* REDRUM theme — paleta neutra de la marca.
    Se importa al final (después de globals.css y pulse.css) para que mande sobre ambos.
-   El modo claro solo recibe un acento oscuro. */
+
+   Los seis tonos son los que decide la marca; todo lo demás se deriva de ellos.
+   Están declarados una vez como --p-* y el resto del fichero sólo los referencia,
+   para que cambiar la paleta sea cambiar seis líneas y no doscientas. */
+:root {
+  --p-black: #0b0b0b;
+  --p-surface: #1a1a1a;
+  --p-border: #333333;
+  --p-muted: #6b6b6b;
+  --p-text: #d9d9d9;
+  --p-white: #ffffff;
+
+  /* Pasos derivados sobre el mismo eje neutro, para los sitios donde seis tonos
+     no bastan: un borde más marcado que #333333 sin llegar a #6B6B6B, y un gris
+     de texto secundario que sí alcance 4.5:1 sobre #0B0B0B (#6B6B6B sólo llega
+     a 3.7:1, que vale para iconos pero no para texto pequeño). */
+  --p-surface-raised: #262626;
+  --p-border-strong: #4f4f4f;
+  --p-text-secondary: #8f8f8f;
+  --p-text-dim: #b4b4b4;
+}
+
 :root:not(.light) {
   color-scheme: dark;
 
-  /* Fondos (paleta_de_colores.png) */
-  --page-bg: #060606;
-  --sidebar-bg: #060606;
-  --titlebar-bg: #060606;
-  --card-bg: #0c0c0c;
-  --glass-bg: #0c0c0c;
-  --glass-hover-bg: #111111;
-  --bg-elevated: #111111;
-  --bg-overlay: #161616;
-  --flyout-bg: #0c0c0c;
-  --toast-bg: #0c0c0c;
+  /* Fondos */
+  --page-bg: var(--p-black);
+  --sidebar-bg: var(--p-black);
+  --titlebar-bg: var(--p-black);
+  --card-bg: var(--p-surface);
+  --glass-bg: var(--p-surface);
+  --glass-hover-bg: var(--p-surface-raised);
+  --bg-elevated: var(--p-surface-raised);
+  --bg-overlay: var(--p-border);
+  --flyout-bg: var(--p-surface);
+  --toast-bg: var(--p-surface);
 
-  /* Bordes neutros (sin tinte azul/verde) */
-  --border-default: #1f1f1f;
-  --border-medium: #1f1f1f;
-  --border-strong: #2a2a2a;
-  --glass-border: #1f1f1f;
+  /* Bordes. Se quedan en la mitad oscura de la paleta: un borde que se lee como
+     texto compite con el texto. */
+  --border-subtle: #1f1f1f;
+  --border-default: var(--p-border);
+  --border-medium: var(--p-border);
+  --border-strong: var(--p-border-strong);
+  --border-stronger: var(--p-muted);
+  --glass-border: var(--p-border);
 
-  /* Textos */
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #a1a1aa;
-  --text-dim: #71717a;
-  --text-faint: #71717a;
-  --text-ghost: #71717a;
-  --text-ghost-2: #a1a1aa;
+  /* Textos. #6B6B6B no aparece aquí a propósito: sobre #0B0B0B da 3.7:1, que
+     está por debajo del 4.5:1 que pide WCAG AA para texto normal. Vive en los
+     iconos y en lo deshabilitado, donde el listón es 3:1. */
+  --text-primary: var(--p-white);
+  --text-secondary: var(--p-text);
+  --text-muted: var(--p-text-dim);
+  --text-dim: var(--p-text-secondary);
+  /* Los tres de abajo acaban en texto pequeño en varios sitios, así que paran en
+     #8F8F8F (6.1:1) en vez de bajar a #6B6B6B (3.69:1). Dos tonos iguales y
+     legibles son mejor que dos distintos de los que uno no se lee. */
+  --text-faint: var(--p-text-secondary);
+  --text-ghost: var(--p-text-secondary);
+  --text-ghost-2: var(--p-text-secondary);
 
-  /* Menú lateral en grises neutros (sin tinte azul) */
-  --nav-inactive-fg: #a1a1aa;
-  --nav-icon-fg: #a1a1aa;
-  --nav-section-fg: #71717a;
-  --toast-text: #fafafa;
-  --scrollbar-thumb: #ffffff25;
-  --scrollbar-thumb-hover: #ffffff45;
+  --nav-inactive-fg: var(--p-text-secondary);
+  /* Icono: el listón es 3:1, así que aquí #6B6B6B sí vale. */
+  --nav-icon-fg: var(--p-muted);
+  /* Etiqueta de sección: es texto de 12px, así que no. */
+  --nav-section-fg: var(--p-text-secondary);
+  --toast-text: var(--p-white);
+  --scrollbar-thumb: var(--p-border-strong);
+  --scrollbar-thumb-hover: var(--p-muted);
 
-  /* Verde para estados positivos */
+  /* Estados. Son el único sitio donde esta interfaz usa color y no gris: un
+     "irreversible" tiene que leerse como un aviso y no como otro tono neutro.
+
+     Cada uno tiene variante oscura y clara porque un mismo hex no sirve para las
+     dos: un tono que se lee sobre #0B0B0B queda lavado sobre blanco. Los de aquí
+     van medidos contra la superficie sobre la que se pintan de verdad. */
+  --risk-low: var(--p-text-secondary);
+  --risk-low-bg: rgba(255, 255, 255, 0.06);
+  --risk-low-border: rgba(255, 255, 255, 0.14);
+  --risk-medium: #eab308;
+  --risk-medium-bg: rgba(234, 179, 8, 0.12);
+  --risk-medium-border: rgba(234, 179, 8, 0.3);
+  --risk-high: #f97316;
+  --risk-high-bg: rgba(249, 115, 22, 0.12);
+  --risk-high-border: rgba(249, 115, 22, 0.3);
+  --risk-irreversible: #ef4444;
+  --risk-irreversible-bg: rgba(239, 68, 68, 0.12);
+  --risk-irreversible-border: rgba(239, 68, 68, 0.35);
+  --state-ok: #10b981;
+  --state-ok-bg: rgba(16, 185, 129, 0.12);
+
+  /* Estados semánticos, en los tonos que se leen sobre fondo oscuro */
   --success: #10b981;
+  --danger: #f87171;
+  --warning: #eab308;
+  --info: #60a5fa;
 
   /* Texto sobre botones blancos */
-  --text-on-accent: #09090b;
-  --brand-ink: #09090b;
+  --text-on-accent: var(--p-black);
+  --brand-ink: var(--p-black);
 
-  /* Acento: blanco */
-  --accent: #f4f4f5;
-  --accent-hover: #ffffff;
-  --brand-solid: #f4f4f5;
-  --nav-active-fg: #fafafa;
-  --nav-active-bg: rgba(244, 244, 245, 0.12);
-  --accent-muted-bg: rgba(244, 244, 245, 0.08);
-  --accent-muted-border: rgba(244, 244, 245, 0.28);
-  --selection-bg: rgba(244, 244, 245, 0.3);
+  /* Acento: el blanco de la paleta */
+  --accent: var(--p-text);
+  --accent-hover: var(--p-white);
+  --brand-solid: var(--p-text);
+  --nav-active-fg: var(--p-white);
+  --nav-active-bg: rgba(255, 255, 255, 0.1);
+  --accent-muted-bg: rgba(255, 255, 255, 0.06);
+  --accent-muted-border: rgba(255, 255, 255, 0.22);
+  --selection-bg: rgba(217, 217, 217, 0.3);
 }
 
-/* Modo claro: mismos grises neutros (zinc), sin tintes azules */
+/* Modo claro: la misma paleta, dada la vuelta. Aquí #6B6B6B sí vale para texto
+   secundario — sobre blanco da 5.3:1. */
 .light {
-  --page-bg: #f4f4f5;
-  --sidebar-bg: #fafafa;
-  --titlebar-bg: #fafafa;
-  --card-bg: #ffffff;
-  --glass-bg: #ffffff;
-  --glass-hover-bg: #ffffff;
-  --flyout-bg: #ffffff;
-  --toast-bg: #ffffff;
-  --bg-subtle: #09090b05;
-  --bg-subtle-2: #09090b0a;
-  --bg-hover: #09090b0d;
-  --bg-hover-2: #09090b14;
-  --bg-active: #09090b1a;
-  --bg-elevated: #f4f4f5;
-  --bg-overlay: #e4e4e7;
+  --page-bg: #f2f2f2;
+  --sidebar-bg: var(--p-white);
+  --titlebar-bg: var(--p-white);
+  --card-bg: var(--p-white);
+  --glass-bg: var(--p-white);
+  --glass-hover-bg: var(--p-white);
+  --flyout-bg: var(--p-white);
+  --toast-bg: var(--p-white);
+  --bg-subtle: rgba(11, 11, 11, 0.02);
+  --bg-subtle-2: rgba(11, 11, 11, 0.04);
+  --bg-hover: rgba(11, 11, 11, 0.05);
+  --bg-hover-2: rgba(11, 11, 11, 0.08);
+  --bg-active: rgba(11, 11, 11, 0.1);
+  --bg-elevated: #f2f2f2;
+  --bg-overlay: var(--p-text);
 
-  --text-primary: #18181b;
-  --text-secondary: #3f3f46;
-  --text-muted: #52525b;
-  --text-dim: #71717a;
-  --text-faint: #71717a;
-  --text-ghost: #71717a;
-  --text-ghost-2: #52525b;
-  --toast-text: #18181b;
+  --text-primary: var(--p-black);
+  --text-secondary: var(--p-surface);
+  --text-muted: var(--p-border);
+  --text-dim: var(--p-muted);
+  --text-faint: var(--p-muted);
+  --text-ghost: var(--p-muted);
+  --text-ghost-2: var(--p-border);
+  --toast-text: var(--p-black);
 
-  --nav-active-bg: #09090b0f;
-  --nav-active-fg: #18181b;
-  --nav-inactive-fg: #52525b;
-  --nav-icon-fg: #71717a;
-  --nav-section-fg: #71717a;
+  --nav-active-bg: rgba(11, 11, 11, 0.07);
+  --nav-active-fg: var(--p-black);
+  --nav-inactive-fg: var(--p-border);
+  --nav-icon-fg: var(--p-muted);
+  --nav-section-fg: var(--p-muted);
 
-  --border-subtle: #09090b08;
-  --border-default: #e4e4e7;
-  --border-medium: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --border-stronger: #a1a1aa;
-  --glass-border: #e4e4e7;
-  --glass-hover-border: #d4d4d8;
-  --gauge-track: #09090b0d;
-  --grid-line: #09090b10;
-  --scrollbar-thumb: #09090b25;
-  --scrollbar-thumb-hover: #09090b40;
+  --border-subtle: rgba(11, 11, 11, 0.04);
+  --border-default: var(--p-text);
+  --border-medium: var(--p-text);
+  --border-strong: #c2c2c2;
+  --border-stronger: var(--p-muted);
+  --glass-border: var(--p-text);
+  --glass-hover-border: #c2c2c2;
+  --gauge-track: rgba(11, 11, 11, 0.06);
+  --grid-line: rgba(11, 11, 11, 0.07);
+  --scrollbar-thumb: rgba(11, 11, 11, 0.18);
+  --scrollbar-thumb-hover: rgba(11, 11, 11, 0.32);
 
-  --accent: #18181b;
-  --accent-hover: #27272a;
-  --accent-muted-bg: #18181b0a;
-  --accent-muted-border: #18181b26;
-  --brand-solid: #18181b;
-  --brand-ink: #fafafa;
-  --brand-surface: #18181b0d;
-  --brand-border: #18181b30;
-  --text-on-accent: #fafafa;
-  --selection-bg: #18181b26;
+  --accent: var(--p-black);
+  --accent-hover: var(--p-surface);
+  --accent-muted-bg: rgba(11, 11, 11, 0.05);
+  --accent-muted-border: rgba(11, 11, 11, 0.18);
+  --brand-solid: var(--p-black);
+  --brand-ink: var(--p-white);
+  --brand-surface: rgba(11, 11, 11, 0.05);
+  --brand-border: rgba(11, 11, 11, 0.2);
+  --text-on-accent: var(--p-white);
+  /* Mismos estados, tonos oscuros: sobre blanco hacen falta los 700/800 de cada
+     familia para pasar de 4.5:1. */
+  --risk-low: var(--p-muted);
+  --risk-low-bg: rgba(11, 11, 11, 0.05);
+  --risk-low-border: rgba(11, 11, 11, 0.16);
+  --risk-medium: #92400e;
+  --risk-medium-bg: rgba(146, 64, 14, 0.1);
+  --risk-medium-border: rgba(146, 64, 14, 0.28);
+  --risk-high: #9a3412;
+  --risk-high-bg: rgba(154, 52, 18, 0.1);
+  --risk-high-border: rgba(154, 52, 18, 0.28);
+  --risk-irreversible: #b91c1c;
+  --risk-irreversible-bg: rgba(185, 28, 28, 0.1);
+  --risk-irreversible-border: rgba(185, 28, 28, 0.3);
+  --state-ok: #047857;
+  --state-ok-bg: rgba(4, 120, 87, 0.1);
+  --warning: #92400e;
+  --success: #047857;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+  /* Los colores de estado que la app pinta con clases fijas de Tailwind
+     (text-red-400, text-green-500…) no giran con el tema por sí solos: son un
+     hex, no un token. Pero en Tailwind 4 cada paso de la escala es una variable
+     CSS, así que redefinirlos aquí hace que las 189 apariciones repartidas por
+     la app pasen a tonos legibles sobre blanco sin tocar ni un componente.
+
+     Los tonos claros de cada familia (400/500) rondan 2.4:1 sobre blanco. Los
+     700/800 pasan de 4.5:1. */
+  --color-red-300: #b91c1c;
+  --color-red-400: #b91c1c;
+  --color-red-500: #991b1b;
+  --color-green-400: #047857;
+  --color-green-500: #047857;
+  --color-green-600: #065f46;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #047857;
+  --color-blue-400: #1d4ed8;
+
+  /* El distintivo de riesgo "bajo" se quedaba en 4.26:1 sobre su propio fondo
+     tintado: #6B6B6B es el tono de 3:1 de la paleta, y aquí es texto. */
+  --risk-low: var(--p-border);
+  --selection-bg: rgba(11, 11, 11, 0.18);
 }
 
 /* ───────────────────────────────────────────────────────────────
@@ -120,8 +216,8 @@
 :root:not(.light) {
   --web-bg: #0c0c0c;
   --web-line: #1f1f1f;
-  --web-muted: #a1a1aa;
-  --web-cyan: #a1a1aa;
+  --web-muted: var(--p-text-secondary);
+  --web-cyan: var(--p-text-secondary);
 }
 
 :root:not(.light) .pulse-home .pulse-card,
@@ -166,8 +262,7 @@
 :root:not(.light) .pulse-home .pulse-action-card.is-primary,
 :root:not(.light) .pulse-home-rail .pulse-cleanup-hero {
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(244, 244, 245, 0.1), transparent 65%),
-    var(--web-bg);
+    radial-gradient(ellipse at 100% 0%, rgba(244, 244, 245, 0.1), transparent 65%), var(--web-bg);
   border: 1px solid rgba(244, 244, 245, 0.22);
 }
 
@@ -291,8 +386,8 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  color: #09090b;
-  background: #f4f4f5;
+  color: var(--p-black);
+  background: var(--p-text);
   transition: background 0.15s;
 }
 .about-support-action:hover {
@@ -304,9 +399,9 @@
    ─────────────────────────────────────────────────────────────── */
 :root:not(.light) .pulse-button.pulse-primary,
 :root:not(.light) .app-content .pulse-primary-action {
-  background: #f4f4f5 !important;
-  color: #09090b !important;
-  border: 1px solid #f4f4f5 !important;
+  background: var(--p-text) !important;
+  color: var(--p-black) !important;
+  border: 1px solid var(--p-text) !important;
   border-radius: 999px;
   font-weight: 600;
 }
@@ -437,10 +532,10 @@
 .light .simple-dashboard .simple-goal[aria-expanded='true'],
 .light .pulse-home .pulse-action-card:hover,
 .light .simple-dashboard .simple-support > button:hover {
-  border-color: #a1a1aa;
+  border-color: var(--p-text-secondary);
 }
 .light .simple-dashboard .simple-goal[aria-expanded='true'] {
-  box-shadow: 0 0 0 1px #a1a1aa;
+  box-shadow: 0 0 0 1px var(--p-text-secondary);
 }
 .light .simple-dashboard .simple-support > button {
   color: var(--text-muted);
@@ -451,7 +546,7 @@
 .light .pulse-home .pulse-action-card.is-primary,
 .light .pulse-home-rail .pulse-cleanup-hero {
   background: var(--card-bg);
-  border: 1px solid #a1a1aa;
+  border: 1px solid var(--p-text-secondary);
 }
 
 /* ───────────────────────────────────────────────────────────────
@@ -561,7 +656,7 @@
 }
 :root:not(.light) .toggle-switch .toggle-thumb {
   /* Apagado: mismo tamaño que en modo claro (20px, el de Tailwind h-5 w-5). */
-  background: #fafafa;
+  background: var(--p-white);
   box-shadow: none;
 }
 :root:not(.light) .toggle-switch .toggle-thumb[data-on='true'] {
@@ -570,5 +665,5 @@
   top: 2px;
   width: 22px;
   height: 22px;
-  background: #09090b;
+  background: var(--p-black);
 }

@@ -195,18 +195,20 @@ export function OptimizerPage() {
           fix belong here.
         */}
         {!elevated && tweaks.some((x) => x.requiresAdmin) && (
-          <div className="flex items-start gap-2.5 rounded-lg border border-amber-900/50 bg-amber-950/20 px-3 py-2.5">
-            <Shield size={15} className="mt-0.5 shrink-0 text-amber-500" aria-hidden />
-            <p className="text-xs text-amber-200/80">{t('notElevated')}</p>
+          <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2.5">
+            <Shield size={15} className="mt-0.5 shrink-0 text-[var(--warning)]" aria-hidden />
+            <p className="text-xs text-[var(--text-muted)]">{t('notElevated')}</p>
           </div>
         )}
 
         <LicensePanel />
 
         {/* ── Presets ───────────────────────────────────────────────── */}
-        <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
-          <h2 className="mb-1 text-sm font-medium text-zinc-300">{t('preset.title')}</h2>
-          <p className="mb-3 text-xs text-zinc-400">{t('preset.description')}</p>
+        <section className="rounded-xl border border-[var(--border-default)] bg-[var(--card-bg)] p-4">
+          <h2 className="mb-1 text-sm font-medium text-[var(--text-secondary)]">
+            {t('preset.title')}
+          </h2>
+          <p className="mb-3 text-xs text-[var(--text-muted)]">{t('preset.description')}</p>
           <div className="flex flex-wrap gap-2">
             {(['basic', 'strict', 'extreme'] as const).map((name) => (
               <button
@@ -214,7 +216,7 @@ export function OptimizerPage() {
                 type="button"
                 disabled={applying || loading}
                 onClick={() => void applyPreset(name)}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-50"
+                className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] disabled:opacity-50"
               >
                 {t(`preset.${name}`)}
               </button>
@@ -223,7 +225,7 @@ export function OptimizerPage() {
               <button
                 type="button"
                 onClick={() => store.getState().clearSelection()}
-                className="ml-auto inline-flex items-center gap-1 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
+                className="ml-auto inline-flex items-center gap-1 text-xs text-[var(--text-dim)] transition-colors hover:text-[var(--text-secondary)]"
               >
                 <X size={12} aria-hidden />
                 {t('clearSelection')}
@@ -237,7 +239,7 @@ export function OptimizerPage() {
           <div className="relative">
             <Search
               size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-dim)]"
               aria-hidden
             />
             <input
@@ -245,7 +247,7 @@ export function OptimizerPage() {
               value={search}
               onChange={(e) => store.getState().setSearch(e.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900/40 py-2 pl-9 pr-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-700 focus:outline-none"
+              className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] py-2 pl-9 pr-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-dim)] focus:border-[var(--border-default)] focus:outline-none"
             />
           </div>
 
@@ -258,8 +260,8 @@ export function OptimizerPage() {
                 className={cn(
                   'rounded-full border px-2.5 py-1 text-xs transition-colors',
                   group === value
-                    ? 'border-zinc-600 bg-zinc-800 text-zinc-100'
-                    : 'border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                    : 'border-[var(--border-default)] text-[var(--text-dim)] hover:text-[var(--text-secondary)]'
                 )}
               >
                 {value === 'all' ? t('group.all') : t(`group.${value as TweakGroup}`)}
@@ -277,8 +279,8 @@ export function OptimizerPage() {
                   className={cn(
                     'rounded-md px-2 py-1 text-xs transition-colors',
                     stateFilter === value
-                      ? 'bg-zinc-800 text-zinc-100'
-                      : 'text-zinc-500 hover:text-zinc-300'
+                      ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-dim)] hover:text-[var(--text-secondary)]'
                   )}
                 >
                   {t(`stateFilter.${value}`)}
@@ -306,7 +308,7 @@ export function OptimizerPage() {
               type="button"
               onClick={() => void scan()}
               disabled={scanning || applying}
-              className="ml-auto inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-300 disabled:opacity-50"
+              className="ml-auto inline-flex items-center gap-1.5 text-xs text-[var(--text-dim)] transition-colors hover:text-[var(--text-secondary)] disabled:opacity-50"
             >
               <RefreshCw size={12} className={cn(scanning && 'animate-spin')} aria-hidden />
               {scanning ? t('scanning') : t('rescan')}
@@ -316,7 +318,7 @@ export function OptimizerPage() {
 
         {/* ── The list ──────────────────────────────────────────────── */}
         {loading ? (
-          <div className="flex items-center justify-center py-12 text-zinc-600">
+          <div className="flex items-center justify-center py-12 text-[var(--text-dim)]">
             <Loader2 size={20} className="animate-spin" aria-hidden />
           </div>
         ) : visible.length === 0 ? (
@@ -342,23 +344,27 @@ export function OptimizerPage() {
           where it lives, not left to conclude it was dropped.
         */}
         {group === 'tools' && mappedTools.length > 0 && (
-          <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
-            <h2 className="mb-1 text-sm font-medium text-zinc-300">{t('mapped.title')}</h2>
-            <p className="mb-3 text-xs text-zinc-400">{t('mapped.description')}</p>
+          <section className="rounded-xl border border-[var(--border-default)] bg-[var(--card-bg)] p-4">
+            <h2 className="mb-1 text-sm font-medium text-[var(--text-secondary)]">
+              {t('mapped.title')}
+            </h2>
+            <p className="mb-3 text-xs text-[var(--text-muted)]">{t('mapped.description')}</p>
             <div className="space-y-1.5">
               {mappedTools.map((tool) => (
                 <button
                   key={tool.v101Id}
                   type="button"
                   onClick={() => navigate(tool.route)}
-                  className="flex w-full items-center gap-3 rounded-lg border border-zinc-800/80 bg-zinc-900/20 px-3 py-2 text-left transition-colors hover:bg-zinc-900/60"
+                  className="flex w-full items-center gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2 text-left transition-colors hover:bg-[var(--bg-subtle-2)]"
                 >
-                  <ExternalLink size={14} className="shrink-0 text-zinc-600" aria-hidden />
+                  <ExternalLink size={14} className="shrink-0 text-[var(--text-dim)]" aria-hidden />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm text-zinc-200">{t(tool.labelKey)}</p>
-                    <p className="truncate text-xs text-zinc-400">{t(tool.reasonKey)}</p>
+                    <p className="truncate text-sm text-[var(--text-primary)]">
+                      {t(tool.labelKey)}
+                    </p>
+                    <p className="truncate text-xs text-[var(--text-muted)]">{t(tool.reasonKey)}</p>
                   </div>
-                  <ArrowRight size={14} className="shrink-0 text-zinc-600" aria-hidden />
+                  <ArrowRight size={14} className="shrink-0 text-[var(--text-dim)]" aria-hidden />
                 </button>
               ))}
             </div>
@@ -367,10 +373,12 @@ export function OptimizerPage() {
 
         {/* ── Results ───────────────────────────────────────────────── */}
         {result && (failedOutcomes.length > 0 || skippedOutcomes.length > 0) && (
-          <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
-            <h2 className="mb-2 text-sm font-medium text-zinc-300">{t('result.title')}</h2>
+          <section className="rounded-xl border border-[var(--border-default)] bg-[var(--card-bg)] p-4">
+            <h2 className="mb-2 text-sm font-medium text-[var(--text-secondary)]">
+              {t('result.title')}
+            </h2>
             {result.restorePoint.attempted && (
-              <p className="mb-2 text-xs text-zinc-400">
+              <p className="mb-2 text-xs text-[var(--text-muted)]">
                 {result.restorePoint.created
                   ? t('result.restorePointCreated')
                   : t('result.restorePointFailed', { error: result.restorePoint.error ?? '' })}
@@ -379,15 +387,17 @@ export function OptimizerPage() {
             <ul className="space-y-1">
               {[...failedOutcomes, ...skippedOutcomes].map((outcome) => (
                 <li key={outcome.id} className="text-xs">
-                  <span className="text-zinc-300">{outcome.id}</span>
-                  <span className="text-zinc-400">
+                  <span className="text-[var(--text-secondary)]">{outcome.id}</span>
+                  <span className="text-[var(--text-muted)]">
                     {' — '}
                     {t(`result.${outcome.status}`, {
                       applied: outcome.actionsApplied,
                       total: outcome.actionsTotal
                     })}
                   </span>
-                  {outcome.error && <p className="mt-0.5 text-zinc-400">{outcome.error}</p>}
+                  {outcome.error && (
+                    <p className="mt-0.5 text-[var(--text-muted)]">{outcome.error}</p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -397,24 +407,24 @@ export function OptimizerPage() {
 
       {/* ── Apply bar ───────────────────────────────────────────────── */}
       {(summary.count > 0 || applying) && (
-        <div className="shrink-0 border-t border-zinc-800 bg-zinc-950/80 px-6 py-3 backdrop-blur">
+        <div className="shrink-0 border-t border-[var(--border-default)] bg-[var(--page-bg)]/90 px-6 py-3 backdrop-blur">
           {applying && progress ? (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-zinc-300">
+                <span className="text-[var(--text-secondary)]">
                   {t('apply.progress', {
                     tweak: progress.tweak,
                     tweaks: progress.tweaks,
                     id: progress.tweakId
                   })}
                 </span>
-                <span className="text-zinc-400">
+                <span className="text-[var(--text-muted)]">
                   {progress.action}/{progress.actions}
                 </span>
               </div>
-              <div className="h-1 overflow-hidden rounded-full bg-zinc-800">
+              <div className="h-1 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                 <div
-                  className="h-full bg-zinc-400 transition-all"
+                  className="h-full bg-[var(--accent)] transition-all"
                   style={{ width: `${(progress.tweak / progress.tweaks) * 100}%` }}
                 />
               </div>
@@ -422,10 +432,10 @@ export function OptimizerPage() {
           ) : (
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-zinc-200">
+                <p className="text-sm text-[var(--text-primary)]">
                   {t('selectedCount', { count: summary.count })}
                 </p>
-                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-dim)]">
                   {RISKS.filter((r) => summary.byRisk[r] > 0).map((risk) => (
                     <span key={risk} className="inline-flex items-center gap-1">
                       <RiskBadge risk={risk} compact />
@@ -439,7 +449,7 @@ export function OptimizerPage() {
                 type="button"
                 disabled={applying}
                 onClick={() => void review()}
-                className="shrink-0 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-white disabled:opacity-50"
+                className="shrink-0 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--text-on-accent)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
               >
                 {applying ? <Loader2 size={15} className="animate-spin" /> : t('apply.button')}
               </button>
