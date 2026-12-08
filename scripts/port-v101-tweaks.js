@@ -135,6 +135,15 @@ const NEEDS_REBOOT = new Set([
 /** Excluded from basic/strict/extreme regardless of what v1.0.1 did. */
 const EXCLUDE_FROM_PRESETS = new Set(['coreisolation', 'limitdefender', 'securityupdate'])
 
+/**
+ * Tweaks v1.0.1 rendered as radios rather than switches, so only one of the
+ * siblings can be selected. `securityupdate` is the only one that falls out of
+ * the generator — the other two update policies, the power plans and the DNS
+ * providers are all hand-written — and without the group it could be queued
+ * alongside `disableupdate`, which sets the same values to conflicting data.
+ */
+const EXCLUSIVE_GROUP = { securityupdate: 'update-policy' }
+
 // ─── Parse the tab → tweak-id mapping out of MainPage.astro ───────────────────
 const TAB_TO_GROUP = {
   tools: 'tools',
@@ -337,6 +346,7 @@ for (const [id, body] of blocks) {
     requiresAdmin: actions.some((a) => a.key.toUpperCase().startsWith('HKLM')),
     requiresReboot: NEEDS_REBOOT.has(id),
     excludeFromPresets: EXCLUDE_FROM_PRESETS.has(id),
+    exclusiveGroup: EXCLUSIVE_GROUP[id],
     actions
   })
 }
@@ -378,6 +388,7 @@ function renderTweak(t) {
   ]
   if (t.requiresReboot) lines.push('    requiresReboot: true,')
   if (t.excludeFromPresets) lines.push('    excludeFromPresets: true,')
+  if (t.exclusiveGroup) lines.push(`    exclusiveGroup: ${ts(t.exclusiveGroup)},`)
   lines.push('    actions: [')
   for (const a of t.actions) lines.push(`      ${renderAction(a)},`)
   lines.push('    ]')

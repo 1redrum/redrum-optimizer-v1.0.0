@@ -1821,6 +1821,7 @@ export const REGISTRY_TWEAKS: TweakDef[] = [
     labelKey: 'tweaks.securityupdate.label',
     requiresAdmin: true,
     excludeFromPresets: true,
+    exclusiveGroup: 'update-policy',
     actions: [
       {
         kind: 'registry-dword',

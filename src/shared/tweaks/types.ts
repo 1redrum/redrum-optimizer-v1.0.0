@@ -65,6 +65,16 @@ export type TweakAction =
   | { kind: 'service-start'; name: string; start: 0 | 1 | 2 | 3 | 4; running: boolean }
   /** `schtasks /change /disable` (or `/enable`). */
   | { kind: 'task-enabled'; name: string; enabled: boolean }
+  /**
+   * Every task under a folder. The engine enumerates the path at apply time and
+   * records one recovery entry per task it actually touched, so the strict
+   * single-task validation still applies and the undo is exact.
+   *
+   * v1.0.1 used `Unregister-ScheduledTask` for these, which deletes the task
+   * definition outright and cannot be undone. Disabling achieves the same result
+   * and stays reversible.
+   */
+  | { kind: 'tasks-under'; path: string; enabled: boolean }
   /** `powercfg /setactive`. Reverting restores the scheme that was active before. */
   | { kind: 'power-scheme'; guid: string }
   /** `powercfg /hibernate`. */
@@ -76,8 +86,31 @@ export type TweakAction =
   | { kind: 'appx-remove'; pattern: string }
   /** `Disable-WindowsOptionalFeature` / `Enable-WindowsOptionalFeature`. */
   | { kind: 'windows-feature'; name: string; enabled: boolean }
+  /**
+   * Recursive delete of a path, possibly containing a wildcard. Irreversible, so
+   * any tweak using it is rated as such and the engine routes it through the
+   * app's existing deletion service rather than a raw `Remove-Item -Force`:
+   * these paths sit under WindowsApps and SystemApps, which are owned by
+   * TrustedInstaller, and the deletion log is the only record of what went.
+   */
+  | { kind: 'delete-path'; path: string }
   /** `Set-DnsClientServerAddress` on every physical adapter. Empty = back to DHCP. */
   | { kind: 'dns-servers'; ipv4: string[]; ipv6: string[] }
+  /**
+   * Appends `0.0.0.0 <domain>` entries to the Windows hosts file, inside a
+   * delimited block this app owns so reverting removes exactly what it added.
+   *
+   * The domain list is always a literal in the catalogue. v1.0.1 fetched its
+   * Adobe blocklist from a third-party URL at apply time and piped the response
+   * straight into the hosts file, which hands whoever controls that domain
+   * control over name resolution on every machine that runs the tweak.
+   */
+  | { kind: 'hosts-block'; domains: string[] }
+  /**
+   * A persistent environment variable, as `setx` writes it. Scope `user` is
+   * HKCU\\Environment, `machine` is the system environment and needs elevation.
+   */
+  | { kind: 'env-var'; name: string; value: string; scope: 'user' | 'machine' }
   /**
    * Escape hatch for the handful of v1.0.1 entries that are genuinely procedural
    * (SFC, DISM, cleanmgr, netsh reset). One-shot operations with nothing to read
@@ -115,6 +148,12 @@ export interface TweakDef {
   excludeFromPresets?: boolean
   /** Only offered on these Windows builds, when the tweak targets one. */
   minWindowsBuild?: number
+  /**
+   * Tweaks sharing a group are mutually exclusive — v1.0.1 rendered these as
+   * radios, not switches (one power plan, one DNS provider, one update policy).
+   * Selecting one deselects its siblings instead of queueing both.
+   */
+  exclusiveGroup?: 'power-plan' | 'dns' | 'update-policy'
   actions: TweakAction[]
 }
 
