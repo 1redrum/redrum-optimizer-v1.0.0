@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "REDRUM megnyitása",
+  "quit": "Kilépés",
+  "scheduledTaskNotificationTitle": "REDRUM - Ütemezett feladat",
+  "scheduledTaskNotificationBody": "\"{{name}}\" futtatása...",
+  "scanCompleteNotificationTitle": "REDRUM - Vizsgálat befejezve",
+  "scanCompleteNotificationBody": "{{itemCount}} tisztítható elem található ({{sizeMB}} MB).",
+  "scheduledScanName": "Ütemezett vizsgálat"
+}

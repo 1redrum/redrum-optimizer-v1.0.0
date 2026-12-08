@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "Buka REDRUM",
+  "quit": "Keluar",
+  "scheduledTaskNotificationTitle": "REDRUM - Tugas Berjadual",
+  "scheduledTaskNotificationBody": "Menjalankan \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM - Imbasan Selesai",
+  "scanCompleteNotificationBody": "Menemui {{itemCount}} item ({{sizeMB}} MB) yang boleh dibersihkan.",
+  "scheduledScanName": "Imbasan Berjadual"
+}

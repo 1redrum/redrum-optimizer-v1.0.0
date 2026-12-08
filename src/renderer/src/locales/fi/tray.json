@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "Avaa REDRUM",
+  "quit": "Lopeta",
+  "scheduledTaskNotificationTitle": "REDRUM - Ajastettu tehtävä",
+  "scheduledTaskNotificationBody": "Suoritetaan \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM - Tarkistus valmis",
+  "scanCompleteNotificationBody": "Löytyi {{itemCount}} kohdetta ({{sizeMB}} MB), jotka voidaan puhdistaa.",
+  "scheduledScanName": "Ajastettu tarkistus"
+}

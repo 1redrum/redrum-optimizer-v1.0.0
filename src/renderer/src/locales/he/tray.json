@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "פתח את REDRUM",
+  "quit": "יציאה",
+  "scheduledTaskNotificationTitle": "REDRUM - משימה מתוזמנת",
+  "scheduledTaskNotificationBody": "מפעיל את \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM - הסריקה הושלמה",
+  "scanCompleteNotificationBody": "נמצאו {{itemCount}} פריטים ({{sizeMB}} MB) שניתן לנקות.",
+  "scheduledScanName": "סריקה מתוזמנת"
+}

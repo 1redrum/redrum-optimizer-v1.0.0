@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "Άνοιγμα του REDRUM",
+  "quit": "Έξοδος",
+  "scheduledTaskNotificationTitle": "REDRUM - Προγραμματισμένη εργασία",
+  "scheduledTaskNotificationBody": "Εκτέλεση του \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM - Η σάρωση ολοκληρώθηκε",
+  "scanCompleteNotificationBody": "Βρέθηκαν {{itemCount}} στοιχεία ({{sizeMB}} MB) που μπορούν να καθαριστούν.",
+  "scheduledScanName": "Προγραμματισμένη σάρωση"
+}

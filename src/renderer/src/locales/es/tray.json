@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "Abrir REDRUM",
+  "quit": "Salir",
+  "scheduledTaskNotificationTitle": "REDRUM - Tarea programada",
+  "scheduledTaskNotificationBody": "Ejecutando \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM - Análisis completado",
+  "scanCompleteNotificationBody": "Se encontraron {{itemCount}} elementos ({{sizeMB}} MB) que se pueden limpiar.",
+  "scheduledScanName": "Análisis programado"
+}

@@ -1,0 +1,574 @@
+/* REDRUM theme — paleta minimalista (negro suave + zinc), sin colores de acento.
+   Se importa al final (después de globals.css y pulse.css) para que mande sobre ambos.
+   El modo claro solo recibe un acento oscuro. */
+:root:not(.light) {
+  color-scheme: dark;
+
+  /* Fondos (paleta_de_colores.png) */
+  --page-bg: #060606;
+  --sidebar-bg: #060606;
+  --titlebar-bg: #060606;
+  --card-bg: #0c0c0c;
+  --glass-bg: #0c0c0c;
+  --glass-hover-bg: #111111;
+  --bg-elevated: #111111;
+  --bg-overlay: #161616;
+  --flyout-bg: #0c0c0c;
+  --toast-bg: #0c0c0c;
+
+  /* Bordes neutros (sin tinte azul/verde) */
+  --border-default: #1f1f1f;
+  --border-medium: #1f1f1f;
+  --border-strong: #2a2a2a;
+  --glass-border: #1f1f1f;
+
+  /* Textos */
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
+  --text-faint: #71717a;
+  --text-ghost: #71717a;
+  --text-ghost-2: #a1a1aa;
+
+  /* Menú lateral en grises neutros (sin tinte azul) */
+  --nav-inactive-fg: #a1a1aa;
+  --nav-icon-fg: #a1a1aa;
+  --nav-section-fg: #71717a;
+  --toast-text: #fafafa;
+  --scrollbar-thumb: #ffffff25;
+  --scrollbar-thumb-hover: #ffffff45;
+
+  /* Verde para estados positivos */
+  --success: #10b981;
+
+  /* Texto sobre botones blancos */
+  --text-on-accent: #09090b;
+  --brand-ink: #09090b;
+
+  /* Acento: blanco */
+  --accent: #f4f4f5;
+  --accent-hover: #ffffff;
+  --brand-solid: #f4f4f5;
+  --nav-active-fg: #fafafa;
+  --nav-active-bg: rgba(244, 244, 245, 0.12);
+  --accent-muted-bg: rgba(244, 244, 245, 0.08);
+  --accent-muted-border: rgba(244, 244, 245, 0.28);
+  --selection-bg: rgba(244, 244, 245, 0.3);
+}
+
+/* Modo claro: mismos grises neutros (zinc), sin tintes azules */
+.light {
+  --page-bg: #f4f4f5;
+  --sidebar-bg: #fafafa;
+  --titlebar-bg: #fafafa;
+  --card-bg: #ffffff;
+  --glass-bg: #ffffff;
+  --glass-hover-bg: #ffffff;
+  --flyout-bg: #ffffff;
+  --toast-bg: #ffffff;
+  --bg-subtle: #09090b05;
+  --bg-subtle-2: #09090b0a;
+  --bg-hover: #09090b0d;
+  --bg-hover-2: #09090b14;
+  --bg-active: #09090b1a;
+  --bg-elevated: #f4f4f5;
+  --bg-overlay: #e4e4e7;
+
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-dim: #71717a;
+  --text-faint: #71717a;
+  --text-ghost: #71717a;
+  --text-ghost-2: #52525b;
+  --toast-text: #18181b;
+
+  --nav-active-bg: #09090b0f;
+  --nav-active-fg: #18181b;
+  --nav-inactive-fg: #52525b;
+  --nav-icon-fg: #71717a;
+  --nav-section-fg: #71717a;
+
+  --border-subtle: #09090b08;
+  --border-default: #e4e4e7;
+  --border-medium: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-stronger: #a1a1aa;
+  --glass-border: #e4e4e7;
+  --glass-hover-border: #d4d4d8;
+  --gauge-track: #09090b0d;
+  --grid-line: #09090b10;
+  --scrollbar-thumb: #09090b25;
+  --scrollbar-thumb-hover: #09090b40;
+
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-muted-bg: #18181b0a;
+  --accent-muted-border: #18181b26;
+  --brand-solid: #18181b;
+  --brand-ink: #fafafa;
+  --brand-surface: #18181b0d;
+  --brand-border: #18181b30;
+  --text-on-accent: #fafafa;
+  --selection-bg: #18181b26;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Inicio — cards minimalistas (mismas en modo simple y avanzado)
+   ─────────────────────────────────────────────────────────────── */
+:root:not(.light) {
+  --web-bg: #0c0c0c;
+  --web-line: #1f1f1f;
+  --web-muted: #a1a1aa;
+  --web-cyan: #a1a1aa;
+}
+
+:root:not(.light) .pulse-home .pulse-card,
+:root:not(.light) .pulse-home .pulse-action-card,
+:root:not(.light) .simple-dashboard .simple-goal,
+:root:not(.light) .simple-dashboard .simple-tool-panel,
+:root:not(.light) .simple-dashboard .simple-support > button {
+  background: var(--web-bg);
+  border: 1px solid var(--web-line);
+  border-radius: 10px;
+}
+
+/* Texto secundario como en la web */
+:root:not(.light) .pulse-home .pulse-action-card p,
+:root:not(.light) .pulse-home .pulse-card-heading p,
+:root:not(.light) .pulse-home .pulse-attention small,
+:root:not(.light) .simple-dashboard .simple-goal p,
+:root:not(.light) .simple-dashboard .simple-support small,
+:root:not(.light) .simple-dashboard .simple-tool-heading p {
+  color: var(--web-muted);
+}
+
+/* Títulos de card: más peso y menos interletraje, como los de la web */
+:root:not(.light) .pulse-home .pulse-action-card h3,
+:root:not(.light) .pulse-home .pulse-card-heading h2,
+:root:not(.light) .simple-dashboard .simple-goal h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Etiquetas pequeñas tipo "09 — SIN LETRA CHICA" */
+:root:not(.light) .pulse-home .pulse-eyebrow,
+:root:not(.light) .simple-dashboard .pulse-eyebrow {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--web-cyan);
+}
+
+/* Card principal de limpieza: borde claro y brillo suave arriba a la derecha */
+:root:not(.light) .pulse-home .pulse-action-card.is-primary,
+:root:not(.light) .pulse-home-rail .pulse-cleanup-hero {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(244, 244, 245, 0.1), transparent 65%),
+    var(--web-bg);
+  border: 1px solid rgba(244, 244, 245, 0.22);
+}
+
+/* Hover: la línea se aclara */
+:root:not(.light) .pulse-home .pulse-action-card:hover,
+:root:not(.light) .simple-dashboard .simple-support > button:hover,
+:root:not(.light) .simple-dashboard .simple-goal:hover {
+  border-color: rgba(244, 244, 245, 0.3);
+}
+
+/* Bloque de atención: filas separadas por la misma línea fina */
+:root:not(.light) .pulse-home .pulse-attention > button + button {
+  border-top-color: var(--web-line);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Acerca de — diseño minimalista
+   ─────────────────────────────────────────────────────────────── */
+.about-page {
+  max-width: 760px;
+}
+.about-card {
+  padding: 24px 26px;
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-medium);
+}
+.about-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+.about-hero-copy h1 {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.about-hero-copy p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.about-stable {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+.about-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 24px;
+  padding-top: 26px;
+}
+.about-details dt {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.about-details dd {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+.about-support {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.about-support-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+}
+.about-support-copy {
+  flex: 1;
+  min-width: 0;
+}
+.about-support-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.about-support-copy p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.about-support-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #09090b;
+  background: #f4f4f5;
+  transition: background 0.15s;
+}
+.about-support-action:hover {
+  background: #ffffff;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Botones principales: píldora blanca, texto negro (como la imagen)
+   ─────────────────────────────────────────────────────────────── */
+:root:not(.light) .pulse-button.pulse-primary,
+:root:not(.light) .app-content .pulse-primary-action {
+  background: #f4f4f5 !important;
+  color: #09090b !important;
+  border: 1px solid #f4f4f5 !important;
+  border-radius: 999px;
+  font-weight: 600;
+}
+:root:not(.light) .pulse-button.pulse-primary:hover:not(:disabled),
+:root:not(.light) .app-content .pulse-primary-action:hover:not(:disabled) {
+  background: #ffffff !important;
+}
+:root:not(.light) .pulse-button.pulse-primary:disabled,
+:root:not(.light) .app-content .pulse-primary-action:disabled {
+  background: var(--bg-subtle-2) !important;
+  color: var(--text-dim) !important;
+  border-color: var(--border-default) !important;
+}
+
+/* Barras de progreso y valores positivos en verde, como en la imagen */
+:root:not(.light) .pulse-storage-meter i,
+:root:not(.light) .pulse-storage-meter > span {
+  background: #10b981;
+}
+
+/* Inicio simple: mismas cards y colores de texto que el modo avanzado */
+:root:not(.light) .simple-dashboard .simple-goal,
+:root:not(.light) .simple-dashboard .simple-goal[data-goal='speed'],
+:root:not(.light) .simple-dashboard .simple-goal[data-goal='protection'] {
+  background: var(--card-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+:root:not(.light) .simple-dashboard .simple-goal h2 {
+  color: var(--text-primary);
+}
+:root:not(.light) .simple-dashboard .simple-goal p,
+:root:not(.light) .simple-dashboard .simple-goal[data-goal='speed'] p,
+:root:not(.light) .simple-dashboard .simple-goal[data-goal='protection'] p {
+  color: var(--text-muted);
+}
+:root:not(.light) .simple-dashboard .simple-goal-count {
+  color: var(--text-dim);
+}
+:root:not(.light) .simple-dashboard .simple-goal-icon {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+}
+:root:not(.light) .simple-dashboard .simple-goal:hover,
+:root:not(.light) .simple-dashboard .simple-goal[aria-expanded='true'] {
+  border-color: rgba(244, 244, 245, 0.3);
+}
+:root:not(.light) .simple-dashboard .simple-goal[aria-expanded='true'] {
+  box-shadow: 0 0 0 1px rgba(244, 244, 245, 0.3);
+}
+:root:not(.light) .simple-dashboard .simple-support > button {
+  color: var(--text-muted);
+}
+:root:not(.light) .simple-dashboard .simple-support strong {
+  color: var(--text-primary);
+}
+:root:not(.light) .simple-dashboard-heading h1 {
+  color: var(--text-primary);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Configuración: columnas sin huecos
+   Izquierda: Copias de seguridad + Exclusiones · Derecha: Preferencias de limpieza
+   Abajo, a todo el ancho: Carpetas de limpieza personalizadas
+   ─────────────────────────────────────────────────────────────── */
+.settings-grid > .settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+.settings-grid > .settings-section.settings-wide {
+  grid-column: 1 / -1;
+}
+
+/* Inicio simple: encabezado como en el diseño (etiqueta pequeña en gris, sin estilo monoespaciado) */
+:root:not(.light) .simple-dashboard .pulse-eyebrow,
+.light .simple-dashboard .pulse-eyebrow {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.simple-dashboard-heading h1 {
+  font-weight: 650;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Modo claro: las mismas cards en Inicio simple y avanzado
+   ─────────────────────────────────────────────────────────────── */
+.light .pulse-home .pulse-card,
+.light .pulse-home .pulse-action-card,
+.light .simple-dashboard .simple-goal,
+.light .simple-dashboard .simple-goal[data-goal='speed'],
+.light .simple-dashboard .simple-goal[data-goal='protection'],
+.light .simple-dashboard .simple-tool-panel,
+.light .simple-dashboard .simple-support > button {
+  background: var(--card-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+}
+.light .simple-dashboard .simple-goal,
+.light .simple-dashboard .simple-goal[data-goal='speed'],
+.light .simple-dashboard .simple-goal[data-goal='protection'] {
+  color: var(--text-secondary);
+}
+.light .simple-dashboard .simple-goal h2 {
+  color: var(--text-primary);
+}
+.light .simple-dashboard .simple-goal p,
+.light .simple-dashboard .simple-goal[data-goal='speed'] p,
+.light .simple-dashboard .simple-goal[data-goal='protection'] p {
+  color: var(--text-muted);
+}
+.light .simple-dashboard .simple-goal-count {
+  color: var(--text-dim);
+}
+.light .simple-dashboard .simple-goal-icon {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+}
+.light .simple-dashboard .simple-goal:hover,
+.light .simple-dashboard .simple-goal[aria-expanded='true'],
+.light .pulse-home .pulse-action-card:hover,
+.light .simple-dashboard .simple-support > button:hover {
+  border-color: #a1a1aa;
+}
+.light .simple-dashboard .simple-goal[aria-expanded='true'] {
+  box-shadow: 0 0 0 1px #a1a1aa;
+}
+.light .simple-dashboard .simple-support > button {
+  color: var(--text-muted);
+}
+.light .simple-dashboard .simple-support strong {
+  color: var(--text-primary);
+}
+.light .pulse-home .pulse-action-card.is-primary,
+.light .pulse-home-rail .pulse-cleanup-hero {
+  background: var(--card-bg);
+  border: 1px solid #a1a1aa;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Barra de título: versión y enlace al sitio (solo el enlace es clicable)
+   ─────────────────────────────────────────────────────────────── */
+.app-brand .app-brand-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+.app-brand .app-brand-meta {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+.app-brand .app-brand-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.15s;
+}
+.app-brand .app-brand-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.app-brand .app-brand-link:focus-visible {
+  outline: 2px solid var(--border-stronger);
+  outline-offset: 2px;
+}
+@media (min-width: 981px) {
+  .app-brand {
+    gap: 9px;
+    padding-left: 14px;
+    padding-right: 10px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Inicio: accesos rápidos bajo el título
+   ─────────────────────────────────────────────────────────────── */
+.pulse-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pulse-quick-action {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.pulse-quick-action:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-stronger);
+}
+.pulse-quick-action:focus-visible {
+  outline: 2px solid var(--border-stronger);
+  outline-offset: 2px;
+}
+.pulse-quick-action.is-primary {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+.pulse-quick-action.is-primary svg:first-child {
+  color: #10b981;
+}
+.pulse-quick-action.is-primary:hover {
+  border-color: rgba(16, 185, 129, 0.65);
+  background: rgba(16, 185, 129, 0.14);
+}
+.light .pulse-quick-action.is-primary {
+  border-color: rgba(5, 150, 105, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+.light .pulse-quick-action.is-primary svg:first-child {
+  color: #059669;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Interruptores (modo oscuro) — mismo criterio que el modo claro:
+   activo = pista clara con perilla oscura; apagado = pista oscura
+   con perilla clara y un borde fino para que se distinga.
+   ─────────────────────────────────────────────────────────────── */
+:root:not(.light) .toggle-switch {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+:root:not(.light) .toggle-switch .toggle-thumb {
+  /* Apagado: mismo tamaño que en modo claro (20px, el de Tailwind h-5 w-5). */
+  background: #fafafa;
+  box-shadow: none;
+}
+:root:not(.light) .toggle-switch .toggle-thumb[data-on='true'] {
+  /* Activo: la perilla oscura sobre pista blanca se ve más chica de lo que es,
+     así que va 2px más grande para que se perciba igual que la apagada. */
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  background: #09090b;
+}

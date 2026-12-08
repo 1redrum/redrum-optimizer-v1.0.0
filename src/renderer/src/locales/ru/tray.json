@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "Открыть REDRUM",
+  "quit": "Выход",
+  "scheduledTaskNotificationTitle": "REDRUM — Запланированная задача",
+  "scheduledTaskNotificationBody": "Выполняется \"{{name}}\"...",
+  "scanCompleteNotificationTitle": "REDRUM — Сканирование завершено",
+  "scanCompleteNotificationBody": "Найдено {{itemCount}} элементов ({{sizeMB}} МБ), которые можно очистить.",
+  "scheduledScanName": "Запланированное сканирование"
+}

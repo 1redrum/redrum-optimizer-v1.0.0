@@ -1,0 +1,105 @@
+appId: com.redrum.optimizer
+productName: REDRUM Optimizer
+copyright: Copyright © 2024-2026 REDRUM Contributors
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - out/**/*
+
+# Archive a separate copy so the portable marker never enters the installer.
+afterAllArtifactBuild: scripts/build-portable-zip.js
+
+extraResources:
+  - from: resources/icon.ico
+    to: icon.ico
+    filter:
+      - "**/*"
+  - from: resources/icon.png
+    to: icon.png
+    filter:
+      - "**/*"
+  - from: resources/icons
+    to: icons
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+  requestedExecutionLevel: requireAdministrator
+
+nsis:
+  oneClick: true
+  # Must stay in sync with win.requestedExecutionLevel above.
+  # requestedExecutionLevel only patches the manifest of REDRUM.exe — it has no
+  # effect on the installer. Left per-user (the default), the installer compiles
+  # with `RequestExecutionLevel user`, so it never elevates and then drops an
+  # admin-manifested exe into the user-writable %LOCALAPPDATA%\Programs. Going
+  # per-machine makes the installer request elevation up front, installs to
+  # Program Files.
+  perMachine: true
+  allowToChangeInstallationDirectory: false
+  deleteAppDataOnUninstall: false
+  shortcutName: REDRUM
+  artifactName: REDRUM-Setup-${version}.${ext}
+
+portable:
+  artifactName: REDRUM-Portable-${version}.${ext}
+  requestExecutionLevel: admin
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  icon: resources/icon.png
+  category: public.app-categories.utilities
+  hardenedRuntime: true
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  notarize: true
+  artifactName: REDRUM-${version}-${arch}.${ext}
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+  icon: resources/icons/
+  category: Utility
+
+# Stable AppImage filename for desktop launcher compatibility.
+appImage:
+  artifactName: REDRUM-${arch}.${ext}
+
+deb:
+  artifactName: REDRUM-${version}-${arch}.${ext}
+  depends:
+    - libgtk-3-0
+    - libnss3
+    - libxss1
+    - libasound2 | libasound2t64
+    - libgbm1
+    - libfuse2 | libfuse2t64
+  afterInstall: scripts/deb-postinstall.sh
+
+# No publish provider: this version is distributed manually.

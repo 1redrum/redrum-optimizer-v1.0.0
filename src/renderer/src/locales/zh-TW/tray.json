@@ -1,0 +1,10 @@
+{
+  "trayTooltip": "REDRUM",
+  "openKudu": "開啟 REDRUM",
+  "quit": "結束",
+  "scheduledTaskNotificationTitle": "REDRUM - 排程工作",
+  "scheduledTaskNotificationBody": "正在執行「{{name}}」...",
+  "scanCompleteNotificationTitle": "REDRUM - 掃描完成",
+  "scanCompleteNotificationBody": "找到 {{itemCount}} 個可清理的項目（{{sizeMB}} MB）。",
+  "scheduledScanName": "排程掃描"
+}
