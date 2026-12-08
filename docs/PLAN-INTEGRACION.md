@@ -155,7 +155,7 @@ src/renderer/src/
 | 0 | Red de seguridad | git en v1.0.0 (hecho), rama de trabajo, baseline de `typecheck` + `test` | ambos verdes antes de empezar |
 | 1 | Datos | portar los 128 tweaks a `shared/tweaks/catalog` con `read`/`apply`/`revert`/riesgo. Fusionar los 31 Appx nuevos. Catálogo de 350 apps. | tests unitarios por tweak; `validate:rules` |
 | 2 | Motor | `tweak-engine`, `tweak-registry`, IPC, undo vía `recovery-store` | tests del motor; dry-run que no toca el sistema |
-| 3 | UI base | `OptimizerPage` con grupos, estado real, filtro, presets, cajón de aplicación con progreso | funciona en `npm run dev` |
+| 3 | UI base | `OptimizerPage` con grupos, estado real, filtro, presets, cajón de aplicación con progreso. Incluye el panel de **Estado de licencia** (lee `SoftwareLicensingProduct` y enlaza a la activación oficial de Windows), que sustituye a `installmas`. | funciona en `npm run dev` |
 | 4 | App Installer | ruta de instalación winget/choco + buscador + 13 categorías + instalación masiva | instalación real de 2-3 apps |
 | 5 | Unattended | generador de `autounattend.xml` | XML validado |
 | 6 | Rediseño UI | reorganizar la sidebar (38 páginas → grupos coherentes), espaciado, jerarquía, motion, estados vacíos y de carga | capturas antes/después |
@@ -171,7 +171,20 @@ siguiente. Si algo rompe una función existente de v1.0.0, se revierte esa fase.
 
 **`installmas`** (tab tools) — ejecuta *Microsoft Activation Scripts*, que evita la
 activación de licencia de Windows y Office. Es el único de los 129 que queda fuera.
-Los otros 128 se portan completos.
+Los otros 128 se portan completos. En su lugar, la fase 3 añade un panel de
+**Estado de licencia** que lee la activación real del sistema.
+
+### Tres funciones separadas, no recortadas
+
+A petición del usuario, las tres partes destructivas que v1.0.1 ejecutaba como
+efecto secundario de otra cosa se portan completas, pero como entradas propias y
+etiquetadas, y fuera de los presets:
+
+| Entrada | Qué recupera | Qué se añade respecto a v1.0.1 |
+|---|---|---|
+| `onedrive` | la migración de archivos fuera de la carpeta OneDrive | aborta si hay archivos sólo-en-nube; no borra la carpeta hasta verificar que todo llegó; mueve antes de desinstalar |
+| `resetsecuritypolicy` | el `secedit /configure` que corría dentro de `defaultupdate` | es un tweak con su nombre real, no una línea oculta en el radio de updates |
+| `manualservicesfull` | la lista de 190 servicios sin filtrar | convive con `manualservices`, que es la filtrada; la UI dice qué rompe cada servicio crítico |
 
 ---
 
