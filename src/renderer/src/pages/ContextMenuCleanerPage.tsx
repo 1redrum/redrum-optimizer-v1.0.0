@@ -624,7 +624,10 @@ function ContextMenuCleanerPageContent() {
       {requiresAdminInSelection && selectedCount > 0 && !applying && (
         <div
           className="mb-3 flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-[12px]"
-          style={{ background: 'rgba(244, 244, 245,0.06)', border: '1px solid rgba(244, 244, 245,0.18)' }}
+          style={{
+            background: 'rgba(244, 244, 245,0.06)',
+            border: '1px solid rgba(244, 244, 245,0.18)'
+          }}
         >
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
           <span className="flex-1 text-zinc-300">{t('elevationPrompt')}</span>

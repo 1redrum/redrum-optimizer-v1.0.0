@@ -495,7 +495,8 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
         <div
           className="mb-5 rounded-xl p-4"
           style={{
-            background: applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'rgba(34,197,94,0.06)',
+            background:
+              applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'rgba(34,197,94,0.06)',
             border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.15)' : 'rgba(34,197,94,0.15)'}`
           }}
         >

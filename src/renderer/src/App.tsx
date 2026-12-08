@@ -14,6 +14,7 @@ import { RegistryPage } from './pages/RegistryPage'
 import { ContextMenuCleanerPage } from './pages/ContextMenuCleanerPage'
 import { StartupPage } from './pages/StartupPage'
 import { DebloaterPage } from './pages/DebloaterPage'
+import { OptimizerPage } from './pages/OptimizerPage'
 import { SoftwareUpdaterPage } from './pages/SoftwareUpdaterPage'
 import { DriverManagerPage } from './pages/DriverManagerPage'
 import { DiskAnalyzerPage } from './pages/DiskAnalyzerPage'
@@ -184,6 +185,7 @@ export function App() {
             <Route path="/services" element={<ServiceManagerPage />} />
             <Route path="/firewall" element={<FirewallAuditPage />} />
             <Route path="/debloater" element={<DebloaterPage />} />
+            <Route path="/optimizer" element={<OptimizerPage />} />
             <Route path="/updates" element={<SoftwareUpdaterPage />} />
             <Route path="/schedules" element={<SchedulesPage />} />
             {/* Legacy redirect */}
@@ -243,6 +245,7 @@ const ROUTE_TITLES: Record<string, { key: string }> = {
   '/services': { key: 'hardening:serviceManager.pageTitle' },
   '/firewall': { key: 'firewallAudit' },
   '/debloater': { key: 'hardening:debloater.pageTitle' },
+  '/optimizer': { key: 'optimizer:title' },
   '/updates': { key: 'updates:softwareUpdater.pageTitle' },
   '/schedules': { key: 'schedules:pageTitle' },
   '/drivers': { key: 'updates:driverManager.pageTitle' }

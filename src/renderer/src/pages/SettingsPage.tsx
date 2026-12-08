@@ -1,14 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Plus,
-  X,
-  FolderOpen,
-  Sun,
-  Moon,
-  Monitor,
-  RotateCcw
-} from 'lucide-react'
+import { Plus, X, FolderOpen, Sun, Moon, Monitor, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { cn } from '@/lib/utils'
@@ -184,115 +176,118 @@ export function SettingsPage() {
         <div className="settings-stack">
           {/* El span oculto evita que el primer <section> herede el estilo de "General" */}
           <span hidden aria-hidden="true" />
-        <Section id="sectionBackups" title={t('sectionBackups', 'Backups')}>
-          <BackupFolderRow
-            path={settings.backupPath}
-            onPick={async () => {
-              const picked = await window.kudu?.settingsSelectBackupDir?.()
-              if (picked) {
-                save({ backupPath: picked })
-                toast.success(t('backupFolderUpdatedToast', 'Backup folder updated'), {
-                  description: t(
-                    'backupFolderUpdatedDesc',
-                    'Existing backups remain in their previous location.'
-                  )
-                })
-              }
-            }}
-            onOpen={() => {
-              window.kudu?.settingsOpenBackupDir?.().catch(() => {})
-            }}
-            onReset={() => save({ backupPath: '' })}
-          />
-          <div className="mt-4 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-            <Row
-              label={t('backupModeLabel', 'Registry backup mode')}
-              desc={t(
-                'backupModeDesc',
-                'Targeted only saves the keys being changed (small). Full hive snapshots entire branches before each run (hundreds of MB).'
-              )}
-              last
-            >
-              <select
-                value={settings.backupMode ?? 'targeted'}
-                onChange={(e) => save({ backupMode: e.target.value as 'targeted' | 'full' })}
-                className={selectStyle}
-                style={selectBorder}
+          <Section id="sectionBackups" title={t('sectionBackups', 'Backups')}>
+            <BackupFolderRow
+              path={settings.backupPath}
+              onPick={async () => {
+                const picked = await window.kudu?.settingsSelectBackupDir?.()
+                if (picked) {
+                  save({ backupPath: picked })
+                  toast.success(t('backupFolderUpdatedToast', 'Backup folder updated'), {
+                    description: t(
+                      'backupFolderUpdatedDesc',
+                      'Existing backups remain in their previous location.'
+                    )
+                  })
+                }
+              }}
+              onOpen={() => {
+                window.kudu?.settingsOpenBackupDir?.().catch(() => {})
+              }}
+              onReset={() => save({ backupPath: '' })}
+            />
+            <div className="mt-4 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+              <Row
+                label={t('backupModeLabel', 'Registry backup mode')}
+                desc={t(
+                  'backupModeDesc',
+                  'Targeted only saves the keys being changed (small). Full hive snapshots entire branches before each run (hundreds of MB).'
+                )}
+                last
               >
-                <option value="targeted">
-                  {t('backupModeTargeted', 'Targeted (recommended)')}
-                </option>
-                <option value="full">{t('backupModeFull', 'Full hive')}</option>
-              </select>
-            </Row>
-          </div>
-        </Section>
+                <select
+                  value={settings.backupMode ?? 'targeted'}
+                  onChange={(e) => save({ backupMode: e.target.value as 'targeted' | 'full' })}
+                  className={selectStyle}
+                  style={selectBorder}
+                >
+                  <option value="targeted">
+                    {t('backupModeTargeted', 'Targeted (recommended)')}
+                  </option>
+                  <option value="full">{t('backupModeFull', 'Full hive')}</option>
+                </select>
+              </Row>
+            </div>
+          </Section>
 
-        <Section id="sectionExclusions" title={t('sectionExclusions')}>
-          <div className="space-y-2 pb-3">
-            {settings.exclusions.length === 0 && (
-              <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
-                {t('noExclusionsConfigured')}
-              </p>
-            )}
-            {settings.exclusions.map((exc, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between rounded-xl px-4 py-2.5"
-                style={{ background: 'var(--bg-subtle)' }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <FolderOpen
-                    className="h-3.5 w-3.5"
+          <Section id="sectionExclusions" title={t('sectionExclusions')}>
+            <div className="space-y-2 pb-3">
+              {settings.exclusions.length === 0 && (
+                <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
+                  {t('noExclusionsConfigured')}
+                </p>
+              )}
+              {settings.exclusions.map((exc, i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between rounded-xl px-4 py-2.5"
+                  style={{ background: 'var(--bg-subtle)' }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <FolderOpen
+                      className="h-3.5 w-3.5"
+                      style={{ color: 'var(--text-muted)' }}
+                      strokeWidth={1.8}
+                    />
+                    <span className="font-mono text-[12px] text-zinc-400">{exc}</span>
+                  </div>
+                  <button
+                    onClick={() =>
+                      save({ exclusions: settings.exclusions.filter((_, j) => j !== i) })
+                    }
+                    className="rounded-lg p-1.5 transition-colors"
                     style={{ color: 'var(--text-muted)' }}
-                    strokeWidth={1.8}
-                  />
-                  <span className="font-mono text-[12px] text-zinc-400">{exc}</span>
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = 'var(--bg-hover)'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = 'transparent'
+                    }}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 </div>
-                <button
-                  onClick={() =>
-                    save({ exclusions: settings.exclusions.filter((_, j) => j !== i) })
+              ))}
+              <div className="flex items-center gap-2.5">
+                <input
+                  type="text"
+                  value={newExclusion}
+                  onChange={(e) => setNewExclusion(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && addExclusion()}
+                  placeholder={
+                    platform === 'win32'
+                      ? t('exclusionPlaceholderWindows')
+                      : t('exclusionPlaceholderOther')
                   }
-                  className="rounded-lg p-1.5 transition-colors"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'var(--bg-hover)'
+                  className="flex-1 rounded-xl px-4 py-2.5 text-[13px] text-zinc-300 outline-none placeholder:text-zinc-700"
+                  style={{
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-medium)'
                   }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'transparent'
+                />
+                <button
+                  onClick={addExclusion}
+                  className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-medium text-zinc-400 transition-colors"
+                  style={{
+                    background: 'var(--bg-subtle-2)',
+                    border: '1px solid var(--border-medium)'
                   }}
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" /> {t('addButton')}
                 </button>
               </div>
-            ))}
-            <div className="flex items-center gap-2.5">
-              <input
-                type="text"
-                value={newExclusion}
-                onChange={(e) => setNewExclusion(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && addExclusion()}
-                placeholder={
-                  platform === 'win32'
-                    ? t('exclusionPlaceholderWindows')
-                    : t('exclusionPlaceholderOther')
-                }
-                className="flex-1 rounded-xl px-4 py-2.5 text-[13px] text-zinc-300 outline-none placeholder:text-zinc-700"
-                style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-medium)' }}
-              />
-              <button
-                onClick={addExclusion}
-                className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-medium text-zinc-400 transition-colors"
-                style={{
-                  background: 'var(--bg-subtle-2)',
-                  border: '1px solid var(--border-medium)'
-                }}
-              >
-                <Plus className="h-3.5 w-3.5" /> {t('addButton')}
-              </button>
             </div>
-          </div>
-        </Section>
+          </Section>
         </div>
 
         <Section id="sectionCleaningPreferences" title={t('sectionCleaningPreferences')}>
@@ -349,10 +344,13 @@ export function SettingsPage() {
           </Row>
         </Section>
 
-        <Section id="sectionCustomFolders" title={t('sectionCustomFolders')} className="settings-wide">
+        <Section
+          id="sectionCustomFolders"
+          title={t('sectionCustomFolders')}
+          className="settings-wide"
+        >
           <CustomFoldersPanel />
         </Section>
-
       </div>
     </div>
   )

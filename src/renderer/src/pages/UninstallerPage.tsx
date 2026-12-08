@@ -512,7 +512,9 @@ export function UninstallerPage() {
               className="flex items-center gap-1.5 px-4 py-2.5 text-[12px] font-medium transition-colors"
               style={{
                 background:
-                  filterMode === 'no-recent-launch' ? 'rgba(244, 244, 245,0.1)' : 'var(--bg-subtle)',
+                  filterMode === 'no-recent-launch'
+                    ? 'rgba(244, 244, 245,0.1)'
+                    : 'var(--bg-subtle)',
                 color:
                   filterMode === 'no-recent-launch' ? 'var(--accent-hover)' : 'var(--text-muted)',
                 borderLeft: '1px solid var(--border-medium)'
@@ -936,7 +938,9 @@ export function UninstallerPage() {
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                       style={{
-                        background: noRecentLaunch ? 'rgba(244, 244, 245,0.1)' : 'rgba(139,92,246,0.1)'
+                        background: noRecentLaunch
+                          ? 'rgba(244, 244, 245,0.1)'
+                          : 'rgba(139,92,246,0.1)'
                       }}
                     >
                       {noRecentLaunch ? (

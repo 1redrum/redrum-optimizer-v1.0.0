@@ -119,7 +119,7 @@ const navGroups: NavGroup[] = [
             label: 'Privacy',
             path: '/privacy'
           },
-          { icon: Flame, labelKey: 'firewallAudit', label: 'Firewall Audit', path: '/firewall' },
+          { icon: Flame, labelKey: 'firewallAudit', label: 'Firewall Audit', path: '/firewall' }
         ]
       },
       {
@@ -177,6 +177,12 @@ const navGroups: NavGroup[] = [
             labelKey: 'hardening:debloater.pageTitle',
             label: 'Bloatware Remover',
             path: '/debloater'
+          },
+          {
+            icon: Sparkles,
+            labelKey: 'optimizer:title',
+            label: 'Optimizer',
+            path: '/optimizer'
           },
           {
             icon: MousePointerClick,
@@ -377,8 +383,7 @@ export function Sidebar() {
       .flatMap((group) => group.items)
       .find((item) => item.children?.some((child) => child.path === location.pathname))
     if (activeParent) setOpenSubmenu(activeParent.path)
-    else if (['/settings', '/about'].includes(location.pathname))
-      setOpenSubmenu('/settings')
+    else if (['/settings', '/about'].includes(location.pathname)) setOpenSubmenu('/settings')
   }, [location.pathname])
 
   // Keep group totals separate: a parent can share its path with a child.

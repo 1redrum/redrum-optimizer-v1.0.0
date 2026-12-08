@@ -343,7 +343,9 @@ export function DuplicateFinderPage() {
                     )}
                     style={{
                       background:
-                        activeExtPreset === preset ? 'rgba(244, 244, 245,0.1)' : 'var(--bg-subtle-2)'
+                        activeExtPreset === preset
+                          ? 'rgba(244, 244, 245,0.1)'
+                          : 'var(--bg-subtle-2)'
                     }}
                   >
                     {t(preset === 'all' ? 'allFiles' : preset)}
