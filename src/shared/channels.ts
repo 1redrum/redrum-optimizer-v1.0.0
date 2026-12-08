@@ -325,6 +325,10 @@ export const IPC = {
   TWEAKS_PROGRESS: 'tweaks:progress',
   TWEAKS_UNATTEND: 'tweaks:unattend',
 
+  // License status — read-only, replaces the MAS toggle v1.0.1 shipped
+  LICENSE_STATUS: 'license:status',
+  LICENSE_OPEN_ACTIVATION: 'license:open-activation',
+
   // Platform
   PLATFORM_INFO: 'platform:info',
 

@@ -15,7 +15,7 @@
  *     "what will this do?" disclosure without being able to run anything.
  */
 
-import { ipcMain } from 'electron'
+import { ipcMain, shell } from 'electron'
 import { IPC } from '../../shared/channels'
 import type { WindowGetter } from './index'
 import { validateStringArray } from '../services/ipc-validation'
@@ -26,6 +26,8 @@ import { ALL_TWEAKS, OMITTED, TWEAKS_BY_ID } from '../../shared/tweaks/catalog'
 import { MAPPED_TOOLS, MAPPED_TOOL_IDS } from '../../shared/tweaks/tools-mapping'
 import { resolvePreset, type PresetName } from '../../shared/tweaks/presets'
 import { buildUnattendXml, DEFAULT_UNATTEND_OPTIONS } from '../../shared/tweaks/unattend'
+import { readLicenseStatus } from '../services/license-status'
+import { ACTIVATION_SETTINGS_URI, ACTIVATION_TROUBLESHOOT_URI } from '../../shared/license'
 import type { Tweak, TweakAction, TweakApplyResult } from '../../shared/tweaks/types'
 
 /**
@@ -244,5 +246,20 @@ export function registerTweaksIpc(getWindow: WindowGetter): void {
       if (typeof value !== 'boolean') throw new Error(`Invalid unattend option: ${key}`)
     }
     return buildUnattendXml({ ...DEFAULT_UNATTEND_OPTIONS, ...supplied })
+  })
+
+  ipcMain.handle(IPC.LICENSE_STATUS, () => readLicenseStatus())
+
+  /**
+   * Opens Microsoft's own activation page. The two URIs are constants rather
+   * than anything the renderer supplies: `shell.openExternal` will launch any
+   * protocol handler the machine has registered, so a URI arriving over IPC is
+   * a way to start arbitrary programs.
+   */
+  ipcMain.handle(IPC.LICENSE_OPEN_ACTIVATION, async (_event, troubleshoot: unknown) => {
+    if (troubleshoot !== undefined && typeof troubleshoot !== 'boolean') {
+      throw new Error('Invalid activation target')
+    }
+    await shell.openExternal(troubleshoot ? ACTIVATION_TROUBLESHOOT_URI : ACTIVATION_SETTINGS_URI)
   })
 }

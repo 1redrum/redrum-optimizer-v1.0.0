@@ -363,6 +363,12 @@ const api = {
     }
   },
 
+  // License status. Read-only: there is no handler that can change activation.
+  licenseStatus: (): Promise<import('../shared/license').LicenseReport> =>
+    ipcRenderer.invoke(IPC.LICENSE_STATUS),
+  licenseOpenActivation: (troubleshoot?: boolean): Promise<void> =>
+    ipcRenderer.invoke(IPC.LICENSE_OPEN_ACTIVATION, troubleshoot),
+
   // Startup manager
   startupList: (): Promise<StartupItem[]> => ipcRenderer.invoke(IPC.STARTUP_LIST),
   startupToggle: (
