@@ -18,25 +18,23 @@ import { isAdmin } from './elevation'
 import { createRestorePoint } from './restore-point'
 import { readRecoveryTarget } from './recovery'
 import { recordRecoveryChange } from './recovery-store'
+import {
+  writeAppxDeprovision,
+  writeAppxRemove,
+  writeDeletePath,
+  writeDnsServers,
+  writeHostsBlock,
+  writeMigrateFolder
+} from './tweak-writers'
 import type { RecoveryTarget } from '../../shared/recovery'
 import type {
   TweakAction,
   TweakApplyOutcome,
   TweakApplyResult,
-  TweakDef
+  TweakDef,
+  TweakProgress
 } from '../../shared/tweaks/types'
 import { batchNeedsRestorePoint, riskAtLeast } from '../../shared/tweaks/types'
-
-/** Reported per action so the UI can show real progress over a long batch. */
-export interface TweakProgress {
-  tweakId: string
-  /** 1-based index of the action within its tweak. */
-  action: number
-  actions: number
-  /** 1-based index of the tweak within the batch. */
-  tweak: number
-  tweaks: number
-}
 
 export type ProgressSink = (progress: TweakProgress) => void
 
@@ -322,12 +320,38 @@ async function applyAction(tweakId: string, action: TweakAction): Promise<void> 
       })
       return
     }
-    default:
-      // Every other kind needs machinery that belongs to a dedicated service —
-      // Appx removal, DNS reconfiguration, the hosts file, path deletion and the
-      // OneDrive migration. Failing loudly here is deliberate: a silent skip
-      // would report the tweak as applied when nothing happened.
-      throw new Error(`No writer for action kind "${action.kind}" yet`)
+    case 'appx-remove': {
+      /**
+       * No recovery entry: `Remove-AppxPackage` deletes the payload and there is
+       * nothing this app could put back. The tweak is rated `irreversible` for
+       * the same reason, and a recovery entry promising an undo that cannot work
+       * would be worse than none.
+       */
+      // Nothing matched is a success rather than a failure: the package is
+      // already gone, which is the state the tweak wants.
+      await writeAppxRemove(action.pattern)
+      return
+    }
+    case 'appx-deprovision':
+      await writeAppxDeprovision(action.package)
+      return
+    case 'dns-servers':
+      await writeDnsServers(action.ipv4, action.ipv6)
+      return
+    case 'hosts-block':
+      await writeHostsBlock(action.domains)
+      return
+    case 'delete-path':
+      await writeDeletePath(expandEnv(action.path))
+      return
+    case 'migrate-folder':
+      await writeMigrateFolder(
+        expandEnv(action.from),
+        expandEnv(action.to),
+        action.requireNoCloudOnly,
+        action.verifyBeforeDelete
+      )
+      return
   }
 }
 

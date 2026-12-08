@@ -316,6 +316,53 @@ const api = {
     }
   },
 
+  // Optimizer — the tweak catalogue ported from redrum-optimizer-v1.0.1.
+  // The renderer only ever sees ids and the view model: the action lists stay in
+  // the main process, so nothing here can be used to execute a change directly.
+  tweaksList: (): Promise<{
+    tweaks: import('../shared/tweaks/types').Tweak[]
+    mappedTools: import('../shared/tweaks/tools-mapping').MappedTool[]
+    omitted: Record<string, string>
+    elevated: boolean
+  }> => ipcRenderer.invoke(IPC.TWEAKS_LIST),
+  tweaksScan: (ids?: string[]): Promise<import('../shared/tweaks/types').TweakState[]> =>
+    ipcRenderer.invoke(IPC.TWEAKS_SCAN, ids ?? null),
+  tweaksPlan: (
+    ids: string[]
+  ): Promise<{
+    order: string[]
+    restorePoint: boolean
+    rebootAfter: boolean
+    blockedForElevation: string[]
+    conflicts: { group: string; ids: string[] }[]
+    unknown: { id: string; reason: 'omitted' | 'mapped-tool' | 'unknown' }[]
+    risks: Record<string, number>
+  }> => ipcRenderer.invoke(IPC.TWEAKS_PLAN, ids),
+  tweaksApply: (
+    ids: string[],
+    createRestorePoint?: boolean
+  ): Promise<import('../shared/tweaks/types').TweakApplyResult> =>
+    ipcRenderer.invoke(IPC.TWEAKS_APPLY, ids, createRestorePoint),
+  tweaksPreset: (
+    name: 'basic' | 'strict' | 'extreme'
+  ): Promise<import('../shared/tweaks/presets').ResolvedPreset> =>
+    ipcRenderer.invoke(IPC.TWEAKS_PRESET, name),
+  tweaksUnattend: (
+    options?: Partial<import('../shared/tweaks/unattend').UnattendOptions>
+  ): Promise<string> => ipcRenderer.invoke(IPC.TWEAKS_UNATTEND, options),
+  onTweaksProgress: (
+    callback: (data: import('../shared/tweaks/types').TweakProgress) => void
+  ): (() => void) => {
+    const handler = (
+      _event: Electron.IpcRendererEvent,
+      data: import('../shared/tweaks/types').TweakProgress
+    ): void => callback(data)
+    ipcRenderer.on(IPC.TWEAKS_PROGRESS, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.TWEAKS_PROGRESS, handler)
+    }
+  },
+
   // Startup manager
   startupList: (): Promise<StartupItem[]> => ipcRenderer.invoke(IPC.STARTUP_LIST),
   startupToggle: (

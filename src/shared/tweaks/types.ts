@@ -214,6 +214,22 @@ export interface TweakApplyOutcome {
   requiresReboot?: boolean
 }
 
+/**
+ * Reported per action over IPC so the UI can show real progress across a batch
+ * that may take minutes. Lives here rather than beside the engine because the
+ * preload and the renderer need the type and must not import from the main
+ * process to get it.
+ */
+export interface TweakProgress {
+  tweakId: string
+  /** 1-based index of the action within its tweak. */
+  action: number
+  actions: number
+  /** 1-based index of the tweak within the batch. */
+  tweak: number
+  tweaks: number
+}
+
 export interface TweakApplyRequest {
   ids: string[]
   /** Create a System Restore point before touching anything. Forced on for medium+ risk. */

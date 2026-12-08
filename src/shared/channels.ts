@@ -316,6 +316,15 @@ export const IPC = {
   DOWNLOADS_TRASH: 'downloads:trash',
   DOWNLOADS_REVEAL: 'downloads:reveal',
 
+  // Optimizer — the tweak catalogue ported from redrum-optimizer-v1.0.1
+  TWEAKS_LIST: 'tweaks:list',
+  TWEAKS_SCAN: 'tweaks:scan',
+  TWEAKS_PLAN: 'tweaks:plan',
+  TWEAKS_APPLY: 'tweaks:apply',
+  TWEAKS_PRESET: 'tweaks:preset',
+  TWEAKS_PROGRESS: 'tweaks:progress',
+  TWEAKS_UNATTEND: 'tweaks:unattend',
+
   // Platform
   PLATFORM_INFO: 'platform:info',
 

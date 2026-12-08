@@ -21,6 +21,7 @@ import { registerRegistryCleanerIpc } from './registry-cleaner.ipc'
 import { registerContextMenuCleanerIpc } from './context-menu-cleaner.ipc'
 import { registerStartupManagerIpc } from './startup-manager.ipc'
 import { registerDebloaterIpc } from './debloater.ipc'
+import { registerTweaksIpc } from './tweaks.ipc'
 import { registerDiskAnalyzerIpc } from './disk-analyzer.ipc'
 import { registerDiskTrimIpc } from './disk-trim.ipc'
 import { registerDuplicateFinderIpc } from './duplicate-finder.ipc'
@@ -105,6 +106,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerContextMenuCleanerIpc(getWindow)
   registerStartupManagerIpc()
   registerDebloaterIpc(getWindow)
+  registerTweaksIpc(getWindow)
   registerStorageHistoryIpc(getWindow)
   registerDiskAnalyzerIpc(getWindow)
   registerDiskTrimIpc(getWindow)
