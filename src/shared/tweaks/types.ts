@@ -39,6 +39,28 @@ export type TweakAction =
   | { kind: 'registry-string'; key: string; name: string; value: string }
   /** `reg delete … /v`. Reverting re-creates the value the machine had. */
   | { kind: 'registry-delete'; key: string; name: string }
+  /**
+   * `reg add … /ve` — a key's unnamed default value. Distinct from a named value
+   * because reg.exe addresses it with a different flag; writing an empty default
+   * is how the classic context menu and the NVIDIA telemetry switch are set.
+   */
+  | {
+      kind: 'registry-default'
+      key: string
+      valueType: 'string' | 'dword'
+      value: string | number
+    }
+  /**
+   * `reg add … /t REG_MULTI_SZ`. v1.0.1 only ever writes these empty, to clear an
+   * AppPrivacy per-app override list so the global policy is what applies.
+   */
+  | { kind: 'registry-multi-sz'; key: string; name: string; values: string[] }
+  /**
+   * Marks an Appx package deprovisioned so Windows stops reinstalling it for new
+   * users. v1.0.1 does this with a bare `reg add …\Deprovisioned\<pkg> /f`; naming
+   * the intent keeps the catalogue readable and lets the engine verify it.
+   */
+  | { kind: 'appx-deprovision'; package: string }
   /** `sc config` + start/stop. `start` uses the Win32 service start types (2=auto, 3=manual, 4=disabled). */
   | { kind: 'service-start'; name: string; start: 0 | 1 | 2 | 3 | 4; running: boolean }
   /** `schtasks /change /disable` (or `/enable`). */

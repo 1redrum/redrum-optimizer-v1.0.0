@@ -4,11 +4,7 @@ export type RecoveryTarget =
   | { kind: 'task-enabled'; name: string }
   | { kind: 'service-start'; name: string }
 export type RecoveryValue =
-  | number
-  | boolean
-  | string
-  | null
-  | { start: number; delayed: number | null; running: boolean }
+  number | boolean | string | null | { start: number; delayed: number | null; running: boolean }
 export interface RecoveryEntry {
   version: 1
   id: string
@@ -74,9 +70,9 @@ export function validateRecoveryEntry(value: unknown): value is RecoveryEntry {
   if (t.kind === 'registry-dword') {
     return (
       typeof t.key === 'string' &&
-      /^HK(CU|LM)\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(t.key) &&
+      /^HK(CU|LM)\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.key) &&
       typeof t.name === 'string' &&
-      /^[A-Za-z0-9_ .()-]{1,128}$/.test(t.name) &&
+      /^[A-Za-z0-9_ .(){}-]{1,128}$/.test(t.name) &&
       [e.before, e.after].every(
         (v) => v === null || (Number.isInteger(v) && Number(v) >= 0 && Number(v) <= 0xffffffff)
       )
@@ -85,9 +81,9 @@ export function validateRecoveryEntry(value: unknown): value is RecoveryEntry {
   if (t.kind === 'registry-string') {
     return (
       typeof t.key === 'string' &&
-      /^HK(CU|LM)\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(t.key) &&
+      /^HK(CU|LM)\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.key) &&
       typeof t.name === 'string' &&
-      /^[A-Za-z0-9_ .()-]{1,128}$/.test(t.name) &&
+      /^[A-Za-z0-9_ .(){}-]{1,128}$/.test(t.name) &&
       // null records "the value did not exist", so restoring deletes it again.
       [e.before, e.after].every((v) => v === null || (typeof v === 'string' && v.length <= 1024))
     )
@@ -95,7 +91,7 @@ export function validateRecoveryEntry(value: unknown): value is RecoveryEntry {
   if (t.kind === 'task-enabled')
     return (
       typeof t.name === 'string' &&
-      /^\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(t.name) &&
+      /^\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.name) &&
       typeof e.before === 'boolean' &&
       typeof e.after === 'boolean'
     )

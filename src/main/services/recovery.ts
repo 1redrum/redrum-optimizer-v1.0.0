@@ -82,8 +82,13 @@ export async function readRecoveryTarget(target: RecoveryTarget): Promise<Recove
   const key = target.key
   const name = target.name
   if (
-    !/^HK(CU|LM)\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(key) ||
-    !/^[A-Za-z0-9_ .()-]{1,128}$/.test(name)
+    // Braces are legal in both key paths and value names — CLSID GUIDs and the
+    // shell-extension Blocked list are written that way — and the ported tweak
+    // catalogue uses several. They are safe to allow here: the character classes
+    // exist to keep quotes, `$` and `;` out of the reg.exe argv and the
+    // PowerShell fallback script below, and a brace is inert in both.
+    !/^HK(CU|LM)\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(key) ||
+    !/^[A-Za-z0-9_ .(){}-]{1,128}$/.test(name)
   )
     throw new Error('Invalid registry target')
   try {

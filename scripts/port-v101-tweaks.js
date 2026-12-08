@@ -33,7 +33,20 @@ if (!SRC) {
   process.exit(2)
 }
 
-const OUT = join(__dirname, '..', 'src', 'shared', 'tweaks', 'catalog', 'registry.ts')
+const CATALOG = join(__dirname, '..', 'src', 'shared', 'tweaks', 'catalog')
+const OUT = join(CATALOG, 'registry.ts')
+/**
+ * Second output: the `reg add` actions belonging to tweaks that *also* do
+ * something procedural (disable a task, reconfigure a service, run DISM).
+ *
+ * Those tweaks are composed by hand in the sibling catalogue files, but their
+ * registry half is often huge — `wtelemetry` alone carries 40 values — and
+ * retyping it is exactly the error-prone step this script exists to avoid. So
+ * the parser extracts it here and the hand-written definition spreads it in:
+ *
+ *   actions: [...REGISTRY_PARTIALS.wtelemetry, { kind: 'task-enabled', … }]
+ */
+const OUT_PARTIAL = join(CATALOG, 'registry-partials.ts')
 
 // ─── Risk classification ──────────────────────────────────────────────────────
 // Assigned deliberately, not inferred: only a human can say that capping
@@ -181,9 +194,18 @@ function commandsOf(body) {
   return out
 }
 
-/** `reg add "KEY" /v "NAME" /t TYPE /d DATA /f` → an action, or null. */
+/**
+ * `reg add "KEY" /v "NAME" /t TYPE /d DATA /f` → an action.
+ *
+ * Returns a tagged result rather than a bare null, because "this is not a
+ * registry command" and "this IS a registry command I cannot represent" need
+ * opposite handling: the first is expected and ignored, the second has to be
+ * reported so the hand-written definition covers it instead of quietly losing a
+ * value. v1.0.1 uses `/ve` (default value) and `REG_MULTI_SZ` in a few places,
+ * and neither has a representation in TweakAction.
+ */
 function parseRegAdd(cmd) {
-  if (!/^reg add\s/i.test(cmd)) return null
+  if (!/^reg add\s/i.test(cmd)) return { ok: false, reason: 'not-registry' }
   const key = cmd.match(/^reg add\s+"([^"]+)"/i) || cmd.match(/^reg add\s+(\S+)/i)
   const name = cmd.match(/\/v\s+"([^"]+)"/i) || cmd.match(/\/v\s+(\S+)/i)
   // v1.0.1 writes the type both ways — `/t REG_DWORD` and `/t "REG_DWORD"` — and
@@ -191,18 +213,58 @@ function parseRegAdd(cmd) {
   // which would write a string where Windows expects a DWORD.
   const type = cmd.match(/\/t\s+"?(REG_\w+)"?/i)
   const data = cmd.match(/\/d\s+"([^"]*)"/i) || cmd.match(/\/d\s+(\S+)/i)
-  if (!key || !name || !data) return null
+  if (!key) return { ok: false, reason: 'unsupported: no key' }
   // `/t` is optional; reg.exe defaults to REG_SZ.
   const regType = (type ? type[1] : 'REG_SZ').toUpperCase()
+
+  // `/ve` addresses the key's unnamed default value instead of a named one.
+  if (/\s\/ve(\s|$)/i.test(cmd)) {
+    const raw = data ? data[1] : ''
+    return {
+      ok: true,
+      action:
+        regType === 'REG_DWORD'
+          ? { kind: 'registry-default', key: key[1], valueType: 'dword', value: Number(raw) }
+          : { kind: 'registry-default', key: key[1], valueType: 'string', value: raw }
+    }
+  }
+  if (regType === 'REG_MULTI_SZ') {
+    if (!name) return { ok: false, reason: 'unsupported: MULTI_SZ without /v' }
+    // Always written empty by v1.0.1 — a non-empty one would need \0 splitting.
+    if (data) return { ok: false, reason: 'unsupported: non-empty MULTI_SZ' }
+    return {
+      ok: true,
+      action: { kind: 'registry-multi-sz', key: key[1], name: name[1], values: [] }
+    }
+  }
+  if (!name && !data) {
+    // `reg add "KEY" /f` with no value. Either it marks an Appx package
+    // deprovisioned, or it just pre-creates a key — and reg.exe creates missing
+    // keys on the way to a value anyway, so the latter is redundant.
+    const deprovisioned = key[1].match(/\\Deprovisioned\\([^\\]+)$/i)
+    if (deprovisioned)
+      return { ok: true, action: { kind: 'appx-deprovision', package: deprovisioned[1] } }
+    // Representable as nothing at all, which is not a loss: dropping it changes
+    // no outcome. `action: null` keeps the tweak eligible to be emitted whole.
+    return {
+      ok: true,
+      action: null,
+      note: 'dropped key-only add (reg.exe creates keys implicitly)'
+    }
+  }
+  if (!name || !data) return { ok: false, reason: 'unsupported: /v without /d' }
   if (regType === 'REG_DWORD') {
     const value = Number(data[1])
-    if (!Number.isInteger(value)) return null
-    return { kind: 'registry-dword', key: key[1], name: name[1], value }
+    if (!Number.isInteger(value)) return { ok: false, reason: `unsupported: DWORD data ${data[1]}` }
+    return { ok: true, action: { kind: 'registry-dword', key: key[1], name: name[1], value } }
   }
   if (regType === 'REG_SZ') {
-    return { kind: 'registry-string', key: key[1], name: name[1], value: data[1] }
+    return {
+      ok: true,
+      action: { kind: 'registry-string', key: key[1], name: name[1], value: data[1] }
+    }
   }
-  return null // REG_BINARY / REG_MULTI_SZ are not used by any ported tweak
+  return { ok: false, reason: `unsupported: ${regType}` }
 }
 
 // ─── Build ────────────────────────────────────────────────────────────────────
@@ -211,6 +273,8 @@ const blocks = readBlocks()
 
 const emitted = []
 const skipped = []
+/** id → the reg-add actions of a tweak that also does procedural work. */
+const partials = new Map()
 
 for (const [id, body] of blocks) {
   const commands = commandsOf(body).filter((c) => !/^Write-Host/i.test(c))
@@ -218,29 +282,53 @@ for (const [id, body] of blocks) {
     skipped.push([id, 'no commands (handled as a package/feature group)'])
     continue
   }
-  const actions = commands.map(parseRegAdd)
-  if (actions.some((a) => a === null)) {
-    skipped.push([id, 'not pure reg-add — hand-written elsewhere'])
+  const parsed = commands.map((cmd) => ({ cmd, result: parseRegAdd(cmd) }))
+
+  // Independent cross-check of every successful parse. The registry type decides
+  // whether Windows reads the value at all, so a mis-parse is silent rather than
+  // loud: a REG_SZ "1" where a policy expects a DWORD simply does nothing.
+  for (const { cmd, result } of parsed) {
+    if (!result.ok || !result.action) continue
+    // Only the two named-value kinds carry a type that could be mis-parsed; the
+    // default-value, MULTI_SZ and deprovision kinds encode it structurally.
+    if (result.action.kind !== 'registry-dword' && result.action.kind !== 'registry-string')
+      continue
+    if (/REG_DWORD/i.test(cmd) !== (result.action.kind === 'registry-dword')) {
+      console.error(`\n${id}: parsed ${result.action.kind} from a command that says otherwise:`)
+      console.error(`  ${cmd}`)
+      process.exit(1)
+    }
+  }
+
+  // A registry command the parser recognises but cannot represent would vanish
+  // without trace, so it is always surfaced — whether the tweak is emitted whole
+  // or handed over as a partial, the author has to account for it by hand.
+  const unrepresentable = parsed.filter((p) => !p.result.ok && p.result.reason !== 'not-registry')
+  for (const { cmd, result } of unrepresentable) {
+    console.warn(`  ! ${id}: ${result.reason}`)
+    console.warn(`      ${cmd}`)
+  }
+
+  const group = groups.get(id)
+
+  if (parsed.some((p) => !p.result.ok)) {
+    // Mixed tweak: hand-written, but the parser still hands over its registry
+    // half so the long value lists are never retyped.
+    const regActions = parsed
+      .filter((p) => p.result.ok && p.result.action)
+      .map((p) => p.result.action)
+    if (regActions.length) partials.set(id, regActions)
+    const notes = []
+    if (regActions.length) notes.push(`${regActions.length} reg values as a partial`)
+    if (unrepresentable.length) notes.push(`${unrepresentable.length} NOT representable`)
+    skipped.push([id, `hand-written${notes.length ? ` (${notes.join(', ')})` : ''}`])
     continue
   }
-  const group = groups.get(id)
   if (!group) {
     skipped.push([id, 'no tab in MainPage.astro'])
     continue
   }
-  // Independent cross-check of the parse. The registry type decides whether
-  // Windows reads the value at all, so a mis-parse is silent and harmful rather
-  // than loud: a REG_SZ "1" where a policy expects a DWORD simply does nothing.
-  // Verifying against the raw command text catches any future quoting variant.
-  commands.forEach((cmd, i) => {
-    const saysDword = /REG_DWORD/i.test(cmd)
-    const parsedDword = actions[i].kind === 'registry-dword'
-    if (saysDword !== parsedDword) {
-      console.error(`\n${id}: parsed ${actions[i].kind} from a command that says otherwise:`)
-      console.error(`  ${cmd}`)
-      process.exit(1)
-    }
-  })
+  const actions = parsed.map((p) => p.result.action).filter(Boolean)
   emitted.push({
     id,
     group,
@@ -259,6 +347,26 @@ function ts(value) {
   return JSON.stringify(value)
 }
 
+/** One TweakAction as a TypeScript object literal. */
+function renderAction(a) {
+  switch (a.kind) {
+    case 'registry-dword':
+      return `{ kind: 'registry-dword', key: ${ts(a.key)}, name: ${ts(a.name)}, value: ${a.value} }`
+    case 'registry-string':
+      return `{ kind: 'registry-string', key: ${ts(a.key)}, name: ${ts(a.name)}, value: ${ts(a.value)} }`
+    case 'registry-default':
+      return `{ kind: 'registry-default', key: ${ts(a.key)}, valueType: ${ts(a.valueType)}, value: ${
+        a.valueType === 'dword' ? a.value : ts(a.value)
+      } }`
+    case 'registry-multi-sz':
+      return `{ kind: 'registry-multi-sz', key: ${ts(a.key)}, name: ${ts(a.name)}, values: ${ts(a.values)} }`
+    case 'appx-deprovision':
+      return `{ kind: 'appx-deprovision', package: ${ts(a.package)} }`
+    default:
+      throw new Error(`renderAction: unhandled kind ${a.kind}`)
+  }
+}
+
 function renderTweak(t) {
   const lines = [
     '  {',
@@ -271,17 +379,7 @@ function renderTweak(t) {
   if (t.requiresReboot) lines.push('    requiresReboot: true,')
   if (t.excludeFromPresets) lines.push('    excludeFromPresets: true,')
   lines.push('    actions: [')
-  for (const a of t.actions) {
-    if (a.kind === 'registry-dword') {
-      lines.push(
-        `      { kind: 'registry-dword', key: ${ts(a.key)}, name: ${ts(a.name)}, value: ${a.value} },`
-      )
-    } else {
-      lines.push(
-        `      { kind: 'registry-string', key: ${ts(a.key)}, name: ${ts(a.name)}, value: ${ts(a.value)} },`
-      )
-    }
-  }
+  for (const a of t.actions) lines.push(`      ${renderAction(a)},`)
   lines.push('    ]')
   lines.push('  }')
   return lines.join('\n')
@@ -314,16 +412,48 @@ for (const [g, n] of Object.entries(byGroup).sort()) console.log(`  ${g.padEnd(1
 console.log(`\nskipped ${skipped.length} (handled elsewhere):`)
 for (const [id, why] of skipped) console.log(`  ${id.padEnd(26)} ${why}`)
 
+const partialHeader = `/**
+ * Registry halves of the mixed tweaks ported from redrum-optimizer-v1.0.1.
+ *
+ * GENERATED by scripts/port-v101-tweaks.js — do not edit by hand.
+ *
+ * These tweaks also disable scheduled tasks, reconfigure services or run DISM,
+ * so their definitions are hand-written in the sibling catalogue files. Only the
+ * \`reg add\` values live here, so that a 40-value list like \`wtelemetry\` is
+ * derived from the original source instead of retyped:
+ *
+ *   actions: [...REGISTRY_PARTIALS.wtelemetry, { kind: 'task-enabled', … }]
+ */
+
+import type { TweakAction } from '../types'
+
+export const REGISTRY_PARTIALS: Record<string, TweakAction[]> = {
+`
+
+const partialBody = [...partials.entries()]
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([id, actions]) => {
+    const rows = actions.map((a) => `    ${renderAction(a)},`)
+    return `  ${id}: [\n${rows.join('\n')}\n  ]`
+  })
+  .join(',\n')
+
+const partialFile = partialHeader + partialBody + '\n}\n'
+
 if (WRITE) {
+  writeFileSync(OUT_PARTIAL, partialFile, 'utf8')
   writeFileSync(OUT, file, 'utf8')
   // The emitter does not try to match the repo's Prettier config by hand, so the
   // generated file would otherwise fail `npm run format:check`. Prettier's own
   // entry point is run through node directly — `npx` resolves to a shell script
   // that execFileSync cannot launch on Windows without a shell.
-  execFileSync(process.execPath, [require.resolve('prettier/bin/prettier.cjs'), '--write', OUT], {
-    stdio: 'inherit'
-  })
+  execFileSync(
+    process.execPath,
+    [require.resolve('prettier/bin/prettier.cjs'), '--write', OUT, OUT_PARTIAL],
+    { stdio: 'inherit' }
+  )
   console.log(`\nwrote ${OUT}`)
+  console.log(`wrote ${OUT_PARTIAL} (${partials.size} partials)`)
 } else {
   console.log('\n(dry run — pass --write to emit)')
 }

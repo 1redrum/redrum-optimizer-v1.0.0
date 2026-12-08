@@ -5,7 +5,7 @@
  * script against the v1.0.1 checkout to regenerate. Risk levels, reboot flags
  * and preset exclusions are curated inside that script, not inferred.
  *
- * 76 tweaks, covering every entry in v1.0.1 whose script body was
+ * 79 tweaks, covering every entry in v1.0.1 whose script body was
  * nothing but `reg add` calls. The procedural ones (services, Appx, powercfg,
  * DISM, DNS) live in the sibling files in this folder.
  */
@@ -550,6 +550,22 @@ export const REGISTRY_TWEAKS: TweakDef[] = [
         key: 'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences',
         name: 'DirectXUserGlobalSettings',
         value: 'SwapEffectUpgradeEnable=0;'
+      }
+    ]
+  },
+  {
+    id: 'classicmenu',
+    group: 'misc',
+    risk: 'low',
+    labelKey: 'tweaks.classicmenu.label',
+    requiresAdmin: false,
+    requiresReboot: true,
+    actions: [
+      {
+        kind: 'registry-default',
+        key: 'HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32',
+        valueType: 'string',
+        value: ''
       }
     ]
   },
@@ -1375,6 +1391,39 @@ export const REGISTRY_TWEAKS: TweakDef[] = [
     ]
   },
   {
+    id: 'phoneaccess',
+    group: 'privacy',
+    risk: 'medium',
+    labelKey: 'tweaks.phoneaccess.label',
+    requiresAdmin: true,
+    actions: [
+      {
+        kind: 'registry-dword',
+        key: 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy',
+        name: 'LetAppsAccessPhone',
+        value: 2
+      },
+      {
+        kind: 'registry-multi-sz',
+        key: 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy',
+        name: 'LetAppsAccessPhone_UserInControlOfTheseApps',
+        values: []
+      },
+      {
+        kind: 'registry-multi-sz',
+        key: 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy',
+        name: 'LetAppsAccessPhone_ForceAllowTheseApps',
+        values: []
+      },
+      {
+        kind: 'registry-multi-sz',
+        key: 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy',
+        name: 'LetAppsAccessPhone_ForceDenyTheseApps',
+        values: []
+      }
+    ]
+  },
+  {
     id: 'radioaccess',
     group: 'privacy',
     risk: 'medium',
@@ -1762,6 +1811,28 @@ export const REGISTRY_TWEAKS: TweakDef[] = [
         key: 'HKLM\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings',
         name: 'AllowAutoWindowsUpdateDownloadOverMeteredNetwork',
         value: 0
+      }
+    ]
+  },
+  {
+    id: 'securityupdate',
+    group: 'telemetry',
+    risk: 'high',
+    labelKey: 'tweaks.securityupdate.label',
+    requiresAdmin: true,
+    excludeFromPresets: true,
+    actions: [
+      {
+        kind: 'registry-dword',
+        key: 'HKLM\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings',
+        name: 'BranchReadinessLevel',
+        value: 20
+      },
+      {
+        kind: 'registry-dword',
+        key: 'HKLM\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings',
+        name: 'DeferFeatureUpdatesPeriodInDays',
+        value: 365
       }
     ]
   },
