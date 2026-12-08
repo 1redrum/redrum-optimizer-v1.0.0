@@ -1,0 +1,175 @@
+/**
+ * Declarative tweak model — the catalogue ported from redrum-optimizer-v1.0.1.
+ *
+ * v1.0.1 shipped each tweak as a list of raw PowerShell lines that were
+ * concatenated into one `.ps1` and launched in a detached window: all-or-nothing,
+ * no current state, no progress, no undo. Here a tweak is *data* instead — a list
+ * of declarative actions — and a single engine (`main/services/tweak-engine.ts`)
+ * interprets them. That buys three things the original could not offer:
+ *
+ *  - `read`: every action knows how to report the machine's current value, so the
+ *    UI shows a real ON/OFF instead of an empty checkbox.
+ *  - `revert`: the previous value is captured before writing and recorded in
+ *    `recovery-store`, so any tweak can be undone from the Recovery page.
+ *  - isolation: one failing action reports itself and the rest still run.
+ *
+ * Keeping the actions declarative (rather than closures) also means the whole
+ * catalogue is unit-testable without touching the registry.
+ */
+
+/** Tabs of the original v1.0.1 UI, kept so the port stays traceable to its source. */
+export type TweakGroup =
+  'tools' | 'debloat' | 'privacy' | 'telemetry' | 'gaming' | 'performance' | 'misc'
+
+/**
+ * How much damage a tweak can do if the user does not want it.
+ *
+ *  - `low`      cosmetic or trivially reversible (dark mode, show file extensions)
+ *  - `medium`   changes behaviour but reverts cleanly (telemetry, power plan)
+ *  - `high`     weakens security or removes a Windows component (HVCI, Defender CPU cap)
+ *  - `irreversible` cannot be undone by `revert` (uninstalling an Appx package)
+ */
+export type TweakRisk = 'low' | 'medium' | 'high' | 'irreversible'
+
+/** A single declarative change. The engine knows how to read, write and undo each. */
+export type TweakAction =
+  /** `reg add … /t REG_DWORD` — `value` is the state the tweak wants. */
+  | { kind: 'registry-dword'; key: string; name: string; value: number }
+  /** `reg add … /t REG_SZ`. Used by the CapabilityAccessManager "Deny" consents. */
+  | { kind: 'registry-string'; key: string; name: string; value: string }
+  /** `reg delete … /v`. Reverting re-creates the value the machine had. */
+  | { kind: 'registry-delete'; key: string; name: string }
+  /** `sc config` + start/stop. `start` uses the Win32 service start types (2=auto, 3=manual, 4=disabled). */
+  | { kind: 'service-start'; name: string; start: 0 | 1 | 2 | 3 | 4; running: boolean }
+  /** `schtasks /change /disable` (or `/enable`). */
+  | { kind: 'task-enabled'; name: string; enabled: boolean }
+  /** `powercfg /setactive`. Reverting restores the scheme that was active before. */
+  | { kind: 'power-scheme'; guid: string }
+  /** `powercfg /hibernate`. */
+  | { kind: 'hibernate'; enabled: boolean }
+  /**
+   * `Get-AppxPackage … | Remove-AppxPackage`. Irreversible: the engine records no
+   * recovery entry because reinstalling needs the original package, which is gone.
+   */
+  | { kind: 'appx-remove'; pattern: string }
+  /** `Disable-WindowsOptionalFeature` / `Enable-WindowsOptionalFeature`. */
+  | { kind: 'windows-feature'; name: string; enabled: boolean }
+  /** `Set-DnsClientServerAddress` on every physical adapter. Empty = back to DHCP. */
+  | { kind: 'dns-servers'; ipv4: string[]; ipv6: string[] }
+  /**
+   * Escape hatch for the handful of v1.0.1 entries that are genuinely procedural
+   * (SFC, DISM, cleanmgr, netsh reset). One-shot operations with nothing to read
+   * and nothing to undo, so they are modelled as a run, not a state.
+   */
+  | { kind: 'run'; command: string; args: string[]; timeoutMs: number }
+
+/** Action kinds that describe a *state* the engine can read back and restore. */
+export type StatefulActionKind = Extract<
+  TweakAction,
+  { kind: 'registry-dword' | 'registry-string' | 'service-start' | 'task-enabled' }
+>['kind']
+
+/** Action kinds that only ever run forwards. */
+export const ONE_SHOT_ACTION_KINDS = ['run', 'appx-remove'] as const
+
+export interface TweakDef {
+  /** Stable id. Deliberately the same string v1.0.1 used, so presets and exported configs stay compatible. */
+  id: string
+  group: TweakGroup
+  risk: TweakRisk
+  /** i18n key under the `optimizer` namespace; the label itself is never hardcoded here. */
+  labelKey: string
+  /** Longer i18n key explaining what the tweak changes. Optional for self-evident ones. */
+  descriptionKey?: string
+  /** True when any action needs an elevated token. The engine groups these so UAC is asked once. */
+  requiresAdmin: boolean
+  /** True when Windows only picks the change up after a restart; surfaced in the UI. */
+  requiresReboot?: boolean
+  /**
+   * Excluded from the basic/strict/extreme presets even if v1.0.1 included it,
+   * because the blast radius is bigger than a preset should decide silently
+   * (e.g. removing the HEIF/HEVC media extensions breaks photo thumbnails).
+   */
+  excludeFromPresets?: boolean
+  /** Only offered on these Windows builds, when the tweak targets one. */
+  minWindowsBuild?: number
+  actions: TweakAction[]
+}
+
+/** What the renderer gets: the definition minus the parts it cannot use. */
+export interface Tweak {
+  id: string
+  group: TweakGroup
+  risk: TweakRisk
+  labelKey: string
+  descriptionKey?: string
+  requiresAdmin: boolean
+  requiresReboot: boolean
+  excludeFromPresets: boolean
+  /** Human-readable summary of the actions, for a "what will this change?" disclosure. */
+  changes: string[]
+}
+
+/** Per-tweak result of a scan: is the machine already in the state the tweak wants? */
+export interface TweakState {
+  id: string
+  /** `true` applied, `false` not applied, `'partial'` some actions applied, `null` unknown. */
+  applied: boolean | 'partial' | null
+  /** Set when the tweak does not apply to this machine (component absent, build too old). */
+  unavailable?: boolean
+  /** Why the state could not be read. */
+  error?: string
+}
+
+export interface TweakApplyOutcome {
+  id: string
+  status: 'applied' | 'already-applied' | 'failed' | 'skipped'
+  /** Number of actions that succeeded, for partial failures. */
+  actionsApplied: number
+  actionsTotal: number
+  error?: string
+  requiresReboot?: boolean
+}
+
+export interface TweakApplyRequest {
+  ids: string[]
+  /** Create a System Restore point before touching anything. Forced on for medium+ risk. */
+  createRestorePoint: boolean
+}
+
+export interface TweakApplyResult {
+  outcomes: TweakApplyOutcome[]
+  restorePoint: { attempted: boolean; created: boolean; error?: string }
+  rebootRequired: boolean
+}
+
+/** The lowest risk level that forces a restore point before the batch runs. */
+export const RESTORE_POINT_RISK_THRESHOLD: TweakRisk = 'medium'
+
+const RISK_ORDER: Record<TweakRisk, number> = {
+  low: 0,
+  medium: 1,
+  high: 2,
+  irreversible: 3
+}
+
+export function riskAtLeast(risk: TweakRisk, threshold: TweakRisk): boolean {
+  return RISK_ORDER[risk] >= RISK_ORDER[threshold]
+}
+
+/** Whether a batch must take a restore point first. */
+export function batchNeedsRestorePoint(tweaks: Pick<TweakDef, 'risk'>[]): boolean {
+  return tweaks.some((t) => riskAtLeast(t.risk, RESTORE_POINT_RISK_THRESHOLD))
+}
+
+/** Whether an action describes a readable, restorable state. */
+export function isStatefulAction(
+  action: TweakAction
+): action is Extract<TweakAction, { kind: StatefulActionKind }> {
+  return (
+    action.kind === 'registry-dword' ||
+    action.kind === 'registry-string' ||
+    action.kind === 'service-start' ||
+    action.kind === 'task-enabled'
+  )
+}

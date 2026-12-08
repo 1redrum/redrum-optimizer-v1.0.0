@@ -91,6 +91,13 @@ export async function readRecoveryTarget(target: RecoveryTarget): Promise<Recove
       timeout: 5000,
       windowsHide: true
     })
+    if (target.kind === 'registry-string') {
+      // reg.exe pads the columns with spaces and prints REG_SZ data verbatim to the
+      // end of the line, so the data is everything after the type, trimmed.
+      const match = stdout.match(/REG_(SZ|EXPAND_SZ)\s+(.*)$/im)
+      if (!match) throw new Error('The original value is not a string')
+      return match[2].trim()
+    }
     const match = stdout.match(/REG_DWORD\s+0x([0-9a-f]+)/i)
     if (!match) throw new Error('The original value is not a DWORD')
     return parseInt(match[1], 16)
@@ -102,7 +109,11 @@ export async function readRecoveryTarget(target: RecoveryTarget): Promise<Recove
       ['-NoProfile', '-NonInteractive', '-Command', psUtf8(script)],
       { timeout: 8000, windowsHide: true }
     )
-    if (stdout.trim() === 'MISSING' && target.kind === 'registry-dword') return null
+    if (
+      stdout.trim() === 'MISSING' &&
+      (target.kind === 'registry-dword' || target.kind === 'registry-string')
+    )
+      return null
     throw error
   }
 }
@@ -168,11 +179,12 @@ export async function writeRecoveryTarget(
       windowsHide: true
     })
   } else {
+    const type = target.kind === 'registry-string' ? 'REG_SZ' : 'REG_DWORD'
     await execNativeUtf8(
       'reg',
       value === null
         ? ['delete', target.key, '/v', target.name, '/f']
-        : ['add', target.key, '/v', target.name, '/t', 'REG_DWORD', '/d', String(value), '/f'],
+        : ['add', target.key, '/v', target.name, '/t', type, '/d', String(value), '/f'],
       { timeout: 8000, windowsHide: true }
     )
   }
