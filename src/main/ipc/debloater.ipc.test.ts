@@ -481,3 +481,69 @@ describe('removeBloatware', () => {
     expect(mockExecFile).toHaveBeenCalledTimes(2)
   })
 })
+
+/**
+ * The merge of the packages redrum-optimizer-v1.0.1 knew about. v1.0.1 offered
+ * them as three bulk switches; folded in here they are individually selectable
+ * like every other entry, which is the whole point of merging rather than
+ * porting those switches as-is.
+ */
+describe('packages merged from v1.0.1', () => {
+  it('adds all 34 of them to the catalogue', async () => {
+    const { KNOWN_BLOATWARE } = await import('./debloater.ipc')
+    const { MERGED_DEBLOATER_PACKAGES } = await import('../../shared/tweaks/catalog/appx')
+    for (const pkg of MERGED_DEBLOATER_PACKAGES) {
+      expect(
+        KNOWN_BLOATWARE.some((b) => b.packageName === pkg.packageName),
+        pkg.packageName
+      ).toBe(true)
+    }
+  })
+
+  it('introduces no duplicate package name', async () => {
+    const { KNOWN_BLOATWARE } = await import('./debloater.ipc')
+    const names = KNOWN_BLOATWARE.map((b) => b.packageName)
+    expect(new Set(names).size).toBe(names.length)
+  })
+
+  it('gives every merged package the metadata the UI renders', async () => {
+    const { KNOWN_BLOATWARE } = await import('./debloater.ipc')
+    const { MERGED_DEBLOATER_PACKAGES } = await import('../../shared/tweaks/catalog/appx')
+    const merged = MERGED_DEBLOATER_PACKAGES.map((p) => p.packageName)
+    for (const entry of KNOWN_BLOATWARE.filter((b) => merged.includes(b.packageName))) {
+      expect(entry.name.length, entry.packageName).toBeGreaterThan(0)
+      expect(entry.publisher.length, entry.packageName).toBeGreaterThan(0)
+      expect(entry.description.length, entry.packageName).toBeGreaterThan(0)
+    }
+  })
+
+  /**
+   * The six media extensions are codecs. Removing them looks like nothing
+   * happened until photo thumbnails and video playback stop working, so the
+   * consequence has to reach the description the user actually reads.
+   */
+  it('spells out what breaks for the codec packages', async () => {
+    const { KNOWN_BLOATWARE } = await import('./debloater.ipc')
+    for (const name of [
+      'Microsoft.HEIFImageExtension',
+      'Microsoft.HEVCVideoExtension',
+      'Microsoft.VP9VideoExtensions',
+      'Microsoft.RawImageExtension',
+      'Microsoft.WebpImageExtension',
+      'Microsoft.WebMediaExtensions'
+    ]) {
+      const entry = KNOWN_BLOATWARE.find((b) => b.packageName === name)
+      expect(entry, name).toBeDefined()
+      expect(entry!.description, name).toContain('removing this breaks')
+    }
+  })
+
+  it('keeps every merged package name valid for Remove-AppxPackage', async () => {
+    const { MERGED_DEBLOATER_PACKAGES } = await import('../../shared/tweaks/catalog/appx')
+    for (const pkg of MERGED_DEBLOATER_PACKAGES) {
+      // No wildcards: v1.0.1's lists were full of `*Minecraft*` patterns, and a
+      // wildcard reaching the removal call would uninstall more than it names.
+      expect(pkg.packageName, pkg.packageName).not.toContain('*')
+    }
+  })
+})

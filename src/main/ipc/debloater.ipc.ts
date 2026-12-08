@@ -7,6 +7,7 @@ import { randomUUID } from 'crypto'
 import type { WindowGetter } from './index'
 import { validateStringArray } from '../services/ipc-validation'
 import { psUtf8 } from '../services/exec-utf8'
+import { MERGED_DEBLOATER_PACKAGES } from '../../shared/tweaks/catalog/appx'
 
 const execFileAsync = promisify(execFile)
 
@@ -808,7 +809,27 @@ export const KNOWN_BLOATWARE: Omit<BloatwareApp, 'id' | 'size' | 'selected'>[] =
     publisher: 'Lenovo',
     category: 'oem',
     description: 'Lenovo enterprise settings service'
-  }
+  },
+  /**
+   * The packages redrum-optimizer-v1.0.1 knew about and this catalogue did not.
+   *
+   * v1.0.1 offered them as three bulk switches (`msapps`, `thirdparty`,
+   * `extensions`) that uninstalled 20–50 packages each with no per-package
+   * choice. Folded in here they behave like every other entry: individually
+   * selectable, with a publisher and a description.
+   *
+   * `removalBreaks` is appended to the description rather than carried as its own
+   * field, so the warning reaches the existing UI without a schema change. It
+   * matters most for the six media extensions, which are codecs: removing them
+   * changes nothing visible until photo thumbnails and video playback stop
+   * working, with no way for the user to connect that back to this tool.
+   */
+  ...MERGED_DEBLOATER_PACKAGES.map(({ removalBreaks, ...pkg }) => ({
+    ...pkg,
+    description: removalBreaks
+      ? `${pkg.description} — removing this breaks ${removalBreaks}`
+      : pkg.description
+  }))
 ]
 
 /** AppX package names are dot-separated identifiers; anything else (notably `*`) is refused. */

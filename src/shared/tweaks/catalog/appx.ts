@@ -17,79 +17,282 @@
  */
 
 import type { TweakDef } from '../types'
+import type { BloatwareApp } from '../../types'
 import { REGISTRY_PARTIALS } from './registry-partials'
 
 /**
  * Packages present in v1.0.1 but missing from v1.0.0's Debloater catalogue.
- * These feed `main/ipc/debloater.ipc.ts`, where they gain the same name,
- * publisher and safety metadata every other entry has.
  *
- * `removalBreaks` is set where uninstalling has a consequence the user will
- * notice and not connect back to this tool — the media extensions are the ones
- * that matter: without them Explorer shows no photo thumbnails and the Photos
- * app cannot open an iPhone HEIC or play an HEVC video.
+ * Shaped to drop straight into `KNOWN_BLOATWARE` in
+ * `main/ipc/debloater.ipc.ts`, so each one gains the same per-package selection,
+ * publisher and description every other entry has, rather than hiding behind the
+ * three all-or-nothing switches v1.0.1 used for them.
+ *
+ * `removalBreaks` is the field v1.0.1 had no equivalent of, and the reason this
+ * merge is worth doing at all: it records a consequence the user will notice and
+ * will not connect back to this tool.
  */
-export const MERGED_DEBLOATER_PACKAGES: {
+export interface MergedPackage {
   packageName: string
   name: string
+  publisher: string
+  category: BloatwareApp['category']
+  description: string
+  /** Set when uninstalling has a visible consequence. Never preselected. */
   removalBreaks?: string
-}[] = [
-  { packageName: 'Microsoft.3DBuilder', name: '3D Builder' },
-  { packageName: 'Microsoft.AppConnector', name: 'App Connector' },
-  { packageName: 'Microsoft.BingFoodAndDrink', name: 'Bing Food & Drink' },
-  { packageName: 'Microsoft.BingHealthAndFitness', name: 'Bing Health & Fitness' },
-  { packageName: 'Microsoft.BingTranslator', name: 'Bing Translator' },
-  { packageName: 'Microsoft.BingTravel', name: 'Bing Travel' },
-  { packageName: 'Microsoft.BingFinance', name: 'Bing Finance' },
-  { packageName: 'Microsoft.BingSports', name: 'Bing Sports' },
-  { packageName: 'Microsoft.GroupMe10', name: 'GroupMe' },
-  { packageName: 'Microsoft.Office.Lens', name: 'Office Lens' },
-  { packageName: 'Microsoft.Wallet', name: 'Microsoft Wallet' },
-  { packageName: 'Microsoft.Whiteboard', name: 'Microsoft Whiteboard' },
-  { packageName: 'Microsoft.MinecraftUWP', name: 'Minecraft for Windows' },
-  { packageName: 'Microsoft.CommsPhone', name: 'Phone' },
-  { packageName: 'Microsoft.WindowsPhone', name: 'Phone Companion' },
-  { packageName: 'Microsoft.Messaging', name: 'Messaging' },
-  { packageName: 'UserExperienceImprovementProgram', name: 'User Experience Improvement Program' },
-  { packageName: 'ACGMediaPlayer', name: 'ACG Media Player' },
-  { packageName: 'ActiproSoftwareLLC', name: 'Actipro Software' },
-  { packageName: 'DropboxOEM', name: 'Dropbox (OEM bundle)' },
-  { packageName: 'EclipseManager', name: 'Eclipse Manager' },
-  { packageName: 'OneCalendar', name: 'OneCalendar' },
-  { packageName: 'RandomSaladGamesLLC', name: 'Random Salad Games' },
-  { packageName: 'Royal Revolt', name: 'Royal Revolt' },
-  { packageName: 'Speed Test', name: 'Speed Test' },
-  { packageName: 'Wunderlist', name: 'Wunderlist' },
-  { packageName: 'HiddenCityMysteryofShadows', name: 'Hidden City' },
-  { packageName: 'Dolby', name: 'Dolby Access' },
+}
+export const MERGED_DEBLOATER_PACKAGES: MergedPackage[] = [
+  // Microsoft apps and components
+  {
+    packageName: 'Microsoft.3DBuilder',
+    name: '3D Builder',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: '3D modelling app retired by Microsoft in 2019'
+  },
+  {
+    packageName: 'Microsoft.AppConnector',
+    name: 'App Connector',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Deprecated app-linking service'
+  },
+  {
+    packageName: 'Microsoft.BingFoodAndDrink',
+    name: 'Bing Food & Drink',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued Bing content app'
+  },
+  {
+    packageName: 'Microsoft.BingHealthAndFitness',
+    name: 'Bing Health & Fitness',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued Bing content app'
+  },
+  {
+    packageName: 'Microsoft.BingTranslator',
+    name: 'Bing Translator',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Superseded by the web version'
+  },
+  {
+    packageName: 'Microsoft.BingTravel',
+    name: 'Bing Travel',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued Bing content app'
+  },
+  {
+    packageName: 'Microsoft.BingFinance',
+    name: 'Bing Finance',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued Bing content app'
+  },
+  {
+    packageName: 'Microsoft.BingSports',
+    name: 'Bing Sports',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued Bing content app'
+  },
+  {
+    packageName: 'Microsoft.Office.Lens',
+    name: 'Office Lens',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Document scanner, retired by Microsoft'
+  },
+  {
+    packageName: 'Microsoft.Wallet',
+    name: 'Microsoft Wallet',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Discontinued payment service'
+  },
+  {
+    packageName: 'Microsoft.Whiteboard',
+    name: 'Microsoft Whiteboard',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Collaborative whiteboard, needs a work or school account'
+  },
+  {
+    packageName: 'UserExperienceImprovementProgram',
+    name: 'User Experience Improvement Program',
+    publisher: 'Microsoft',
+    category: 'microsoft',
+    description: 'Telemetry component for the CEIP programme'
+  },
+
+  // Legacy Windows Phone communication apps
+  {
+    packageName: 'Microsoft.CommsPhone',
+    name: 'Phone',
+    publisher: 'Microsoft',
+    category: 'communication',
+    description: 'Legacy Windows Phone calling app'
+  },
+  {
+    packageName: 'Microsoft.WindowsPhone',
+    name: 'Phone Companion',
+    publisher: 'Microsoft',
+    category: 'communication',
+    description: 'Legacy Windows Phone companion app'
+  },
+  {
+    packageName: 'Microsoft.Messaging',
+    name: 'Messaging',
+    publisher: 'Microsoft',
+    category: 'communication',
+    description: 'Legacy SMS app for Windows Phone'
+  },
+  {
+    packageName: 'Microsoft.GroupMe10',
+    name: 'GroupMe',
+    publisher: 'Microsoft',
+    category: 'communication',
+    description: 'Group chat app bundled with Windows'
+  },
+
+  // OEM and third-party bundles
+  {
+    packageName: 'Microsoft.MinecraftUWP',
+    name: 'Minecraft for Windows',
+    publisher: 'Microsoft',
+    category: 'gaming',
+    description: 'Preinstalled trial on many OEM machines'
+  },
+  {
+    packageName: 'ACGMediaPlayer',
+    name: 'ACG Media Player',
+    publisher: 'ACG',
+    category: 'media',
+    description: 'Third-party media player bundled by OEMs'
+  },
+  {
+    packageName: 'ActiproSoftwareLLC',
+    name: 'Actipro Software',
+    publisher: 'Actipro Software',
+    category: 'utility',
+    description: 'Developer control demo bundled by OEMs'
+  },
+  {
+    packageName: 'DropboxOEM',
+    name: 'Dropbox (OEM bundle)',
+    publisher: 'Dropbox',
+    category: 'oem',
+    description: 'Preinstalled Dropbox promotion'
+  },
+  {
+    packageName: 'EclipseManager',
+    name: 'Eclipse Manager',
+    publisher: 'Eclipse',
+    category: 'utility',
+    description: 'Third-party app bundled by OEMs'
+  },
+  {
+    packageName: 'OneCalendar',
+    name: 'OneCalendar',
+    publisher: 'Nordic Software',
+    category: 'utility',
+    description: 'Third-party calendar bundled by OEMs'
+  },
+  {
+    packageName: 'RandomSaladGamesLLC',
+    name: 'Random Salad Games',
+    publisher: 'Random Salad Games',
+    category: 'gaming',
+    description: 'Preinstalled casual games'
+  },
+  {
+    packageName: 'Royal Revolt',
+    name: 'Royal Revolt',
+    publisher: 'Flaregames',
+    category: 'gaming',
+    description: 'Preinstalled game with in-app purchases'
+  },
+  {
+    packageName: 'Speed Test',
+    name: 'Speed Test',
+    publisher: 'Ookla',
+    category: 'utility',
+    description: 'Preinstalled network speed test'
+  },
+  {
+    packageName: 'Wunderlist',
+    name: 'Wunderlist',
+    publisher: 'Microsoft',
+    category: 'utility',
+    description: 'Discontinued task app, replaced by To Do'
+  },
+  {
+    packageName: 'HiddenCityMysteryofShadows',
+    name: 'Hidden City',
+    publisher: 'G5 Entertainment',
+    category: 'gaming',
+    description: 'Preinstalled game with in-app purchases'
+  },
+  {
+    packageName: 'Dolby',
+    name: 'Dolby Access',
+    publisher: 'Dolby',
+    category: 'media',
+    description: 'Dolby Atmos trial preinstalled by OEMs'
+  },
+
+  // Media extensions. These are codecs, not apps: removing them changes nothing
+  // visible in the Start menu, and then photo thumbnails and video playback stop
+  // working with no obvious cause. v1.0.1 put all six behind one switch.
   {
     packageName: 'Microsoft.HEIFImageExtension',
     name: 'HEIF Image Extension',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codec for .heic images',
     removalBreaks: 'Explorer photo thumbnails and opening iPhone .heic images'
   },
   {
     packageName: 'Microsoft.HEVCVideoExtension',
     name: 'HEVC Video Extension',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codec for H.265 video',
     removalBreaks: 'playback of H.265/HEVC video, including most phone recordings'
   },
   {
     packageName: 'Microsoft.VP9VideoExtensions',
     name: 'VP9 Video Extensions',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codec for VP9 video',
     removalBreaks: 'playback of VP9 video, used by YouTube and WebM files'
   },
   {
     packageName: 'Microsoft.RawImageExtension',
     name: 'Raw Image Extension',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codec for camera RAW files',
     removalBreaks: 'previewing camera RAW files in Explorer and Photos'
   },
   {
     packageName: 'Microsoft.WebpImageExtension',
     name: 'WebP Image Extension',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codec for .webp images',
     removalBreaks: 'opening .webp images, which most websites now serve'
   },
   {
     packageName: 'Microsoft.WebMediaExtensions',
     name: 'Web Media Extensions',
+    publisher: 'Microsoft',
+    category: 'media',
+    description: 'Codecs for OGG and WebM',
     removalBreaks: 'playback of OGG and WebM media'
   }
 ]
