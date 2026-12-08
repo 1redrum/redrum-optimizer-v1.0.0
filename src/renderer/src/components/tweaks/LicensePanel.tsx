@@ -45,10 +45,10 @@ function ProductRow({ product }: { product: LicensedProduct }) {
         <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
           <span style={{ color: style.text }}>{t(`license.state.${product.state}`)}</span>
           {product.channel !== 'unknown' && (
-            <span className="text-zinc-500">{t(`license.channel.${product.channel}`)}</span>
+            <span className="text-zinc-400">{t(`license.channel.${product.channel}`)}</span>
           )}
           {product.partialKey && (
-            <span className="font-mono text-zinc-600" title={t('license.partialKeyHint')}>
+            <span className="font-mono text-zinc-400" title={t('license.partialKeyHint')}>
               •••••-{product.partialKey}
             </span>
           )}
@@ -63,7 +63,7 @@ function ProductRow({ product }: { product: LicensedProduct }) {
           </p>
         )}
         {product.statusReason && (
-          <p className="mt-0.5 font-mono text-[11px] text-zinc-600">
+          <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
             {t('license.reasonCode', { code: product.statusReason })}
           </p>
         )}
@@ -116,7 +116,7 @@ export function LicensePanel() {
       </header>
 
       {report?.error && (
-        <p className="mb-3 rounded-lg border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs text-zinc-500">
+        <p className="mb-3 rounded-lg border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs text-zinc-400">
           {t('license.unavailable')}
         </p>
       )}
@@ -126,7 +126,7 @@ export function LicensePanel() {
           {report?.windows ? (
             <ProductRow product={report.windows} />
           ) : (
-            !loading && <p className="text-xs text-zinc-600">{t('license.windowsNotFound')}</p>
+            !loading && <p className="text-xs text-zinc-400">{t('license.windowsNotFound')}</p>
           )}
           {report?.office.map((product) => (
             <ProductRow key={product.name} product={product} />

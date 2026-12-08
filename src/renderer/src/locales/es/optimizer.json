@@ -7,10 +7,8 @@
   "rescan": "Volver a leer",
   "clearSelection": "Quitar selección",
   "selectedCount": "{{count}} ajuste seleccionado",
-  "selectedCount_plural": "{{count}} ajustes seleccionados",
   "showChanges": "Ver qué cambia",
   "changesHeading": "{{count}} cambio",
-  "changesHeading_plural": "{{count}} cambios",
   "needsReboot": "reinicio",
   "needsRebootHint": "Windows solo lo aplica tras reiniciar",
   "needsAdmin": "admin",
@@ -53,7 +51,6 @@
   "apply.button": "Revisar y aplicar",
   "apply.progress": "{{id}} — ajuste {{tweak}} de {{tweaks}}",
   "apply.done": "{{count}} ajuste aplicado",
-  "apply.done_plural": "{{count}} ajustes aplicados",
   "apply.partial": "{{applied}} aplicados, {{failed}} fallidos",
   "apply.rebootRequired": "Reinicia Windows para terminar de aplicar algunos de ellos.",
   "apply.willNeedReboot": "necesita reiniciar",
@@ -76,7 +73,6 @@
   "license.windowsNotFound": "No se ha encontrado una licencia de Windows activada.",
   "license.partialKeyHint": "Los últimos cinco caracteres son todo lo que Windows expone",
   "license.graceDays": "Queda {{count}} día antes de que se requiera la activación",
-  "license.graceDays_plural": "Quedan {{count}} días antes de que se requiera la activación",
   "license.reasonCode": "Código de motivo {{code}}",
   "license.openSettings": "Activación de Windows",
   "license.troubleshoot": "Solucionador de activación",
@@ -286,5 +282,9 @@
   "tweaks.cloudflaredns.description": "1.1.1.1 — el más rápido en la mayoría de regiones, sin registro de consultas",
   "tweaks.quad9dns.description": "9.9.9.9 — bloquea dominios maliciosos conocidos, lo gestiona una fundación suiza",
   "tweaks.opendns.description": "208.67.222.222 — de Cisco, con filtrado de contenido opcional",
-  "tweaks.adguardns.description": "94.140.14.14 — bloquea anuncios y rastreadores a nivel de DNS"
+  "tweaks.adguardns.description": "94.140.14.14 — bloquea anuncios y rastreadores a nivel de DNS",
+  "selectedCount_other": "{{count}} ajustes seleccionados",
+  "changesHeading_other": "{{count}} cambios",
+  "apply.done_other": "{{count}} ajustes aplicados",
+  "license.graceDays_other": "Quedan {{count}} días antes de que se requiera la activación"
 }

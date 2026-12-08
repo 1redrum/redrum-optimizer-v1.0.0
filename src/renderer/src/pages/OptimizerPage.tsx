@@ -206,7 +206,7 @@ export function OptimizerPage() {
         {/* ── Presets ───────────────────────────────────────────────── */}
         <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 className="mb-1 text-sm font-medium text-zinc-300">{t('preset.title')}</h2>
-          <p className="mb-3 text-xs text-zinc-500">{t('preset.description')}</p>
+          <p className="mb-3 text-xs text-zinc-400">{t('preset.description')}</p>
           <div className="flex flex-wrap gap-2">
             {(['basic', 'strict', 'extreme'] as const).map((name) => (
               <button
@@ -344,7 +344,7 @@ export function OptimizerPage() {
         {group === 'tools' && mappedTools.length > 0 && (
           <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
             <h2 className="mb-1 text-sm font-medium text-zinc-300">{t('mapped.title')}</h2>
-            <p className="mb-3 text-xs text-zinc-500">{t('mapped.description')}</p>
+            <p className="mb-3 text-xs text-zinc-400">{t('mapped.description')}</p>
             <div className="space-y-1.5">
               {mappedTools.map((tool) => (
                 <button
@@ -356,7 +356,7 @@ export function OptimizerPage() {
                   <ExternalLink size={14} className="shrink-0 text-zinc-600" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-zinc-200">{t(tool.labelKey)}</p>
-                    <p className="truncate text-xs text-zinc-500">{t(tool.reasonKey)}</p>
+                    <p className="truncate text-xs text-zinc-400">{t(tool.reasonKey)}</p>
                   </div>
                   <ArrowRight size={14} className="shrink-0 text-zinc-600" aria-hidden />
                 </button>
@@ -370,7 +370,7 @@ export function OptimizerPage() {
           <section className="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
             <h2 className="mb-2 text-sm font-medium text-zinc-300">{t('result.title')}</h2>
             {result.restorePoint.attempted && (
-              <p className="mb-2 text-xs text-zinc-500">
+              <p className="mb-2 text-xs text-zinc-400">
                 {result.restorePoint.created
                   ? t('result.restorePointCreated')
                   : t('result.restorePointFailed', { error: result.restorePoint.error ?? '' })}
@@ -380,14 +380,14 @@ export function OptimizerPage() {
               {[...failedOutcomes, ...skippedOutcomes].map((outcome) => (
                 <li key={outcome.id} className="text-xs">
                   <span className="text-zinc-300">{outcome.id}</span>
-                  <span className="text-zinc-600">
+                  <span className="text-zinc-400">
                     {' — '}
                     {t(`result.${outcome.status}`, {
                       applied: outcome.actionsApplied,
                       total: outcome.actionsTotal
                     })}
                   </span>
-                  {outcome.error && <p className="mt-0.5 text-zinc-600">{outcome.error}</p>}
+                  {outcome.error && <p className="mt-0.5 text-zinc-400">{outcome.error}</p>}
                 </li>
               ))}
             </ul>
@@ -408,7 +408,7 @@ export function OptimizerPage() {
                     id: progress.tweakId
                   })}
                 </span>
-                <span className="text-zinc-600">
+                <span className="text-zinc-400">
                   {progress.action}/{progress.actions}
                 </span>
               </div>

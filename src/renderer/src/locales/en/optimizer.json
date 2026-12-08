@@ -7,10 +7,8 @@
   "rescan": "Re-read state",
   "clearSelection": "Clear selection",
   "selectedCount": "{{count}} tweak selected",
-  "selectedCount_plural": "{{count}} tweaks selected",
   "showChanges": "Show what this changes",
   "changesHeading": "{{count}} change",
-  "changesHeading_plural": "{{count}} changes",
   "needsReboot": "restart",
   "needsRebootHint": "Windows only applies this after a restart",
   "needsAdmin": "admin",
@@ -53,7 +51,6 @@
   "apply.button": "Review and apply",
   "apply.progress": "{{id}} — tweak {{tweak}} of {{tweaks}}",
   "apply.done": "{{count}} tweak applied",
-  "apply.done_plural": "{{count}} tweaks applied",
   "apply.partial": "{{applied}} applied, {{failed}} failed",
   "apply.rebootRequired": "Restart Windows to finish applying some of these.",
   "apply.willNeedReboot": "needs a restart",
@@ -76,7 +73,6 @@
   "license.windowsNotFound": "No activated Windows licence was found.",
   "license.partialKeyHint": "The last five characters are all Windows exposes",
   "license.graceDays": "{{count}} day left before activation is required",
-  "license.graceDays_plural": "{{count}} days left before activation is required",
   "license.reasonCode": "Reason code {{code}}",
   "license.openSettings": "Windows activation settings",
   "license.troubleshoot": "Activation troubleshooter",
@@ -286,5 +282,9 @@
   "tweaks.cloudflaredns.description": "1.1.1.1 — fastest in most regions, no query logging",
   "tweaks.quad9dns.description": "9.9.9.9 — blocks known malicious domains, run by a Swiss non-profit",
   "tweaks.opendns.description": "208.67.222.222 — Cisco, with optional content filtering",
-  "tweaks.adguardns.description": "94.140.14.14 — blocks ads and trackers at the DNS level"
+  "tweaks.adguardns.description": "94.140.14.14 — blocks ads and trackers at the DNS level",
+  "selectedCount_other": "{{count}} tweaks selected",
+  "changesHeading_other": "{{count}} changes",
+  "apply.done_other": "{{count}} tweaks applied",
+  "license.graceDays_other": "{{count}} days left before activation is required"
 }

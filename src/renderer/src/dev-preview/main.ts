@@ -3,6 +3,7 @@ import { defaultSettings, useSettingsStore } from '../stores/settings-store'
 import { featureReads } from './feature-fixtures'
 import { perfFixture } from './perf-fixtures'
 import { driverReads } from './driver-fixtures'
+import { optimizerReads } from './optimizer-fixtures'
 import type { ScanHistoryEntry, StartupItem, PerfSnapshot } from '@shared/types'
 import type { CustomFolder } from '@shared/custom-folders'
 
@@ -552,6 +553,7 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     managers: [{ name: 'winget', available: true, updateCount: empty ? 0 : 2 }]
   }),
   ...driverReads(empty),
+  ...optimizerReads,
   gameModeStatus: () => ({ active: false, activatedAt: null, pendingRestore: false }),
   gameModeGetStatus: () => ({ active: false, activatedAt: null, pendingRestore: false }),
   malwareAllowlistList: () => [],

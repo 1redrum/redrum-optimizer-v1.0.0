@@ -114,7 +114,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
             <RiskBadge risk={tweak.risk} />
             {tweak.requiresReboot && (
               <span
-                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-zinc-500"
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-zinc-400"
                 title={t('needsRebootHint')}
               >
                 <RotateCcw size={11} aria-hidden />
@@ -132,7 +132,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
             )}
           </div>
           {tweak.descriptionKey && (
-            <p className="mt-0.5 truncate text-xs text-zinc-500">{t(tweak.descriptionKey)}</p>
+            <p className="mt-0.5 truncate text-xs text-zinc-400">{t(tweak.descriptionKey)}</p>
           )}
           {state?.error && (
             <p className="mt-0.5 truncate text-xs text-amber-600" title={state.error}>
@@ -158,7 +158,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
 
       {expanded && (
         <div className="border-t border-zinc-800/80 px-3 py-2">
-          <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-600">
+          <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
             {t('changesHeading', { count: tweak.changes.length })}
           </p>
           <ul className="space-y-1">
@@ -167,7 +167,7 @@ export function TweakRow({ tweak, state, selected, onToggle, blocked }: TweakRow
                 key={i}
                 // Registry paths are long and must not be re-wrapped into
                 // something that looks like a different path.
-                className="break-all font-mono text-[11px] leading-relaxed text-zinc-500"
+                className="break-all font-mono text-[11px] leading-relaxed text-zinc-400"
               >
                 {change}
               </li>

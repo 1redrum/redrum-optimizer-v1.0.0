@@ -57,6 +57,27 @@ describe('optimizer translations', () => {
     expect(translated.length).toBeGreaterThan(ALL_TWEAKS.length * 0.8)
   })
 
+  /**
+   * i18next 26 resolves plurals with `_one` and `_other`. `_plural` is the v20
+   * spelling and silently resolves to nothing, so every count renders the
+   * singular — "51 tweak selected". Nothing fails; it just reads wrong, which is
+   * why it needs a test rather than a review.
+   */
+  it('uses the plural suffix this i18next version understands', () => {
+    for (const keys of [enKeys, esKeys]) {
+      expect(Object.keys(keys).filter((k) => k.endsWith('_plural'))).toEqual([])
+    }
+  })
+
+  it('gives every counted string both a singular and a plural form', () => {
+    for (const key of Object.keys(enKeys)) {
+      if (!key.endsWith('_other')) continue
+      const base = key.slice(0, -'_other'.length)
+      expect(enKeys[base], `${base} (singular)`).toBeTruthy()
+      expect(esKeys[key], `${key} (es)`).toBeTruthy()
+    }
+  })
+
   it('leaves no interpolation placeholder untranslated', () => {
     for (const [key, value] of Object.entries(enKeys)) {
       if (!value.includes('{{')) continue
