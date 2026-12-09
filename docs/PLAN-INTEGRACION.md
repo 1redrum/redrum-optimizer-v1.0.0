@@ -1,5 +1,49 @@
 # Plan de integración — v1.0.1 → v1.0.0
 
+> ## Estado al 2026-12-08
+>
+> Rama de trabajo: `feat/integracion-v1.0.1` (subida a GitHub, árbol limpio).
+>
+> | Fase | Estado |
+> |---|---|
+> | 0 — Red de seguridad (git, baseline) | hecha |
+> | 1 — Catálogo: 120 tweaks, 350 apps, autounattend, fusión del Debloater | hecha |
+> | 2 — Motor, lector de estado, 5 escritores, capa IPC | hecha |
+> | 3 — OptimizerPage + panel de licencia + paleta de marca | hecha |
+> | 4 — App Installer (350 apps × choco/winget) | **siguiente** |
+> | 5 — Unattended Setup (UI del generador) | pendiente |
+> | 6 — Rediseño de navegación y pulido | pendiente |
+> | 7 — i18n: nuevos namespaces × 32 idiomas | pendiente (14 ya cubiertos) |
+> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | pendiente |
+>
+> **Lo que ya funciona:** `npm run build` pasa. 461 tests del renderer y
+> `shared/` en verde; la suite completa tiene 7 fallos **pre-existentes** en
+> `auto-updater`, `registry-backups` y `build-portable-zip`, todos restos del
+> rebrand Kudu→REDRUM y ninguno introducido por esta integración.
+>
+> **Lo que NO se ha probado todavía:** ningún tweak se ha aplicado a una
+> máquina Windows real. Todo está verificado por tests y por la vista previa de
+> producto (`npm run dev:ui`, datos de muestra, no toca el sistema). La
+> verificación real necesita `npm run dev` y una máquina de pruebas.
+>
+> **Para ver la UI sin tocar el equipo:**
+> `npm run dev:ui` → http://127.0.0.1:5186/ui-preview.html
+> `#/optimizer` para la página nueva, `?onboarding=1` para el asistente de
+> bienvenida.
+>
+> **Generadores del port** (idempotentes, se re-ejecutan contra el checkout de
+> v1.0.1 que está en el Escritorio):
+> ```
+> node scripts/port-v101-tweaks.js  <ruta-v1.0.1> --write
+> node scripts/port-v101-apps.js    <ruta-v1.0.1> --write
+> node scripts/port-v101-labels.js  <ruta-v1.0.1> --write
+> ```
+>
+> **Decisiones que conviene no revisar desde cero:** la sección 6 (lo que no se
+> porta y por qué), la 7 (avisos técnicos) y el denylist de `manualservices` en
+> `src/shared/tweaks/catalog/services.ts`.
+
+
 Fecha del análisis: 2026-12-08
 Base definitiva: **redrum-optimizer-v1.0.0**
 Referencia (no se modifica): **redrum-optimizer-v1.0.1**
