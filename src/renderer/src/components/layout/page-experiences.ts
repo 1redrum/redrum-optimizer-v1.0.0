@@ -10,6 +10,7 @@ import {
   Eye,
   FileUp,
   Flame,
+  Home,
   FolderX,
   Gamepad2,
   HardDrive,
@@ -18,6 +19,8 @@ import {
   Mail,
   MousePointerClick,
   PackageMinus,
+  PackagePlus,
+  FileCode2,
   Radar,
   Server,
   Settings2,
@@ -35,7 +38,7 @@ import {
 export interface PageExperience {
   key: string
   icon: LucideIcon
-  family: 'care' | 'protection' | 'storage' | 'performance' | 'workspace'
+  family: 'home' | 'care' | 'protection' | 'storage' | 'performance' | 'workspace'
   steps?: [string, string, string]
 }
 
@@ -159,8 +162,8 @@ export const pageExperiences: Record<string, PageExperience> = {
   },
   '/performance': {
     key: 'performance',
-    icon: Activity,
-    family: 'performance',
+    icon: Home,
+    family: 'home',
     steps: ['watchTrends', 'compareProcesses', 'inspectLoad']
   },
   '/uninstaller': {
@@ -213,6 +216,18 @@ export const pageExperiences: Record<string, PageExperience> = {
     icon: Download,
     family: 'care',
     steps: ['checkUpdates', 'reviewVersions', 'updateSelected']
+  },
+  '/installer': {
+    key: 'installer',
+    icon: PackagePlus,
+    family: 'care',
+    steps: ['browseCatalog', 'pickApps', 'installSelected']
+  },
+  '/unattended': {
+    key: 'unattended',
+    icon: FileCode2,
+    family: 'workspace',
+    steps: ['chooseSetup', 'pickTweaks', 'saveAnswerFile']
   },
   '/schedules': {
     key: 'schedules',

@@ -11,6 +11,11 @@
 import { readFile, writeFile, readdir, stat, rename, rm, mkdir } from 'fs/promises'
 import { join, dirname, basename } from 'path'
 import { execTracked, psUtf8 } from './exec-utf8'
+import { isSafeAppxPattern, isSafeDnsServer, isSafeHostname } from '../../shared/tweaks/validation'
+
+// Re-exported so the existing importers of this module, its tests included,
+// keep working now that the definitions live in shared/.
+export { isSafeAppxPattern, isSafeDnsServer, isSafeHostname }
 
 // ─── Appx ─────────────────────────────────────────────────────────────────────
 
@@ -22,11 +27,6 @@ import { execTracked, psUtf8 } from './exec-utf8'
  * quote, `$`, `;` or a backtick would end the PowerShell string and run as code,
  * and this value is interpolated into a script.
  */
-const APPX_PATTERN = /^[A-Za-z0-9._*-]{1,128}$/
-
-export function isSafeAppxPattern(pattern: string): boolean {
-  return APPX_PATTERN.test(pattern)
-}
 
 /**
  * Uninstalls every package matching `pattern`, for every user.
@@ -92,13 +92,6 @@ export function parseJsonStringArray(stdout: string): string[] {
 
 // ─── DNS ──────────────────────────────────────────────────────────────────────
 
-const IPV4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/
-const IPV6 = /^[0-9A-Fa-f:]{2,45}$/
-
-export function isSafeDnsServer(address: string, family: 'ipv4' | 'ipv6'): boolean {
-  return family === 'ipv4' ? IPV4.test(address) : IPV6.test(address)
-}
-
 /**
  * Points every physical, connected adapter at the given resolvers.
  *
@@ -155,13 +148,6 @@ export async function writeDnsServers(ipv4: string[], ipv6: string[]): Promise<s
 
 export const HOSTS_BLOCK_START = '# BEGIN REDRUM Optimizer'
 export const HOSTS_BLOCK_END = '# END REDRUM Optimizer'
-
-const HOSTNAME =
-  /^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/
-
-export function isSafeHostname(host: string): boolean {
-  return host.length <= 253 && HOSTNAME.test(host)
-}
 
 /**
  * Rewrites the delimited block this app owns, leaving the rest of the file alone.

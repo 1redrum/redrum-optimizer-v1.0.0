@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('electron', () => ({ ipcMain: { handle: vi.fn() } }))
 
-const { describeAction, resolveIds, toViewModel } = await import('./tweaks.ipc')
+const { describeAction, parseUnattendInput, resolveIds, toViewModel } = await import('./tweaks.ipc')
 const { ALL_TWEAKS, TWEAKS_BY_ID } = await import('../../shared/tweaks/catalog')
 
 describe('the renderer view model', () => {
@@ -108,5 +108,45 @@ describe('action descriptions', () => {
     expect(describeAction({ kind: 'hosts-block', domains: ['a.com', 'b.com'] })).toBe(
       'Block 2 domain(s) in the hosts file'
     )
+  })
+})
+
+describe('what an answer file request is allowed to contain', () => {
+  it('accepts the switches and a tweak selection', () => {
+    const { flags, tweakIds } = parseUnattendInput({
+      bypassHardwareChecks: false,
+      tweakIds: ['darkmode']
+    })
+    expect(flags).toEqual({ bypassHardwareChecks: false })
+    expect(tweakIds).toEqual(['darkmode'])
+  })
+
+  /**
+   * The script in an answer file runs elevated at first logon, before the user
+   * has a desktop. Rejecting `script` outright — rather than ignoring it — is
+   * what keeps that text sourced from the compiled-in catalogue alone.
+   */
+  it('refuses a script supplied by the caller', () => {
+    expect(() => parseUnattendInput({ script: 'whoami' })).toThrow(/not accepted over IPC/)
+  })
+
+  it('refuses a product key supplied by the caller', () => {
+    expect(() => parseUnattendInput({ productKey: 'AAAAA-BBBBB' })).toThrow(/not accepted over IPC/)
+  })
+
+  it('refuses an unknown option rather than dropping it', () => {
+    expect(() => parseUnattendInput({ nonsense: true })).toThrow(/Unknown unattend option/)
+  })
+
+  it('refuses a switch that is not a boolean', () => {
+    expect(() => parseUnattendInput({ hideOobeScreens: 'yes' })).toThrow(/Invalid unattend option/)
+  })
+
+  it('refuses a selection that is not a string array', () => {
+    expect(() => parseUnattendInput({ tweakIds: [1, 2] })).toThrow(/Invalid tweak selection/)
+  })
+
+  it('treats no input as every switch at its default and nothing selected', () => {
+    expect(parseUnattendInput(undefined)).toEqual({ flags: {}, tweakIds: [] })
   })
 })

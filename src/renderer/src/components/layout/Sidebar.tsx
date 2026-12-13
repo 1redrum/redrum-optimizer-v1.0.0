@@ -2,7 +2,6 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  LayoutDashboard,
   Sparkles,
   Database,
   Zap,
@@ -14,7 +13,6 @@ import {
   ShieldAlert,
   Shield,
   Radar,
-  Activity,
   Trash2,
   Download,
   CalendarClock,
@@ -33,7 +31,10 @@ import {
   Eye,
   Server,
   Flame,
+  Home,
   PackageMinus,
+  PackagePlus,
+  FileCode2,
   Cloud,
   Mail,
   MousePointerClick,
@@ -77,7 +78,24 @@ interface NavGroup {
 const navGroups: NavGroup[] = [
   {
     items: [
-      { icon: LayoutDashboard, labelKey: 'dashboard', label: 'Home', path: '/' },
+      {
+        icon: Home,
+        labelKey: 'dashboard',
+        label: 'Home',
+        path: '/performance'
+      },
+      {
+        icon: Sparkles,
+        labelKey: 'optimizer:title',
+        label: 'Optimizer',
+        path: '/optimizer'
+      },
+      {
+        icon: PackageMinus,
+        labelKey: 'hardening:debloater.pageTitle',
+        label: 'Bloatware Remover',
+        path: '/debloater'
+      },
       {
         icon: Sparkles,
         labelKey: 'cleaner',
@@ -123,17 +141,11 @@ const navGroups: NavGroup[] = [
         ]
       },
       {
-        icon: Activity,
+        icon: Zap,
         labelKey: 'performance',
         label: 'Performance',
-        path: '/performance',
+        path: '/services',
         children: [
-          {
-            icon: Activity,
-            labelKey: 'performance:pageTitle',
-            label: 'Live Performance',
-            path: '/performance'
-          },
           {
             icon: Server,
             labelKey: 'hardening:serviceManager.pageTitle',
@@ -155,6 +167,18 @@ const navGroups: NavGroup[] = [
         path: '/software',
         children: [
           {
+            icon: PackagePlus,
+            labelKey: 'updates:appInstaller.pageTitle',
+            label: 'App Installer',
+            path: '/installer'
+          },
+          {
+            icon: FileCode2,
+            labelKey: 'optimizer:unattended.pageTitle',
+            label: 'Unattended Setup',
+            path: '/unattended'
+          },
+          {
             icon: Download,
             labelKey: 'updates:softwareUpdater.pageTitle',
             label: 'Software Updates',
@@ -171,18 +195,6 @@ const navGroups: NavGroup[] = [
             labelKey: 'uninstaller:pageTitle',
             label: 'Uninstaller',
             path: '/uninstaller'
-          },
-          {
-            icon: PackageMinus,
-            labelKey: 'hardening:debloater.pageTitle',
-            label: 'Bloatware Remover',
-            path: '/debloater'
-          },
-          {
-            icon: Sparkles,
-            labelKey: 'optimizer:title',
-            label: 'Optimizer',
-            path: '/optimizer'
           },
           {
             icon: MousePointerClick,
@@ -596,7 +608,7 @@ function NavItem({
             ? {
                 background: 'var(--nav-active-bg)',
                 color: 'var(--nav-active-fg)',
-                boxShadow: '0 6px 18px rgba(11,40,31,.12)'
+                boxShadow: 'var(--nav-active-shadow)'
               }
             : { color: 'var(--nav-inactive-fg)' }
         }
@@ -625,7 +637,7 @@ function NavItem({
             className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none"
             style={{
               background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-              color: '#0a0600',
+              color: 'var(--text-on-accent)',
               boxShadow: '0 0 8px rgba(244, 244, 245,0.3)'
             }}
             aria-label={`${badgeCount ?? 1}`}
@@ -829,7 +841,7 @@ function FlyoutMenu({
                     className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none"
                     style={{
                       background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                      color: '#0a0600',
+                      color: 'var(--text-on-accent)',
                       boxShadow: '0 0 6px rgba(244, 244, 245,0.3)'
                     }}
                     aria-hidden="true"
@@ -843,7 +855,7 @@ function FlyoutMenu({
                     className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[8px] font-bold leading-none"
                     style={{
                       background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                      color: '#0a0600',
+                      color: 'var(--text-on-accent)',
                       boxShadow: '0 0 6px rgba(244, 244, 245,0.3)'
                     }}
                   >

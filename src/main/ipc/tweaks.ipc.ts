@@ -15,7 +15,8 @@
  *     "what will this do?" disclosure without being able to run anything.
  */
 
-import { ipcMain, shell } from 'electron'
+import { dialog, ipcMain, shell } from 'electron'
+import { writeFile } from 'node:fs/promises'
 import { IPC } from '../../shared/channels'
 import type { WindowGetter } from './index'
 import { validateStringArray } from '../services/ipc-validation'
@@ -26,6 +27,7 @@ import { ALL_TWEAKS, OMITTED, TWEAKS_BY_ID } from '../../shared/tweaks/catalog'
 import { MAPPED_TOOLS, MAPPED_TOOL_IDS } from '../../shared/tweaks/tools-mapping'
 import { resolvePreset, type PresetName } from '../../shared/tweaks/presets'
 import { buildUnattendXml, DEFAULT_UNATTEND_OPTIONS } from '../../shared/tweaks/unattend'
+import { buildTweakScript, type OmittedTweak } from '../../shared/tweaks/script'
 import { readLicenseStatus } from '../services/license-status'
 import { ACTIVATION_SETTINGS_URI, ACTIVATION_TROUBLESHOOT_URI } from '../../shared/license'
 import type { Tweak, TweakAction, TweakApplyResult } from '../../shared/tweaks/types'
@@ -142,6 +144,41 @@ function requireIds(input: unknown): string[] {
 
 let applying = false
 
+/**
+ * Splits unattend input into the boolean switches and the tweak ids.
+ *
+ * `script` and `productKey` are rejected rather than ignored. Silently dropping
+ * a field the caller supplied would mean a page could ask for a product key,
+ * get an answer file without one, and not know — and in `script`'s case the
+ * caller would believe it had put PowerShell into the file.
+ */
+export function parseUnattendInput(input: unknown): {
+  flags: Record<string, boolean>
+  tweakIds: string[]
+} {
+  if (input !== undefined && (input === null || typeof input !== 'object')) {
+    throw new Error('Invalid unattend options')
+  }
+  const supplied = (input ?? {}) as Record<string, unknown>
+  const flags: Record<string, boolean> = {}
+  let tweakIds: string[] = []
+
+  for (const [key, value] of Object.entries(supplied)) {
+    if (key === 'tweakIds') {
+      // Same bounds the apply path uses: one selection, one validator.
+      tweakIds = requireIds(value)
+      continue
+    }
+    if (key === 'script' || key === 'productKey') {
+      throw new Error(`Unattend option is not accepted over IPC: ${key}`)
+    }
+    if (!(key in DEFAULT_UNATTEND_OPTIONS)) throw new Error(`Unknown unattend option: ${key}`)
+    if (typeof value !== 'boolean') throw new Error(`Invalid unattend option: ${key}`)
+    flags[key] = value
+  }
+  return { flags, tweakIds }
+}
+
 export function registerTweaksIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.TWEAKS_LIST, () => ({
     tweaks: ALL_TWEAKS.map((t) => toViewModel(t.id)).filter((t): t is Tweak => t !== null),
@@ -226,26 +263,68 @@ export function registerTweaksIpc(getWindow: WindowGetter): void {
   })
 
   /**
-   * Builds the `autounattend.xml` body. Writing it to disk is the renderer's
-   * save dialog, not this handler — the generator is a pure function and keeping
-   * it that way means the answer file can be shown before it is saved.
+   * Renders the first-logon script for the given tweaks, so the page can show
+   * what the answer file will do — and, more to the point, which tweaks it
+   * cannot carry — before anything is saved.
+   */
+  ipcMain.handle(IPC.TWEAKS_UNATTEND_SCRIPT, (_event, input: unknown) => {
+    const { tweaks } = resolveIds(requireIds(input))
+    const resolved = tweaks.filter((t): t is NonNullable<typeof t> => t !== undefined)
+    return buildTweakScript(resolved)
+  })
+
+  /**
+   * Builds the `autounattend.xml` body.
+   *
+   * The renderer names tweaks; it never sends the script. The PowerShell that
+   * Setup runs elevated at first logon is assembled here from the compiled-in
+   * catalogue, so there is no path by which text from a renderer — or from
+   * anything that can talk to one — ends up in that file. `UnattendOptions`
+   * still has a `script` field because the generator is a pure function with
+   * its own tests; it is simply not reachable over IPC.
+   *
+   * Writing the file to disk is the save handler below, not this one: keeping
+   * the build pure means the answer file can be shown before it is saved.
    */
   ipcMain.handle(IPC.TWEAKS_UNATTEND, (_event, options: unknown) => {
-    if (options !== undefined && (options === null || typeof options !== 'object')) {
-      throw new Error('Invalid unattend options')
+    const { flags, tweakIds } = parseUnattendInput(options)
+    const { tweaks } = resolveIds(tweakIds)
+    const resolved = tweaks.filter((t): t is NonNullable<typeof t> => t !== undefined)
+    const { script } = buildTweakScript(resolved)
+    return buildUnattendXml({ ...DEFAULT_UNATTEND_OPTIONS, ...flags, script })
+  })
+
+  /**
+   * Saves an answer file the user has just reviewed.
+   *
+   * The XML is rebuilt here from the same ids rather than accepted from the
+   * renderer: a save handler that writes whatever arrives is a file-write
+   * primitive, and the path comes from the user's own dialog.
+   */
+  ipcMain.handle(IPC.TWEAKS_UNATTEND_SAVE, async (_event, options: unknown) => {
+    const { flags, tweakIds } = parseUnattendInput(options)
+    const { tweaks } = resolveIds(tweakIds)
+    const resolved = tweaks.filter((t): t is NonNullable<typeof t> => t !== undefined)
+    const { script, omitted } = buildTweakScript(resolved)
+    const xml = buildUnattendXml({ ...DEFAULT_UNATTEND_OPTIONS, ...flags, script })
+
+    const win = getWindow()
+    const dialogOptions: Electron.SaveDialogOptions = {
+      title: 'Save autounattend.xml',
+      // Setup only looks for this exact name at the root of the media.
+      defaultPath: 'autounattend.xml',
+      filters: [{ name: 'Answer file', extensions: ['xml'] }]
     }
-    const supplied = (options ?? {}) as Record<string, unknown>
-    for (const [key, value] of Object.entries(supplied)) {
-      if (key === 'script' || key === 'productKey') {
-        if (typeof value !== 'string' || value.length > 100_000) {
-          throw new Error(`Invalid unattend option: ${key}`)
-        }
-        continue
-      }
-      if (!(key in DEFAULT_UNATTEND_OPTIONS)) throw new Error(`Unknown unattend option: ${key}`)
-      if (typeof value !== 'boolean') throw new Error(`Invalid unattend option: ${key}`)
-    }
-    return buildUnattendXml({ ...DEFAULT_UNATTEND_OPTIONS, ...supplied })
+    const result =
+      process.platform === 'darwin' || !win
+        ? await dialog.showSaveDialog(dialogOptions)
+        : await dialog.showSaveDialog(win, dialogOptions)
+    if (result.canceled || !result.filePath) return null
+
+    // UTF-8 with a BOM: Windows Setup reads the answer file as ANSI without one,
+    // which mangles any non-ASCII character in a path or a product key.
+    await writeFile(result.filePath, '\ufeff' + xml, 'utf-8')
+    return { path: result.filePath, omitted }
   })
 
   ipcMain.handle(IPC.LICENSE_STATUS, () => readLicenseStatus())

@@ -249,6 +249,12 @@ export const IPC = {
   SOFTWARE_UPDATE_RUN: 'software-update:run',
   SOFTWARE_UPDATE_PROGRESS: 'software-update:progress',
 
+  // App Installer
+  APP_INSTALL_MANAGERS: 'app-install:managers',
+  APP_INSTALL_PLAN: 'app-install:plan',
+  APP_INSTALL_RUN: 'app-install:run',
+  APP_INSTALL_PROGRESS: 'app-install:progress',
+
   // Cloud Agent
   CLOUD_LINK: 'cloud:link',
   CLOUD_UNLINK: 'cloud:unlink',
@@ -324,6 +330,8 @@ export const IPC = {
   TWEAKS_PRESET: 'tweaks:preset',
   TWEAKS_PROGRESS: 'tweaks:progress',
   TWEAKS_UNATTEND: 'tweaks:unattend',
+  TWEAKS_UNATTEND_SCRIPT: 'tweaks:unattend:script',
+  TWEAKS_UNATTEND_SAVE: 'tweaks:unattend:save',
 
   // License status — read-only, replaces the MAS toggle v1.0.1 shipped
   LICENSE_STATUS: 'license:status',

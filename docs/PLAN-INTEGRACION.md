@@ -1,6 +1,6 @@
 # Plan de integración — v1.0.1 → v1.0.0
 
-> ## Estado al 2026-12-08
+> ## Estado al 2026-12-12
 >
 > Rama de trabajo: `feat/integracion-v1.0.1` (subida a GitHub, árbol limpio).
 >
@@ -10,26 +10,43 @@
 > | 1 — Catálogo: 120 tweaks, 350 apps, autounattend, fusión del Debloater | hecha |
 > | 2 — Motor, lector de estado, 5 escritores, capa IPC | hecha |
 > | 3 — OptimizerPage + panel de licencia + paleta de marca | hecha |
-> | 4 — App Installer (350 apps × choco/winget) | **siguiente** |
-> | 5 — Unattended Setup (UI del generador) | pendiente |
-> | 6 — Rediseño de navegación y pulido | pendiente |
+> | 4 — App Installer (350 apps × choco/winget) | hecha |
+> | 5 — Unattended Setup (UI del generador) | hecha |
+> | 6 — Rediseño de navegación y pulido | **siguiente** |
 > | 7 — i18n: nuevos namespaces × 32 idiomas | pendiente (14 ya cubiertos) |
 > | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | pendiente |
 >
-> **Lo que ya funciona:** `npm run build` pasa. 461 tests del renderer y
-> `shared/` en verde; la suite completa tiene 7 fallos **pre-existentes** en
-> `auto-updater`, `registry-backups` y `build-portable-zip`, todos restos del
-> rebrand Kudu→REDRUM y ninguno introducido por esta integración.
+> **Lo que ya funciona:** `npm run build` pasa. 3975 tests en verde; la suite
+> completa tiene 7 fallos **pre-existentes** en `auto-updater`,
+> `registry-backups` y `build-portable-zip`, todos restos del rebrand
+> Kudu→REDRUM y ninguno introducido por esta integración.
+>
+> La fase 4 añade `services/app-installer.ts` (plan puro + ejecución por
+> winget/choco), su capa IPC y `AppInstallerPage` en `/installer`. El plan se
+> calcula sin tocar la máquina, así que la página puede decir de antemano qué
+> app no se puede instalar y por qué.
+>
+> La fase 5 añade `shared/tweaks/script.ts`, que convierte los ajustes
+> declarativos en el PowerShell del primer inicio, y `UnattendedPage` en
+> `/unattended`. 118 de los 120 ajustes se renderizan; `onedrive` y `aifiles`
+> quedan fuera a propósito, porque mueven o borran archivos y las
+> comprobaciones que hacen eso seguro viven en el motor. La página los nombra
+> en vez de callarlos. El renderer nunca envía PowerShell: manda ids y el
+> proceso principal escribe el guion. Los validadores que antes estaban
+> duplicados viven ahora en `shared/tweaks/validation.ts`, una sola copia para
+> el motor, los writers y el generador.
 >
 > **Lo que NO se ha probado todavía:** ningún tweak se ha aplicado a una
-> máquina Windows real. Todo está verificado por tests y por la vista previa de
+> máquina Windows real, y no se ha instalado ninguna app de verdad: el
+> instalador está verificado por tests y por la vista previa, no contra winget
+> ni Chocolatey reales. Todo está verificado por tests y por la vista previa de
 > producto (`npm run dev:ui`, datos de muestra, no toca el sistema). La
 > verificación real necesita `npm run dev` y una máquina de pruebas.
 >
 > **Para ver la UI sin tocar el equipo:**
 > `npm run dev:ui` → http://127.0.0.1:5186/ui-preview.html
-> `#/optimizer` para la página nueva, `?onboarding=1` para el asistente de
-> bienvenida.
+> `#/optimizer` y `#/installer` para las páginas nuevas, `?onboarding=1` para
+> el asistente de bienvenida, `?theme=light` para el modo claro.
 >
 > **Generadores del port** (idempotentes, se re-ejecutan contra el checkout de
 > v1.0.1 que está en el Escritorio):

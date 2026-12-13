@@ -1,6 +1,13 @@
 export interface PlatformInfo {
   isPortable?: boolean
   platform: 'win32' | 'darwin' | 'linux'
+  /**
+   * The account name of whoever is signed in, for the greeting on the home
+   * page. Optional because `os.userInfo()` throws on a host with no passwd
+   * entry for the uid (some containers), and a missing name only costs the
+   * greeting its second half.
+   */
+  userName?: string
   features: {
     registry: boolean
     debloater: boolean
@@ -1638,3 +1645,52 @@ export interface AppSpaceReview {
   token: string
   results: ScanResult[]
 }
+
+// ─── App installer ──────────────────────────────────────────
+
+/**
+ * The two package managers the app catalogue carries ids for. The updater
+ * also speaks scoop and npm, but no catalogue entry names a package on
+ * either, so offering them here would only ever fail.
+ */
+export type InstallManager = 'winget' | 'choco'
+
+/** One catalogue app, already resolved to a manager and that manager's id. */
+export interface InstallRequestItem {
+  /** Catalogue id, echoed back in results so a row can be matched to its app. */
+  appId: string
+  name: string
+  manager: InstallManager
+  packageId: string
+}
+
+/** A catalogue app that could not be turned into a request, and why. */
+export interface SkippedInstall {
+  appId: string
+  name: string
+  reason: 'no-package' | 'manager-unavailable' | 'unknown-app' | 'invalid-package-id'
+}
+
+export interface InstallProgress {
+  current: number
+  total: number
+  /** Display name of the app being installed, for the progress line. */
+  currentApp: string
+  percent: number
+  status: 'in-progress' | 'done' | 'failed'
+}
+
+export interface InstallResult {
+  succeeded: number
+  failed: number
+  errors: {
+    appId: string
+    name: string
+    reason: string
+    /** A command the user can run by hand when REDRUM has nothing left to try. */
+    suggestedCommands?: string[]
+  }[]
+}
+
+/** Which of the two managers are installed on this machine. */
+export type InstallManagerAvailability = Record<InstallManager, boolean>

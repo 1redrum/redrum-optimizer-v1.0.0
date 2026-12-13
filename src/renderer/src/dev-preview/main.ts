@@ -284,6 +284,8 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   platformInfo: () => ({
     platform:
       new URLSearchParams(location.search).get('state') === 'unsupported' ? 'linux' : 'win32',
+    // A sample name, so the home greeting shows its full form in the preview.
+    userName: 'Alex',
     features: {
       registry: true,
       debloater: true,
@@ -555,6 +557,22 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     packageManagerName: 'winget',
     managers: [{ name: 'winget', available: true, updateCount: empty ? 0 : 2 }]
   }),
+  // Instalador de apps: el catálogo es estático, así que la vista previa solo
+  // tiene que decir qué gestores "hay". Los dos, para que se vea la página
+  // entera; instalar de verdad no ocurre aquí.
+  // Instalación desatendida: el guion y las omisiones se calculan en el proceso
+  // principal, así que la vista previa devuelve una muestra con una omisión —
+  // es el caso que vale la pena ver, no el feliz.
+  tweaksUnattendScript: (ids: string[]) => ({
+    script: '# muestra\n',
+    omitted: ids.includes('onedrive') ? [{ id: 'onedrive', reason: 'needs-engine-guards' }] : [],
+    included: ids.includes('onedrive') ? Math.max(ids.length - 1, 0) : ids.length
+  }),
+  tweaksUnattendSave: () => ({ path: 'D:\\autounattend.xml', omitted: [] }),
+  appInstallManagers: () => ({ winget: true, choco: true }),
+  appInstallPlan: () => ({ items: [], skipped: [] }),
+  appInstallRun: () => ({ succeeded: 0, failed: 0, errors: [] }),
+  onAppInstallProgress: () => () => {},
   ...driverReads(empty),
   ...optimizerReads,
   gameModeStatus: () => ({ active: false, activatedAt: null, pendingRestore: false }),

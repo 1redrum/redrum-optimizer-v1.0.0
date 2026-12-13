@@ -35,6 +35,10 @@ import type {
   TweakProgress
 } from '../../shared/tweaks/types'
 import { batchNeedsRestorePoint, riskAtLeast } from '../../shared/tweaks/types'
+import { isRunnable, SERVICE_START_MODE } from '../../shared/tweaks/validation'
+
+// Re-exported for this module's own tests, which import it from here.
+export { isRunnable }
 
 export type ProgressSink = (progress: TweakProgress) => void
 
@@ -108,43 +112,12 @@ export function restorePointIsMandatory(tweaks: readonly TweakDef[]): boolean {
 
 // ─── Action writers ───────────────────────────────────────────────────────────
 
-/**
- * Native tools the engine is allowed to launch.
- *
- * `execNativeUtf8` keeps its own allowlist for the tools it wraps; this one
- * covers the `run` action, whose command is a string in the catalogue. The
- * catalogue is compiled in rather than user input, but an allowlist means a
- * future catalogue edit cannot turn `run` into arbitrary execution, and nothing
- * arriving over IPC can either.
- */
-const RUNNABLE = new Set([
-  'secedit',
-  'net',
-  'manage-bde',
-  'onedrivesetup.exe',
-  'setup.exe',
-  'powercfg'
-])
-
-export function isRunnable(command: string): boolean {
-  const leaf = command.split('\\').pop()?.toLowerCase() ?? ''
-  return RUNNABLE.has(leaf)
-}
-
 /** Expands the `%VAR%` forms the catalogue uses. */
 export function expandEnv(value: string): string {
   return value.replace(/%([A-Za-z0-9_()]+)%/g, (whole, name: string) => {
     const found = process.env[name] ?? process.env[name.toUpperCase()]
     return found ?? whole
   })
-}
-
-const SERVICE_START_MODE: Record<number, string> = {
-  0: 'boot',
-  1: 'system',
-  2: 'auto',
-  3: 'demand',
-  4: 'disabled'
 }
 
 /**

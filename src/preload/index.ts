@@ -71,6 +71,12 @@ import type {
   UninstallResult,
   UpdateCheckResult,
   UpdateProgress,
+  InstallManager,
+  InstallManagerAvailability,
+  InstallProgress,
+  InstallRequestItem,
+  InstallResult,
+  SkippedInstall,
   UpdateRequestItem,
   UpdateResult,
   FileTypeInfo,
@@ -107,6 +113,15 @@ import type {
   ContextMenuApplyResult,
   ContextMenuScanResult
 } from '../shared/types'
+
+/**
+ * What the renderer may ask for in an answer file: the switches, plus which
+ * tweaks to run at first logon. Deliberately not `Partial<UnattendOptions>`:
+ * that type includes `script`, and the renderer never supplies one.
+ */
+type UnattendInput = Partial<
+  Omit<import('../shared/tweaks/unattend').UnattendOptions, 'script' | 'productKey'>
+> & { tweakIds?: string[] }
 
 const api = {
   customFoldersPick: (): Promise<string | null> => ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_PICK),
@@ -347,9 +362,23 @@ const api = {
     name: 'basic' | 'strict' | 'extreme'
   ): Promise<import('../shared/tweaks/presets').ResolvedPreset> =>
     ipcRenderer.invoke(IPC.TWEAKS_PRESET, name),
-  tweaksUnattend: (
-    options?: Partial<import('../shared/tweaks/unattend').UnattendOptions>
-  ): Promise<string> => ipcRenderer.invoke(IPC.TWEAKS_UNATTEND, options),
+  /**
+   * The renderer names tweaks; the main process writes the PowerShell. `script`
+   * and `productKey` are not part of this type because the handler rejects
+   * them — see the comment on TWEAKS_UNATTEND.
+   */
+  tweaksUnattend: (options?: UnattendInput): Promise<string> =>
+    ipcRenderer.invoke(IPC.TWEAKS_UNATTEND, options),
+  tweaksUnattendScript: (
+    tweakIds: string[]
+  ): Promise<import('../shared/tweaks/script').TweakScript> =>
+    ipcRenderer.invoke(IPC.TWEAKS_UNATTEND_SCRIPT, tweakIds),
+  tweaksUnattendSave: (
+    options?: UnattendInput
+  ): Promise<{
+    path: string
+    omitted: import('../shared/tweaks/script').OmittedTweak[]
+  } | null> => ipcRenderer.invoke(IPC.TWEAKS_UNATTEND_SAVE, options),
   onTweaksProgress: (
     callback: (data: import('../shared/tweaks/types').TweakProgress) => void
   ): (() => void) => {
@@ -734,6 +763,24 @@ const api = {
     ipcRenderer.on(IPC.SOFTWARE_UPDATE_PROGRESS, handler)
     return () => {
       ipcRenderer.removeListener(IPC.SOFTWARE_UPDATE_PROGRESS, handler)
+    }
+  },
+
+  // App Installer
+  appInstallManagers: (): Promise<InstallManagerAvailability> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_MANAGERS),
+  appInstallPlan: (
+    appIds: string[],
+    preference: InstallManager | 'auto'
+  ): Promise<{ items: InstallRequestItem[]; skipped: SkippedInstall[] }> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_PLAN, appIds, preference),
+  appInstallRun: (appIds: string[], preference: InstallManager | 'auto'): Promise<InstallResult> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_RUN, appIds, preference),
+  onAppInstallProgress: (callback: (data: InstallProgress) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: InstallProgress) => callback(data)
+    ipcRenderer.on(IPC.APP_INSTALL_PROGRESS, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.APP_INSTALL_PROGRESS, handler)
     }
   },
 

@@ -3,6 +3,7 @@ import { registerCustomFoldersIpc } from './custom-folders.ipc'
 import { registerAppSpaceIpc } from './app-space.ipc'
 import { registerAppPrivacyIpc } from './app-privacy.ipc'
 import { registerStorageHistoryIpc } from './storage-history.ipc'
+import { userInfo } from 'os'
 import { isPortable } from '../services/portable'
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import { registerRecoveryIpc } from './recovery.ipc'
@@ -36,6 +37,7 @@ import { registerProgramUninstallerIpc } from './program-uninstaller.ipc'
 import { registerServiceManagerIpc } from './service-manager.ipc'
 import { registerFirewallAuditIpc } from './firewall-audit.ipc'
 import { registerSoftwareUpdaterIpc } from './software-updater.ipc'
+import { registerAppInstallerIpc } from './app-installer.ipc'
 import { registerShortcutCleanerIpc } from './shortcut-cleaner.ipc'
 import { registerEnvironmentCleanerIpc } from './environment-cleaner.ipc'
 import { registerPrivacyTracesIpc } from './privacy-traces.ipc'
@@ -86,6 +88,22 @@ import { findCleanerBlockers } from '../services/cleaner-blockers'
 
 export type WindowGetter = () => BrowserWindow | null
 
+/**
+ * The signed-in account name, or undefined when the host cannot say.
+ *
+ * `os.userInfo()` throws (SystemError) when the uid has no passwd entry, which
+ * happens in slim containers; the greeting simply drops the name there rather
+ * than taking the window down with it.
+ */
+function currentUserName(): string | undefined {
+  try {
+    const name = userInfo().username?.trim()
+    return name || undefined
+  } catch {
+    return undefined
+  }
+}
+
 export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerCustomFoldersIpc(getWindow)
   registerDownloadsReviewIpc()
@@ -124,6 +142,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerServiceManagerIpc(getWindow)
   registerFirewallAuditIpc(getWindow)
   registerSoftwareUpdaterIpc(getWindow)
+  registerAppInstallerIpc(getWindow)
   registerCloudAgentIpc()
   registerCveScannerIpc()
   registerBreachMonitorIpc()
@@ -150,6 +169,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   ipcMain.handle(IPC.PLATFORM_INFO, () => ({
     isPortable: isPortable(),
     platform: process.platform as 'win32' | 'darwin' | 'linux',
+    userName: currentUserName(),
     features: {
       registry: isWin,
       debloater: isWin,

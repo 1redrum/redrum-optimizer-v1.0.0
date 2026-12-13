@@ -54,7 +54,8 @@
     "protection": "Protection & privacy",
     "storage": "Your storage",
     "performance": "System performance",
-    "workspace": "Your workspace"
+    "workspace": "Your workspace",
+    "home": "Home"
   },
   "workflow": "How this tool works",
   "steps": {
@@ -138,7 +139,13 @@
     "restoreSupported": "Restore supported items",
     "recordSession": "Record a session",
     "inspectRecording": "Inspect the recording",
-    "consentAnalysis": "Choose whether to share"
+    "consentAnalysis": "Choose whether to share",
+    "browseCatalog": "Browse the catalogue",
+    "pickApps": "Pick what you need",
+    "installSelected": "Install them at once",
+    "chooseSetup": "Choose Setup options",
+    "pickTweaks": "Pick the tweaks",
+    "saveAnswerFile": "Save the answer file"
   },
   "routes": {
     "downloads": "Review forgotten downloads and choose what to keep.",

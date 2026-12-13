@@ -54,7 +54,8 @@
     "protection": "Protección y privacidad",
     "storage": "Su almacenamiento",
     "performance": "Rendimiento del sistema",
-    "workspace": "Su espacio de trabajo"
+    "workspace": "Su espacio de trabajo",
+    "home": "Inicio"
   },
   "workflow": "Cómo funciona esta herramienta",
   "steps": {
@@ -138,7 +139,13 @@
     "restoreSupported": "Restaurar elementos compatibles",
     "recordSession": "Registrar una sesión",
     "inspectRecording": "Inspeccionar el registro",
-    "consentAnalysis": "Elegir si desea compartir"
+    "consentAnalysis": "Elegir si desea compartir",
+    "browseCatalog": "Recorra el catálogo",
+    "pickApps": "Elija lo que necesita",
+    "installSelected": "Instálelas de una vez",
+    "chooseSetup": "Elija las opciones",
+    "pickTweaks": "Elija los ajustes",
+    "saveAnswerFile": "Guarde el archivo"
   },
   "routes": {
     "downloads": "Revise las descargas olvidadas y elija qué conservar.",
