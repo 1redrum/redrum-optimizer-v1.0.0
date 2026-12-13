@@ -26,6 +26,30 @@
 > calcula sin tocar la máquina, así que la página puede decir de antemano qué
 > app no se puede instalar y por qué.
 >
+> **Poda posterior a la fase 6 (petición del usuario).** Se eliminan ocho
+> páginas enteras, no sólo del menú: las cinco de Limpieza de archivos
+> (Revisión de Descargas, Buscador de duplicados, Buscador de archivos grandes,
+> Limpiador de carpetas vacías, Destructor de archivos) y tres más —
+> Mantenimiento del disco (una página para un solo botón), Historial de
+> almacenamiento (capturas manuales) y Espacio de aplicaciones (lo cubren el
+> Desinstalador y el Limpiador). De 33 rutas a 25, y la barra lateral cabe sin
+> desplazarse. Almacenamiento deja de tener submenú.
+>
+> También se saca a i18n lo que el proceso principal mandaba escrito en inglés
+> y nunca pasó por traducción: los 57 ajustes del Escudo de privacidad y las 146
+> descripciones del catálogo de bloatware. El proceso principal las sigue
+> mandando en inglés como `defaultValue`, porque la CLI no tiene renderer; el
+> renderer las resuelve por id contra `hardening.json`. Inglés y español
+> escritos; los otros 30 idiomas caen en la fase 7 y hasta entonces leen el
+> inglés, igual que antes. **Es decir: el grueso de la fase 7 ya no es generar
+> namespaces nuevos, sino traducir estos dos a los 30 idiomas que faltan.**
+>
+> Enlaces rotos corregidos de camino: `/privacy-shield` y `/network-cleanup` en
+> `tools-mapping.ts` nunca existieron, y el catch-all de React Router los mandaba
+> a Inicio. Los plurales del Modo de juego usaban `_plural`, que i18next 26 no
+> resuelve. Tres tests nuevos (`navigation.test.ts`, `hardening.test.ts`) cierran
+> esas puertas.
+>
 > La fase 6 reorganiza la barra lateral en cuatro grupos con título —
 > **Optimize**, **Clean & Protect**, **Manage**, con Inicio suelto arriba — y
 > sube Unattended Setup a Optimize, junto a Optimizer y Bloatware Remover: las
