@@ -54,7 +54,237 @@
     "unknownError": "Ralat tidak diketahui",
     "requiresSettingEnabled": "Dayakan \"{{label}}\" dahulu",
     "adminRequired": "Cuba jalankan sebagai pentadbir",
-    "settingNotApplied": "Sistem tidak melaporkan perubahan tersebut — ia mungkin memerlukan mula semula, atau tetapan itu mungkin diurus oleh profil lain"
+    "settingNotApplied": "Sistem tidak melaporkan perubahan tersebut — ia mungkin memerlukan mula semula, atau tetapan itu mungkin diurus oleh profil lain",
+    "settings": {
+      "telemetry-level": {
+        "label": "Telemetri Windows",
+        "description": "Tetapkan pengumpulan data diagnostik pada tahap minimum (tahap Keselamatan sahaja)"
+      },
+      "activity-history": {
+        "label": "Sejarah Aktiviti",
+        "description": "Halang Windows daripada menjejak dan menyegerakkan penggunaan apl dan fail anda"
+      },
+      "publish-activity": {
+        "label": "Penerbitan Aktiviti Pengguna",
+        "description": "Halang Windows daripada menghantar aktiviti anda kepada Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Permintaan Maklum Balas",
+        "description": "Lumpuhkan permintaan maklum balas dan tinjauan berkala Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Data Tulisan Tangan",
+        "description": "Hentikan penghantaran data tulisan tangan dan taipan kepada Microsoft"
+      },
+      "input-personalization": {
+        "label": "Pemperibadian Input",
+        "description": "Lumpuhkan pengumpulan data pemperibadian untuk menaip dan menulis dengan pen"
+      },
+      "tailored-experiences": {
+        "label": "Pengalaman Tersuai",
+        "description": "Halang Microsoft daripada menggunakan data diagnostik untuk memperibadikan petua dan iklan"
+      },
+      "app-launch-tracking": {
+        "label": "Penjejakan Pelancaran Apl",
+        "description": "Halang Windows daripada menjejak apl yang anda buka demi \"menambah baik\" menu Mula"
+      },
+      "advertising-id": {
+        "label": "ID Pengiklanan",
+        "description": "Lumpuhkan ID pengiklanan unik yang digunakan apl untuk menjejak anda"
+      },
+      "suggested-content": {
+        "label": "Kandungan Dicadangkan dalam Tetapan",
+        "description": "Halang Microsoft daripada memaparkan cadangan apl dan iklan dalam Tetapan"
+      },
+      "tips-notifications": {
+        "label": "Petua & Cadangan",
+        "description": "Lumpuhkan petua, helah dan pemberitahuan cadangan Windows"
+      },
+      "start-suggestions": {
+        "label": "Cadangan Menu Mula",
+        "description": "Lumpuhkan cadangan apl (iklan) dalam menu Mula"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight pada Skrin Kunci",
+        "description": "Lumpuhkan iklan dan cadangan Microsoft Spotlight pada skrin kunci"
+      },
+      "silently-installed-apps": {
+        "label": "Apl yang Dipasang Secara Senyap",
+        "description": "Halang Windows daripada memasang apl yang dipromosikan secara automatik"
+      },
+      "preinstalled-apps": {
+        "label": "Cadangan Apl Prapasang",
+        "description": "Halang Windows daripada mencadangkan apl prapasang yang tidak pernah anda gunakan"
+      },
+      "bing-start-menu": {
+        "label": "Bing dalam Menu Mula",
+        "description": "Halang pertanyaan carian daripada dihantar ke Bing melalui menu Mula"
+      },
+      "bing-web-search": {
+        "label": "Keputusan Web Bing",
+        "description": "Lumpuhkan keputusan web dalam Carian Windows — cari secara setempat sahaja"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Lumpuhkan Cortana — menghentikan penggunaan sumber di latar belakang dan pengumpulan data"
+      },
+      "search-highlights": {
+        "label": "Sorotan Carian",
+        "description": "Lumpuhkan cadangan carian popular dan kandungan web dalam kotak carian"
+      },
+      "store-search-suggestions": {
+        "label": "Cadangan Carian Store",
+        "description": "Lumpuhkan cadangan carian Microsoft Store yang menghantar pertanyaan kepada Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Penyegerakan Awan Papan Keratan",
+        "description": "Halang data papan keratan daripada disegerakkan antara peranti melalui awan"
+      },
+      "clipboard-history": {
+        "label": "Sejarah Papan Keratan",
+        "description": "Lumpuhkan sejarah papan keratan yang menyimpan teks dan imej yang disalin"
+      },
+      "settings-sync": {
+        "label": "Penyegerakan Tetapan",
+        "description": "Hentikan penyegerakan tetapan, tema dan kata laluan Windows dengan akaun Microsoft anda"
+      },
+      "find-my-device": {
+        "label": "Cari Peranti Saya",
+        "description": "Lumpuhkan penjejakan peranti berasaskan lokasi oleh Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Lumpuhkan pembantu AI Microsoft Copilot di seluruh Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Lumpuhkan Windows Recall, sejarah tangkapan skrin AI yang merakam segala-galanya pada skrin"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Lumpuhkan analisis teks dan imej pada skrin oleh AI dalam Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Mula Automatik Perkhidmatan AI",
+        "description": "Halang perkhidmatan AI daripada bermula secara automatik di latar belakang"
+      },
+      "edge-ai-features": {
+        "label": "AI Karangan Edge",
+        "description": "Lumpuhkan ciri AI Edge untuk mengarang dan menulis semula teks"
+      },
+      "paint-ai": {
+        "label": "Ciri AI Paint",
+        "description": "Lumpuhkan ciri AI penjanaan imej dalam Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Ciri AI Notepad",
+        "description": "Lumpuhkan ciri AI penulisan semula teks dalam Microsoft Notepad"
+      },
+      "service-diagtrack": {
+        "label": "Perkhidmatan DiagTrack",
+        "description": "Lumpuhkan perkhidmatan Connected User Experiences and Telemetry"
+      },
+      "service-dmwappush": {
+        "label": "Perkhidmatan WAP Push",
+        "description": "Lumpuhkan perkhidmatan penghalaan mesej WAP Push yang digunakan untuk telemetri"
+      },
+      "service-delivery-optimization": {
+        "label": "Pengoptimuman Penghantaran",
+        "description": "Lumpuhkan perkongsian P2P Windows Update — PC anda berhenti memuat naik data kemas kini ke peranti lain"
+      },
+      "service-mapsbroker": {
+        "label": "Broker Peta",
+        "description": "Lumpuhkan Pengurus Peta yang Dimuat Turun — perkhidmatan latar belakang yang tidak perlu"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Penilai Keserasian",
+        "description": "Lumpuhkan pengumpul telemetri Microsoft untuk data keserasian"
+      },
+      "task-program-data-updater": {
+        "label": "Pengemas Kini Data Program",
+        "description": "Lumpuhkan tugas latar belakang yang memuat naik telemetri program"
+      },
+      "task-autochk-proxy": {
+        "label": "Proksi Autochk",
+        "description": "Lumpuhkan pengumpulan data telemetri melalui proksi autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Penggabung CEIP",
+        "description": "Lumpuhkan muat naik data Program Penambahbaikan Pengalaman Pelanggan"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP USB",
+        "description": "Lumpuhkan pengumpulan telemetri tentang penggunaan peranti USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Pengumpul Diagnostik Cakera",
+        "description": "Lumpuhkan pengumpulan dan muat naik data diagnostik cakera"
+      },
+      "task-feedback-dm": {
+        "label": "Klien DM Maklum Balas",
+        "description": "Lumpuhkan tugas telemetri pengurusan peranti yang berkaitan dengan maklum balas"
+      },
+      "task-maps-update": {
+        "label": "Tugas Kemas Kini Peta",
+        "description": "Lumpuhkan muat turun data peta secara automatik di latar belakang"
+      },
+      "task-maps-toast": {
+        "label": "Tugas Pemberitahuan Peta",
+        "description": "Lumpuhkan tugas pemberitahuan apl Peta"
+      },
+      "edge-metrics": {
+        "label": "Pelaporan Metrik Edge",
+        "description": "Halang Edge daripada menghantar metrik penggunaan dan kerosakan kepada Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Pengumpulan Maklumat Tapak oleh Edge",
+        "description": "Halang Edge daripada menghantar URL tapak kepada Microsoft untuk menambah baik perkhidmatan"
+      },
+      "edge-personalization": {
+        "label": "Pelaporan Pemperibadian Edge",
+        "description": "Halang Edge daripada menghantar sejarah pelayaran untuk pemperibadian iklan"
+      },
+      "edge-copilot-cdp": {
+        "label": "Akses Halaman Copilot dalam Edge (CDP)",
+        "description": "Halang Copilot daripada membaca kandungan halaman anda melalui Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Konteks Halaman untuk Copilot dalam Edge",
+        "description": "Halang Copilot daripada mengakses konteks halaman untuk analisis kandungan"
+      },
+      "edge-discover": {
+        "label": "Pengimbasan Halaman Discover dalam Edge",
+        "description": "Halang ciri Discover daripada mengimbas kandungan halaman"
+      },
+      "edge-sidebar": {
+        "label": "Bar Sisi Edge",
+        "description": "Lumpuhkan bar sisi Edge dan pengumpulan data yang dilakukannya di latar belakang"
+      },
+      "edge-shopping": {
+        "label": "Pembantu Membeli-belah Edge",
+        "description": "Lumpuhkan pembanding harga dalam Edge yang menjejak pembelian anda"
+      },
+      "chrome-metrics": {
+        "label": "Pelaporan Metrik Chrome",
+        "description": "Halang Chrome daripada menghantar metrik penggunaan dan kerosakan kepada Google"
+      },
+      "chrome-feedback": {
+        "label": "Maklum Balas Pengguna Chrome",
+        "description": "Halang Chrome daripada mengumpul dan menghantar data maklum balas pengguna"
+      },
+      "chrome-extended-reporting": {
+        "label": "Pelayaran Selamat Lanjutan Chrome",
+        "description": "Halang Chrome daripada menghantar laporan URL dan muat turun lanjutan kepada Google"
+      },
+      "firefox-telemetry": {
+        "label": "Telemetri Firefox",
+        "description": "Lumpuhkan pengumpulan dan muat naik data telemetri Firefox kepada Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Ejen Pelayar Lalai Firefox",
+        "description": "Lumpuhkan ejen latar belakang yang melaporkan data penggunaan pelayar kepada Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetri & Pengumpulan Data",
@@ -119,7 +349,155 @@
     "categoryGaming": "Permainan",
     "categoryMedia": "Media",
     "categoryCommunication": "Komunikasi",
-    "categoryUtility": "Utiliti"
+    "categoryUtility": "Utiliti",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Pemapar model 3D — jarang digunakan",
+      "Microsoft.BingNews": "Pengagregat berita dengan iklan",
+      "Microsoft.BingWeather": "Apl cuaca dengan iklan",
+      "Clipchamp.Clipchamp": "Penyunting video — mempromosikan langganan berbayar",
+      "Microsoft.549981C3F5F10": "Pembantu suara — menggunakan sumber di latar belakang",
+      "Microsoft.WindowsFeedbackHub": "Alat penghantaran maklum balas untuk ahli Windows Insider",
+      "Microsoft.GetHelp": "Apl bantuan Windows — merujuk kepada sokongan dalam talian",
+      "microsoft.windowscommunicationsapps": "Mel/Kalendar terbina dalam — kebanyakan pengguna lebih suka Outlook atau mel web",
+      "Microsoft.WindowsMaps": "Peta Windows — kebanyakan pengguna lebih suka Google Maps dalam pelayar",
+      "Microsoft.News": "Suapan berita dengan iklan dan penjejakan",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire dengan iklan dan penyepaduan Xbox",
+      "Microsoft.Getstarted": "Apl Petua — kandungan promosi untuk perkhidmatan Microsoft",
+      "Microsoft.Todos": "Pengurusan tugas — berlebihan jika anda menggunakan alat lain",
+      "Microsoft.MixedReality.Portal": "Portal VR/AR — tidak perlu tanpa set kepala VR",
+      "Microsoft.ZuneVideo": "Pemain video — kebanyakan pengguna lebih suka VLC atau MPC",
+      "Microsoft.MicrosoftOfficeHub": "Hab promosi Office — bukan suite Office yang sebenar",
+      "Microsoft.Office.OneNote": "Apl UWP OneNote — versi desktop adalah berasingan",
+      "Microsoft.OutlookForWindows": "Apl Outlook baharu — menggantikan Mel dan menggunakan versi web",
+      "Microsoft.MSPaint": "Apl Paint Windows — alih keluar hanya jika anda menggunakan penyunting imej lain",
+      "Microsoft.People": "Pengagregat kenalan — menyegerak dengan akaun Microsoft",
+      "Microsoft.YourPhone": "Apl penghubung telefon dan PC — menjalankan perkhidmatan latar belakang",
+      "Microsoft.PowerAutomateDesktop": "Alat automasi desktop — ciri perusahaan",
+      "MicrosoftCorporationII.QuickAssist": "Alat bantuan jauh",
+      "Microsoft.SkypeApp": "Skype UWP — kebanyakan pengguna lebih suka Teams atau Discord",
+      "Microsoft.MicrosoftStickyNotes": "Nota pelekat — menyegerak dengan akaun Microsoft",
+      "MSTeams": "Teams edisi peribadi — bermula sendiri dan berjalan di latar belakang",
+      "Microsoft.WindowsSoundRecorder": "Perakam suara ringkas",
+      "MicrosoftWindows.Client.WebExperience": "Widget bar tugas — menggunakan Edge WebView dan sumber latar belakang",
+      "Microsoft.XboxApp": "Apl pendamping Xbox",
+      "Microsoft.XboxGamingOverlay": "Tindanan permainan — menambah kependaman input",
+      "Microsoft.XboxSpeechToTextOverlay": "Tindanan kebolehaksesan Xbox",
+      "Microsoft.ZuneMusic": "Pemain muzik — dihentikan, digantikan Media Player",
+      "Microsoft.BingSearch": "Penyepaduan carian Bing — carian web daripada bar tugas",
+      "Microsoft.GamingApp": "Apl Xbox untuk PC dengan pustaka permainan dan ciri sosial",
+      "Microsoft.Edge.GameAssist": "Pembantu tindanan permainan Edge",
+      "Microsoft.Copilot": "Pembantu AI — menjalankan perkhidmatan latar belakang dan mengumpul data",
+      "Microsoft.MicrosoftJournal": "Apl jurnal digital — jarang digunakan",
+      "Microsoft.Windows.DevHome": "Alat persediaan pembangun — tidak perlu bagi kebanyakan pengguna",
+      "Microsoft.MSPaint3D": "Apl melukis 3D — dihentikan oleh Microsoft",
+      "Microsoft.Print3D": "Apl cetakan 3D — jarang digunakan",
+      "Microsoft.MicrosoftPowerBIForWindows": "Analitik perniagaan — ciri perusahaan",
+      "Microsoft.Office.Sway": "Pencipta pembentangan — terdapat alternatif berasaskan web",
+      "Microsoft.OneConnect": "Apl pengurusan pelan mudah alih",
+      "Microsoft.Microsoft365Companions": "Apl pendamping promosi Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Ujian kelajuan — terdapat alternatif berasaskan web",
+      "Microsoft.RemoteDesktop": "Klien UWP Desktop Jauh",
+      "Microsoft.XboxIdentityProvider": "Rangka kerja log masuk Xbox — hanya diperlukan untuk permainan Xbox",
+      "Microsoft.Xbox.TCUI": "Rangka kerja antara muka Xbox — hanya diperlukan untuk permainan Xbox",
+      "Microsoft.WindowsAlarms": "Apl Penggera dan jam — alih keluar jika tidak diperlukan",
+      "Microsoft.MicrosoftPCManager": "Alat pengoptimuman PC — berlebihan di samping REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Hab AI untuk PC Copilot+ — perkhidmatan AI di latar belakang",
+      "MicrosoftCorporationII.MicrosoftFamily": "Keselamatan keluarga dan kawalan ibu bapa",
+      "DellInc.DellSupportAssistforPCs": "Alat sokongan Dell — berat pada sumber dan pemberitahuan",
+      "DellInc.DellDigitalDelivery": "Perkhidmatan penghantaran perisian Dell",
+      "DellInc.DellCommandUpdate": "Pengemas kini pemacu/BIOS Dell",
+      "AD2F1837.HPPrinterControl": "Pengurusan pencetak HP — tidak perlu tanpa pencetak HP",
+      "AD2F1837.HPWolfSecurity": "Suite keselamatan HP — berlebihan di samping Windows Defender",
+      "E046963F.LenovoCompanion": "Pengurusan sistem Lenovo — perkhidmatan latar belakang yang berat",
+      "E0469640.LenovoUtility": "Alat utiliti Lenovo",
+      "McAfee": "Antivirus prapasang — berlebihan di samping Windows Defender",
+      "Norton": "Antivirus prapasang — berlebihan di samping Windows Defender",
+      "WildTangentGames": "Platform permainan prapasang — berkelakuan seperti adware",
+      "Disney.37853FC22B2CE": "Apl penstriman — promosi prapasang",
+      "SpotifyAB.SpotifyMusic": "Penstriman muzik — promosi prapasang",
+      "BytedancePte.Ltd.TikTok": "Media sosial — promosi prapasang",
+      "Facebook.InstagramBeta": "Media sosial — promosi prapasang",
+      "Facebook.Facebook": "Media sosial — promosi prapasang",
+      "king.com.CandyCrushSaga": "Permainan prapasang dengan transaksi mikro",
+      "king.com.CandyCrushFriends": "Permainan prapasang dengan transaksi mikro",
+      "king.com.BubbleWitch3Saga": "Permainan prapasang dengan transaksi mikro",
+      "Gameloft.MarchofEmpires": "Permainan prapasang dengan transaksi mikro",
+      "Gameloft.Asphalt8Airborne": "Permainan prapasang dengan transaksi mikro",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Permainan kasino prapasang",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Permainan prapasang dengan transaksi mikro",
+      "GameloftSA.DisneyMagicKingdoms": "Permainan prapasang dengan transaksi mikro",
+      "Zynga.FarmVille2CountryEscape": "Permainan prapasang dengan transaksi mikro",
+      "G5Entertainment.HiddenCity": "Permainan prapasang dengan transaksi mikro",
+      "flaaboronlineGmbH.RoyalRevolt2": "Permainan prapasang dengan transaksi mikro",
+      "4DF9E0F8.Netflix": "Apl penstriman — promosi prapasang",
+      "AmazonVideo.PrimeVideo": "Apl penstriman — promosi prapasang",
+      "HuluLLC.HuluPlus": "Apl penstriman — promosi prapasang",
+      "7EE7776C.LinkedInforWindows": "Media sosial — promosi prapasang",
+      "9E2F88E3.Twitter": "Media sosial — promosi prapasang",
+      "Viber.Viber": "Apl pemesejan — promosi prapasang",
+      "PandoraMediaInc.29680B314EFC2": "Penstriman muzik — promosi prapasang",
+      "ClearChannelRadioDigital.iHeartRadio": "Penstriman radio — promosi prapasang",
+      "TuneIn.TuneInRadio": "Penstriman radio — promosi prapasang",
+      "CAF9E577.Plex": "Klien pelayan media — promosi prapasang",
+      "SlingTV.SlingTV": "Penstriman TV langsung — promosi prapasang",
+      "ShazamEntertainmentLtd.Shazam": "Pengecaman muzik — promosi prapasang",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Pembelajaran bahasa — promosi prapasang",
+      "Flipboard.Flipboard": "Pengagregat berita — promosi prapasang",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Penyunting foto — promosi prapasang",
+      "AutodeskSketchBook.SketchBook": "Apl melukis — promosi prapasang",
+      "Drawboard.DrawboardPDF": "Penyunting PDF — promosi prapasang",
+      "Fitbit.FitbitCoach": "Penjejak kecergasan — promosi prapasang",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Penyunting foto — promosi prapasang",
+      "AmazonMobileLLC.AmazonShopping": "Apl membeli-belah — promosi prapasang",
+      "WinZipComputing.WinZipUniversal": "Alat pengarkiban — terdapat alternatif percuma",
+      "AD2F1837.HPDesktopSupportUtilities": "Utiliti sokongan desktop HP",
+      "AD2F1837.HPQuickDrop": "Alat pemindahan fail HP — menjalankan perkhidmatan latar belakang",
+      "AD2F1837.HPSystemInformation": "Alat maklumat sistem HP — berlebihan di samping Windows",
+      "AD2F1837.HPPrivacySettings": "Alat konfigurasi privasi HP",
+      "AD2F1837.HPSupportAssistant": "Alat sokongan HP — berat pada sumber dan pemberitahuan",
+      "AD2F1837.HPEasyClean": "Kunci papan kekunci HP untuk pembersihan",
+      "AD2F1837.HPSureShieldAI": "Keselamatan HP berasaskan AI — berlebihan di samping Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Hab ciri AI HP",
+      "AD2F1837.HPWorkWell": "Penjejak kesejahteraan dan produktiviti HP",
+      "AD2F1837.HPPowerManager": "Alat pengurusan bateri HP",
+      "AD2F1837.myHP": "Pengurusan akaun dan peranti HP",
+      "DellInc.DellMobileConnect": "Penyepaduan telefon Dell — menjalankan perkhidmatan latar belakang",
+      "E046963F.LenovoSettingsforEnterprise": "Perkhidmatan tetapan perusahaan Lenovo",
+      "Microsoft.3DBuilder": "Apl pemodelan 3D yang dihentikan Microsoft pada 2019",
+      "Microsoft.AppConnector": "Perkhidmatan pemautan apl yang dihentikan",
+      "Microsoft.BingFoodAndDrink": "Apl kandungan Bing yang dihentikan",
+      "Microsoft.BingHealthAndFitness": "Apl kandungan Bing yang dihentikan",
+      "Microsoft.BingTranslator": "Digantikan oleh versi web",
+      "Microsoft.BingTravel": "Apl kandungan Bing yang dihentikan",
+      "Microsoft.BingFinance": "Apl kandungan Bing yang dihentikan",
+      "Microsoft.BingSports": "Apl kandungan Bing yang dihentikan",
+      "Microsoft.Office.Lens": "Pengimbas dokumen, dihentikan oleh Microsoft",
+      "Microsoft.Wallet": "Perkhidmatan pembayaran yang dihentikan",
+      "Microsoft.Whiteboard": "Papan putih kolaboratif, memerlukan akaun kerja atau sekolah",
+      "UserExperienceImprovementProgram": "Komponen telemetri untuk program CEIP",
+      "Microsoft.CommsPhone": "Apl panggilan lama Windows Phone",
+      "Microsoft.WindowsPhone": "Apl pendamping lama Windows Phone",
+      "Microsoft.Messaging": "Apl SMS lama untuk Windows Phone",
+      "Microsoft.GroupMe10": "Apl sembang kumpulan yang disertakan bersama Windows",
+      "Microsoft.MinecraftUWP": "Versi percubaan prapasang pada banyak mesin OEM",
+      "ACGMediaPlayer": "Pemain media pihak ketiga yang disertakan oleh OEM",
+      "ActiproSoftwareLLC": "Demo kawalan pembangun yang disertakan oleh OEM",
+      "DropboxOEM": "Promosi Dropbox prapasang",
+      "EclipseManager": "Apl pihak ketiga yang disertakan oleh OEM",
+      "OneCalendar": "Kalendar pihak ketiga yang disertakan oleh OEM",
+      "RandomSaladGamesLLC": "Permainan kasual prapasang",
+      "Royal Revolt": "Permainan prapasang dengan pembelian dalam apl",
+      "Speed Test": "Ujian kelajuan rangkaian prapasang",
+      "Wunderlist": "Apl tugas yang dihentikan, digantikan oleh To Do",
+      "HiddenCityMysteryofShadows": "Permainan prapasang dengan pembelian dalam apl",
+      "Dolby": "Versi percubaan Dolby Atmos yang diprapasang oleh OEM",
+      "Microsoft.HEIFImageExtension": "Codec untuk imej .heic — mengalih keluarnya merosakkan imej kecil foto dalam Explorer dan pembukaan imej .heic daripada iPhone",
+      "Microsoft.HEVCVideoExtension": "Codec untuk video H.265 — mengalih keluarnya merosakkan main balik video H.265/HEVC, termasuk kebanyakan rakaman telefon",
+      "Microsoft.VP9VideoExtensions": "Codec untuk video VP9 — mengalih keluarnya merosakkan main balik video VP9, yang digunakan YouTube dan fail WebM",
+      "Microsoft.RawImageExtension": "Codec untuk fail RAW kamera — mengalih keluarnya merosakkan pratonton fail RAW dalam Explorer dan Foto",
+      "Microsoft.WebpImageExtension": "Codec untuk imej .webp — mengalih keluarnya merosakkan pembukaan imej .webp, yang kini digunakan kebanyakan tapak web",
+      "Microsoft.WebMediaExtensions": "Codec untuk OGG dan WebM — mengalih keluarnya merosakkan main balik media OGG dan WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Pengurus Perkhidmatan",

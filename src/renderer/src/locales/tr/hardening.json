@@ -54,7 +54,237 @@
     "unknownError": "Bilinmeyen hata",
     "requiresSettingEnabled": "Önce \"{{label}}\" etkinleştirin",
     "adminRequired": "Yönetici olarak çalıştırmayı deneyin",
-    "settingNotApplied": "Sistem değişikliği bildirmedi — yeniden başlatma gerekebilir veya ayar başka bir profil tarafından yönetiliyor olabilir"
+    "settingNotApplied": "Sistem değişikliği bildirmedi — yeniden başlatma gerekebilir veya ayar başka bir profil tarafından yönetiliyor olabilir",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows Telemetrisi",
+        "description": "Tanılama verisi toplamayı en aza indir (yalnızca Güvenlik düzeyi)"
+      },
+      "activity-history": {
+        "label": "Etkinlik Geçmişi",
+        "description": "Windows'un uygulama ve dosya kullanımınızı izlemesini ve eşitlemesini engelleyin"
+      },
+      "publish-activity": {
+        "label": "Kullanıcı Etkinliklerini Yayımlama",
+        "description": "Windows'un etkinliklerinizi Microsoft'a göndermesini engelleyin"
+      },
+      "feedback-frequency": {
+        "label": "Geri Bildirim İstekleri",
+        "description": "Microsoft'un düzenli geri bildirim isteklerini ve anketlerini devre dışı bırakın"
+      },
+      "handwriting-telemetry": {
+        "label": "El Yazısı Verileri",
+        "description": "El yazısı ve yazma verilerinin Microsoft'a gönderilmesini durdurun"
+      },
+      "input-personalization": {
+        "label": "Giriş Kişiselleştirme",
+        "description": "Yazma ve kalemle yazma kişiselleştirme verilerinin toplanmasını devre dışı bırakın"
+      },
+      "tailored-experiences": {
+        "label": "Size Özel Deneyimler",
+        "description": "Microsoft'un tanılama verilerini ipuçlarını ve reklamları kişiselleştirmek için kullanmasını engelleyin"
+      },
+      "app-launch-tracking": {
+        "label": "Uygulama Başlatma İzleme",
+        "description": "Windows'un Başlat menüsünü \"iyileştirmek\" için hangi uygulamaları açtığınızı izlemesini engelleyin"
+      },
+      "advertising-id": {
+        "label": "Reklam Kimliği",
+        "description": "Uygulamaların sizi izlemek için kullandığı benzersiz reklam kimliğini devre dışı bırakın"
+      },
+      "suggested-content": {
+        "label": "Ayarlar'daki Önerilen İçerik",
+        "description": "Microsoft'un Ayarlar'da uygulama önerileri ve reklamlar göstermesini engelleyin"
+      },
+      "tips-notifications": {
+        "label": "İpuçları ve Öneriler",
+        "description": "Windows'un ipuçlarını, püf noktalarını ve öneri bildirimlerini devre dışı bırakın"
+      },
+      "start-suggestions": {
+        "label": "Başlat Menüsü Önerileri",
+        "description": "Başlat menüsündeki uygulama önerilerini (reklamları) devre dışı bırakın"
+      },
+      "lock-screen-spotlight": {
+        "label": "Kilit Ekranında Windows Spotlight",
+        "description": "Kilit ekranındaki Microsoft Spotlight reklamlarını ve önerilerini devre dışı bırakın"
+      },
+      "silently-installed-apps": {
+        "label": "Sessizce Yüklenen Uygulamalar",
+        "description": "Windows'un tanıtılan uygulamaları otomatik olarak yüklemesini engelleyin"
+      },
+      "preinstalled-apps": {
+        "label": "Önceden Yüklü Uygulama Önerileri",
+        "description": "Windows'un hiç kullanmadığınız önceden yüklü uygulamaları önermesini engelleyin"
+      },
+      "bing-start-menu": {
+        "label": "Başlat Menüsünde Bing",
+        "description": "Arama sorgularının Başlat menüsü üzerinden Bing'e gönderilmesini engelleyin"
+      },
+      "bing-web-search": {
+        "label": "Bing Web Sonuçları",
+        "description": "Windows Arama'daki web sonuçlarını devre dışı bırakın — yalnızca yerel arama yapın"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana'yı devre dışı bırakın — arka planda kaynak kullanımını ve veri toplamayı sonlandırır"
+      },
+      "search-highlights": {
+        "label": "Arama Önemli Noktaları",
+        "description": "Arama kutusundaki popüler arama önerilerini ve web içeriğini devre dışı bırakın"
+      },
+      "store-search-suggestions": {
+        "label": "Store Arama Önerileri",
+        "description": "Sorguları Microsoft'a gönderen Microsoft Store arama önerilerini devre dışı bırakın"
+      },
+      "clipboard-sync": {
+        "label": "Pano Bulut Eşitlemesi",
+        "description": "Pano verilerinin bulut üzerinden cihazlar arasında eşitlenmesini engelleyin"
+      },
+      "clipboard-history": {
+        "label": "Pano Geçmişi",
+        "description": "Kopyalanan metinleri ve görüntüleri saklayan pano geçmişini devre dışı bırakın"
+      },
+      "settings-sync": {
+        "label": "Ayar Eşitlemesi",
+        "description": "Windows ayarlarının, temalarının ve parolalarının Microsoft hesabınızla eşitlenmesini durdurun"
+      },
+      "find-my-device": {
+        "label": "Cihazımı Bul",
+        "description": "Microsoft'un konuma dayalı cihaz izlemesini devre dışı bırakın"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Yapay zekâ asistanı Microsoft Copilot'ı Windows genelinde devre dışı bırakın"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Ekrandaki her şeyi kaydeden yapay zekâ ekran görüntüsü geçmişi Windows Recall'ı devre dışı bırakın"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Click To Do'nun ekran içeriği üzerindeki yapay zekâ metin ve görüntü analizini devre dışı bırakın"
+      },
+      "ai-service-autostart": {
+        "label": "Yapay Zekâ Hizmetlerinin Otomatik Başlatılması",
+        "description": "Yapay zekâ hizmetlerinin arka planda otomatik olarak başlatılmasını engelleyin"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose Yapay Zekâsı",
+        "description": "Edge'in metin oluşturma ve yeniden yazma yapay zekâ özelliklerini devre dışı bırakın"
+      },
+      "paint-ai": {
+        "label": "Paint Yapay Zekâ Özellikleri",
+        "description": "Microsoft Paint'teki yapay zekâ görüntü oluşturma özelliklerini devre dışı bırakın"
+      },
+      "notepad-ai": {
+        "label": "Not Defteri Yapay Zekâ Özellikleri",
+        "description": "Microsoft Not Defteri'ndeki yapay zekâ metin yeniden yazma özelliklerini devre dışı bırakın"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack Hizmeti",
+        "description": "Bağlı Kullanıcı Deneyimleri ve Telemetri hizmetini devre dışı bırakın"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push Hizmeti",
+        "description": "Telemetri için kullanılan WAP Push İleti yönlendirme hizmetini devre dışı bırakın"
+      },
+      "service-delivery-optimization": {
+        "label": "Teslim İyileştirmesi",
+        "description": "Windows Update'in P2P paylaşımını devre dışı bırakın — bilgisayarınız güncelleştirme verilerini başka cihazlara göndermeyi bırakır"
+      },
+      "service-mapsbroker": {
+        "label": "Harita Aracısı",
+        "description": "İndirilen Haritalar Yöneticisi'ni devre dışı bırakın — gereksiz bir arka plan hizmeti"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Uyumluluk Değerlendiricisi",
+        "description": "Uyumluluk verileri için Microsoft telemetri toplayıcısını devre dışı bırakın"
+      },
+      "task-program-data-updater": {
+        "label": "Program Verisi Güncelleştiricisi",
+        "description": "Program telemetrisini yükleyen arka plan görevini devre dışı bırakın"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk Proxy'si",
+        "description": "Autochk proxy'si üzerinden telemetri verisi toplanmasını devre dışı bırakın"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP Birleştiricisi",
+        "description": "Müşteri Deneyimini Geliştirme Programı verilerinin yüklenmesini devre dışı bırakın"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "USB cihaz kullanımına ilişkin telemetri toplanmasını devre dışı bırakın"
+      },
+      "task-disk-diagnostic": {
+        "label": "Disk Tanılama Toplayıcısı",
+        "description": "Disk tanılama verilerinin toplanmasını ve yüklenmesini devre dışı bırakın"
+      },
+      "task-feedback-dm": {
+        "label": "Geri Bildirim DM İstemcisi",
+        "description": "Geri bildirimle ilgili cihaz yönetimi telemetri görevini devre dışı bırakın"
+      },
+      "task-maps-update": {
+        "label": "Harita Güncelleştirme Görevi",
+        "description": "Harita verilerinin arka planda otomatik indirilmesini devre dışı bırakın"
+      },
+      "task-maps-toast": {
+        "label": "Harita Bildirim Görevi",
+        "description": "Haritalar uygulamasının bildirim görevini devre dışı bırakın"
+      },
+      "edge-metrics": {
+        "label": "Edge Ölçüm Raporlaması",
+        "description": "Edge'in kullanım ve çökme ölçümlerini Microsoft'a göndermesini engelleyin"
+      },
+      "edge-site-info": {
+        "label": "Edge Site Bilgisi Toplama",
+        "description": "Edge'in hizmetleri iyileştirmek için site URL'lerini Microsoft'a göndermesini engelleyin"
+      },
+      "edge-personalization": {
+        "label": "Edge Kişiselleştirme Raporlaması",
+        "description": "Edge'in reklam kişiselleştirmesi için tarama geçmişini göndermesini engelleyin"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge'de Copilot Sayfa Erişimi (CDP)",
+        "description": "Copilot'ın sayfa içeriğinizi Chrome DevTools Protocol üzerinden okumasını engelleyin"
+      },
+      "edge-copilot-page": {
+        "label": "Edge'de Copilot Sayfa Bağlamı",
+        "description": "Copilot'ın içerik analizi için sayfa bağlamına erişmesini engelleyin"
+      },
+      "edge-discover": {
+        "label": "Edge'de Discover Sayfa Taraması",
+        "description": "Discover özelliğinin sayfa içeriğini taramasını engelleyin"
+      },
+      "edge-sidebar": {
+        "label": "Edge Kenar Çubuğu",
+        "description": "Edge kenar çubuğunu ve arka planda yaptığı veri toplamayı devre dışı bırakın"
+      },
+      "edge-shopping": {
+        "label": "Edge Alışveriş Asistanı",
+        "description": "Edge'de alışverişlerinizi izleyen fiyat karşılaştırıcısını devre dışı bırakın"
+      },
+      "chrome-metrics": {
+        "label": "Chrome Ölçüm Raporlaması",
+        "description": "Chrome'un kullanım ve çökme ölçümlerini Google'a göndermesini engelleyin"
+      },
+      "chrome-feedback": {
+        "label": "Chrome Kullanıcı Geri Bildirimi",
+        "description": "Chrome'un kullanıcı geri bildirimi verilerini toplamasını ve göndermesini engelleyin"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome Genişletilmiş Güvenli Tarama",
+        "description": "Chrome'un genişletilmiş URL ve indirme raporlarını Google'a göndermesini engelleyin"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox Telemetrisi",
+        "description": "Firefox telemetri verilerinin toplanmasını ve Mozilla'ya gönderilmesini devre dışı bırakın"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox Varsayılan Tarayıcı Aracısı",
+        "description": "Tarayıcı kullanım verilerini Mozilla'ya bildiren arka plan aracısını devre dışı bırakın"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetri ve Veri Toplama",
@@ -119,7 +349,155 @@
     "categoryGaming": "Oyun",
     "categoryMedia": "Medya",
     "categoryCommunication": "İletişim",
-    "categoryUtility": "Araç"
+    "categoryUtility": "Araç",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D model görüntüleyici — nadiren kullanılır",
+      "Microsoft.BingNews": "Reklamlı haber toplayıcı",
+      "Microsoft.BingWeather": "Reklamlı hava durumu uygulaması",
+      "Clipchamp.Clipchamp": "Video düzenleyici — ücretli abonelik tanıtır",
+      "Microsoft.549981C3F5F10": "Sesli asistan — arka planda kaynak tüketir",
+      "Microsoft.WindowsFeedbackHub": "Windows Insider üyeleri için geri bildirim gönderme aracı",
+      "Microsoft.GetHelp": "Windows yardım uygulaması — çevrimiçi desteğe yönlendirir",
+      "microsoft.windowscommunicationsapps": "Yerleşik Posta/Takvim — çoğu kullanıcı Outlook'u veya web postasını tercih eder",
+      "Microsoft.WindowsMaps": "Windows Haritalar — çoğu kullanıcı tarayıcıda Google Haritalar'ı tercih eder",
+      "Microsoft.News": "Reklamlı ve izleme yapan haber akışı",
+      "Microsoft.MicrosoftSolitaireCollection": "Reklamlı ve Xbox entegrasyonlu İskambil Falı",
+      "Microsoft.Getstarted": "İpuçları uygulaması — Microsoft hizmetleri için tanıtım içeriği",
+      "Microsoft.Todos": "Görev yönetimi — başka araçlar kullanıyorsanız gereksiz",
+      "Microsoft.MixedReality.Portal": "VR/AR portalı — VR başlığı olmadan gereksiz",
+      "Microsoft.ZuneVideo": "Video oynatıcı — çoğu kullanıcı VLC'yi veya MPC'yi tercih eder",
+      "Microsoft.MicrosoftOfficeHub": "Office tanıtım merkezi — Office paketinin kendisi değil",
+      "Microsoft.Office.OneNote": "OneNote UWP uygulaması — masaüstü sürümü ayrıdır",
+      "Microsoft.OutlookForWindows": "Yeni Outlook uygulaması — Posta'nın yerini alır ve web sürümünü kullanır",
+      "Microsoft.MSPaint": "Windows Paint uygulaması — yalnızca başka bir görüntü düzenleyici kullanıyorsanız kaldırın",
+      "Microsoft.People": "Kişi toplayıcı — Microsoft hesabıyla eşitlenir",
+      "Microsoft.YourPhone": "Telefon-bilgisayar bağlantı uygulaması — arka plan hizmetleri çalıştırır",
+      "Microsoft.PowerAutomateDesktop": "Masaüstü otomasyon aracı — kurumsal özellik",
+      "MicrosoftCorporationII.QuickAssist": "Uzaktan yardım aracı",
+      "Microsoft.SkypeApp": "Skype UWP — çoğu kullanıcı Teams'i veya Discord'u tercih eder",
+      "Microsoft.MicrosoftStickyNotes": "Yapışkan notlar — Microsoft hesabıyla eşitlenir",
+      "MSTeams": "Teams kişisel sürümü — kendi kendine başlar ve arka planda çalışır",
+      "Microsoft.WindowsSoundRecorder": "Basit ses kaydedici",
+      "MicrosoftWindows.Client.WebExperience": "Görev çubuğu araçları — Edge WebView'ı ve arka planda kaynakları kullanır",
+      "Microsoft.XboxApp": "Xbox yardımcı uygulaması",
+      "Microsoft.XboxGamingOverlay": "Oyun kaplaması — giriş gecikmesini artırır",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox erişilebilirlik kaplaması",
+      "Microsoft.ZuneMusic": "Müzik çalar — kullanımdan kaldırıldı, yerini Media Player aldı",
+      "Microsoft.BingSearch": "Bing arama entegrasyonu — görev çubuğundan web aramaları",
+      "Microsoft.GamingApp": "Oyun kitaplığı ve sosyal özellikler sunan Xbox PC uygulaması",
+      "Microsoft.Edge.GameAssist": "Edge oyun kaplaması asistanı",
+      "Microsoft.Copilot": "Yapay zekâ asistanı — arka plan hizmetleri çalıştırır ve veri toplar",
+      "Microsoft.MicrosoftJournal": "Dijital günlük uygulaması — nadiren kullanılır",
+      "Microsoft.Windows.DevHome": "Geliştirici kurulum aracı — çoğu kullanıcı için gereksiz",
+      "Microsoft.MSPaint3D": "3D boyama uygulaması — Microsoft tarafından kullanımdan kaldırıldı",
+      "Microsoft.Print3D": "3D yazdırma uygulaması — nadiren kullanılır",
+      "Microsoft.MicrosoftPowerBIForWindows": "İş analitiği — kurumsal özellik",
+      "Microsoft.Office.Sway": "Sunu oluşturucu — web tabanlı bir alternatifi var",
+      "Microsoft.OneConnect": "Mobil tarife yönetim uygulaması",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 tanıtım amaçlı yardımcı uygulaması",
+      "Microsoft.NetworkSpeedTest": "Hız testi — web alternatifleri mevcut",
+      "Microsoft.RemoteDesktop": "Uzak Masaüstü UWP istemcisi",
+      "Microsoft.XboxIdentityProvider": "Xbox oturum açma çerçevesi — yalnızca Xbox oyunları için gerekir",
+      "Microsoft.Xbox.TCUI": "Xbox arayüz çerçevesi — yalnızca Xbox oyunları için gerekir",
+      "Microsoft.WindowsAlarms": "Alarmlar ve saat uygulaması — ihtiyacınız yoksa kaldırın",
+      "Microsoft.MicrosoftPCManager": "Bilgisayar iyileştirme aracı — REDRUM'un yanında gereksiz",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Copilot+ bilgisayarlar için yapay zekâ merkezi — arka planda yapay zekâ hizmetleri",
+      "MicrosoftCorporationII.MicrosoftFamily": "Aile güvenliği ve ebeveyn denetimi",
+      "DellInc.DellSupportAssistforPCs": "Dell destek aracı — kaynak ve bildirim açısından ağır",
+      "DellInc.DellDigitalDelivery": "Dell yazılım teslim hizmeti",
+      "DellInc.DellCommandUpdate": "Dell sürücü/BIOS güncelleştiricisi",
+      "AD2F1837.HPPrinterControl": "HP yazıcı yönetimi — HP yazıcı olmadan gereksiz",
+      "AD2F1837.HPWolfSecurity": "HP güvenlik paketi — Windows Defender'ın yanında gereksiz",
+      "E046963F.LenovoCompanion": "Lenovo sistem yönetimi — ağır arka plan hizmetleri",
+      "E0469640.LenovoUtility": "Lenovo yardımcı programı",
+      "McAfee": "Önceden yüklü antivirüs — Windows Defender'ın yanında gereksiz",
+      "Norton": "Önceden yüklü antivirüs — Windows Defender'ın yanında gereksiz",
+      "WildTangentGames": "Önceden yüklü oyun platformu — reklam yazılımı gibi davranır",
+      "Disney.37853FC22B2CE": "Yayın uygulaması — önceden yüklü tanıtım",
+      "SpotifyAB.SpotifyMusic": "Müzik yayını — önceden yüklü tanıtım",
+      "BytedancePte.Ltd.TikTok": "Sosyal medya — önceden yüklü tanıtım",
+      "Facebook.InstagramBeta": "Sosyal medya — önceden yüklü tanıtım",
+      "Facebook.Facebook": "Sosyal medya — önceden yüklü tanıtım",
+      "king.com.CandyCrushSaga": "Mikro ödemeli önceden yüklü oyun",
+      "king.com.CandyCrushFriends": "Mikro ödemeli önceden yüklü oyun",
+      "king.com.BubbleWitch3Saga": "Mikro ödemeli önceden yüklü oyun",
+      "Gameloft.MarchofEmpires": "Mikro ödemeli önceden yüklü oyun",
+      "Gameloft.Asphalt8Airborne": "Mikro ödemeli önceden yüklü oyun",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Önceden yüklü kumarhane oyunu",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Mikro ödemeli önceden yüklü oyun",
+      "GameloftSA.DisneyMagicKingdoms": "Mikro ödemeli önceden yüklü oyun",
+      "Zynga.FarmVille2CountryEscape": "Mikro ödemeli önceden yüklü oyun",
+      "G5Entertainment.HiddenCity": "Mikro ödemeli önceden yüklü oyun",
+      "flaaboronlineGmbH.RoyalRevolt2": "Mikro ödemeli önceden yüklü oyun",
+      "4DF9E0F8.Netflix": "Yayın uygulaması — önceden yüklü tanıtım",
+      "AmazonVideo.PrimeVideo": "Yayın uygulaması — önceden yüklü tanıtım",
+      "HuluLLC.HuluPlus": "Yayın uygulaması — önceden yüklü tanıtım",
+      "7EE7776C.LinkedInforWindows": "Sosyal medya — önceden yüklü tanıtım",
+      "9E2F88E3.Twitter": "Sosyal medya — önceden yüklü tanıtım",
+      "Viber.Viber": "Mesajlaşma uygulaması — önceden yüklü tanıtım",
+      "PandoraMediaInc.29680B314EFC2": "Müzik yayını — önceden yüklü tanıtım",
+      "ClearChannelRadioDigital.iHeartRadio": "Radyo yayını — önceden yüklü tanıtım",
+      "TuneIn.TuneInRadio": "Radyo yayını — önceden yüklü tanıtım",
+      "CAF9E577.Plex": "Medya sunucusu istemcisi — önceden yüklü tanıtım",
+      "SlingTV.SlingTV": "Canlı TV yayını — önceden yüklü tanıtım",
+      "ShazamEntertainmentLtd.Shazam": "Müzik tanıma — önceden yüklü tanıtım",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Dil öğrenme — önceden yüklü tanıtım",
+      "Flipboard.Flipboard": "Haber toplayıcı — önceden yüklü tanıtım",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fotoğraf düzenleyici — önceden yüklü tanıtım",
+      "AutodeskSketchBook.SketchBook": "Çizim uygulaması — önceden yüklü tanıtım",
+      "Drawboard.DrawboardPDF": "PDF düzenleyici — önceden yüklü tanıtım",
+      "Fitbit.FitbitCoach": "Fitness takipçisi — önceden yüklü tanıtım",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fotoğraf düzenleyici — önceden yüklü tanıtım",
+      "AmazonMobileLLC.AmazonShopping": "Alışveriş uygulaması — önceden yüklü tanıtım",
+      "WinZipComputing.WinZipUniversal": "Arşiv aracı — ücretsiz alternatifleri mevcut",
+      "AD2F1837.HPDesktopSupportUtilities": "HP masaüstü destek yardımcı programları",
+      "AD2F1837.HPQuickDrop": "HP dosya aktarım aracı — arka plan hizmetleri çalıştırır",
+      "AD2F1837.HPSystemInformation": "HP sistem bilgisi aracı — Windows'un yanında gereksiz",
+      "AD2F1837.HPPrivacySettings": "HP gizlilik yapılandırma aracı",
+      "AD2F1837.HPSupportAssistant": "HP destek aracı — kaynak ve bildirim açısından ağır",
+      "AD2F1837.HPEasyClean": "Temizlik için HP klavye kilidi",
+      "AD2F1837.HPSureShieldAI": "Yapay zekâ tabanlı HP güvenliği — Windows Defender'ın yanında gereksiz",
+      "AD2F1837.HPAIExperienceCenter": "HP yapay zekâ özellikleri merkezi",
+      "AD2F1837.HPWorkWell": "HP sağlık ve verimlilik takipçisi",
+      "AD2F1837.HPPowerManager": "HP pil yönetim aracı",
+      "AD2F1837.myHP": "HP hesap ve cihaz yönetimi",
+      "DellInc.DellMobileConnect": "Dell telefon entegrasyonu — arka plan hizmetleri çalıştırır",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo kurumsal ayarlar hizmeti",
+      "Microsoft.3DBuilder": "Microsoft'un 2019'da kullanımdan kaldırdığı 3D modelleme uygulaması",
+      "Microsoft.AppConnector": "Kullanımdan kaldırılmış uygulama bağlama hizmeti",
+      "Microsoft.BingFoodAndDrink": "Kullanımdan kaldırılmış Bing içerik uygulaması",
+      "Microsoft.BingHealthAndFitness": "Kullanımdan kaldırılmış Bing içerik uygulaması",
+      "Microsoft.BingTranslator": "Yerini web sürümü aldı",
+      "Microsoft.BingTravel": "Kullanımdan kaldırılmış Bing içerik uygulaması",
+      "Microsoft.BingFinance": "Kullanımdan kaldırılmış Bing içerik uygulaması",
+      "Microsoft.BingSports": "Kullanımdan kaldırılmış Bing içerik uygulaması",
+      "Microsoft.Office.Lens": "Microsoft tarafından kullanımdan kaldırılan belge tarayıcı",
+      "Microsoft.Wallet": "Kullanımdan kaldırılmış ödeme hizmeti",
+      "Microsoft.Whiteboard": "İş birliğine dayalı beyaz tahta, iş veya okul hesabı gerektirir",
+      "UserExperienceImprovementProgram": "CEIP programı için telemetri bileşeni",
+      "Microsoft.CommsPhone": "Eski Windows Phone arama uygulaması",
+      "Microsoft.WindowsPhone": "Eski Windows Phone yardımcı uygulaması",
+      "Microsoft.Messaging": "Windows Phone için eski SMS uygulaması",
+      "Microsoft.GroupMe10": "Windows ile birlikte gelen grup sohbeti uygulaması",
+      "Microsoft.MinecraftUWP": "Birçok OEM makinede önceden yüklü deneme sürümü",
+      "ACGMediaPlayer": "OEM'lerin birlikte verdiği üçüncü taraf medya oynatıcı",
+      "ActiproSoftwareLLC": "OEM'lerin birlikte verdiği geliştirici denetimi tanıtımı",
+      "DropboxOEM": "Önceden yüklü Dropbox tanıtımı",
+      "EclipseManager": "OEM'lerin birlikte verdiği üçüncü taraf uygulama",
+      "OneCalendar": "OEM'lerin birlikte verdiği üçüncü taraf takvim",
+      "RandomSaladGamesLLC": "Önceden yüklü basit oyunlar",
+      "Royal Revolt": "Uygulama içi satın alımlı önceden yüklü oyun",
+      "Speed Test": "Önceden yüklü ağ hız testi",
+      "Wunderlist": "Kullanımdan kaldırılmış görev uygulaması, yerini To Do aldı",
+      "HiddenCityMysteryofShadows": "Uygulama içi satın alımlı önceden yüklü oyun",
+      "Dolby": "OEM'lerin önceden yüklediği Dolby Atmos deneme sürümü",
+      "Microsoft.HEIFImageExtension": ".heic görüntüleri için codec — bunu kaldırmak Gezgin'deki fotoğraf küçük resimlerini ve iPhone .heic görüntülerinin açılmasını bozar",
+      "Microsoft.HEVCVideoExtension": "H.265 videosu için codec — bunu kaldırmak, çoğu telefon kaydı dahil olmak üzere H.265/HEVC videolarının oynatılmasını bozar",
+      "Microsoft.VP9VideoExtensions": "VP9 videosu için codec — bunu kaldırmak, YouTube'un ve WebM dosyalarının kullandığı VP9 videolarının oynatılmasını bozar",
+      "Microsoft.RawImageExtension": "Kamera RAW dosyaları için codec — bunu kaldırmak, RAW dosyalarının Gezgin'de ve Fotoğraflar'da önizlenmesini bozar",
+      "Microsoft.WebpImageExtension": ".webp görüntüleri için codec — bunu kaldırmak, artık çoğu sitenin kullandığı .webp görüntülerinin açılmasını bozar",
+      "Microsoft.WebMediaExtensions": "OGG ve WebM için codec'ler — bunları kaldırmak OGG ve WebM medyasının oynatılmasını bozar"
+    }
   },
   "serviceManager": {
     "pageTitle": "Hizmet Yöneticisi",

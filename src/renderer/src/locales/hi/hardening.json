@@ -54,7 +54,237 @@
     "unknownError": "अज्ञात त्रुटि",
     "requiresSettingEnabled": "पहले \"{{label}}\" सक्षम करें",
     "adminRequired": "प्रशासक के रूप में चलाने का प्रयास करें",
-    "settingNotApplied": "सिस्टम ने परिवर्तन की पुष्टि नहीं की — हो सकता है पुनरारंभ की आवश्यकता हो, या यह सेटिंग किसी अन्य प्रोफ़ाइल द्वारा प्रबंधित हो"
+    "settingNotApplied": "सिस्टम ने परिवर्तन की पुष्टि नहीं की — हो सकता है पुनरारंभ की आवश्यकता हो, या यह सेटिंग किसी अन्य प्रोफ़ाइल द्वारा प्रबंधित हो",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows टेलीमेट्री",
+        "description": "डायग्नोस्टिक डेटा संग्रह को न्यूनतम पर सेट करें (केवल सुरक्षा स्तर)"
+      },
+      "activity-history": {
+        "label": "गतिविधि इतिहास",
+        "description": "Windows को आपके ऐप और फ़ाइल उपयोग को ट्रैक और सिंक करने से रोकें"
+      },
+      "publish-activity": {
+        "label": "उपयोगकर्ता गतिविधियाँ प्रकाशित करना",
+        "description": "Windows को आपकी गतिविधियाँ Microsoft को भेजने से रोकें"
+      },
+      "feedback-frequency": {
+        "label": "प्रतिक्रिया अनुरोध",
+        "description": "Microsoft के नियमित प्रतिक्रिया अनुरोध और सर्वेक्षण बंद करें"
+      },
+      "handwriting-telemetry": {
+        "label": "हस्तलेखन डेटा",
+        "description": "Microsoft को हस्तलेखन और टाइपिंग डेटा भेजना बंद करें"
+      },
+      "input-personalization": {
+        "label": "इनपुट वैयक्तिकरण",
+        "description": "टाइपिंग और पेन इनपुट के वैयक्तिकरण डेटा का संग्रह बंद करें"
+      },
+      "tailored-experiences": {
+        "label": "अनुकूलित अनुभव",
+        "description": "Microsoft को सुझाव और विज्ञापन वैयक्तिकृत करने के लिए डायग्नोस्टिक डेटा उपयोग करने से रोकें"
+      },
+      "app-launch-tracking": {
+        "label": "ऐप लॉन्च ट्रैकिंग",
+        "description": "Windows को प्रारंभ मेनू \"बेहतर\" करने के लिए यह ट्रैक करने से रोकें कि आप कौन-से ऐप खोलते हैं"
+      },
+      "advertising-id": {
+        "label": "विज्ञापन आईडी",
+        "description": "वह अद्वितीय विज्ञापन आईडी बंद करें जिससे ऐप आपको ट्रैक करते हैं"
+      },
+      "suggested-content": {
+        "label": "सेटिंग्स में सुझाई गई सामग्री",
+        "description": "Microsoft को सेटिंग्स में ऐप सुझाव और विज्ञापन दिखाने से रोकें"
+      },
+      "tips-notifications": {
+        "label": "सुझाव और संकेत",
+        "description": "Windows के सुझाव, तरकीबें और सुझाव सूचनाएँ बंद करें"
+      },
+      "start-suggestions": {
+        "label": "प्रारंभ मेनू सुझाव",
+        "description": "प्रारंभ मेनू में ऐप सुझाव (विज्ञापन) बंद करें"
+      },
+      "lock-screen-spotlight": {
+        "label": "लॉक स्क्रीन पर Windows Spotlight",
+        "description": "लॉक स्क्रीन पर Microsoft Spotlight के विज्ञापन और सुझाव बंद करें"
+      },
+      "silently-installed-apps": {
+        "label": "चुपचाप इंस्टॉल किए गए ऐप",
+        "description": "Windows को प्रचारित ऐप अपने आप इंस्टॉल करने से रोकें"
+      },
+      "preinstalled-apps": {
+        "label": "पहले से इंस्टॉल ऐप के सुझाव",
+        "description": "Windows को ऐसे पहले से इंस्टॉल ऐप सुझाने से रोकें जिनका आपने कभी उपयोग नहीं किया"
+      },
+      "bing-start-menu": {
+        "label": "प्रारंभ मेनू में Bing",
+        "description": "प्रारंभ मेनू के ज़रिए खोज क्वेरी Bing को भेजे जाने से रोकें"
+      },
+      "bing-web-search": {
+        "label": "Bing वेब परिणाम",
+        "description": "Windows खोज में वेब परिणाम बंद करें — खोज केवल स्थानीय रखें"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana बंद करें — पृष्ठभूमि में संसाधन खपत और डेटा संग्रह रोकता है"
+      },
+      "search-highlights": {
+        "label": "खोज की मुख्य बातें",
+        "description": "खोज बॉक्स में ट्रेंडिंग खोज सुझाव और वेब सामग्री बंद करें"
+      },
+      "store-search-suggestions": {
+        "label": "Store खोज सुझाव",
+        "description": "Microsoft Store के वे खोज सुझाव बंद करें जो क्वेरी Microsoft को भेजते हैं"
+      },
+      "clipboard-sync": {
+        "label": "क्लिपबोर्ड क्लाउड सिंक",
+        "description": "क्लिपबोर्ड डेटा को क्लाउड के ज़रिए उपकरणों के बीच सिंक होने से रोकें"
+      },
+      "clipboard-history": {
+        "label": "क्लिपबोर्ड इतिहास",
+        "description": "वह क्लिपबोर्ड इतिहास बंद करें जो कॉपी किया गया टेक्स्ट और छवियाँ संग्रहीत करता है"
+      },
+      "settings-sync": {
+        "label": "सेटिंग्स सिंक",
+        "description": "Windows सेटिंग्स, थीम और पासवर्ड को अपने Microsoft खाते से सिंक करना बंद करें"
+      },
+      "find-my-device": {
+        "label": "मेरा डिवाइस ढूँढें",
+        "description": "Microsoft की स्थान-आधारित डिवाइस ट्रैकिंग बंद करें"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "पूरे Windows में AI सहायक Microsoft Copilot बंद करें"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Windows Recall बंद करें — AI का स्क्रीनशॉट इतिहास जो स्क्रीन पर सब कुछ रिकॉर्ड करता है"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "स्क्रीन सामग्री पर Click To Do का AI टेक्स्ट और छवि विश्लेषण बंद करें"
+      },
+      "ai-service-autostart": {
+        "label": "AI सेवाओं का स्वतः प्रारंभ",
+        "description": "AI सेवाओं को पृष्ठभूमि में अपने आप शुरू होने से रोकें"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose AI",
+        "description": "Edge की टेक्स्ट लिखने और दोबारा लिखने वाली AI सुविधाएँ बंद करें"
+      },
+      "paint-ai": {
+        "label": "Paint की AI सुविधाएँ",
+        "description": "Microsoft Paint में छवि बनाने वाली AI सुविधाएँ बंद करें"
+      },
+      "notepad-ai": {
+        "label": "Notepad की AI सुविधाएँ",
+        "description": "Microsoft Notepad में टेक्स्ट दोबारा लिखने वाली AI सुविधाएँ बंद करें"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack सेवा",
+        "description": "कनेक्टेड उपयोगकर्ता अनुभव और टेलीमेट्री सेवा बंद करें"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push सेवा",
+        "description": "टेलीमेट्री के लिए उपयोग होने वाली WAP Push संदेश रूटिंग सेवा बंद करें"
+      },
+      "service-delivery-optimization": {
+        "label": "डिलीवरी ऑप्टिमाइज़ेशन",
+        "description": "Windows Update की P2P साझेदारी बंद करें — आपका पीसी अन्य उपकरणों को अपडेट डेटा भेजना बंद कर देगा"
+      },
+      "service-mapsbroker": {
+        "label": "मानचित्र ब्रोकर",
+        "description": "डाउनलोड किए गए मानचित्र प्रबंधक को बंद करें — यह एक अनावश्यक पृष्ठभूमि सेवा है"
+      },
+      "task-compatibility-appraiser": {
+        "label": "संगतता मूल्यांकनकर्ता",
+        "description": "संगतता डेटा के लिए Microsoft का टेलीमेट्री संग्राहक बंद करें"
+      },
+      "task-program-data-updater": {
+        "label": "प्रोग्राम डेटा अपडेटर",
+        "description": "प्रोग्राम टेलीमेट्री अपलोड करने वाला पृष्ठभूमि कार्य बंद करें"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk प्रॉक्सी",
+        "description": "autochk प्रॉक्सी के ज़रिए टेलीमेट्री डेटा संग्रह बंद करें"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP समेकक",
+        "description": "ग्राहक अनुभव सुधार कार्यक्रम का डेटा अपलोड बंद करें"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "USB उपकरणों के उपयोग से जुड़ा टेलीमेट्री संग्रह बंद करें"
+      },
+      "task-disk-diagnostic": {
+        "label": "डिस्क डायग्नोस्टिक संग्राहक",
+        "description": "डिस्क के डायग्नोस्टिक डेटा का संग्रह और अपलोड बंद करें"
+      },
+      "task-feedback-dm": {
+        "label": "प्रतिक्रिया DM क्लाइंट",
+        "description": "प्रतिक्रिया से जुड़ा डिवाइस प्रबंधन टेलीमेट्री कार्य बंद करें"
+      },
+      "task-maps-update": {
+        "label": "मानचित्र अपडेट कार्य",
+        "description": "पृष्ठभूमि में मानचित्र डेटा का स्वतः डाउनलोड बंद करें"
+      },
+      "task-maps-toast": {
+        "label": "मानचित्र सूचना कार्य",
+        "description": "मानचित्र ऐप का सूचना कार्य बंद करें"
+      },
+      "edge-metrics": {
+        "label": "Edge मीट्रिक रिपोर्टिंग",
+        "description": "Edge को उपयोग और क्रैश मीट्रिक Microsoft को भेजने से रोकें"
+      },
+      "edge-site-info": {
+        "label": "Edge का साइट जानकारी संग्रह",
+        "description": "Edge को सेवाएँ बेहतर करने के लिए साइट URL Microsoft को भेजने से रोकें"
+      },
+      "edge-personalization": {
+        "label": "Edge वैयक्तिकरण रिपोर्टिंग",
+        "description": "Edge को विज्ञापन वैयक्तिकरण के लिए ब्राउज़िंग इतिहास भेजने से रोकें"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge में Copilot की पृष्ठ पहुँच (CDP)",
+        "description": "Copilot को Chrome DevTools Protocol के ज़रिए आपके पृष्ठों की सामग्री पढ़ने से रोकें"
+      },
+      "edge-copilot-page": {
+        "label": "Edge में Copilot के लिए पृष्ठ संदर्भ",
+        "description": "Copilot को सामग्री विश्लेषण के लिए पृष्ठ संदर्भ तक पहुँचने से रोकें"
+      },
+      "edge-discover": {
+        "label": "Edge में Discover की पृष्ठ स्कैनिंग",
+        "description": "Discover सुविधा को पृष्ठ सामग्री स्कैन करने से रोकें"
+      },
+      "edge-sidebar": {
+        "label": "Edge साइडबार",
+        "description": "Edge का साइडबार और पृष्ठभूमि में उसका डेटा संग्रह बंद करें"
+      },
+      "edge-shopping": {
+        "label": "Edge शॉपिंग सहायक",
+        "description": "Edge में आपकी खरीदारी ट्रैक करने वाला मूल्य तुलनाकर्ता बंद करें"
+      },
+      "chrome-metrics": {
+        "label": "Chrome मीट्रिक रिपोर्टिंग",
+        "description": "Chrome को उपयोग और क्रैश मीट्रिक Google को भेजने से रोकें"
+      },
+      "chrome-feedback": {
+        "label": "Chrome उपयोगकर्ता प्रतिक्रिया",
+        "description": "Chrome को उपयोगकर्ता प्रतिक्रिया डेटा एकत्र करने और भेजने से रोकें"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome विस्तारित सुरक्षित ब्राउज़िंग",
+        "description": "Chrome को विस्तारित URL और डाउनलोड रिपोर्ट Google को भेजने से रोकें"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox टेलीमेट्री",
+        "description": "Firefox के टेलीमेट्री डेटा का संग्रह और Mozilla को अपलोड बंद करें"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox डिफ़ॉल्ट ब्राउज़र एजेंट",
+        "description": "वह पृष्ठभूमि एजेंट बंद करें जो Mozilla को ब्राउज़र उपयोग डेटा भेजता है"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetry और डेटा संग्रह",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Media",
     "categoryCommunication": "Communication",
-    "categoryUtility": "Utility"
+    "categoryUtility": "Utility",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D मॉडल व्यूअर — कम ही उपयोग होता है",
+      "Microsoft.BingNews": "विज्ञापनों वाला समाचार संग्राहक",
+      "Microsoft.BingWeather": "विज्ञापनों वाला मौसम ऐप",
+      "Clipchamp.Clipchamp": "वीडियो संपादक — सशुल्क सदस्यता का प्रचार करता है",
+      "Microsoft.549981C3F5F10": "वॉइस सहायक — पृष्ठभूमि में संसाधन खपत करता है",
+      "Microsoft.WindowsFeedbackHub": "Windows Insider सदस्यों के लिए प्रतिक्रिया भेजने का टूल",
+      "Microsoft.GetHelp": "Windows सहायता ऐप — ऑनलाइन समर्थन की ओर ले जाता है",
+      "microsoft.windowscommunicationsapps": "अंतर्निहित मेल/कैलेंडर — अधिकांश उपयोगकर्ता Outlook या वेबमेल पसंद करते हैं",
+      "Microsoft.WindowsMaps": "Windows मानचित्र — अधिकांश उपयोगकर्ता ब्राउज़र में Google Maps पसंद करते हैं",
+      "Microsoft.News": "विज्ञापनों और ट्रैकिंग वाला समाचार फ़ीड",
+      "Microsoft.MicrosoftSolitaireCollection": "विज्ञापनों और Xbox एकीकरण वाला सॉलिटेयर",
+      "Microsoft.Getstarted": "सुझाव ऐप — Microsoft सेवाओं की प्रचार सामग्री",
+      "Microsoft.Todos": "कार्य प्रबंधन — यदि आप अन्य टूल उपयोग करते हैं तो अनावश्यक",
+      "Microsoft.MixedReality.Portal": "VR/AR पोर्टल — VR हेडसेट के बिना अनावश्यक",
+      "Microsoft.ZuneVideo": "वीडियो प्लेयर — अधिकांश उपयोगकर्ता VLC या MPC पसंद करते हैं",
+      "Microsoft.MicrosoftOfficeHub": "Office प्रचार हब — यह असली Office सुइट नहीं है",
+      "Microsoft.Office.OneNote": "OneNote UWP ऐप — डेस्कटॉप संस्करण अलग है",
+      "Microsoft.OutlookForWindows": "नया Outlook ऐप — मेल की जगह लेता है और वेब संस्करण उपयोग करता है",
+      "Microsoft.MSPaint": "Windows Paint ऐप — केवल तभी हटाएँ जब आप कोई अन्य छवि संपादक उपयोग करते हों",
+      "Microsoft.People": "संपर्क संग्राहक — Microsoft खाते से सिंक होता है",
+      "Microsoft.YourPhone": "फ़ोन-से-पीसी ऐप — पृष्ठभूमि सेवाएँ चलाता है",
+      "Microsoft.PowerAutomateDesktop": "डेस्कटॉप स्वचालन टूल — उद्यम सुविधा",
+      "MicrosoftCorporationII.QuickAssist": "दूरस्थ सहायता टूल",
+      "Microsoft.SkypeApp": "Skype UWP — अधिकांश उपयोगकर्ता Teams या Discord पसंद करते हैं",
+      "Microsoft.MicrosoftStickyNotes": "स्टिकी नोट्स — Microsoft खाते से सिंक होते हैं",
+      "MSTeams": "Teams व्यक्तिगत संस्करण — स्वयं शुरू होता है और पृष्ठभूमि में चलता है",
+      "Microsoft.WindowsSoundRecorder": "सरल वॉइस रिकॉर्डर",
+      "MicrosoftWindows.Client.WebExperience": "टास्कबार विजेट — Edge WebView और पृष्ठभूमि संसाधन उपयोग करते हैं",
+      "Microsoft.XboxApp": "Xbox सहयोगी ऐप",
+      "Microsoft.XboxGamingOverlay": "गेम ओवरले — इनपुट विलंब बढ़ाता है",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox सुगम्यता ओवरले",
+      "Microsoft.ZuneMusic": "संगीत प्लेयर — बंद किया गया, Media Player ने जगह ली",
+      "Microsoft.BingSearch": "Bing खोज एकीकरण — टास्कबार से वेब खोज",
+      "Microsoft.GamingApp": "गेम लाइब्रेरी और सामाजिक सुविधाओं वाला Xbox पीसी ऐप",
+      "Microsoft.Edge.GameAssist": "Edge का गेम ओवरले सहायक",
+      "Microsoft.Copilot": "AI सहायक — पृष्ठभूमि सेवाएँ चलाता है और डेटा एकत्र करता है",
+      "Microsoft.MicrosoftJournal": "डिजिटल जर्नल ऐप — कम ही उपयोग होता है",
+      "Microsoft.Windows.DevHome": "डेवलपर सेटअप टूल — अधिकांश उपयोगकर्ताओं के लिए अनावश्यक",
+      "Microsoft.MSPaint3D": "3D पेंटिंग ऐप — Microsoft ने बंद किया",
+      "Microsoft.Print3D": "3D प्रिंटिंग ऐप — कम ही उपयोग होता है",
+      "Microsoft.MicrosoftPowerBIForWindows": "व्यावसायिक विश्लेषण — उद्यम सुविधा",
+      "Microsoft.Office.Sway": "प्रस्तुति निर्माता — वेब-आधारित विकल्प मौजूद है",
+      "Microsoft.OneConnect": "मोबाइल प्लान प्रबंधन ऐप",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 का प्रचार सहयोगी ऐप",
+      "Microsoft.NetworkSpeedTest": "स्पीड टेस्ट — वेब विकल्प उपलब्ध हैं",
+      "Microsoft.RemoteDesktop": "रिमोट डेस्कटॉप UWP क्लाइंट",
+      "Microsoft.XboxIdentityProvider": "Xbox साइन-इन फ़्रेमवर्क — केवल Xbox गेम के लिए आवश्यक",
+      "Microsoft.Xbox.TCUI": "Xbox UI फ़्रेमवर्क — केवल Xbox गेम के लिए आवश्यक",
+      "Microsoft.WindowsAlarms": "अलार्म और घड़ी ऐप — आवश्यकता न हो तो हटा दें",
+      "Microsoft.MicrosoftPCManager": "पीसी ऑप्टिमाइज़ेशन टूल — REDRUM के साथ अनावश्यक",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Copilot+ पीसी के लिए AI हब — पृष्ठभूमि में AI सेवाएँ",
+      "MicrosoftCorporationII.MicrosoftFamily": "पारिवारिक सुरक्षा और अभिभावकीय नियंत्रण",
+      "DellInc.DellSupportAssistforPCs": "Dell समर्थन टूल — संसाधनों और सूचनाओं पर भारी",
+      "DellInc.DellDigitalDelivery": "Dell सॉफ़्टवेयर वितरण सेवा",
+      "DellInc.DellCommandUpdate": "Dell ड्राइवर/BIOS अपडेटर",
+      "AD2F1837.HPPrinterControl": "HP प्रिंटर प्रबंधन — HP प्रिंटर के बिना अनावश्यक",
+      "AD2F1837.HPWolfSecurity": "HP सुरक्षा सुइट — Windows Defender के साथ अनावश्यक",
+      "E046963F.LenovoCompanion": "Lenovo सिस्टम प्रबंधन — भारी पृष्ठभूमि सेवाएँ",
+      "E0469640.LenovoUtility": "Lenovo उपयोगिता टूल",
+      "McAfee": "पहले से इंस्टॉल एंटीवायरस — Windows Defender के साथ अनावश्यक",
+      "Norton": "पहले से इंस्टॉल एंटीवायरस — Windows Defender के साथ अनावश्यक",
+      "WildTangentGames": "पहले से इंस्टॉल गेम प्लेटफ़ॉर्म — एडवेयर जैसा व्यवहार",
+      "Disney.37853FC22B2CE": "स्ट्रीमिंग ऐप — पहले से इंस्टॉल प्रचार",
+      "SpotifyAB.SpotifyMusic": "संगीत स्ट्रीमिंग — पहले से इंस्टॉल प्रचार",
+      "BytedancePte.Ltd.TikTok": "सोशल मीडिया — पहले से इंस्टॉल प्रचार",
+      "Facebook.InstagramBeta": "सोशल मीडिया — पहले से इंस्टॉल प्रचार",
+      "Facebook.Facebook": "सोशल मीडिया — पहले से इंस्टॉल प्रचार",
+      "king.com.CandyCrushSaga": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "king.com.CandyCrushFriends": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "king.com.BubbleWitch3Saga": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "Gameloft.MarchofEmpires": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "Gameloft.Asphalt8Airborne": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "पहले से इंस्टॉल कैसीनो गेम",
+      "JEGOROVVLADIMIR.46390A297A2C4": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "GameloftSA.DisneyMagicKingdoms": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "Zynga.FarmVille2CountryEscape": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "G5Entertainment.HiddenCity": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "flaaboronlineGmbH.RoyalRevolt2": "माइक्रोट्रांज़ैक्शन वाला पहले से इंस्टॉल गेम",
+      "4DF9E0F8.Netflix": "स्ट्रीमिंग ऐप — पहले से इंस्टॉल प्रचार",
+      "AmazonVideo.PrimeVideo": "स्ट्रीमिंग ऐप — पहले से इंस्टॉल प्रचार",
+      "HuluLLC.HuluPlus": "स्ट्रीमिंग ऐप — पहले से इंस्टॉल प्रचार",
+      "7EE7776C.LinkedInforWindows": "सोशल मीडिया — पहले से इंस्टॉल प्रचार",
+      "9E2F88E3.Twitter": "सोशल मीडिया — पहले से इंस्टॉल प्रचार",
+      "Viber.Viber": "संदेश ऐप — पहले से इंस्टॉल प्रचार",
+      "PandoraMediaInc.29680B314EFC2": "संगीत स्ट्रीमिंग — पहले से इंस्टॉल प्रचार",
+      "ClearChannelRadioDigital.iHeartRadio": "रेडियो स्ट्रीमिंग — पहले से इंस्टॉल प्रचार",
+      "TuneIn.TuneInRadio": "रेडियो स्ट्रीमिंग — पहले से इंस्टॉल प्रचार",
+      "CAF9E577.Plex": "मीडिया सर्वर क्लाइंट — पहले से इंस्टॉल प्रचार",
+      "SlingTV.SlingTV": "लाइव टीवी स्ट्रीमिंग — पहले से इंस्टॉल प्रचार",
+      "ShazamEntertainmentLtd.Shazam": "संगीत पहचान — पहले से इंस्टॉल प्रचार",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "भाषा सीखना — पहले से इंस्टॉल प्रचार",
+      "Flipboard.Flipboard": "समाचार संग्राहक — पहले से इंस्टॉल प्रचार",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "फ़ोटो संपादक — पहले से इंस्टॉल प्रचार",
+      "AutodeskSketchBook.SketchBook": "ड्राइंग ऐप — पहले से इंस्टॉल प्रचार",
+      "Drawboard.DrawboardPDF": "PDF संपादक — पहले से इंस्टॉल प्रचार",
+      "Fitbit.FitbitCoach": "फ़िटनेस ट्रैकर — पहले से इंस्टॉल प्रचार",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "फ़ोटो संपादक — पहले से इंस्टॉल प्रचार",
+      "AmazonMobileLLC.AmazonShopping": "शॉपिंग ऐप — पहले से इंस्टॉल प्रचार",
+      "WinZipComputing.WinZipUniversal": "संग्रह टूल — मुफ़्त विकल्प उपलब्ध हैं",
+      "AD2F1837.HPDesktopSupportUtilities": "HP डेस्कटॉप समर्थन उपयोगिताएँ",
+      "AD2F1837.HPQuickDrop": "HP फ़ाइल स्थानांतरण टूल — पृष्ठभूमि सेवाएँ चलाता है",
+      "AD2F1837.HPSystemInformation": "HP सिस्टम जानकारी टूल — Windows के साथ अनावश्यक",
+      "AD2F1837.HPPrivacySettings": "HP गोपनीयता कॉन्फ़िगरेशन टूल",
+      "AD2F1837.HPSupportAssistant": "HP समर्थन टूल — संसाधनों और सूचनाओं पर भारी",
+      "AD2F1837.HPEasyClean": "सफ़ाई के लिए HP कीबोर्ड लॉक",
+      "AD2F1837.HPSureShieldAI": "HP की AI-आधारित सुरक्षा — Windows Defender के साथ अनावश्यक",
+      "AD2F1837.HPAIExperienceCenter": "HP की AI सुविधाओं का हब",
+      "AD2F1837.HPWorkWell": "HP स्वास्थ्य और उत्पादकता ट्रैकर",
+      "AD2F1837.HPPowerManager": "HP बैटरी प्रबंधन टूल",
+      "AD2F1837.myHP": "HP खाता और डिवाइस प्रबंधन",
+      "DellInc.DellMobileConnect": "Dell फ़ोन एकीकरण — पृष्ठभूमि सेवाएँ चलाता है",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo उद्यम सेटिंग्स सेवा",
+      "Microsoft.3DBuilder": "3D मॉडलिंग ऐप, जिसे Microsoft ने 2019 में बंद कर दिया",
+      "Microsoft.AppConnector": "बंद की गई ऐप-लिंकिंग सेवा",
+      "Microsoft.BingFoodAndDrink": "बंद किया गया Bing सामग्री ऐप",
+      "Microsoft.BingHealthAndFitness": "बंद किया गया Bing सामग्री ऐप",
+      "Microsoft.BingTranslator": "वेब संस्करण ने जगह ली",
+      "Microsoft.BingTravel": "बंद किया गया Bing सामग्री ऐप",
+      "Microsoft.BingFinance": "बंद किया गया Bing सामग्री ऐप",
+      "Microsoft.BingSports": "बंद किया गया Bing सामग्री ऐप",
+      "Microsoft.Office.Lens": "दस्तावेज़ स्कैनर, Microsoft ने बंद किया",
+      "Microsoft.Wallet": "बंद की गई भुगतान सेवा",
+      "Microsoft.Whiteboard": "सहयोगी व्हाइटबोर्ड, कार्य या विद्यालय खाता आवश्यक",
+      "UserExperienceImprovementProgram": "CEIP कार्यक्रम का टेलीमेट्री घटक",
+      "Microsoft.CommsPhone": "Windows Phone का पुराना कॉलिंग ऐप",
+      "Microsoft.WindowsPhone": "Windows Phone का पुराना सहयोगी ऐप",
+      "Microsoft.Messaging": "Windows Phone के लिए पुराना SMS ऐप",
+      "Microsoft.GroupMe10": "Windows के साथ आने वाला समूह चैट ऐप",
+      "Microsoft.MinecraftUWP": "कई OEM मशीनों पर पहले से इंस्टॉल ट्रायल",
+      "ACGMediaPlayer": "OEM द्वारा शामिल किया गया तृतीय-पक्ष मीडिया प्लेयर",
+      "ActiproSoftwareLLC": "OEM द्वारा शामिल किया गया डेवलपर कंट्रोल डेमो",
+      "DropboxOEM": "पहले से इंस्टॉल Dropbox प्रचार",
+      "EclipseManager": "OEM द्वारा शामिल किया गया तृतीय-पक्ष ऐप",
+      "OneCalendar": "OEM द्वारा शामिल किया गया तृतीय-पक्ष कैलेंडर",
+      "RandomSaladGamesLLC": "पहले से इंस्टॉल कैज़ुअल गेम",
+      "Royal Revolt": "इन-ऐप खरीदारी वाला पहले से इंस्टॉल गेम",
+      "Speed Test": "पहले से इंस्टॉल नेटवर्क स्पीड टेस्ट",
+      "Wunderlist": "बंद किया गया कार्य ऐप, To Do ने जगह ली",
+      "HiddenCityMysteryofShadows": "इन-ऐप खरीदारी वाला पहले से इंस्टॉल गेम",
+      "Dolby": "OEM द्वारा पहले से इंस्टॉल Dolby Atmos ट्रायल",
+      "Microsoft.HEIFImageExtension": ".heic छवियों का कोडेक — इसे हटाने से Explorer में फ़ोटो थंबनेल और iPhone की .heic छवियाँ खोलना टूट जाता है",
+      "Microsoft.HEVCVideoExtension": "H.265 वीडियो का कोडेक — इसे हटाने से H.265/HEVC वीडियो चलाना टूट जाता है, जिसमें अधिकांश फ़ोन रिकॉर्डिंग शामिल हैं",
+      "Microsoft.VP9VideoExtensions": "VP9 वीडियो का कोडेक — इसे हटाने से VP9 वीडियो चलाना टूट जाता है, जिसे YouTube और WebM फ़ाइलें उपयोग करती हैं",
+      "Microsoft.RawImageExtension": "कैमरा RAW फ़ाइलों का कोडेक — इसे हटाने से Explorer और Photos में RAW फ़ाइलों का पूर्वावलोकन टूट जाता है",
+      "Microsoft.WebpImageExtension": ".webp छवियों का कोडेक — इसे हटाने से .webp छवियाँ खोलना टूट जाता है, जिन्हें अब अधिकांश वेबसाइटें उपयोग करती हैं",
+      "Microsoft.WebMediaExtensions": "OGG और WebM के कोडेक — इन्हें हटाने से OGG और WebM मीडिया चलाना टूट जाता है"
+    }
   },
   "serviceManager": {
     "pageTitle": "सेवाएँ प्रबंधक",

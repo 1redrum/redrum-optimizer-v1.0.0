@@ -54,7 +54,237 @@
     "unknownError": "Άγνωστο σφάλμα",
     "requiresSettingEnabled": "Ενεργοποιήστε πρώτα το \"{{label}}\"",
     "adminRequired": "Δοκιμάστε να το εκτελέσετε ως διαχειριστής",
-    "settingNotApplied": "Το σύστημα δεν ανέφερε την αλλαγή — ενδέχεται να απαιτείται επανεκκίνηση ή η ρύθμιση να διαχειρίζεται από άλλο προφίλ"
+    "settingNotApplied": "Το σύστημα δεν ανέφερε την αλλαγή — ενδέχεται να απαιτείται επανεκκίνηση ή η ρύθμιση να διαχειρίζεται από άλλο προφίλ",
+    "settings": {
+      "telemetry-level": {
+        "label": "Τηλεμετρία των Windows",
+        "description": "Περιορισμός της συλλογής διαγνωστικών δεδομένων στο ελάχιστο (μόνο επίπεδο ασφαλείας)"
+      },
+      "activity-history": {
+        "label": "Ιστορικό δραστηριότητας",
+        "description": "Να μην παρακολουθούν και συγχρονίζουν τα Windows τη χρήση εφαρμογών και αρχείων"
+      },
+      "publish-activity": {
+        "label": "Δημοσίευση δραστηριοτήτων χρήστη",
+        "description": "Να μην στέλνουν τα Windows τις δραστηριότητές σας στη Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Αιτήματα σχολίων",
+        "description": "Απενεργοποίηση των περιοδικών αιτημάτων σχολίων και ερευνών της Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Δεδομένα γραφής",
+        "description": "Διακοπή αποστολής δεδομένων γραφής και πληκτρολόγησης στη Microsoft"
+      },
+      "input-personalization": {
+        "label": "Εξατομίκευση εισαγωγής",
+        "description": "Απενεργοποίηση της συλλογής δεδομένων εξατομίκευσης για πληκτρολόγηση και γραφίδα"
+      },
+      "tailored-experiences": {
+        "label": "Προσαρμοσμένες εμπειρίες",
+        "description": "Να μην χρησιμοποιεί η Microsoft διαγνωστικά δεδομένα για εξατομίκευση συμβουλών και διαφημίσεων"
+      },
+      "app-launch-tracking": {
+        "label": "Παρακολούθηση εκκίνησης εφαρμογών",
+        "description": "Να μην παρακολουθούν τα Windows ποιες εφαρμογές ανοίγετε για τη \"βελτίωση\" του μενού Έναρξη"
+      },
+      "advertising-id": {
+        "label": "Αναγνωριστικό διαφήμισης",
+        "description": "Απενεργοποίηση του μοναδικού αναγνωριστικού διαφήμισης με το οποίο σας παρακολουθούν οι εφαρμογές"
+      },
+      "suggested-content": {
+        "label": "Προτεινόμενο περιεχόμενο στις Ρυθμίσεις",
+        "description": "Να μην εμφανίζει η Microsoft προτάσεις εφαρμογών και διαφημίσεις στις Ρυθμίσεις"
+      },
+      "tips-notifications": {
+        "label": "Συμβουλές και προτάσεις",
+        "description": "Απενεργοποίηση συμβουλών, κόλπων και ειδοποιήσεων με προτάσεις των Windows"
+      },
+      "start-suggestions": {
+        "label": "Προτάσεις στο μενού Έναρξη",
+        "description": "Απενεργοποίηση των προτάσεων εφαρμογών (διαφημίσεων) στο μενού Έναρξη"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight στην οθόνη κλειδώματος",
+        "description": "Απενεργοποίηση των διαφημίσεων και προτάσεων Microsoft Spotlight στην οθόνη κλειδώματος"
+      },
+      "silently-installed-apps": {
+        "label": "Εφαρμογές που εγκαθίστανται σιωπηλά",
+        "description": "Να μην εγκαθιστούν τα Windows αυτόματα προωθούμενες εφαρμογές"
+      },
+      "preinstalled-apps": {
+        "label": "Προτάσεις προεγκατεστημένων εφαρμογών",
+        "description": "Να μην προτείνουν τα Windows προεγκατεστημένες εφαρμογές που δεν έχετε χρησιμοποιήσει ποτέ"
+      },
+      "bing-start-menu": {
+        "label": "Bing στο μενού Έναρξη",
+        "description": "Να μην αποστέλλονται τα ερωτήματα αναζήτησης στο Bing μέσω του μενού Έναρξη"
+      },
+      "bing-web-search": {
+        "label": "Αποτελέσματα ιστού του Bing",
+        "description": "Απενεργοποίηση των αποτελεσμάτων ιστού στην Αναζήτηση των Windows — μόνο τοπική αναζήτηση"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Απενεργοποίηση της Cortana — σταματά την κατανάλωση πόρων στο παρασκήνιο και τη συλλογή δεδομένων"
+      },
+      "search-highlights": {
+        "label": "Κυριότερα σημεία αναζήτησης",
+        "description": "Απενεργοποίηση των προτάσεων δημοφιλών αναζητήσεων και του περιεχομένου ιστού στο πλαίσιο αναζήτησης"
+      },
+      "store-search-suggestions": {
+        "label": "Προτάσεις αναζήτησης του Store",
+        "description": "Απενεργοποίηση των προτάσεων αναζήτησης του Microsoft Store, που στέλνουν ερωτήματα στη Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Συγχρονισμός του Προχείρου στο cloud",
+        "description": "Να μην συγχρονίζονται τα δεδομένα του Προχείρου μεταξύ συσκευών μέσω cloud"
+      },
+      "clipboard-history": {
+        "label": "Ιστορικό Προχείρου",
+        "description": "Απενεργοποίηση του ιστορικού Προχείρου, που αποθηκεύει αντιγραμμένα κείμενα και εικόνες"
+      },
+      "settings-sync": {
+        "label": "Συγχρονισμός ρυθμίσεων",
+        "description": "Διακοπή του συγχρονισμού ρυθμίσεων, θεμάτων και κωδικών πρόσβασης των Windows με τον λογαριασμό Microsoft"
+      },
+      "find-my-device": {
+        "label": "Εύρεση της συσκευής μου",
+        "description": "Απενεργοποίηση της παρακολούθησης συσκευής βάσει τοποθεσίας από τη Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Απενεργοποίηση του βοηθού τεχνητής νοημοσύνης Microsoft Copilot σε όλα τα Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Απενεργοποίηση του Windows Recall, του ιστορικού στιγμιότυπων οθόνης με τεχνητή νοημοσύνη που καταγράφει τα πάντα στην οθόνη"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Απενεργοποίηση της ανάλυσης κειμένου και εικόνων στην οθόνη με τεχνητή νοημοσύνη από το Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Αυτόματη εκκίνηση υπηρεσιών τεχνητής νοημοσύνης",
+        "description": "Να μην εκκινούν αυτόματα στο παρασκήνιο οι υπηρεσίες τεχνητής νοημοσύνης"
+      },
+      "edge-ai-features": {
+        "label": "Τεχνητή νοημοσύνη σύνταξης του Edge",
+        "description": "Απενεργοποίηση των λειτουργιών τεχνητής νοημοσύνης του Edge για σύνταξη και αναδιατύπωση κειμένου"
+      },
+      "paint-ai": {
+        "label": "Λειτουργίες τεχνητής νοημοσύνης της Ζωγραφικής",
+        "description": "Απενεργοποίηση των λειτουργιών τεχνητής νοημοσύνης για δημιουργία εικόνων στη Ζωγραφική της Microsoft"
+      },
+      "notepad-ai": {
+        "label": "Λειτουργίες τεχνητής νοημοσύνης του Σημειωματαρίου",
+        "description": "Απενεργοποίηση των λειτουργιών τεχνητής νοημοσύνης για αναδιατύπωση κειμένου στο Σημειωματάριο της Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "Υπηρεσία DiagTrack",
+        "description": "Απενεργοποίηση της υπηρεσίας Συνδεδεμένες εμπειρίες χρήστη και τηλεμετρία"
+      },
+      "service-dmwappush": {
+        "label": "Υπηρεσία WAP Push",
+        "description": "Απενεργοποίηση της υπηρεσίας δρομολόγησης μηνυμάτων WAP Push που χρησιμοποιείται για τηλεμετρία"
+      },
+      "service-delivery-optimization": {
+        "label": "Βελτιστοποίηση παράδοσης",
+        "description": "Απενεργοποίηση της κοινής χρήσης P2P του Windows Update — ο υπολογιστής παύει να στέλνει δεδομένα ενημερώσεων σε άλλες συσκευές"
+      },
+      "service-mapsbroker": {
+        "label": "Μεσολαβητής χαρτών",
+        "description": "Απενεργοποίηση της Διαχείρισης ληφθέντων χαρτών — περιττή υπηρεσία παρασκηνίου"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Αξιολογητής συμβατότητας",
+        "description": "Απενεργοποίηση του συλλέκτη τηλεμετρίας της Microsoft για δεδομένα συμβατότητας"
+      },
+      "task-program-data-updater": {
+        "label": "Ενημέρωση δεδομένων προγραμμάτων",
+        "description": "Απενεργοποίηση της εργασίας παρασκηνίου που αποστέλλει τηλεμετρία προγραμμάτων"
+      },
+      "task-autochk-proxy": {
+        "label": "Διακομιστής μεσολάβησης autochk",
+        "description": "Απενεργοποίηση της συλλογής δεδομένων τηλεμετρίας μέσω του διακομιστή μεσολάβησης autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Ενοποιητής CEIP",
+        "description": "Απενεργοποίηση της αποστολής δεδομένων του Προγράμματος βελτίωσης εμπειρίας πελατών"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP για USB",
+        "description": "Απενεργοποίηση της συλλογής τηλεμετρίας για τη χρήση συσκευών USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Συλλέκτης διαγνωστικών δίσκου",
+        "description": "Απενεργοποίηση της συλλογής και αποστολής διαγνωστικών δεδομένων του δίσκου"
+      },
+      "task-feedback-dm": {
+        "label": "Πρόγραμμα-πελάτης DM σχολίων",
+        "description": "Απενεργοποίηση της εργασίας τηλεμετρίας διαχείρισης συσκευών που σχετίζεται με τα σχόλια"
+      },
+      "task-maps-update": {
+        "label": "Εργασία ενημέρωσης χαρτών",
+        "description": "Απενεργοποίηση της αυτόματης λήψης δεδομένων χαρτών στο παρασκήνιο"
+      },
+      "task-maps-toast": {
+        "label": "Εργασία ειδοποιήσεων χαρτών",
+        "description": "Απενεργοποίηση της εργασίας ειδοποιήσεων της εφαρμογής Χάρτες"
+      },
+      "edge-metrics": {
+        "label": "Αναφορά μετρήσεων του Edge",
+        "description": "Να μην στέλνει ο Edge μετρήσεις χρήσης και σφαλμάτων στη Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Συλλογή πληροφοριών τοποθεσιών από τον Edge",
+        "description": "Να μην στέλνει ο Edge τις διευθύνσεις URL των τοποθεσιών στη Microsoft για βελτίωση των υπηρεσιών"
+      },
+      "edge-personalization": {
+        "label": "Αναφορά εξατομίκευσης του Edge",
+        "description": "Να μην στέλνει ο Edge το ιστορικό περιήγησης για εξατομίκευση διαφημίσεων"
+      },
+      "edge-copilot-cdp": {
+        "label": "Πρόσβαση του Copilot σε σελίδες στον Edge (CDP)",
+        "description": "Να μην διαβάζει ο Copilot το περιεχόμενο των σελίδων σας μέσω του Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Περιβάλλον σελίδας για τον Copilot στον Edge",
+        "description": "Να μην έχει ο Copilot πρόσβαση στο περιβάλλον της σελίδας για ανάλυση περιεχομένου"
+      },
+      "edge-discover": {
+        "label": "Σάρωση σελίδων από το Discover στον Edge",
+        "description": "Να μην σαρώνει η λειτουργία Discover το περιεχόμενο των σελίδων"
+      },
+      "edge-sidebar": {
+        "label": "Πλαϊνή γραμμή του Edge",
+        "description": "Απενεργοποίηση της πλαϊνής γραμμής του Edge και της συλλογής δεδομένων που κάνει στο παρασκήνιο"
+      },
+      "edge-shopping": {
+        "label": "Βοηθός αγορών του Edge",
+        "description": "Απενεργοποίηση της σύγκρισης τιμών του Edge, που παρακολουθεί τις αγορές σας"
+      },
+      "chrome-metrics": {
+        "label": "Αναφορά μετρήσεων του Chrome",
+        "description": "Να μην στέλνει ο Chrome μετρήσεις χρήσης και σφαλμάτων στην Google"
+      },
+      "chrome-feedback": {
+        "label": "Σχόλια χρηστών του Chrome",
+        "description": "Να μην συλλέγει και στέλνει ο Chrome δεδομένα σχολίων χρηστών"
+      },
+      "chrome-extended-reporting": {
+        "label": "Εκτεταμένη ασφαλής περιήγηση στον Chrome",
+        "description": "Να μην στέλνει ο Chrome εκτεταμένες αναφορές URL και λήψεων στην Google"
+      },
+      "firefox-telemetry": {
+        "label": "Τηλεμετρία του Firefox",
+        "description": "Απενεργοποίηση της συλλογής και αποστολής δεδομένων τηλεμετρίας του Firefox στη Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Παράγοντας προεπιλεγμένου προγράμματος περιήγησης του Firefox",
+        "description": "Απενεργοποίηση του παράγοντα παρασκηνίου που αναφέρει δεδομένα χρήσης του προγράμματος περιήγησης στη Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Τηλεμετρία και συλλογή δεδομένων",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Πολυμέσα",
     "categoryCommunication": "Επικοινωνία",
-    "categoryUtility": "Βοηθητικά"
+    "categoryUtility": "Βοηθητικά",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Πρόγραμμα προβολής μοντέλων 3D — σπάνια χρησιμοποιείται",
+      "Microsoft.BingNews": "Συλλέκτης ειδήσεων με διαφημίσεις",
+      "Microsoft.BingWeather": "Εφαρμογή καιρού με διαφημίσεις",
+      "Clipchamp.Clipchamp": "Πρόγραμμα επεξεργασίας βίντεο — προωθεί επί πληρωμή συνδρομή",
+      "Microsoft.549981C3F5F10": "Φωνητικός βοηθός — καταναλώνει πόρους στο παρασκήνιο",
+      "Microsoft.WindowsFeedbackHub": "Εργαλείο υποβολής σχολίων για τα μέλη του Windows Insider",
+      "Microsoft.GetHelp": "Εφαρμογή βοήθειας των Windows — παραπέμπει στην ηλεκτρονική υποστήριξη",
+      "microsoft.windowscommunicationsapps": "Ενσωματωμένα Αλληλογραφία/Ημερολόγιο — οι περισσότεροι προτιμούν το Outlook ή webmail",
+      "Microsoft.WindowsMaps": "Χάρτες των Windows — οι περισσότεροι προτιμούν τους Χάρτες Google στο πρόγραμμα περιήγησης",
+      "Microsoft.News": "Ροή ειδήσεων με διαφημίσεις και παρακολούθηση",
+      "Microsoft.MicrosoftSolitaireCollection": "Πασιέντζα με διαφημίσεις και ενσωμάτωση Xbox",
+      "Microsoft.Getstarted": "Εφαρμογή Συμβουλές — διαφημιστικό περιεχόμενο για τις υπηρεσίες της Microsoft",
+      "Microsoft.Todos": "Διαχείριση εργασιών — περιττή αν χρησιμοποιείτε άλλα εργαλεία",
+      "Microsoft.MixedReality.Portal": "Πύλη VR/AR — περιττή χωρίς ακουστικά VR",
+      "Microsoft.ZuneVideo": "Πρόγραμμα αναπαραγωγής βίντεο — οι περισσότεροι προτιμούν το VLC ή το MPC",
+      "Microsoft.MicrosoftOfficeHub": "Διαφημιστικός κόμβος του Office — όχι η ίδια η σουίτα Office",
+      "Microsoft.Office.OneNote": "Εφαρμογή UWP του OneNote — η έκδοση για υπολογιστή είναι ξεχωριστή",
+      "Microsoft.OutlookForWindows": "Νέα εφαρμογή Outlook — αντικαθιστά την Αλληλογραφία και χρησιμοποιεί την έκδοση ιστού",
+      "Microsoft.MSPaint": "Η Ζωγραφική των Windows — καταργήστε την μόνο αν χρησιμοποιείτε άλλο πρόγραμμα επεξεργασίας εικόνων",
+      "Microsoft.People": "Συλλέκτης επαφών — συγχρονίζεται με τον λογαριασμό Microsoft",
+      "Microsoft.YourPhone": "Εφαρμογή σύνδεσης τηλεφώνου-υπολογιστή — εκτελεί υπηρεσίες παρασκηνίου",
+      "Microsoft.PowerAutomateDesktop": "Εργαλείο αυτοματισμού επιφάνειας εργασίας — εταιρική λειτουργία",
+      "MicrosoftCorporationII.QuickAssist": "Εργαλείο απομακρυσμένης βοήθειας",
+      "Microsoft.SkypeApp": "Skype UWP — οι περισσότεροι προτιμούν το Teams ή το Discord",
+      "Microsoft.MicrosoftStickyNotes": "Αυτοκόλλητα σημειώματα — συγχρονίζονται με τον λογαριασμό Microsoft",
+      "MSTeams": "Teams προσωπική έκδοση — ξεκινά μόνο του και τρέχει στο παρασκήνιο",
+      "Microsoft.WindowsSoundRecorder": "Απλή συσκευή εγγραφής φωνής",
+      "MicrosoftWindows.Client.WebExperience": "Widget της γραμμής εργασιών — χρησιμοποιούν το Edge WebView και πόρους στο παρασκήνιο",
+      "Microsoft.XboxApp": "Συνοδευτική εφαρμογή Xbox",
+      "Microsoft.XboxGamingOverlay": "Επικάλυψη παιχνιδιού — αυξάνει την καθυστέρηση εισόδου",
+      "Microsoft.XboxSpeechToTextOverlay": "Επικάλυψη προσβασιμότητας Xbox",
+      "Microsoft.ZuneMusic": "Πρόγραμμα αναπαραγωγής μουσικής — καταργήθηκε, αντικαταστάθηκε από το Media Player",
+      "Microsoft.BingSearch": "Ενσωμάτωση αναζήτησης Bing — αναζητήσεις ιστού από τη γραμμή εργασιών",
+      "Microsoft.GamingApp": "Εφαρμογή Xbox για υπολογιστή, με βιβλιοθήκη παιχνιδιών και κοινωνικές λειτουργίες",
+      "Microsoft.Edge.GameAssist": "Βοηθός επικάλυψης παιχνιδιού του Edge",
+      "Microsoft.Copilot": "Βοηθός τεχνητής νοημοσύνης — εκτελεί υπηρεσίες παρασκηνίου και συλλέγει δεδομένα",
+      "Microsoft.MicrosoftJournal": "Εφαρμογή ψηφιακού ημερολογίου — σπάνια χρησιμοποιείται",
+      "Microsoft.Windows.DevHome": "Εργαλείο ρύθμισης για προγραμματιστές — περιττό για τους περισσότερους",
+      "Microsoft.MSPaint3D": "Εφαρμογή ζωγραφικής 3D — καταργήθηκε από τη Microsoft",
+      "Microsoft.Print3D": "Εφαρμογή εκτύπωσης 3D — σπάνια χρησιμοποιείται",
+      "Microsoft.MicrosoftPowerBIForWindows": "Επιχειρηματική ανάλυση — εταιρική λειτουργία",
+      "Microsoft.Office.Sway": "Δημιουργός παρουσιάσεων — υπάρχει εναλλακτική λύση στον ιστό",
+      "Microsoft.OneConnect": "Εφαρμογή διαχείρισης προγραμμάτων κινητής τηλεφωνίας",
+      "Microsoft.Microsoft365Companions": "Διαφημιστική συνοδευτική εφαρμογή του Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Έλεγχος ταχύτητας — υπάρχουν εναλλακτικές λύσεις στον ιστό",
+      "Microsoft.RemoteDesktop": "Πρόγραμμα-πελάτης UWP της Απομακρυσμένης επιφάνειας εργασίας",
+      "Microsoft.XboxIdentityProvider": "Πλαίσιο σύνδεσης Xbox — χρειάζεται μόνο για παιχνίδια Xbox",
+      "Microsoft.Xbox.TCUI": "Πλαίσιο διεπαφής Xbox — χρειάζεται μόνο για παιχνίδια Xbox",
+      "Microsoft.WindowsAlarms": "Εφαρμογή Ξυπνητήρια και ρολόι — καταργήστε την αν δεν τη χρειάζεστε",
+      "Microsoft.MicrosoftPCManager": "Εργαλείο βελτιστοποίησης υπολογιστή — περιττό δίπλα στο REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Κόμβος τεχνητής νοημοσύνης για υπολογιστές Copilot+ — υπηρεσίες τεχνητής νοημοσύνης στο παρασκήνιο",
+      "MicrosoftCorporationII.MicrosoftFamily": "Οικογενειακή ασφάλεια και γονικός έλεγχος",
+      "DellInc.DellSupportAssistforPCs": "Εργαλείο υποστήριξης της Dell — βαρύ σε πόρους και ειδοποιήσεις",
+      "DellInc.DellDigitalDelivery": "Υπηρεσία παράδοσης λογισμικού της Dell",
+      "DellInc.DellCommandUpdate": "Πρόγραμμα ενημέρωσης προγραμμάτων οδήγησης και BIOS της Dell",
+      "AD2F1837.HPPrinterControl": "Διαχείριση εκτυπωτών HP — περιττή χωρίς εκτυπωτή HP",
+      "AD2F1837.HPWolfSecurity": "Σουίτα ασφαλείας της HP — περιττή δίπλα στο Windows Defender",
+      "E046963F.LenovoCompanion": "Διαχείριση συστήματος της Lenovo — βαριές υπηρεσίες παρασκηνίου",
+      "E0469640.LenovoUtility": "Βοηθητικό πρόγραμμα της Lenovo",
+      "McAfee": "Προεγκατεστημένο πρόγραμμα προστασίας από ιούς — περιττό δίπλα στο Windows Defender",
+      "Norton": "Προεγκατεστημένο πρόγραμμα προστασίας από ιούς — περιττό δίπλα στο Windows Defender",
+      "WildTangentGames": "Προεγκατεστημένη πλατφόρμα παιχνιδιών — συμπεριφέρεται σαν adware",
+      "Disney.37853FC22B2CE": "Εφαρμογή ροής — προεγκατεστημένη προώθηση",
+      "SpotifyAB.SpotifyMusic": "Ροή μουσικής — προεγκατεστημένη προώθηση",
+      "BytedancePte.Ltd.TikTok": "Μέσα κοινωνικής δικτύωσης — προεγκατεστημένη προώθηση",
+      "Facebook.InstagramBeta": "Μέσα κοινωνικής δικτύωσης — προεγκατεστημένη προώθηση",
+      "Facebook.Facebook": "Μέσα κοινωνικής δικτύωσης — προεγκατεστημένη προώθηση",
+      "king.com.CandyCrushSaga": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "king.com.CandyCrushFriends": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "king.com.BubbleWitch3Saga": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "Gameloft.MarchofEmpires": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "Gameloft.Asphalt8Airborne": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Προεγκατεστημένο παιχνίδι καζίνο",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "GameloftSA.DisneyMagicKingdoms": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "Zynga.FarmVille2CountryEscape": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "G5Entertainment.HiddenCity": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "flaaboronlineGmbH.RoyalRevolt2": "Προεγκατεστημένο παιχνίδι με μικροσυναλλαγές",
+      "4DF9E0F8.Netflix": "Εφαρμογή ροής — προεγκατεστημένη προώθηση",
+      "AmazonVideo.PrimeVideo": "Εφαρμογή ροής — προεγκατεστημένη προώθηση",
+      "HuluLLC.HuluPlus": "Εφαρμογή ροής — προεγκατεστημένη προώθηση",
+      "7EE7776C.LinkedInforWindows": "Μέσα κοινωνικής δικτύωσης — προεγκατεστημένη προώθηση",
+      "9E2F88E3.Twitter": "Μέσα κοινωνικής δικτύωσης — προεγκατεστημένη προώθηση",
+      "Viber.Viber": "Εφαρμογή ανταλλαγής μηνυμάτων — προεγκατεστημένη προώθηση",
+      "PandoraMediaInc.29680B314EFC2": "Ροή μουσικής — προεγκατεστημένη προώθηση",
+      "ClearChannelRadioDigital.iHeartRadio": "Ροή ραδιοφώνου — προεγκατεστημένη προώθηση",
+      "TuneIn.TuneInRadio": "Ροή ραδιοφώνου — προεγκατεστημένη προώθηση",
+      "CAF9E577.Plex": "Πρόγραμμα-πελάτης διακομιστή πολυμέσων — προεγκατεστημένη προώθηση",
+      "SlingTV.SlingTV": "Ροή ζωντανής τηλεόρασης — προεγκατεστημένη προώθηση",
+      "ShazamEntertainmentLtd.Shazam": "Αναγνώριση μουσικής — προεγκατεστημένη προώθηση",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Εκμάθηση γλωσσών — προεγκατεστημένη προώθηση",
+      "Flipboard.Flipboard": "Συλλέκτης ειδήσεων — προεγκατεστημένη προώθηση",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Πρόγραμμα επεξεργασίας φωτογραφιών — προεγκατεστημένη προώθηση",
+      "AutodeskSketchBook.SketchBook": "Εφαρμογή σχεδίασης — προεγκατεστημένη προώθηση",
+      "Drawboard.DrawboardPDF": "Πρόγραμμα επεξεργασίας PDF — προεγκατεστημένη προώθηση",
+      "Fitbit.FitbitCoach": "Παρακολούθηση φυσικής κατάστασης — προεγκατεστημένη προώθηση",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Πρόγραμμα επεξεργασίας φωτογραφιών — προεγκατεστημένη προώθηση",
+      "AmazonMobileLLC.AmazonShopping": "Εφαρμογή αγορών — προεγκατεστημένη προώθηση",
+      "WinZipComputing.WinZipUniversal": "Εργαλείο συμπίεσης — υπάρχουν δωρεάν εναλλακτικές λύσεις",
+      "AD2F1837.HPDesktopSupportUtilities": "Βοηθητικά προγράμματα υποστήριξης της HP για επιτραπέζιους υπολογιστές",
+      "AD2F1837.HPQuickDrop": "Εργαλείο μεταφοράς αρχείων της HP — εκτελεί υπηρεσίες παρασκηνίου",
+      "AD2F1837.HPSystemInformation": "Εργαλείο πληροφοριών συστήματος της HP — περιττό δίπλα στα Windows",
+      "AD2F1837.HPPrivacySettings": "Εργαλείο ρύθμισης απορρήτου της HP",
+      "AD2F1837.HPSupportAssistant": "Εργαλείο υποστήριξης της HP — βαρύ σε πόρους και ειδοποιήσεις",
+      "AD2F1837.HPEasyClean": "Κλείδωμα πληκτρολογίου της HP για καθαρισμό",
+      "AD2F1837.HPSureShieldAI": "Ασφάλεια της HP βάσει τεχνητής νοημοσύνης — περιττή δίπλα στο Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Κόμβος λειτουργιών τεχνητής νοημοσύνης της HP",
+      "AD2F1837.HPWorkWell": "Παρακολούθηση ευεξίας και παραγωγικότητας της HP",
+      "AD2F1837.HPPowerManager": "Εργαλείο διαχείρισης μπαταρίας της HP",
+      "AD2F1837.myHP": "Διαχείριση λογαριασμού και συσκευών της HP",
+      "DellInc.DellMobileConnect": "Ενσωμάτωση τηλεφώνου της Dell — εκτελεί υπηρεσίες παρασκηνίου",
+      "E046963F.LenovoSettingsforEnterprise": "Υπηρεσία εταιρικών ρυθμίσεων της Lenovo",
+      "Microsoft.3DBuilder": "Εφαρμογή μοντελοποίησης 3D που η Microsoft κατάργησε το 2019",
+      "Microsoft.AppConnector": "Καταργημένη υπηρεσία σύνδεσης εφαρμογών",
+      "Microsoft.BingFoodAndDrink": "Καταργημένη εφαρμογή περιεχομένου Bing",
+      "Microsoft.BingHealthAndFitness": "Καταργημένη εφαρμογή περιεχομένου Bing",
+      "Microsoft.BingTranslator": "Αντικαταστάθηκε από την έκδοση ιστού",
+      "Microsoft.BingTravel": "Καταργημένη εφαρμογή περιεχομένου Bing",
+      "Microsoft.BingFinance": "Καταργημένη εφαρμογή περιεχομένου Bing",
+      "Microsoft.BingSports": "Καταργημένη εφαρμογή περιεχομένου Bing",
+      "Microsoft.Office.Lens": "Σαρωτής εγγράφων, καταργήθηκε από τη Microsoft",
+      "Microsoft.Wallet": "Καταργημένη υπηρεσία πληρωμών",
+      "Microsoft.Whiteboard": "Συνεργατικός πίνακας, απαιτεί εταιρικό ή σχολικό λογαριασμό",
+      "UserExperienceImprovementProgram": "Στοιχείο τηλεμετρίας για το πρόγραμμα CEIP",
+      "Microsoft.CommsPhone": "Παλιά εφαρμογή κλήσεων του Windows Phone",
+      "Microsoft.WindowsPhone": "Παλιά συνοδευτική εφαρμογή του Windows Phone",
+      "Microsoft.Messaging": "Παλιά εφαρμογή SMS για Windows Phone",
+      "Microsoft.GroupMe10": "Εφαρμογή ομαδικής συνομιλίας που συνοδεύει τα Windows",
+      "Microsoft.MinecraftUWP": "Προεγκατεστημένη δοκιμαστική έκδοση σε πολλά μηχανήματα OEM",
+      "ACGMediaPlayer": "Πρόγραμμα αναπαραγωγής πολυμέσων τρίτου κατασκευαστή που παρέχουν οι OEM",
+      "ActiproSoftwareLLC": "Επίδειξη στοιχείου ελέγχου για προγραμματιστές που παρέχουν οι OEM",
+      "DropboxOEM": "Προεγκατεστημένη προώθηση του Dropbox",
+      "EclipseManager": "Εφαρμογή τρίτου κατασκευαστή που παρέχουν οι OEM",
+      "OneCalendar": "Ημερολόγιο τρίτου κατασκευαστή που παρέχουν οι OEM",
+      "RandomSaladGamesLLC": "Προεγκατεστημένα απλά παιχνίδια",
+      "Royal Revolt": "Προεγκατεστημένο παιχνίδι με αγορές εντός εφαρμογής",
+      "Speed Test": "Προεγκατεστημένος έλεγχος ταχύτητας δικτύου",
+      "Wunderlist": "Καταργημένη εφαρμογή εργασιών, αντικαταστάθηκε από το To Do",
+      "HiddenCityMysteryofShadows": "Προεγκατεστημένο παιχνίδι με αγορές εντός εφαρμογής",
+      "Dolby": "Δοκιμαστική έκδοση του Dolby Atmos που προεγκαθιστούν οι OEM",
+      "Microsoft.HEIFImageExtension": "Κωδικοποιητής για εικόνες .heic — η κατάργησή του χαλάει τις μικρογραφίες φωτογραφιών στην Εξερεύνηση και το άνοιγμα εικόνων .heic από iPhone",
+      "Microsoft.HEVCVideoExtension": "Κωδικοποιητής για βίντεο H.265 — η κατάργησή του χαλάει την αναπαραγωγή βίντεο H.265/HEVC, μεταξύ αυτών και των περισσότερων εγγραφών από κινητό",
+      "Microsoft.VP9VideoExtensions": "Κωδικοποιητής για βίντεο VP9 — η κατάργησή του χαλάει την αναπαραγωγή βίντεο VP9, που χρησιμοποιούν το YouTube και τα αρχεία WebM",
+      "Microsoft.RawImageExtension": "Κωδικοποιητής για αρχεία RAW φωτογραφικών μηχανών — η κατάργησή του χαλάει την προεπισκόπηση αρχείων RAW στην Εξερεύνηση και στις Φωτογραφίες",
+      "Microsoft.WebpImageExtension": "Κωδικοποιητής για εικόνες .webp — η κατάργησή του χαλάει το άνοιγμα εικόνων .webp, που πλέον χρησιμοποιούν οι περισσότερες τοποθεσίες",
+      "Microsoft.WebMediaExtensions": "Κωδικοποιητές για OGG και WebM — η κατάργησή τους χαλάει την αναπαραγωγή πολυμέσων OGG και WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Διαχείριση υπηρεσιών",

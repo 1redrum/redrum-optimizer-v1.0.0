@@ -54,7 +54,237 @@
     "unknownError": "Ukendt fejl",
     "requiresSettingEnabled": "Aktivér først \"{{label}}\"",
     "adminRequired": "Prøv at køre som administrator",
-    "settingNotApplied": "Systemet rapporterede ikke ændringen — det kan kræve en genstart, eller indstillingen kan være administreret af en anden profil"
+    "settingNotApplied": "Systemet rapporterede ikke ændringen — det kan kræve en genstart, eller indstillingen kan være administreret af en anden profil",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows-telemetri",
+        "description": "Begræns indsamlingen af diagnosticeringsdata til et minimum (kun sikkerhedsniveau)"
+      },
+      "activity-history": {
+        "label": "Aktivitetshistorik",
+        "description": "Forhindr Windows i at spore og synkronisere, hvordan du bruger apps og filer"
+      },
+      "publish-activity": {
+        "label": "Publicering af brugeraktiviteter",
+        "description": "Forhindr Windows i at sende dine aktiviteter til Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Anmodninger om feedback",
+        "description": "Deaktiver Microsofts tilbagevendende anmodninger om feedback og spørgeskemaer"
+      },
+      "handwriting-telemetry": {
+        "label": "Håndskriftsdata",
+        "description": "Hold op med at sende håndskrifts- og skrivedata til Microsoft"
+      },
+      "input-personalization": {
+        "label": "Tilpasning af input",
+        "description": "Deaktiver indsamlingen af tilpasningsdata for skrivning og pen"
+      },
+      "tailored-experiences": {
+        "label": "Skræddersyede oplevelser",
+        "description": "Forhindr Microsoft i at bruge diagnosticeringsdata til at tilpasse tip og annoncer"
+      },
+      "app-launch-tracking": {
+        "label": "Sporing af appstart",
+        "description": "Forhindr Windows i at spore, hvilke apps du åbner, for at \"forbedre\" menuen Start"
+      },
+      "advertising-id": {
+        "label": "Annoncerings-id",
+        "description": "Deaktiver det unikke annoncerings-id, som apps bruger til at spore dig"
+      },
+      "suggested-content": {
+        "label": "Foreslået indhold i Indstillinger",
+        "description": "Forhindr Microsoft i at vise appforslag og annoncer i Indstillinger"
+      },
+      "tips-notifications": {
+        "label": "Tip og forslag",
+        "description": "Deaktiver tip, tricks og meddelelser med forslag fra Windows"
+      },
+      "start-suggestions": {
+        "label": "Forslag i menuen Start",
+        "description": "Deaktiver appforslag (annoncer) i menuen Start"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight på låseskærmen",
+        "description": "Deaktiver Microsoft Spotlight-annoncer og -forslag på låseskærmen"
+      },
+      "silently-installed-apps": {
+        "label": "Apps, der installeres lydløst",
+        "description": "Forhindr Windows i automatisk at installere apps, der promoveres"
+      },
+      "preinstalled-apps": {
+        "label": "Forslag til forudinstallerede apps",
+        "description": "Forhindr Windows i at foreslå forudinstallerede apps, som du aldrig har brugt"
+      },
+      "bing-start-menu": {
+        "label": "Bing i menuen Start",
+        "description": "Forhindr, at søgninger sendes til Bing via menuen Start"
+      },
+      "bing-web-search": {
+        "label": "Webresultater fra Bing",
+        "description": "Deaktiver webresultater i Windows-søgning — søg kun lokalt"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Deaktiver Cortana — stopper ressourceforbrug i baggrunden og dataindsamling"
+      },
+      "search-highlights": {
+        "label": "Søgefremhævninger",
+        "description": "Deaktiver forslag til populære søgninger og webindhold i søgefeltet"
+      },
+      "store-search-suggestions": {
+        "label": "Søgeforslag fra Store",
+        "description": "Deaktiver søgeforslag fra Microsoft Store, som sender søgninger til Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Cloudsynkronisering af Udklipsholder",
+        "description": "Forhindr, at data i Udklipsholder synkroniseres mellem enheder via skyen"
+      },
+      "clipboard-history": {
+        "label": "Historik for Udklipsholder",
+        "description": "Deaktiver historikken for Udklipsholder, som gemmer kopieret tekst og kopierede billeder"
+      },
+      "settings-sync": {
+        "label": "Synkronisering af indstillinger",
+        "description": "Hold op med at synkronisere Windows-indstillinger, temaer og adgangskoder med din Microsoft-konto"
+      },
+      "find-my-device": {
+        "label": "Find min enhed",
+        "description": "Deaktiver Microsofts placeringsbaserede sporing af enheden"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Deaktiver AI-assistenten Microsoft Copilot i hele Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Deaktiver Windows Recall, AI-historikken med skærmbilleder, der optager alt på skærmen"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Deaktiver Click To Do's AI-analyse af tekst og billeder på skærmen"
+      },
+      "ai-service-autostart": {
+        "label": "Automatisk start af AI-tjenester",
+        "description": "Forhindr AI-tjenester i at starte automatisk i baggrunden"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose-AI",
+        "description": "Deaktiver Edges AI-funktioner til at skrive og omskrive tekst"
+      },
+      "paint-ai": {
+        "label": "AI-funktioner i Paint",
+        "description": "Deaktiver AI-funktionerne til billedgenerering i Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "AI-funktioner i Notesblok",
+        "description": "Deaktiver AI-funktionerne til omskrivning af tekst i Microsoft Notesblok"
+      },
+      "service-diagtrack": {
+        "label": "Tjenesten DiagTrack",
+        "description": "Deaktiver tjenesten Tilsluttede brugeroplevelser og telemetri"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push-tjenesten",
+        "description": "Deaktiver routingtjenesten for WAP Push-meddelelser, som bruges til telemetri"
+      },
+      "service-delivery-optimization": {
+        "label": "Leveringsoptimering",
+        "description": "Deaktiver P2P-deling i Windows Update — din pc holder op med at sende opdateringsdata til andre enheder"
+      },
+      "service-mapsbroker": {
+        "label": "Kortmægler",
+        "description": "Deaktiver Styring af downloadede kort — en unødvendig baggrundstjeneste"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Kompatibilitetsvurdering",
+        "description": "Deaktiver Microsofts telemetriindsamler til kompatibilitetsdata"
+      },
+      "task-program-data-updater": {
+        "label": "Opdatering af programdata",
+        "description": "Deaktiver baggrundsopgaven, der sender programtelemetri"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-proxy",
+        "description": "Deaktiver indsamlingen af telemetridata via autochk-proxyen"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-konsolidator",
+        "description": "Deaktiver uploaden af data fra Programmet til forbedring af kundeoplevelsen"
+      },
+      "task-usb-ceip": {
+        "label": "USB-CEIP",
+        "description": "Deaktiver indsamlingen af telemetri om brugen af USB-enheder"
+      },
+      "task-disk-diagnostic": {
+        "label": "Indsamler af diskdiagnosticering",
+        "description": "Deaktiver indsamlingen og uploaden af diagnosticeringsdata for disken"
+      },
+      "task-feedback-dm": {
+        "label": "Feedback-DM-klient",
+        "description": "Deaktiver telemetriopgaven for enhedsstyring, der er knyttet til feedback"
+      },
+      "task-maps-update": {
+        "label": "Opdateringsopgave for kort",
+        "description": "Deaktiver automatisk download af kortdata i baggrunden"
+      },
+      "task-maps-toast": {
+        "label": "Meddelelsesopgave for kort",
+        "description": "Deaktiver meddelelsesopgaven i Kort"
+      },
+      "edge-metrics": {
+        "label": "Rapportering af måledata fra Edge",
+        "description": "Forhindr Edge i at sende brugs- og nedbrudsdata til Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Edges indsamling af webstedsoplysninger",
+        "description": "Forhindr Edge i at sende webstedernes URL-adresser til Microsoft for at forbedre tjenesterne"
+      },
+      "edge-personalization": {
+        "label": "Rapportering af personalisering fra Edge",
+        "description": "Forhindr Edge i at sende browserhistorikken til personalisering af annoncer"
+      },
+      "edge-copilot-cdp": {
+        "label": "Copilots sideadgang i Edge (CDP)",
+        "description": "Forhindr Copilot i at læse indholdet på dine sider via Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Sidekontekst for Copilot i Edge",
+        "description": "Forhindr Copilot i at få adgang til sidens kontekst for at analysere indholdet"
+      },
+      "edge-discover": {
+        "label": "Discovers scanning af sider i Edge",
+        "description": "Forhindr funktionen Discover i at scanne sideindhold"
+      },
+      "edge-sidebar": {
+        "label": "Edges sidepanel",
+        "description": "Deaktiver Edges sidepanel og dets dataindsamling i baggrunden"
+      },
+      "edge-shopping": {
+        "label": "Edges shoppingassistent",
+        "description": "Deaktiver Edges prissammenligning, der sporer dine køb"
+      },
+      "chrome-metrics": {
+        "label": "Rapportering af måledata fra Chrome",
+        "description": "Forhindr Chrome i at sende brugs- og nedbrudsdata til Google"
+      },
+      "chrome-feedback": {
+        "label": "Brugerfeedback i Chrome",
+        "description": "Forhindr Chrome i at indsamle og sende data om brugerfeedback"
+      },
+      "chrome-extended-reporting": {
+        "label": "Udvidet sikker browsing i Chrome",
+        "description": "Forhindr Chrome i at sende udvidede URL- og downloadrapporter til Google"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox-telemetri",
+        "description": "Deaktiver indsamlingen og uploaden af Firefox' telemetridata til Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox-agent for standardbrowser",
+        "description": "Deaktiver baggrundsagenten, der rapporterer data om browserbrug til Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetri og dataindsamling",
@@ -119,7 +349,155 @@
     "categoryGaming": "Spil",
     "categoryMedia": "Medier",
     "categoryCommunication": "Kommunikation",
-    "categoryUtility": "Værktøj"
+    "categoryUtility": "Værktøj",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Fremviser til 3D-modeller — bruges sjældent",
+      "Microsoft.BingNews": "Nyhedsaggregator med annoncer",
+      "Microsoft.BingWeather": "Vejr-app med annoncer",
+      "Clipchamp.Clipchamp": "Videoredigeringsprogram — reklamerer for et betalt abonnement",
+      "Microsoft.549981C3F5F10": "Stemmeassistent — bruger ressourcer i baggrunden",
+      "Microsoft.WindowsFeedbackHub": "Værktøj til at sende feedback, til Windows Insiders",
+      "Microsoft.GetHelp": "Windows Hjælp-app — henviser til onlinesupport",
+      "microsoft.windowscommunicationsapps": "Indbygget Mail/Kalender — de fleste foretrækker Outlook eller webmail",
+      "Microsoft.WindowsMaps": "Windows Kort — de fleste foretrækker Google Maps i browseren",
+      "Microsoft.News": "Nyhedsfeed med annoncer og sporing",
+      "Microsoft.MicrosoftSolitaireCollection": "Kabale med annoncer og Xbox-integration",
+      "Microsoft.Getstarted": "Appen Tip — reklameindhold for Microsofts tjenester",
+      "Microsoft.Todos": "Opgavestyring — overflødig, hvis du bruger andre værktøjer",
+      "Microsoft.MixedReality.Portal": "VR/AR-portal — unødvendig uden VR-headset",
+      "Microsoft.ZuneVideo": "Videoafspiller — de fleste foretrækker VLC eller MPC",
+      "Microsoft.MicrosoftOfficeHub": "Reklamehub for Office — ikke selve Office-pakken",
+      "Microsoft.Office.OneNote": "OneNote UWP-app — skrivebordsversionen er separat",
+      "Microsoft.OutlookForWindows": "Den nye Outlook-app — erstatter Mail og bruger webversionen",
+      "Microsoft.MSPaint": "Windows Paint — fjern den kun, hvis du bruger et andet billedredigeringsprogram",
+      "Microsoft.People": "Kontaktaggregator — synkroniserer med Microsoft-kontoen",
+      "Microsoft.YourPhone": "App til telefon-til-pc — kører baggrundstjenester",
+      "Microsoft.PowerAutomateDesktop": "Værktøj til skrivebordsautomatisering — virksomhedsfunktion",
+      "MicrosoftCorporationII.QuickAssist": "Værktøj til fjernhjælp",
+      "Microsoft.SkypeApp": "Skype UWP — de fleste foretrækker Teams eller Discord",
+      "Microsoft.MicrosoftStickyNotes": "Notesesedler — synkroniserer med Microsoft-kontoen",
+      "MSTeams": "Teams i personlig udgave — starter af sig selv og kører i baggrunden",
+      "Microsoft.WindowsSoundRecorder": "Simpel lydoptager",
+      "MicrosoftWindows.Client.WebExperience": "Widgets på proceslinjen — bruger Edge WebView og ressourcer i baggrunden",
+      "Microsoft.XboxApp": "Xbox-ledsagerapp",
+      "Microsoft.XboxGamingOverlay": "Spiloverlay — øger forsinkelsen i styringen",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox-overlay til tilgængelighed",
+      "Microsoft.ZuneMusic": "Musikafspiller — udgået, erstattet af Medieafspiller",
+      "Microsoft.BingSearch": "Integration med Bing-søgning — websøgninger fra proceslinjen",
+      "Microsoft.GamingApp": "Xbox-app til pc med spilbibliotek og sociale funktioner",
+      "Microsoft.Edge.GameAssist": "Edges assistent til spiloverlay",
+      "Microsoft.Copilot": "AI-assistent — kører baggrundstjenester og indsamler data",
+      "Microsoft.MicrosoftJournal": "App til digital dagbog — bruges sjældent",
+      "Microsoft.Windows.DevHome": "Konfigurationsværktøj til udviklere — unødvendigt for de fleste",
+      "Microsoft.MSPaint3D": "App til 3D-maling — udgået hos Microsoft",
+      "Microsoft.Print3D": "App til 3D-print — bruges sjældent",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business analytics — virksomhedsfunktion",
+      "Microsoft.Office.Sway": "Præsentationsværktøj — der findes et webbaseret alternativ",
+      "Microsoft.OneConnect": "App til styring af mobilabonnementer",
+      "Microsoft.Microsoft365Companions": "Reklameapp som ledsager til Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Hastighedstest — der findes webalternativer",
+      "Microsoft.RemoteDesktop": "UWP-klient til Fjernskrivebord",
+      "Microsoft.XboxIdentityProvider": "Framework til Xbox-login — kræves kun til Xbox-spil",
+      "Microsoft.Xbox.TCUI": "Framework til Xbox-grænsefladen — kræves kun til Xbox-spil",
+      "Microsoft.WindowsAlarms": "Appen Alarmer og ur — fjern den, hvis du ikke har brug for den",
+      "Microsoft.MicrosoftPCManager": "Værktøj til pc-optimering — overflødigt ved siden af REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "AI-hub til Copilot+-pc'er — AI-tjenester i baggrunden",
+      "MicrosoftCorporationII.MicrosoftFamily": "Familiesikkerhed og forældrekontrol",
+      "DellInc.DellSupportAssistforPCs": "Dells supportværktøj — tungt på ressourcer og meddelelser",
+      "DellInc.DellDigitalDelivery": "Dells tjeneste til softwarelevering",
+      "DellInc.DellCommandUpdate": "Dells opdatering af drivere og BIOS",
+      "AD2F1837.HPPrinterControl": "HP-printerstyring — unødvendig uden HP-printer",
+      "AD2F1837.HPWolfSecurity": "HP's sikkerhedspakke — overflødig ved siden af Windows Defender",
+      "E046963F.LenovoCompanion": "Lenovos systemstyring — tunge baggrundstjenester",
+      "E0469640.LenovoUtility": "Lenovos hjælpeprogram",
+      "McAfee": "Forudinstalleret antivirus — overflødigt ved siden af Windows Defender",
+      "Norton": "Forudinstalleret antivirus — overflødigt ved siden af Windows Defender",
+      "WildTangentGames": "Forudinstalleret spilplatform — opfører sig som adware",
+      "Disney.37853FC22B2CE": "Streamingapp — forudinstalleret reklame",
+      "SpotifyAB.SpotifyMusic": "Musikstreaming — forudinstalleret reklame",
+      "BytedancePte.Ltd.TikTok": "Sociale medier — forudinstalleret reklame",
+      "Facebook.InstagramBeta": "Sociale medier — forudinstalleret reklame",
+      "Facebook.Facebook": "Sociale medier — forudinstalleret reklame",
+      "king.com.CandyCrushSaga": "Forudinstalleret spil med mikrotransaktioner",
+      "king.com.CandyCrushFriends": "Forudinstalleret spil med mikrotransaktioner",
+      "king.com.BubbleWitch3Saga": "Forudinstalleret spil med mikrotransaktioner",
+      "Gameloft.MarchofEmpires": "Forudinstalleret spil med mikrotransaktioner",
+      "Gameloft.Asphalt8Airborne": "Forudinstalleret spil med mikrotransaktioner",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Forudinstalleret casinospil",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Forudinstalleret spil med mikrotransaktioner",
+      "GameloftSA.DisneyMagicKingdoms": "Forudinstalleret spil med mikrotransaktioner",
+      "Zynga.FarmVille2CountryEscape": "Forudinstalleret spil med mikrotransaktioner",
+      "G5Entertainment.HiddenCity": "Forudinstalleret spil med mikrotransaktioner",
+      "flaaboronlineGmbH.RoyalRevolt2": "Forudinstalleret spil med mikrotransaktioner",
+      "4DF9E0F8.Netflix": "Streamingapp — forudinstalleret reklame",
+      "AmazonVideo.PrimeVideo": "Streamingapp — forudinstalleret reklame",
+      "HuluLLC.HuluPlus": "Streamingapp — forudinstalleret reklame",
+      "7EE7776C.LinkedInforWindows": "Sociale medier — forudinstalleret reklame",
+      "9E2F88E3.Twitter": "Sociale medier — forudinstalleret reklame",
+      "Viber.Viber": "Beskedapp — forudinstalleret reklame",
+      "PandoraMediaInc.29680B314EFC2": "Musikstreaming — forudinstalleret reklame",
+      "ClearChannelRadioDigital.iHeartRadio": "Radiostreaming — forudinstalleret reklame",
+      "TuneIn.TuneInRadio": "Radiostreaming — forudinstalleret reklame",
+      "CAF9E577.Plex": "Klient til medieserver — forudinstalleret reklame",
+      "SlingTV.SlingTV": "Streaming af direkte tv — forudinstalleret reklame",
+      "ShazamEntertainmentLtd.Shazam": "Musikgenkendelse — forudinstalleret reklame",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Sprogindlæring — forudinstalleret reklame",
+      "Flipboard.Flipboard": "Nyhedsaggregator — forudinstalleret reklame",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fotoredigeringsprogram — forudinstalleret reklame",
+      "AutodeskSketchBook.SketchBook": "Tegneapp — forudinstalleret reklame",
+      "Drawboard.DrawboardPDF": "PDF-redigeringsprogram — forudinstalleret reklame",
+      "Fitbit.FitbitCoach": "Træningsmåler — forudinstalleret reklame",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fotoredigeringsprogram — forudinstalleret reklame",
+      "AmazonMobileLLC.AmazonShopping": "Shoppingapp — forudinstalleret reklame",
+      "WinZipComputing.WinZipUniversal": "Arkiveringsværktøj — der findes gratis alternativer",
+      "AD2F1837.HPDesktopSupportUtilities": "HP's supportværktøjer til stationære computere",
+      "AD2F1837.HPQuickDrop": "HP's værktøj til filoverførsel — kører baggrundstjenester",
+      "AD2F1837.HPSystemInformation": "HP's værktøj til systemoplysninger — overflødigt ved siden af Windows",
+      "AD2F1837.HPPrivacySettings": "HP's værktøj til beskyttelse af personlige oplysninger",
+      "AD2F1837.HPSupportAssistant": "HP's supportværktøj — tungt på ressourcer og meddelelser",
+      "AD2F1837.HPEasyClean": "HP's tastaturlås til rengøring",
+      "AD2F1837.HPSureShieldAI": "HP's AI-baserede sikkerhed — overflødig ved siden af Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Hub til HP's AI-funktioner",
+      "AD2F1837.HPWorkWell": "HP's måler for trivsel og produktivitet",
+      "AD2F1837.HPPowerManager": "HP's værktøj til batteristyring",
+      "AD2F1837.myHP": "HP's konto- og enhedsstyring",
+      "DellInc.DellMobileConnect": "Dells telefonintegration — kører baggrundstjenester",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovos tjeneste til virksomhedsindstillinger",
+      "Microsoft.3DBuilder": "App til 3D-modellering, som Microsoft lukkede i 2019",
+      "Microsoft.AppConnector": "Nedlagt tjeneste til sammenkædning af apps",
+      "Microsoft.BingFoodAndDrink": "Nedlagt app med Bing-indhold",
+      "Microsoft.BingHealthAndFitness": "Nedlagt app med Bing-indhold",
+      "Microsoft.BingTranslator": "Erstattet af webversionen",
+      "Microsoft.BingTravel": "Nedlagt app med Bing-indhold",
+      "Microsoft.BingFinance": "Nedlagt app med Bing-indhold",
+      "Microsoft.BingSports": "Nedlagt app med Bing-indhold",
+      "Microsoft.Office.Lens": "Dokumentscanner, nedlagt af Microsoft",
+      "Microsoft.Wallet": "Nedlagt betalingstjeneste",
+      "Microsoft.Whiteboard": "Fælles tavle, kræver en arbejds- eller skolekonto",
+      "UserExperienceImprovementProgram": "Telemetrikomponent til CEIP-programmet",
+      "Microsoft.CommsPhone": "Gammel Windows Phone-app til opkald",
+      "Microsoft.WindowsPhone": "Gammel ledsagerapp til Windows Phone",
+      "Microsoft.Messaging": "Gammel SMS-app til Windows Phone",
+      "Microsoft.GroupMe10": "App til gruppechat, der følger med Windows",
+      "Microsoft.MinecraftUWP": "Forudinstalleret prøveversion på mange OEM-maskiner",
+      "ACGMediaPlayer": "Medieafspiller fra tredjepart, som OEM-producenter leverer med",
+      "ActiproSoftwareLLC": "Demo af et udviklerkontrolelement, som OEM-producenter leverer med",
+      "DropboxOEM": "Forudinstalleret Dropbox-reklame",
+      "EclipseManager": "App fra tredjepart, som OEM-producenter leverer med",
+      "OneCalendar": "Kalender fra tredjepart, som OEM-producenter leverer med",
+      "RandomSaladGamesLLC": "Forudinstallerede simple spil",
+      "Royal Revolt": "Forudinstalleret spil med køb i appen",
+      "Speed Test": "Forudinstalleret hastighedstest til netværket",
+      "Wunderlist": "Nedlagt opgaveapp, erstattet af To Do",
+      "HiddenCityMysteryofShadows": "Forudinstalleret spil med køb i appen",
+      "Dolby": "Prøveversion af Dolby Atmos, som OEM-producenter forudinstallerer",
+      "Microsoft.HEIFImageExtension": "Codec til .heic-billeder — fjerner du den, holder miniaturer af billeder i Stifinder og åbning af .heic-billeder fra iPhone op med at virke",
+      "Microsoft.HEVCVideoExtension": "Codec til H.265-video — fjerner du den, kan H.265/HEVC-video ikke længere afspilles, heriblandt de fleste telefonoptagelser",
+      "Microsoft.VP9VideoExtensions": "Codec til VP9-video — fjerner du den, kan VP9-video ikke længere afspilles, som YouTube og WebM-filer bruger",
+      "Microsoft.RawImageExtension": "Codec til RAW-filer fra kameraer — fjerner du den, kan RAW-filer ikke længere forhåndsvises i Stifinder og Billeder",
+      "Microsoft.WebpImageExtension": "Codec til .webp-billeder — fjerner du den, kan .webp-billeder ikke længere åbnes, og dem bruger de fleste websteder nu",
+      "Microsoft.WebMediaExtensions": "Codec til OGG og WebM — fjerner du dem, kan OGG- og WebM-medier ikke længere afspilles"
+    }
   },
   "serviceManager": {
     "pageTitle": "Tjenestehåndtering",

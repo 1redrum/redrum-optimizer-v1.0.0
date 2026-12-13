@@ -54,7 +54,237 @@
     "unknownError": "알 수 없는 오류",
     "requiresSettingEnabled": "먼저 \"{{label}}\"을(를) 사용하도록 설정하세요",
     "adminRequired": "관리자 권한으로 실행해 보세요",
-    "settingNotApplied": "시스템에서 변경 사항을 보고하지 않았습니다 — 다시 시작이 필요하거나 다른 프로필에서 이 설정을 관리하고 있을 수 있습니다"
+    "settingNotApplied": "시스템에서 변경 사항을 보고하지 않았습니다 — 다시 시작이 필요하거나 다른 프로필에서 이 설정을 관리하고 있을 수 있습니다",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows 원격 분석",
+        "description": "진단 데이터 수집을 최소(보안 수준만)로 설정합니다"
+      },
+      "activity-history": {
+        "label": "활동 기록",
+        "description": "Windows가 앱 및 파일 사용 내역을 추적하고 동기화하지 못하도록 합니다"
+      },
+      "publish-activity": {
+        "label": "사용자 활동 게시",
+        "description": "Windows가 사용자의 활동을 Microsoft로 보내지 못하도록 합니다"
+      },
+      "feedback-frequency": {
+        "label": "피드백 요청",
+        "description": "Microsoft의 주기적인 피드백 요청과 설문을 사용하지 않습니다"
+      },
+      "handwriting-telemetry": {
+        "label": "필기 데이터",
+        "description": "필기 및 입력 데이터를 Microsoft로 보내지 않습니다"
+      },
+      "input-personalization": {
+        "label": "입력 개인 설정",
+        "description": "입력 및 펜 사용에 대한 개인 설정 데이터 수집을 사용하지 않습니다"
+      },
+      "tailored-experiences": {
+        "label": "맞춤형 환경",
+        "description": "Microsoft가 진단 데이터를 사용해 팁과 광고를 개인화하지 못하도록 합니다"
+      },
+      "app-launch-tracking": {
+        "label": "앱 실행 추적",
+        "description": "시작 메뉴를 \"개선\"한다는 명목으로 어떤 앱을 여는지 Windows가 추적하지 못하도록 합니다"
+      },
+      "advertising-id": {
+        "label": "광고 ID",
+        "description": "앱이 사용자를 추적하는 데 쓰는 고유 광고 ID를 사용하지 않습니다"
+      },
+      "suggested-content": {
+        "label": "설정의 추천 콘텐츠",
+        "description": "Microsoft가 설정에 앱 추천과 광고를 표시하지 못하도록 합니다"
+      },
+      "tips-notifications": {
+        "label": "팁 및 제안",
+        "description": "Windows의 팁, 요령, 제안 알림을 사용하지 않습니다"
+      },
+      "start-suggestions": {
+        "label": "시작 메뉴 추천",
+        "description": "시작 메뉴의 앱 추천(광고)을 사용하지 않습니다"
+      },
+      "lock-screen-spotlight": {
+        "label": "잠금 화면의 Windows 추천",
+        "description": "잠금 화면의 Microsoft 추천 광고와 제안을 사용하지 않습니다"
+      },
+      "silently-installed-apps": {
+        "label": "자동으로 설치되는 앱",
+        "description": "Windows가 홍보 대상 앱을 자동으로 설치하지 못하도록 합니다"
+      },
+      "preinstalled-apps": {
+        "label": "사전 설치 앱 추천",
+        "description": "한 번도 사용하지 않은 사전 설치 앱을 Windows가 추천하지 못하도록 합니다"
+      },
+      "bing-start-menu": {
+        "label": "시작 메뉴의 Bing",
+        "description": "시작 메뉴를 통해 검색어가 Bing으로 전송되지 않도록 합니다"
+      },
+      "bing-web-search": {
+        "label": "Bing 웹 결과",
+        "description": "Windows 검색의 웹 결과를 사용하지 않고 로컬 검색만 유지합니다"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana를 사용하지 않습니다 — 백그라운드 리소스 사용과 데이터 수집이 중단됩니다"
+      },
+      "search-highlights": {
+        "label": "검색 하이라이트",
+        "description": "검색 상자의 인기 검색어 제안과 웹 콘텐츠를 사용하지 않습니다"
+      },
+      "store-search-suggestions": {
+        "label": "스토어 검색 제안",
+        "description": "검색어를 Microsoft로 보내는 Microsoft Store 검색 제안을 사용하지 않습니다"
+      },
+      "clipboard-sync": {
+        "label": "클립보드 클라우드 동기화",
+        "description": "클립보드 데이터가 클라우드를 통해 장치 간에 동기화되지 않도록 합니다"
+      },
+      "clipboard-history": {
+        "label": "클립보드 기록",
+        "description": "복사한 텍스트와 이미지를 저장하는 클립보드 기록을 사용하지 않습니다"
+      },
+      "settings-sync": {
+        "label": "설정 동기화",
+        "description": "Windows 설정, 테마, 암호를 Microsoft 계정과 동기화하지 않습니다"
+      },
+      "find-my-device": {
+        "label": "내 장치 찾기",
+        "description": "Microsoft의 위치 기반 장치 추적을 사용하지 않습니다"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Windows 전반에서 AI 도우미 Microsoft Copilot을 사용하지 않습니다"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "화면의 모든 것을 기록하는 AI 스크린샷 기록인 Windows Recall을 사용하지 않습니다"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Click To Do가 화면 내용의 텍스트와 이미지를 AI로 분석하지 못하도록 합니다"
+      },
+      "ai-service-autostart": {
+        "label": "AI 서비스 자동 시작",
+        "description": "AI 서비스가 백그라운드에서 자동으로 시작되지 않도록 합니다"
+      },
+      "edge-ai-features": {
+        "label": "Edge 작성 AI",
+        "description": "Edge의 텍스트 작성 및 다시 쓰기 AI 기능을 사용하지 않습니다"
+      },
+      "paint-ai": {
+        "label": "그림판 AI 기능",
+        "description": "Microsoft 그림판의 AI 이미지 생성 기능을 사용하지 않습니다"
+      },
+      "notepad-ai": {
+        "label": "메모장 AI 기능",
+        "description": "Microsoft 메모장의 AI 텍스트 다시 쓰기 기능을 사용하지 않습니다"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack 서비스",
+        "description": "연결된 사용자 환경 및 원격 분석 서비스를 사용하지 않습니다"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push 서비스",
+        "description": "원격 분석에 쓰이는 WAP Push 메시지 라우팅 서비스를 사용하지 않습니다"
+      },
+      "service-delivery-optimization": {
+        "label": "전송 최적화",
+        "description": "Windows Update의 P2P 공유를 사용하지 않습니다 — PC가 다른 장치로 업데이트 데이터를 올리지 않게 됩니다"
+      },
+      "service-mapsbroker": {
+        "label": "지도 브로커",
+        "description": "다운로드한 지도 관리자를 사용하지 않습니다 — 불필요한 백그라운드 서비스입니다"
+      },
+      "task-compatibility-appraiser": {
+        "label": "호환성 평가자",
+        "description": "호환성 데이터를 모으는 Microsoft 원격 분석 수집기를 사용하지 않습니다"
+      },
+      "task-program-data-updater": {
+        "label": "프로그램 데이터 업데이터",
+        "description": "프로그램 원격 분석을 업로드하는 백그라운드 작업을 사용하지 않습니다"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk 프록시",
+        "description": "autochk 프록시를 통한 원격 분석 데이터 수집을 사용하지 않습니다"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP 통합기",
+        "description": "고객 환경 개선 프로그램의 데이터 업로드를 사용하지 않습니다"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "USB 장치 사용에 관한 원격 분석 수집을 사용하지 않습니다"
+      },
+      "task-disk-diagnostic": {
+        "label": "디스크 진단 수집기",
+        "description": "디스크 진단 데이터의 수집과 업로드를 사용하지 않습니다"
+      },
+      "task-feedback-dm": {
+        "label": "피드백 DM 클라이언트",
+        "description": "피드백과 관련된 장치 관리 원격 분석 작업을 사용하지 않습니다"
+      },
+      "task-maps-update": {
+        "label": "지도 업데이트 작업",
+        "description": "백그라운드에서 지도 데이터를 자동으로 다운로드하지 않습니다"
+      },
+      "task-maps-toast": {
+        "label": "지도 알림 작업",
+        "description": "지도 앱의 알림 작업을 사용하지 않습니다"
+      },
+      "edge-metrics": {
+        "label": "Edge 메트릭 보고",
+        "description": "Edge가 사용 및 오류 메트릭을 Microsoft로 보내지 못하도록 합니다"
+      },
+      "edge-site-info": {
+        "label": "Edge의 사이트 정보 수집",
+        "description": "Edge가 서비스 개선을 위해 사이트 URL을 Microsoft로 보내지 못하도록 합니다"
+      },
+      "edge-personalization": {
+        "label": "Edge 개인 설정 보고",
+        "description": "Edge가 광고 개인화를 위해 검색 기록을 보내지 못하도록 합니다"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge에서 Copilot의 페이지 액세스(CDP)",
+        "description": "Copilot이 Chrome DevTools Protocol을 통해 페이지 내용을 읽지 못하도록 합니다"
+      },
+      "edge-copilot-page": {
+        "label": "Edge에서 Copilot의 페이지 컨텍스트",
+        "description": "Copilot이 콘텐츠 분석을 위해 페이지 컨텍스트에 접근하지 못하도록 합니다"
+      },
+      "edge-discover": {
+        "label": "Edge에서 Discover의 페이지 스캔",
+        "description": "Discover 기능이 페이지 내용을 스캔하지 못하도록 합니다"
+      },
+      "edge-sidebar": {
+        "label": "Edge 사이드바",
+        "description": "Edge 사이드바와 그것이 백그라운드에서 수행하는 데이터 수집을 사용하지 않습니다"
+      },
+      "edge-shopping": {
+        "label": "Edge 쇼핑 도우미",
+        "description": "구매 내역을 추적하는 Edge의 가격 비교 기능을 사용하지 않습니다"
+      },
+      "chrome-metrics": {
+        "label": "Chrome 메트릭 보고",
+        "description": "Chrome이 사용 및 오류 메트릭을 Google로 보내지 못하도록 합니다"
+      },
+      "chrome-feedback": {
+        "label": "Chrome 사용자 피드백",
+        "description": "Chrome이 사용자 피드백 데이터를 수집하고 보내지 못하도록 합니다"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome 확장 세이프 브라우징",
+        "description": "Chrome이 확장된 URL 및 다운로드 보고서를 Google로 보내지 못하도록 합니다"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox 원격 분석",
+        "description": "Firefox 원격 분석 데이터의 수집과 Mozilla 업로드를 사용하지 않습니다"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox 기본 브라우저 에이전트",
+        "description": "브라우저 사용 데이터를 Mozilla에 보고하는 백그라운드 에이전트를 사용하지 않습니다"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "텔레메트리 및 데이터 수집",
@@ -119,7 +349,155 @@
     "categoryGaming": "게임",
     "categoryMedia": "미디어",
     "categoryCommunication": "커뮤니케이션",
-    "categoryUtility": "유틸리티"
+    "categoryUtility": "유틸리티",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D 모델 뷰어 — 거의 쓰이지 않습니다",
+      "Microsoft.BingNews": "광고가 있는 뉴스 수집 앱",
+      "Microsoft.BingWeather": "광고가 있는 날씨 앱",
+      "Clipchamp.Clipchamp": "동영상 편집기 — 유료 구독을 홍보합니다",
+      "Microsoft.549981C3F5F10": "음성 도우미 — 백그라운드에서 리소스를 소모합니다",
+      "Microsoft.WindowsFeedbackHub": "Windows 참가자용 피드백 제출 도구",
+      "Microsoft.GetHelp": "Windows 도움말 앱 — 온라인 지원으로 연결됩니다",
+      "microsoft.windowscommunicationsapps": "기본 제공 메일/일정 — 대부분 Outlook이나 웹메일을 선호합니다",
+      "Microsoft.WindowsMaps": "Windows 지도 — 대부분 브라우저의 Google 지도를 선호합니다",
+      "Microsoft.News": "광고와 추적이 있는 뉴스 피드",
+      "Microsoft.MicrosoftSolitaireCollection": "광고와 Xbox 연동이 있는 솔리테어",
+      "Microsoft.Getstarted": "팁 앱 — Microsoft 서비스의 홍보 콘텐츠",
+      "Microsoft.Todos": "작업 관리 — 다른 도구를 쓴다면 불필요합니다",
+      "Microsoft.MixedReality.Portal": "VR/AR 포털 — VR 헤드셋이 없으면 불필요합니다",
+      "Microsoft.ZuneVideo": "동영상 플레이어 — 대부분 VLC나 MPC를 선호합니다",
+      "Microsoft.MicrosoftOfficeHub": "Office 홍보 허브 — 실제 Office 제품군이 아닙니다",
+      "Microsoft.Office.OneNote": "OneNote UWP 앱 — 데스크톱 버전은 별도입니다",
+      "Microsoft.OutlookForWindows": "새 Outlook 앱 — 메일을 대체하며 웹 버전을 사용합니다",
+      "Microsoft.MSPaint": "Windows 그림판 앱 — 다른 이미지 편집기를 쓸 때만 제거하세요",
+      "Microsoft.People": "연락처 수집기 — Microsoft 계정과 동기화됩니다",
+      "Microsoft.YourPhone": "휴대폰-PC 연결 앱 — 백그라운드 서비스를 실행합니다",
+      "Microsoft.PowerAutomateDesktop": "데스크톱 자동화 도구 — 기업용 기능",
+      "MicrosoftCorporationII.QuickAssist": "원격 지원 도구",
+      "Microsoft.SkypeApp": "Skype UWP — 대부분 Teams나 Discord를 선호합니다",
+      "Microsoft.MicrosoftStickyNotes": "스티커 메모 — Microsoft 계정과 동기화됩니다",
+      "MSTeams": "Teams 개인용 버전 — 자동으로 시작되어 백그라운드에서 실행됩니다",
+      "Microsoft.WindowsSoundRecorder": "간단한 음성 녹음기",
+      "MicrosoftWindows.Client.WebExperience": "작업 표시줄 위젯 — Edge WebView와 백그라운드 리소스를 사용합니다",
+      "Microsoft.XboxApp": "Xbox 도우미 앱",
+      "Microsoft.XboxGamingOverlay": "게임 오버레이 — 입력 지연이 늘어납니다",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox 접근성 오버레이",
+      "Microsoft.ZuneMusic": "음악 플레이어 — 지원이 종료되었고 미디어 플레이어로 대체되었습니다",
+      "Microsoft.BingSearch": "Bing 검색 연동 — 작업 표시줄에서 웹 검색",
+      "Microsoft.GamingApp": "게임 라이브러리와 소셜 기능을 갖춘 Xbox PC 앱",
+      "Microsoft.Edge.GameAssist": "Edge의 게임 오버레이 도우미",
+      "Microsoft.Copilot": "AI 도우미 — 백그라운드 서비스를 실행하고 데이터를 수집합니다",
+      "Microsoft.MicrosoftJournal": "디지털 저널 앱 — 거의 쓰이지 않습니다",
+      "Microsoft.Windows.DevHome": "개발자 설정 도구 — 대부분의 사용자에게는 불필요합니다",
+      "Microsoft.MSPaint3D": "3D 그리기 앱 — Microsoft가 지원을 종료했습니다",
+      "Microsoft.Print3D": "3D 프린팅 앱 — 거의 쓰이지 않습니다",
+      "Microsoft.MicrosoftPowerBIForWindows": "비즈니스 분석 — 기업용 기능",
+      "Microsoft.Office.Sway": "프레젠테이션 제작 도구 — 웹 기반 대안이 있습니다",
+      "Microsoft.OneConnect": "모바일 요금제 관리 앱",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 홍보용 도우미 앱",
+      "Microsoft.NetworkSpeedTest": "속도 테스트 — 웹 대안이 있습니다",
+      "Microsoft.RemoteDesktop": "원격 데스크톱 UWP 클라이언트",
+      "Microsoft.XboxIdentityProvider": "Xbox 로그인 프레임워크 — Xbox 게임에만 필요합니다",
+      "Microsoft.Xbox.TCUI": "Xbox UI 프레임워크 — Xbox 게임에만 필요합니다",
+      "Microsoft.WindowsAlarms": "알람 및 시계 앱 — 필요 없으면 제거하세요",
+      "Microsoft.MicrosoftPCManager": "PC 최적화 도구 — REDRUM이 있으면 불필요합니다",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Copilot+ PC용 AI 허브 — 백그라운드 AI 서비스",
+      "MicrosoftCorporationII.MicrosoftFamily": "가족 보호 및 자녀 보호 기능",
+      "DellInc.DellSupportAssistforPCs": "Dell 지원 도구 — 리소스와 알림 부담이 큽니다",
+      "DellInc.DellDigitalDelivery": "Dell 소프트웨어 배포 서비스",
+      "DellInc.DellCommandUpdate": "Dell 드라이버/BIOS 업데이트 도구",
+      "AD2F1837.HPPrinterControl": "HP 프린터 관리 — HP 프린터가 없으면 불필요합니다",
+      "AD2F1837.HPWolfSecurity": "HP 보안 제품군 — Windows Defender가 있으면 불필요합니다",
+      "E046963F.LenovoCompanion": "Lenovo 시스템 관리 — 부담이 큰 백그라운드 서비스",
+      "E0469640.LenovoUtility": "Lenovo 유틸리티 도구",
+      "McAfee": "사전 설치된 백신 — Windows Defender가 있으면 불필요합니다",
+      "Norton": "사전 설치된 백신 — Windows Defender가 있으면 불필요합니다",
+      "WildTangentGames": "사전 설치된 게임 플랫폼 — 애드웨어처럼 동작합니다",
+      "Disney.37853FC22B2CE": "스트리밍 앱 — 사전 설치된 홍보",
+      "SpotifyAB.SpotifyMusic": "음악 스트리밍 — 사전 설치된 홍보",
+      "BytedancePte.Ltd.TikTok": "소셜 미디어 — 사전 설치된 홍보",
+      "Facebook.InstagramBeta": "소셜 미디어 — 사전 설치된 홍보",
+      "Facebook.Facebook": "소셜 미디어 — 사전 설치된 홍보",
+      "king.com.CandyCrushSaga": "소액 결제가 있는 사전 설치 게임",
+      "king.com.CandyCrushFriends": "소액 결제가 있는 사전 설치 게임",
+      "king.com.BubbleWitch3Saga": "소액 결제가 있는 사전 설치 게임",
+      "Gameloft.MarchofEmpires": "소액 결제가 있는 사전 설치 게임",
+      "Gameloft.Asphalt8Airborne": "소액 결제가 있는 사전 설치 게임",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "사전 설치된 카지노 게임",
+      "JEGOROVVLADIMIR.46390A297A2C4": "소액 결제가 있는 사전 설치 게임",
+      "GameloftSA.DisneyMagicKingdoms": "소액 결제가 있는 사전 설치 게임",
+      "Zynga.FarmVille2CountryEscape": "소액 결제가 있는 사전 설치 게임",
+      "G5Entertainment.HiddenCity": "소액 결제가 있는 사전 설치 게임",
+      "flaaboronlineGmbH.RoyalRevolt2": "소액 결제가 있는 사전 설치 게임",
+      "4DF9E0F8.Netflix": "스트리밍 앱 — 사전 설치된 홍보",
+      "AmazonVideo.PrimeVideo": "스트리밍 앱 — 사전 설치된 홍보",
+      "HuluLLC.HuluPlus": "스트리밍 앱 — 사전 설치된 홍보",
+      "7EE7776C.LinkedInforWindows": "소셜 미디어 — 사전 설치된 홍보",
+      "9E2F88E3.Twitter": "소셜 미디어 — 사전 설치된 홍보",
+      "Viber.Viber": "메시징 앱 — 사전 설치된 홍보",
+      "PandoraMediaInc.29680B314EFC2": "음악 스트리밍 — 사전 설치된 홍보",
+      "ClearChannelRadioDigital.iHeartRadio": "라디오 스트리밍 — 사전 설치된 홍보",
+      "TuneIn.TuneInRadio": "라디오 스트리밍 — 사전 설치된 홍보",
+      "CAF9E577.Plex": "미디어 서버 클라이언트 — 사전 설치된 홍보",
+      "SlingTV.SlingTV": "실시간 TV 스트리밍 — 사전 설치된 홍보",
+      "ShazamEntertainmentLtd.Shazam": "음악 인식 — 사전 설치된 홍보",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "언어 학습 — 사전 설치된 홍보",
+      "Flipboard.Flipboard": "뉴스 수집 앱 — 사전 설치된 홍보",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "사진 편집기 — 사전 설치된 홍보",
+      "AutodeskSketchBook.SketchBook": "그리기 앱 — 사전 설치된 홍보",
+      "Drawboard.DrawboardPDF": "PDF 편집기 — 사전 설치된 홍보",
+      "Fitbit.FitbitCoach": "피트니스 트래커 — 사전 설치된 홍보",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "사진 편집기 — 사전 설치된 홍보",
+      "AmazonMobileLLC.AmazonShopping": "쇼핑 앱 — 사전 설치된 홍보",
+      "WinZipComputing.WinZipUniversal": "압축 도구 — 무료 대안이 있습니다",
+      "AD2F1837.HPDesktopSupportUtilities": "HP 데스크톱 지원 유틸리티",
+      "AD2F1837.HPQuickDrop": "HP 파일 전송 도구 — 백그라운드 서비스를 실행합니다",
+      "AD2F1837.HPSystemInformation": "HP 시스템 정보 도구 — Windows가 있으면 불필요합니다",
+      "AD2F1837.HPPrivacySettings": "HP 개인 정보 설정 도구",
+      "AD2F1837.HPSupportAssistant": "HP 지원 도구 — 리소스와 알림 부담이 큽니다",
+      "AD2F1837.HPEasyClean": "청소를 위한 HP 키보드 잠금",
+      "AD2F1837.HPSureShieldAI": "AI 기반 HP 보안 — Windows Defender가 있으면 불필요합니다",
+      "AD2F1837.HPAIExperienceCenter": "HP AI 기능 허브",
+      "AD2F1837.HPWorkWell": "HP 웰빙 및 생산성 트래커",
+      "AD2F1837.HPPowerManager": "HP 배터리 관리 도구",
+      "AD2F1837.myHP": "HP 계정 및 장치 관리",
+      "DellInc.DellMobileConnect": "Dell 휴대폰 연동 — 백그라운드 서비스를 실행합니다",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo 기업 설정 서비스",
+      "Microsoft.3DBuilder": "Microsoft가 2019년에 지원을 종료한 3D 모델링 앱",
+      "Microsoft.AppConnector": "지원이 종료된 앱 연결 서비스",
+      "Microsoft.BingFoodAndDrink": "지원이 종료된 Bing 콘텐츠 앱",
+      "Microsoft.BingHealthAndFitness": "지원이 종료된 Bing 콘텐츠 앱",
+      "Microsoft.BingTranslator": "웹 버전으로 대체되었습니다",
+      "Microsoft.BingTravel": "지원이 종료된 Bing 콘텐츠 앱",
+      "Microsoft.BingFinance": "지원이 종료된 Bing 콘텐츠 앱",
+      "Microsoft.BingSports": "지원이 종료된 Bing 콘텐츠 앱",
+      "Microsoft.Office.Lens": "Microsoft가 지원을 종료한 문서 스캐너",
+      "Microsoft.Wallet": "지원이 종료된 결제 서비스",
+      "Microsoft.Whiteboard": "공동 작업용 화이트보드로, 회사 또는 학교 계정이 필요합니다",
+      "UserExperienceImprovementProgram": "CEIP 프로그램의 원격 분석 구성 요소",
+      "Microsoft.CommsPhone": "Windows Phone의 구형 통화 앱",
+      "Microsoft.WindowsPhone": "Windows Phone의 구형 도우미 앱",
+      "Microsoft.Messaging": "Windows Phone용 구형 SMS 앱",
+      "Microsoft.GroupMe10": "Windows에 포함되는 그룹 채팅 앱",
+      "Microsoft.MinecraftUWP": "다수의 OEM 기기에 사전 설치된 체험판",
+      "ACGMediaPlayer": "OEM이 함께 제공하는 타사 미디어 플레이어",
+      "ActiproSoftwareLLC": "OEM이 함께 제공하는 개발자 컨트롤 데모",
+      "DropboxOEM": "사전 설치된 Dropbox 홍보",
+      "EclipseManager": "OEM이 함께 제공하는 타사 앱",
+      "OneCalendar": "OEM이 함께 제공하는 타사 일정 앱",
+      "RandomSaladGamesLLC": "사전 설치된 캐주얼 게임",
+      "Royal Revolt": "인앱 구매가 있는 사전 설치 게임",
+      "Speed Test": "사전 설치된 네트워크 속도 테스트",
+      "Wunderlist": "지원이 종료된 작업 앱으로, To Do로 대체되었습니다",
+      "HiddenCityMysteryofShadows": "인앱 구매가 있는 사전 설치 게임",
+      "Dolby": "OEM이 사전 설치하는 Dolby Atmos 체험판",
+      "Microsoft.HEIFImageExtension": ".heic 이미지용 코덱 — 제거하면 탐색기의 사진 미리 보기와 iPhone의 .heic 이미지 열기가 작동하지 않습니다",
+      "Microsoft.HEVCVideoExtension": "H.265 동영상용 코덱 — 제거하면 대부분의 휴대폰 촬영물을 포함한 H.265/HEVC 동영상 재생이 되지 않습니다",
+      "Microsoft.VP9VideoExtensions": "VP9 동영상용 코덱 — 제거하면 YouTube와 WebM 파일이 쓰는 VP9 동영상 재생이 되지 않습니다",
+      "Microsoft.RawImageExtension": "카메라 RAW 파일용 코덱 — 제거하면 탐색기와 사진 앱에서 RAW 파일 미리 보기가 되지 않습니다",
+      "Microsoft.WebpImageExtension": ".webp 이미지용 코덱 — 제거하면 이제 대부분의 웹사이트가 제공하는 .webp 이미지를 열 수 없습니다",
+      "Microsoft.WebMediaExtensions": "OGG 및 WebM용 코덱 — 제거하면 OGG와 WebM 미디어 재생이 되지 않습니다"
+    }
   },
   "serviceManager": {
     "pageTitle": "서비스 관리자",

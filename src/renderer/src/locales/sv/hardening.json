@@ -54,7 +54,237 @@
     "unknownError": "Okänt fel",
     "requiresSettingEnabled": "Aktivera \"{{label}}\" först",
     "adminRequired": "Försök att köra som administratör",
-    "settingNotApplied": "Systemet rapporterade inte ändringen — en omstart kan krävas, eller så kan inställningen hanteras av en annan profil"
+    "settingNotApplied": "Systemet rapporterade inte ändringen — en omstart kan krävas, eller så kan inställningen hanteras av en annan profil",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows-telemetri",
+        "description": "Begränsa insamlingen av diagnostikdata till ett minimum (endast säkerhetsnivå)"
+      },
+      "activity-history": {
+        "label": "Aktivitetshistorik",
+        "description": "Hindra Windows från att spåra och synkronisera hur du använder appar och filer"
+      },
+      "publish-activity": {
+        "label": "Publicering av användaraktiviteter",
+        "description": "Hindra Windows från att skicka dina aktiviteter till Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Uppmaningar om feedback",
+        "description": "Inaktivera Microsofts återkommande feedbackuppmaningar och enkäter"
+      },
+      "handwriting-telemetry": {
+        "label": "Handskriftsdata",
+        "description": "Sluta skicka handskrifts- och skrivdata till Microsoft"
+      },
+      "input-personalization": {
+        "label": "Anpassning av indata",
+        "description": "Inaktivera insamlingen av anpassningsdata för skrivande och penna"
+      },
+      "tailored-experiences": {
+        "label": "Skräddarsydda upplevelser",
+        "description": "Hindra Microsoft från att använda diagnostikdata för att anpassa tips och annonser"
+      },
+      "app-launch-tracking": {
+        "label": "Spårning av appstarter",
+        "description": "Hindra Windows från att spåra vilka appar du öppnar för att \"förbättra\" Start-menyn"
+      },
+      "advertising-id": {
+        "label": "Annons-ID",
+        "description": "Inaktivera det unika annons-ID som appar använder för att spåra dig"
+      },
+      "suggested-content": {
+        "label": "Föreslaget innehåll i Inställningar",
+        "description": "Hindra Microsoft från att visa appförslag och annonser i Inställningar"
+      },
+      "tips-notifications": {
+        "label": "Tips och förslag",
+        "description": "Inaktivera Windows tips, tricks och aviseringar med förslag"
+      },
+      "start-suggestions": {
+        "label": "Förslag i Start-menyn",
+        "description": "Inaktivera appförslag (annonser) i Start-menyn"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight på låsskärmen",
+        "description": "Inaktivera Microsoft Spotlight-annonser och -förslag på låsskärmen"
+      },
+      "silently-installed-apps": {
+        "label": "Appar som installeras i tysthet",
+        "description": "Hindra Windows från att automatiskt installera marknadsförda appar"
+      },
+      "preinstalled-apps": {
+        "label": "Förslag på förinstallerade appar",
+        "description": "Hindra Windows från att föreslå förinstallerade appar som du aldrig har använt"
+      },
+      "bing-start-menu": {
+        "label": "Bing i Start-menyn",
+        "description": "Hindra sökfrågor från att skickas till Bing via Start-menyn"
+      },
+      "bing-web-search": {
+        "label": "Webbresultat från Bing",
+        "description": "Inaktivera webbresultat i Windows-sökningen — sök bara lokalt"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Inaktivera Cortana — stoppar resursanvändning i bakgrunden och datainsamling"
+      },
+      "search-highlights": {
+        "label": "Sökhöjdpunkter",
+        "description": "Inaktivera förslag på populära sökningar och webbinnehåll i sökrutan"
+      },
+      "store-search-suggestions": {
+        "label": "Sökförslag från Store",
+        "description": "Inaktivera sökförslag från Microsoft Store, som skickar frågor till Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Molnsynkronisering av Urklipp",
+        "description": "Hindra data i Urklipp från att synkroniseras mellan enheter via molnet"
+      },
+      "clipboard-history": {
+        "label": "Urklippshistorik",
+        "description": "Inaktivera urklippshistoriken, som sparar kopierad text och kopierade bilder"
+      },
+      "settings-sync": {
+        "label": "Synkronisering av inställningar",
+        "description": "Sluta synkronisera Windows-inställningar, teman och lösenord med ditt Microsoft-konto"
+      },
+      "find-my-device": {
+        "label": "Hitta min enhet",
+        "description": "Inaktivera Microsofts platsbaserade spårning av enheten"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Inaktivera AI-assistenten Microsoft Copilot i hela Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Inaktivera Windows Recall, AI-historiken med skärmbilder som fångar allt på skärmen"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Inaktivera Click To Do:s AI-analys av text och bilder på skärmen"
+      },
+      "ai-service-autostart": {
+        "label": "Automatisk start av AI-tjänster",
+        "description": "Hindra AI-tjänster från att starta automatiskt i bakgrunden"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose-AI",
+        "description": "Inaktivera Edges AI-funktioner för att skriva och skriva om text"
+      },
+      "paint-ai": {
+        "label": "AI-funktioner i Paint",
+        "description": "Inaktivera AI-funktionerna för bildgenerering i Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "AI-funktioner i Anteckningar",
+        "description": "Inaktivera AI-funktionerna för omskrivning av text i Microsoft Anteckningar"
+      },
+      "service-diagtrack": {
+        "label": "Tjänsten DiagTrack",
+        "description": "Inaktivera tjänsten Anslutna användarupplevelser och telemetri"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push-tjänsten",
+        "description": "Inaktivera routningstjänsten för WAP Push-meddelanden som används för telemetri"
+      },
+      "service-delivery-optimization": {
+        "label": "Leveransoptimering",
+        "description": "Inaktivera P2P-delning i Windows Update — datorn slutar skicka uppdateringsdata till andra enheter"
+      },
+      "service-mapsbroker": {
+        "label": "Kartmäklare",
+        "description": "Inaktivera Hanteraren för hämtade kartor — en onödig bakgrundstjänst"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Kompatibilitetsbedömare",
+        "description": "Inaktivera Microsofts telemetriinsamlare för kompatibilitetsdata"
+      },
+      "task-program-data-updater": {
+        "label": "Uppdaterare av programdata",
+        "description": "Inaktivera bakgrundsaktiviteten som skickar programtelemetri"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-proxy",
+        "description": "Inaktivera insamlingen av telemetridata via autochk-proxyn"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-konsolidator",
+        "description": "Inaktivera uppladdningen av data från Programmet för kundupplevelseförbättring"
+      },
+      "task-usb-ceip": {
+        "label": "USB-CEIP",
+        "description": "Inaktivera insamlingen av telemetri om användningen av USB-enheter"
+      },
+      "task-disk-diagnostic": {
+        "label": "Insamlare av diskdiagnostik",
+        "description": "Inaktivera insamlingen och uppladdningen av diagnostikdata för disken"
+      },
+      "task-feedback-dm": {
+        "label": "Feedback-DM-klient",
+        "description": "Inaktivera telemetriaktiviteten för enhetshantering kopplad till feedback"
+      },
+      "task-maps-update": {
+        "label": "Uppdateringsaktivitet för kartor",
+        "description": "Inaktivera automatisk hämtning av kartdata i bakgrunden"
+      },
+      "task-maps-toast": {
+        "label": "Aviseringsaktivitet för kartor",
+        "description": "Inaktivera aviseringsaktiviteten i Kartor"
+      },
+      "edge-metrics": {
+        "label": "Mätvärdesrapportering från Edge",
+        "description": "Hindra Edge från att skicka användnings- och kraschdata till Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Edges insamling av webbplatsinformation",
+        "description": "Hindra Edge från att skicka webbplatsernas URL:er till Microsoft för att förbättra tjänsterna"
+      },
+      "edge-personalization": {
+        "label": "Personaliseringsrapportering från Edge",
+        "description": "Hindra Edge från att skicka webbhistoriken för annonsanpassning"
+      },
+      "edge-copilot-cdp": {
+        "label": "Copilots sidåtkomst i Edge (CDP)",
+        "description": "Hindra Copilot från att läsa innehållet på dina sidor via Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Sidkontext för Copilot i Edge",
+        "description": "Hindra Copilot från att komma åt sidans kontext för innehållsanalys"
+      },
+      "edge-discover": {
+        "label": "Discovers sidgenomsökning i Edge",
+        "description": "Hindra funktionen Discover från att genomsöka sidinnehåll"
+      },
+      "edge-sidebar": {
+        "label": "Edges sidofält",
+        "description": "Inaktivera Edges sidofält och dess datainsamling i bakgrunden"
+      },
+      "edge-shopping": {
+        "label": "Edges shoppingassistent",
+        "description": "Inaktivera Edges prisjämförelse som spårar dina köp"
+      },
+      "chrome-metrics": {
+        "label": "Mätvärdesrapportering från Chrome",
+        "description": "Hindra Chrome från att skicka användnings- och kraschdata till Google"
+      },
+      "chrome-feedback": {
+        "label": "Användarfeedback i Chrome",
+        "description": "Hindra Chrome från att samla in och skicka data om användarfeedback"
+      },
+      "chrome-extended-reporting": {
+        "label": "Utökad säker surfning i Chrome",
+        "description": "Hindra Chrome från att skicka utökade URL- och nedladdningsrapporter till Google"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox-telemetri",
+        "description": "Inaktivera insamlingen och uppladdningen av Firefox telemetridata till Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox-agent för standardwebbläsare",
+        "description": "Inaktivera bakgrundsagenten som rapporterar data om webbläsaranvändning till Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetri och datainsamling",
@@ -119,7 +349,155 @@
     "categoryGaming": "Spel",
     "categoryMedia": "Media",
     "categoryCommunication": "Kommunikation",
-    "categoryUtility": "Verktyg"
+    "categoryUtility": "Verktyg",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Visningsprogram för 3D-modeller — används sällan",
+      "Microsoft.BingNews": "Nyhetsaggregator med annonser",
+      "Microsoft.BingWeather": "Väderapp med annonser",
+      "Clipchamp.Clipchamp": "Videoredigerare — marknadsför en betald prenumeration",
+      "Microsoft.549981C3F5F10": "Röstassistent — förbrukar resurser i bakgrunden",
+      "Microsoft.WindowsFeedbackHub": "Verktyg för att skicka feedback, för Windows Insiders",
+      "Microsoft.GetHelp": "Windows hjälpapp — hänvisar till onlinesupporten",
+      "microsoft.windowscommunicationsapps": "Inbyggd E-post/Kalender — de flesta föredrar Outlook eller webbmejl",
+      "Microsoft.WindowsMaps": "Windows Kartor — de flesta föredrar Google Maps i webbläsaren",
+      "Microsoft.News": "Nyhetsflöde med annonser och spårning",
+      "Microsoft.MicrosoftSolitaireCollection": "Patiens med annonser och Xbox-integrering",
+      "Microsoft.Getstarted": "Appen Tips — reklaminnehåll för Microsofts tjänster",
+      "Microsoft.Todos": "Uppgiftshantering — överflödig om du använder andra verktyg",
+      "Microsoft.MixedReality.Portal": "VR/AR-portal — onödig utan VR-headset",
+      "Microsoft.ZuneVideo": "Videospelare — de flesta föredrar VLC eller MPC",
+      "Microsoft.MicrosoftOfficeHub": "Reklamnav för Office — inte själva Office-paketet",
+      "Microsoft.Office.OneNote": "OneNote UWP-app — skrivbordsversionen är separat",
+      "Microsoft.OutlookForWindows": "Nya Outlook-appen — ersätter E-post och använder webbversionen",
+      "Microsoft.MSPaint": "Windows Paint — ta bort den bara om du använder en annan bildredigerare",
+      "Microsoft.People": "Kontaktaggregator — synkroniserar med Microsoft-kontot",
+      "Microsoft.YourPhone": "App för telefon-till-dator — kör bakgrundstjänster",
+      "Microsoft.PowerAutomateDesktop": "Verktyg för skrivbordsautomatisering — företagsfunktion",
+      "MicrosoftCorporationII.QuickAssist": "Verktyg för fjärrhjälp",
+      "Microsoft.SkypeApp": "Skype UWP — de flesta föredrar Teams eller Discord",
+      "Microsoft.MicrosoftStickyNotes": "Anteckningslappar — synkroniserar med Microsoft-kontot",
+      "MSTeams": "Teams i personlig utgåva — startar av sig självt och kör i bakgrunden",
+      "Microsoft.WindowsSoundRecorder": "Enkel ljudinspelare",
+      "MicrosoftWindows.Client.WebExperience": "Widgetar i aktivitetsfältet — använder Edge WebView och resurser i bakgrunden",
+      "Microsoft.XboxApp": "Xbox-följeslagarapp",
+      "Microsoft.XboxGamingOverlay": "Spelöverlägg — ökar fördröjningen i styrningen",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox-överlägg för hjälpmedel",
+      "Microsoft.ZuneMusic": "Musikspelare — utgången, ersatt av Mediaspelaren",
+      "Microsoft.BingSearch": "Integrering med Bing-sökning — webbsökningar från aktivitetsfältet",
+      "Microsoft.GamingApp": "Xbox-app för PC med spelbibliotek och sociala funktioner",
+      "Microsoft.Edge.GameAssist": "Edges assistent för spelöverlägg",
+      "Microsoft.Copilot": "AI-assistent — kör bakgrundstjänster och samlar in data",
+      "Microsoft.MicrosoftJournal": "App för digital dagbok — används sällan",
+      "Microsoft.Windows.DevHome": "Konfigurationsverktyg för utvecklare — onödigt för de flesta",
+      "Microsoft.MSPaint3D": "App för 3D-målning — utgången hos Microsoft",
+      "Microsoft.Print3D": "App för 3D-utskrift — används sällan",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business analytics — företagsfunktion",
+      "Microsoft.Office.Sway": "Presentationsverktyg — det finns ett webbaserat alternativ",
+      "Microsoft.OneConnect": "App för hantering av mobilabonnemang",
+      "Microsoft.Microsoft365Companions": "Marknadsföringsapp som följeslagare till Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Hastighetstest — det finns webbalternativ",
+      "Microsoft.RemoteDesktop": "UWP-klient för Fjärrskrivbord",
+      "Microsoft.XboxIdentityProvider": "Ramverk för Xbox-inloggning — behövs bara för Xbox-spel",
+      "Microsoft.Xbox.TCUI": "Ramverk för Xbox-gränssnitt — behövs bara för Xbox-spel",
+      "Microsoft.WindowsAlarms": "Appen Alarm och klocka — ta bort den om du inte behöver den",
+      "Microsoft.MicrosoftPCManager": "Verktyg för datoroptimering — överflödigt vid sidan av REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "AI-nav för Copilot+-datorer — AI-tjänster i bakgrunden",
+      "MicrosoftCorporationII.MicrosoftFamily": "Familjesäkerhet och föräldrakontroll",
+      "DellInc.DellSupportAssistforPCs": "Dells supportverktyg — tungt på resurser och aviseringar",
+      "DellInc.DellDigitalDelivery": "Dells tjänst för programvaruleverans",
+      "DellInc.DellCommandUpdate": "Dells uppdaterare för drivrutiner och BIOS",
+      "AD2F1837.HPPrinterControl": "HP-skrivarhantering — onödig utan HP-skrivare",
+      "AD2F1837.HPWolfSecurity": "HP:s säkerhetspaket — överflödigt vid sidan av Windows Defender",
+      "E046963F.LenovoCompanion": "Lenovos systemhantering — tunga bakgrundstjänster",
+      "E0469640.LenovoUtility": "Lenovos verktygsprogram",
+      "McAfee": "Förinstallerat antivirusprogram — överflödigt vid sidan av Windows Defender",
+      "Norton": "Förinstallerat antivirusprogram — överflödigt vid sidan av Windows Defender",
+      "WildTangentGames": "Förinstallerad spelplattform — beter sig som adware",
+      "Disney.37853FC22B2CE": "Streamingapp — förinstallerad reklam",
+      "SpotifyAB.SpotifyMusic": "Musikstreaming — förinstallerad reklam",
+      "BytedancePte.Ltd.TikTok": "Sociala medier — förinstallerad reklam",
+      "Facebook.InstagramBeta": "Sociala medier — förinstallerad reklam",
+      "Facebook.Facebook": "Sociala medier — förinstallerad reklam",
+      "king.com.CandyCrushSaga": "Förinstallerat spel med mikrotransaktioner",
+      "king.com.CandyCrushFriends": "Förinstallerat spel med mikrotransaktioner",
+      "king.com.BubbleWitch3Saga": "Förinstallerat spel med mikrotransaktioner",
+      "Gameloft.MarchofEmpires": "Förinstallerat spel med mikrotransaktioner",
+      "Gameloft.Asphalt8Airborne": "Förinstallerat spel med mikrotransaktioner",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Förinstallerat casinospel",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Förinstallerat spel med mikrotransaktioner",
+      "GameloftSA.DisneyMagicKingdoms": "Förinstallerat spel med mikrotransaktioner",
+      "Zynga.FarmVille2CountryEscape": "Förinstallerat spel med mikrotransaktioner",
+      "G5Entertainment.HiddenCity": "Förinstallerat spel med mikrotransaktioner",
+      "flaaboronlineGmbH.RoyalRevolt2": "Förinstallerat spel med mikrotransaktioner",
+      "4DF9E0F8.Netflix": "Streamingapp — förinstallerad reklam",
+      "AmazonVideo.PrimeVideo": "Streamingapp — förinstallerad reklam",
+      "HuluLLC.HuluPlus": "Streamingapp — förinstallerad reklam",
+      "7EE7776C.LinkedInforWindows": "Sociala medier — förinstallerad reklam",
+      "9E2F88E3.Twitter": "Sociala medier — förinstallerad reklam",
+      "Viber.Viber": "Meddelandeapp — förinstallerad reklam",
+      "PandoraMediaInc.29680B314EFC2": "Musikstreaming — förinstallerad reklam",
+      "ClearChannelRadioDigital.iHeartRadio": "Radiostreaming — förinstallerad reklam",
+      "TuneIn.TuneInRadio": "Radiostreaming — förinstallerad reklam",
+      "CAF9E577.Plex": "Klient för mediaserver — förinstallerad reklam",
+      "SlingTV.SlingTV": "Streaming av direktsänd tv — förinstallerad reklam",
+      "ShazamEntertainmentLtd.Shazam": "Musikigenkänning — förinstallerad reklam",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Språkinlärning — förinstallerad reklam",
+      "Flipboard.Flipboard": "Nyhetsaggregator — förinstallerad reklam",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fotoredigerare — förinstallerad reklam",
+      "AutodeskSketchBook.SketchBook": "Ritapp — förinstallerad reklam",
+      "Drawboard.DrawboardPDF": "PDF-redigerare — förinstallerad reklam",
+      "Fitbit.FitbitCoach": "Träningsmätare — förinstallerad reklam",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fotoredigerare — förinstallerad reklam",
+      "AmazonMobileLLC.AmazonShopping": "Shoppingapp — förinstallerad reklam",
+      "WinZipComputing.WinZipUniversal": "Arkiveringsverktyg — det finns gratisalternativ",
+      "AD2F1837.HPDesktopSupportUtilities": "HP:s supportverktyg för stationära datorer",
+      "AD2F1837.HPQuickDrop": "HP:s verktyg för filöverföring — kör bakgrundstjänster",
+      "AD2F1837.HPSystemInformation": "HP:s verktyg för systeminformation — överflödigt vid sidan av Windows",
+      "AD2F1837.HPPrivacySettings": "HP:s verktyg för sekretessinställningar",
+      "AD2F1837.HPSupportAssistant": "HP:s supportverktyg — tungt på resurser och aviseringar",
+      "AD2F1837.HPEasyClean": "HP:s tangentbordslås för rengöring",
+      "AD2F1837.HPSureShieldAI": "HP:s AI-baserade säkerhet — överflödig vid sidan av Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Nav för HP:s AI-funktioner",
+      "AD2F1837.HPWorkWell": "HP:s mätare för välbefinnande och produktivitet",
+      "AD2F1837.HPPowerManager": "HP:s verktyg för batterihantering",
+      "AD2F1837.myHP": "HP:s konto- och enhetshantering",
+      "DellInc.DellMobileConnect": "Dells telefonintegrering — kör bakgrundstjänster",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovos tjänst för företagsinställningar",
+      "Microsoft.3DBuilder": "App för 3D-modellering som Microsoft lade ned 2019",
+      "Microsoft.AppConnector": "Nedlagd tjänst för applänkning",
+      "Microsoft.BingFoodAndDrink": "Nedlagd app med Bing-innehåll",
+      "Microsoft.BingHealthAndFitness": "Nedlagd app med Bing-innehåll",
+      "Microsoft.BingTranslator": "Ersatt av webbversionen",
+      "Microsoft.BingTravel": "Nedlagd app med Bing-innehåll",
+      "Microsoft.BingFinance": "Nedlagd app med Bing-innehåll",
+      "Microsoft.BingSports": "Nedlagd app med Bing-innehåll",
+      "Microsoft.Office.Lens": "Dokumentskanner, nedlagd av Microsoft",
+      "Microsoft.Wallet": "Nedlagd betaltjänst",
+      "Microsoft.Whiteboard": "Samarbetstavla, kräver ett arbets- eller skolkonto",
+      "UserExperienceImprovementProgram": "Telemetrikomponent för CEIP-programmet",
+      "Microsoft.CommsPhone": "Gammal Windows Phone-app för samtal",
+      "Microsoft.WindowsPhone": "Gammal följeslagarapp för Windows Phone",
+      "Microsoft.Messaging": "Gammal SMS-app för Windows Phone",
+      "Microsoft.GroupMe10": "App för gruppchatt som följer med Windows",
+      "Microsoft.MinecraftUWP": "Förinstallerad testversion på många OEM-datorer",
+      "ACGMediaPlayer": "Mediespelare från tredje part som OEM-tillverkare paketerar",
+      "ActiproSoftwareLLC": "Demo av en utvecklarkontroll som OEM-tillverkare paketerar",
+      "DropboxOEM": "Förinstallerad Dropbox-reklam",
+      "EclipseManager": "App från tredje part som OEM-tillverkare paketerar",
+      "OneCalendar": "Kalender från tredje part som OEM-tillverkare paketerar",
+      "RandomSaladGamesLLC": "Förinstallerade enkla spel",
+      "Royal Revolt": "Förinstallerat spel med köp i appen",
+      "Speed Test": "Förinstallerat hastighetstest för nätverket",
+      "Wunderlist": "Nedlagd uppgiftsapp, ersatt av To Do",
+      "HiddenCityMysteryofShadows": "Förinstallerat spel med köp i appen",
+      "Dolby": "Testversion av Dolby Atmos som OEM-tillverkare förinstallerar",
+      "Microsoft.HEIFImageExtension": "Codec för .heic-bilder — tar du bort den slutar fotominiatyrer i Utforskaren och öppning av .heic-bilder från iPhone att fungera",
+      "Microsoft.HEVCVideoExtension": "Codec för H.265-video — tar du bort den går det inte längre att spela upp H.265/HEVC-video, inklusive de flesta telefoninspelningar",
+      "Microsoft.VP9VideoExtensions": "Codec för VP9-video — tar du bort den går det inte längre att spela upp VP9-video, som YouTube och WebM-filer använder",
+      "Microsoft.RawImageExtension": "Codec för RAW-filer från kameror — tar du bort den går det inte längre att förhandsgranska RAW-filer i Utforskaren och Foton",
+      "Microsoft.WebpImageExtension": "Codec för .webp-bilder — tar du bort den går det inte längre att öppna .webp-bilder, som de flesta webbplatser nu använder",
+      "Microsoft.WebMediaExtensions": "Codec för OGG och WebM — tar du bort dem går det inte längre att spela upp OGG- och WebM-media"
+    }
   },
   "serviceManager": {
     "pageTitle": "Tjänstehanterare",

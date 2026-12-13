@@ -54,7 +54,237 @@
     "unknownError": "שגיאה לא ידועה",
     "requiresSettingEnabled": "יש להפעיל תחילה את \"{{label}}\"",
     "adminRequired": "נסה להפעיל כמנהל",
-    "settingNotApplied": "המערכת לא דיווחה על השינוי — ייתכן שנדרשת הפעלה מחדש, או שההגדרה מנוהלת על ידי פרופיל אחר"
+    "settingNotApplied": "המערכת לא דיווחה על השינוי — ייתכן שנדרשת הפעלה מחדש, או שההגדרה מנוהלת על ידי פרופיל אחר",
+    "settings": {
+      "telemetry-level": {
+        "label": "טלמטריה של Windows",
+        "description": "צמצום איסוף נתוני האבחון למינימום (רמת אבטחה בלבד)"
+      },
+      "activity-history": {
+        "label": "היסטוריית פעילות",
+        "description": "מניעת מעקב וסנכרון של Windows אחר השימוש שלך באפליקציות ובקבצים"
+      },
+      "publish-activity": {
+        "label": "פרסום פעילויות משתמש",
+        "description": "מניעת שליחת הפעילויות שלך מ-Windows אל Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "בקשות משוב",
+        "description": "השבתת בקשות המשוב והסקרים התקופתיים של Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "נתוני כתב יד",
+        "description": "הפסקת שליחת נתוני כתב יד והקלדה אל Microsoft"
+      },
+      "input-personalization": {
+        "label": "התאמה אישית של קלט",
+        "description": "השבתת איסוף נתוני ההתאמה האישית של הקלדה וכתיבה בעט"
+      },
+      "tailored-experiences": {
+        "label": "חוויות מותאמות",
+        "description": "מניעת שימוש של Microsoft בנתוני אבחון להתאמה אישית של עצות ומודעות"
+      },
+      "app-launch-tracking": {
+        "label": "מעקב אחר הפעלת אפליקציות",
+        "description": "מניעת מעקב של Windows אחר האפליקציות שאתה פותח לצורך \"שיפור\" תפריט התחל"
+      },
+      "advertising-id": {
+        "label": "מזהה פרסום",
+        "description": "השבתת מזהה הפרסום הייחודי שבו אפליקציות עוקבות אחריך"
+      },
+      "suggested-content": {
+        "label": "תוכן מוצע בהגדרות",
+        "description": "מניעת הצגה של הצעות אפליקציות ומודעות מ-Microsoft בהגדרות"
+      },
+      "tips-notifications": {
+        "label": "עצות והצעות",
+        "description": "השבתת העצות, הטיפים והתראות ההצעות של Windows"
+      },
+      "start-suggestions": {
+        "label": "הצעות בתפריט התחל",
+        "description": "השבתת הצעות אפליקציות (מודעות) בתפריט התחל"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight במסך הנעילה",
+        "description": "השבתת מודעות והצעות של Microsoft Spotlight במסך הנעילה"
+      },
+      "silently-installed-apps": {
+        "label": "אפליקציות שמותקנות בשקט",
+        "description": "מניעת התקנה אוטומטית של אפליקציות מקודמות על ידי Windows"
+      },
+      "preinstalled-apps": {
+        "label": "הצעות לאפליקציות מותקנות מראש",
+        "description": "מניעת הצעות של Windows לאפליקציות מותקנות מראש שמעולם לא השתמשת בהן"
+      },
+      "bing-start-menu": {
+        "label": "Bing בתפריט התחל",
+        "description": "מניעת שליחת שאילתות חיפוש אל Bing דרך תפריט התחל"
+      },
+      "bing-web-search": {
+        "label": "תוצאות אינטרנט של Bing",
+        "description": "השבתת תוצאות האינטרנט בחיפוש של Windows — חיפוש מקומי בלבד"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "השבתת Cortana — מפסיקה צריכת משאבים ברקע ואיסוף נתונים"
+      },
+      "search-highlights": {
+        "label": "עיקרי החיפוש",
+        "description": "השבתת הצעות החיפושים הפופולריים ותוכן האינטרנט בתיבת החיפוש"
+      },
+      "store-search-suggestions": {
+        "label": "הצעות חיפוש של החנות",
+        "description": "השבתת הצעות החיפוש של Microsoft Store, ששולחות שאילתות אל Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "סנכרון ענן של הלוח",
+        "description": "מניעת סנכרון נתוני הלוח בין מכשירים דרך הענן"
+      },
+      "clipboard-history": {
+        "label": "היסטוריית הלוח",
+        "description": "השבתת היסטוריית הלוח, ששומרת טקסטים ותמונות שהועתקו"
+      },
+      "settings-sync": {
+        "label": "סנכרון הגדרות",
+        "description": "הפסקת סנכרון ההגדרות, ערכות הנושא והסיסמאות של Windows עם חשבון Microsoft שלך"
+      },
+      "find-my-device": {
+        "label": "איתור המכשיר שלי",
+        "description": "השבתת מעקב מבוסס מיקום אחר המכשיר מצד Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "השבתת עוזר הבינה המלאכותית Microsoft Copilot בכל Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "השבתת Windows Recall, היסטוריית צילומי המסך של הבינה המלאכותית שמתעדת כל מה שמופיע במסך"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "השבתת ניתוח הטקסט והתמונות במסך שמבצעת הבינה המלאכותית ב-Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "הפעלה אוטומטית של שירותי בינה מלאכותית",
+        "description": "מניעת הפעלה אוטומטית של שירותי בינה מלאכותית ברקע"
+      },
+      "edge-ai-features": {
+        "label": "בינה מלאכותית לניסוח ב-Edge",
+        "description": "השבתת תכונות הבינה המלאכותית של Edge לניסוח ולשכתוב טקסט"
+      },
+      "paint-ai": {
+        "label": "תכונות בינה מלאכותית ב-Paint",
+        "description": "השבתת תכונות הבינה המלאכותית ליצירת תמונות ב-Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "תכונות בינה מלאכותית בפנקס הרשימות",
+        "description": "השבתת תכונות הבינה המלאכותית לשכתוב טקסט בפנקס הרשימות של Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "שירות DiagTrack",
+        "description": "השבתת השירות חוויות משתמש מחוברות וטלמטריה"
+      },
+      "service-dmwappush": {
+        "label": "שירות WAP Push",
+        "description": "השבתת שירות ניתוב הודעות WAP Push המשמש לטלמטריה"
+      },
+      "service-delivery-optimization": {
+        "label": "אופטימיזציה של מסירה",
+        "description": "השבתת שיתוף P2P ב-Windows Update — המחשב יפסיק להעלות נתוני עדכונים למכשירים אחרים"
+      },
+      "service-mapsbroker": {
+        "label": "מתווך מפות",
+        "description": "השבתת מנהל המפות שהורדו — שירות רקע מיותר"
+      },
+      "task-compatibility-appraiser": {
+        "label": "מעריך תאימות",
+        "description": "השבתת אוסף הטלמטריה של Microsoft לנתוני תאימות"
+      },
+      "task-program-data-updater": {
+        "label": "מעדכן נתוני תוכניות",
+        "description": "השבתת משימת הרקע שמעלה טלמטריה של תוכניות"
+      },
+      "task-autochk-proxy": {
+        "label": "שרת ה-proxy של autochk",
+        "description": "השבתת איסוף נתוני טלמטריה דרך שרת ה-proxy של autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "מאחד CEIP",
+        "description": "השבתת העלאת הנתונים של תוכנית שיפור חוויית הלקוח"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP עבור USB",
+        "description": "השבתת איסוף הטלמטריה על השימוש בהתקני USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "אוסף אבחון דיסק",
+        "description": "השבתת איסוף נתוני האבחון של הדיסק והעלאתם"
+      },
+      "task-feedback-dm": {
+        "label": "לקוח DM למשוב",
+        "description": "השבתת משימת הטלמטריה של ניהול מכשירים הקשורה למשוב"
+      },
+      "task-maps-update": {
+        "label": "משימת עדכון מפות",
+        "description": "השבתת ההורדה האוטומטית של נתוני מפות ברקע"
+      },
+      "task-maps-toast": {
+        "label": "משימת התראות מפות",
+        "description": "השבתת משימת ההתראות של אפליקציית המפות"
+      },
+      "edge-metrics": {
+        "label": "דיווח מדדים מ-Edge",
+        "description": "מניעת שליחת מדדי שימוש וקריסות מ-Edge אל Microsoft"
+      },
+      "edge-site-info": {
+        "label": "איסוף מידע על אתרים ב-Edge",
+        "description": "מניעת שליחת כתובות ה-URL של אתרים מ-Edge אל Microsoft לשיפור השירותים"
+      },
+      "edge-personalization": {
+        "label": "דיווח התאמה אישית מ-Edge",
+        "description": "מניעת שליחת היסטוריית הגלישה מ-Edge לצורך התאמה אישית של מודעות"
+      },
+      "edge-copilot-cdp": {
+        "label": "גישת Copilot לדפים ב-Edge ‏(CDP)",
+        "description": "מניעת קריאה של תוכן הדפים שלך על ידי Copilot דרך Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "הקשר הדף עבור Copilot ב-Edge",
+        "description": "מניעת גישה של Copilot להקשר הדף לצורך ניתוח תוכן"
+      },
+      "edge-discover": {
+        "label": "סריקת דפים על ידי Discover ב-Edge",
+        "description": "מניעת סריקה של תוכן הדפים על ידי התכונה Discover"
+      },
+      "edge-sidebar": {
+        "label": "סרגל הצד של Edge",
+        "description": "השבתת סרגל הצד של Edge ואיסוף הנתונים שהוא מבצע ברקע"
+      },
+      "edge-shopping": {
+        "label": "עוזר הקניות של Edge",
+        "description": "השבתת משווה המחירים ב-Edge שעוקב אחר הקניות שלך"
+      },
+      "chrome-metrics": {
+        "label": "דיווח מדדים מ-Chrome",
+        "description": "מניעת שליחת מדדי שימוש וקריסות מ-Chrome אל Google"
+      },
+      "chrome-feedback": {
+        "label": "משוב משתמשים ב-Chrome",
+        "description": "מניעת איסוף ושליחה של נתוני משוב משתמשים על ידי Chrome"
+      },
+      "chrome-extended-reporting": {
+        "label": "גלישה בטוחה מורחבת ב-Chrome",
+        "description": "מניעת שליחת דוחות מורחבים על כתובות URL והורדות מ-Chrome אל Google"
+      },
+      "firefox-telemetry": {
+        "label": "טלמטריה של Firefox",
+        "description": "השבתת איסוף נתוני הטלמטריה של Firefox והעלאתם אל Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "סוכן דפדפן ברירת המחדל של Firefox",
+        "description": "השבתת סוכן הרקע שמדווח ל-Mozilla נתונים על השימוש בדפדפן"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "טלמטריה ואיסוף נתונים",
@@ -119,7 +349,155 @@
     "categoryGaming": "משחקים",
     "categoryMedia": "מדיה",
     "categoryCommunication": "תקשורת",
-    "categoryUtility": "כלי עזר"
+    "categoryUtility": "כלי עזר",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "מציג דגמי תלת-ממד — נמצא בשימוש נדיר",
+      "Microsoft.BingNews": "אוגר חדשות עם מודעות",
+      "Microsoft.BingWeather": "אפליקציית מזג אוויר עם מודעות",
+      "Clipchamp.Clipchamp": "עורך וידאו — מקדם מנוי בתשלום",
+      "Microsoft.549981C3F5F10": "עוזר קולי — צורך משאבים ברקע",
+      "Microsoft.WindowsFeedbackHub": "כלי לשליחת משוב עבור חברי Windows Insider",
+      "Microsoft.GetHelp": "אפליקציית העזרה של Windows — מפנה לתמיכה המקוונת",
+      "microsoft.windowscommunicationsapps": "דואר ולוח שנה מובנים — רוב המשתמשים מעדיפים את Outlook או דואר אינטרנטי",
+      "Microsoft.WindowsMaps": "מפות Windows — רוב המשתמשים מעדיפים את Google Maps בדפדפן",
+      "Microsoft.News": "עדכון חדשות עם מודעות ומעקב",
+      "Microsoft.MicrosoftSolitaireCollection": "סוליטר עם מודעות ושילוב Xbox",
+      "Microsoft.Getstarted": "אפליקציית עצות — תוכן שיווקי לשירותי Microsoft",
+      "Microsoft.Todos": "ניהול משימות — מיותר אם אתה משתמש בכלים אחרים",
+      "Microsoft.MixedReality.Portal": "פורטל VR/AR — מיותר ללא אוזניית VR",
+      "Microsoft.ZuneVideo": "נגן וידאו — רוב המשתמשים מעדיפים את VLC או MPC",
+      "Microsoft.MicrosoftOfficeHub": "מרכז קידום של Office — לא חבילת Office עצמה",
+      "Microsoft.Office.OneNote": "אפליקציית OneNote בטכנולוגיית UWP — גרסת שולחן העבודה נפרדת",
+      "Microsoft.OutlookForWindows": "אפליקציית Outlook החדשה — מחליפה את הדואר ומשתמשת בגרסת האינטרנט",
+      "Microsoft.MSPaint": "אפליקציית Paint של Windows — הסר רק אם אתה משתמש בעורך תמונות אחר",
+      "Microsoft.People": "אוגר אנשי קשר — מסתנכרן עם חשבון Microsoft",
+      "Microsoft.YourPhone": "אפליקציית חיבור טלפון למחשב — מפעילה שירותי רקע",
+      "Microsoft.PowerAutomateDesktop": "כלי לאוטומציה של שולחן העבודה — תכונה ארגונית",
+      "MicrosoftCorporationII.QuickAssist": "כלי לסיוע מרחוק",
+      "Microsoft.SkypeApp": "Skype בטכנולוגיית UWP — רוב המשתמשים מעדיפים את Teams או Discord",
+      "Microsoft.MicrosoftStickyNotes": "פתקים דביקים — מסתנכרנים עם חשבון Microsoft",
+      "MSTeams": "Teams במהדורה האישית — נפתח מעצמו ורץ ברקע",
+      "Microsoft.WindowsSoundRecorder": "מקליט קול פשוט",
+      "MicrosoftWindows.Client.WebExperience": "יישומוני שורת המשימות — משתמשים ב-Edge WebView ובמשאבי רקע",
+      "Microsoft.XboxApp": "אפליקציה נלווית של Xbox",
+      "Microsoft.XboxGamingOverlay": "שכבת-על למשחקים — מגדילה את השהיית הקלט",
+      "Microsoft.XboxSpeechToTextOverlay": "שכבת-על לנגישות של Xbox",
+      "Microsoft.ZuneMusic": "נגן מוזיקה — הופסק, הוחלף בנגן המדיה",
+      "Microsoft.BingSearch": "שילוב חיפוש Bing — חיפושי אינטרנט משורת המשימות",
+      "Microsoft.GamingApp": "אפליקציית Xbox למחשב עם ספריית משחקים ותכונות חברתיות",
+      "Microsoft.Edge.GameAssist": "עוזר שכבת-העל למשחקים של Edge",
+      "Microsoft.Copilot": "עוזר בינה מלאכותית — מפעיל שירותי רקע ואוסף נתונים",
+      "Microsoft.MicrosoftJournal": "אפליקציית יומן דיגיטלי — נמצאת בשימוש נדיר",
+      "Microsoft.Windows.DevHome": "כלי הגדרה למפתחים — מיותר לרוב המשתמשים",
+      "Microsoft.MSPaint3D": "אפליקציית ציור בתלת-ממד — הופסקה על ידי Microsoft",
+      "Microsoft.Print3D": "אפליקציית הדפסת תלת-ממד — נמצאת בשימוש נדיר",
+      "Microsoft.MicrosoftPowerBIForWindows": "ניתוח עסקי — תכונה ארגונית",
+      "Microsoft.Office.Sway": "יוצר מצגות — קיימת חלופה מבוססת אינטרנט",
+      "Microsoft.OneConnect": "אפליקציה לניהול חבילות סלולר",
+      "Microsoft.Microsoft365Companions": "אפליקציה נלווית שיווקית של Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "בדיקת מהירות — קיימות חלופות באינטרנט",
+      "Microsoft.RemoteDesktop": "לקוח UWP של שולחן עבודה מרוחק",
+      "Microsoft.XboxIdentityProvider": "מסגרת ההתחברות ל-Xbox — נדרשת רק למשחקי Xbox",
+      "Microsoft.Xbox.TCUI": "מסגרת הממשק של Xbox — נדרשת רק למשחקי Xbox",
+      "Microsoft.WindowsAlarms": "אפליקציית התראות ושעון — הסר אם אינך זקוק לה",
+      "Microsoft.MicrosoftPCManager": "כלי לאופטימיזציה של המחשב — מיותר לצד REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "מרכז בינה מלאכותית למחשבי Copilot+‎ — שירותי בינה מלאכותית ברקע",
+      "MicrosoftCorporationII.MicrosoftFamily": "בטיחות משפחתית ובקרת הורים",
+      "DellInc.DellSupportAssistforPCs": "כלי התמיכה של Dell — כבד על המשאבים ומרבה בהתראות",
+      "DellInc.DellDigitalDelivery": "שירות אספקת התוכנה של Dell",
+      "DellInc.DellCommandUpdate": "מעדכן מנהלי ההתקנים וה-BIOS של Dell",
+      "AD2F1837.HPPrinterControl": "ניהול מדפסות HP — מיותר ללא מדפסת HP",
+      "AD2F1837.HPWolfSecurity": "חבילת האבטחה של HP — מיותרת לצד Windows Defender",
+      "E046963F.LenovoCompanion": "ניהול המערכת של Lenovo — שירותי רקע כבדים",
+      "E0469640.LenovoUtility": "כלי השירות של Lenovo",
+      "McAfee": "אנטי-וירוס מותקן מראש — מיותר לצד Windows Defender",
+      "Norton": "אנטי-וירוס מותקן מראש — מיותר לצד Windows Defender",
+      "WildTangentGames": "פלטפורמת משחקים מותקנת מראש — מתנהגת כתוכנת פרסום",
+      "Disney.37853FC22B2CE": "אפליקציית סטרימינג — קידום מותקן מראש",
+      "SpotifyAB.SpotifyMusic": "סטרימינג מוזיקה — קידום מותקן מראש",
+      "BytedancePte.Ltd.TikTok": "מדיה חברתית — קידום מותקן מראש",
+      "Facebook.InstagramBeta": "מדיה חברתית — קידום מותקן מראש",
+      "Facebook.Facebook": "מדיה חברתית — קידום מותקן מראש",
+      "king.com.CandyCrushSaga": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "king.com.CandyCrushFriends": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "king.com.BubbleWitch3Saga": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "Gameloft.MarchofEmpires": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "Gameloft.Asphalt8Airborne": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "משחק קזינו מותקן מראש",
+      "JEGOROVVLADIMIR.46390A297A2C4": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "GameloftSA.DisneyMagicKingdoms": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "Zynga.FarmVille2CountryEscape": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "G5Entertainment.HiddenCity": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "flaaboronlineGmbH.RoyalRevolt2": "משחק מותקן מראש עם מיקרו-תשלומים",
+      "4DF9E0F8.Netflix": "אפליקציית סטרימינג — קידום מותקן מראש",
+      "AmazonVideo.PrimeVideo": "אפליקציית סטרימינג — קידום מותקן מראש",
+      "HuluLLC.HuluPlus": "אפליקציית סטרימינג — קידום מותקן מראש",
+      "7EE7776C.LinkedInforWindows": "מדיה חברתית — קידום מותקן מראש",
+      "9E2F88E3.Twitter": "מדיה חברתית — קידום מותקן מראש",
+      "Viber.Viber": "אפליקציית הודעות — קידום מותקן מראש",
+      "PandoraMediaInc.29680B314EFC2": "סטרימינג מוזיקה — קידום מותקן מראש",
+      "ClearChannelRadioDigital.iHeartRadio": "סטרימינג רדיו — קידום מותקן מראש",
+      "TuneIn.TuneInRadio": "סטרימינג רדיו — קידום מותקן מראש",
+      "CAF9E577.Plex": "לקוח שרת מדיה — קידום מותקן מראש",
+      "SlingTV.SlingTV": "סטרימינג טלוויזיה חיה — קידום מותקן מראש",
+      "ShazamEntertainmentLtd.Shazam": "זיהוי מוזיקה — קידום מותקן מראש",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "לימוד שפות — קידום מותקן מראש",
+      "Flipboard.Flipboard": "אוגר חדשות — קידום מותקן מראש",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "עורך תמונות — קידום מותקן מראש",
+      "AutodeskSketchBook.SketchBook": "אפליקציית ציור — קידום מותקן מראש",
+      "Drawboard.DrawboardPDF": "עורך PDF — קידום מותקן מראש",
+      "Fitbit.FitbitCoach": "מעקב כושר — קידום מותקן מראש",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "עורך תמונות — קידום מותקן מראש",
+      "AmazonMobileLLC.AmazonShopping": "אפליקציית קניות — קידום מותקן מראש",
+      "WinZipComputing.WinZipUniversal": "כלי לארכוב — קיימות חלופות חינמיות",
+      "AD2F1837.HPDesktopSupportUtilities": "כלי התמיכה של HP למחשבים שולחניים",
+      "AD2F1837.HPQuickDrop": "כלי העברת הקבצים של HP — מפעיל שירותי רקע",
+      "AD2F1837.HPSystemInformation": "כלי פרטי המערכת של HP — מיותר לצד Windows",
+      "AD2F1837.HPPrivacySettings": "כלי הגדרת הפרטיות של HP",
+      "AD2F1837.HPSupportAssistant": "כלי התמיכה של HP — כבד על המשאבים ומרבה בהתראות",
+      "AD2F1837.HPEasyClean": "נעילת מקלדת של HP לניקוי",
+      "AD2F1837.HPSureShieldAI": "אבטחת HP מבוססת בינה מלאכותית — מיותרת לצד Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "מרכז תכונות הבינה המלאכותית של HP",
+      "AD2F1837.HPWorkWell": "מעקב הרווחה והפרודוקטיביות של HP",
+      "AD2F1837.HPPowerManager": "כלי ניהול הסוללה של HP",
+      "AD2F1837.myHP": "ניהול החשבון והמכשירים של HP",
+      "DellInc.DellMobileConnect": "שילוב הטלפון של Dell — מפעיל שירותי רקע",
+      "E046963F.LenovoSettingsforEnterprise": "שירות הגדרות הארגון של Lenovo",
+      "Microsoft.3DBuilder": "אפליקציית מידול תלת-ממד ש-Microsoft הפסיקה ב-2019",
+      "Microsoft.AppConnector": "שירות קישור אפליקציות שהופסק",
+      "Microsoft.BingFoodAndDrink": "אפליקציית תוכן Bing שהופסקה",
+      "Microsoft.BingHealthAndFitness": "אפליקציית תוכן Bing שהופסקה",
+      "Microsoft.BingTranslator": "הוחלפה בגרסת האינטרנט",
+      "Microsoft.BingTravel": "אפליקציית תוכן Bing שהופסקה",
+      "Microsoft.BingFinance": "אפליקציית תוכן Bing שהופסקה",
+      "Microsoft.BingSports": "אפליקציית תוכן Bing שהופסקה",
+      "Microsoft.Office.Lens": "סורק מסמכים, הופסק על ידי Microsoft",
+      "Microsoft.Wallet": "שירות תשלומים שהופסק",
+      "Microsoft.Whiteboard": "לוח שיתופי, דורש חשבון עבודה או בית ספר",
+      "UserExperienceImprovementProgram": "רכיב טלמטריה עבור תוכנית CEIP",
+      "Microsoft.CommsPhone": "אפליקציית שיחות ישנה של Windows Phone",
+      "Microsoft.WindowsPhone": "אפליקציה נלווית ישנה של Windows Phone",
+      "Microsoft.Messaging": "אפליקציית SMS ישנה ל-Windows Phone",
+      "Microsoft.GroupMe10": "אפליקציית צ'אט קבוצתי שמגיעה עם Windows",
+      "Microsoft.MinecraftUWP": "גרסת ניסיון מותקנת מראש בהרבה מחשבי יצרן",
+      "ACGMediaPlayer": "נגן מדיה של צד שלישי שיצרני מחשבים מצרפים",
+      "ActiproSoftwareLLC": "הדגמה של פקד למפתחים שיצרני מחשבים מצרפים",
+      "DropboxOEM": "קידום של Dropbox מותקן מראש",
+      "EclipseManager": "אפליקציה של צד שלישי שיצרני מחשבים מצרפים",
+      "OneCalendar": "לוח שנה של צד שלישי שיצרני מחשבים מצרפים",
+      "RandomSaladGamesLLC": "משחקים קלילים מותקנים מראש",
+      "Royal Revolt": "משחק מותקן מראש עם רכישות מתוך האפליקציה",
+      "Speed Test": "בדיקת מהירות רשת מותקנת מראש",
+      "Wunderlist": "אפליקציית משימות שהופסקה, הוחלפה ב-To Do",
+      "HiddenCityMysteryofShadows": "משחק מותקן מראש עם רכישות מתוך האפליקציה",
+      "Dolby": "גרסת ניסיון של Dolby Atmos שיצרני מחשבים מתקינים מראש",
+      "Microsoft.HEIFImageExtension": "קודק לתמונות ‎.heic — הסרתו תשבור את התמונות הממוזערות בסייר הקבצים ואת פתיחת תמונות ‎.heic מה-iPhone",
+      "Microsoft.HEVCVideoExtension": "קודק לווידאו H.265 — הסרתו תשבור את הפעלת הווידאו ב-H.265/HEVC, כולל רוב ההקלטות מהטלפון",
+      "Microsoft.VP9VideoExtensions": "קודק לווידאו VP9 — הסרתו תשבור את הפעלת הווידאו ב-VP9, שבו משתמשים YouTube וקובצי WebM",
+      "Microsoft.RawImageExtension": "קודק לקובצי RAW ממצלמות — הסרתו תשבור את התצוגה המקדימה של קובצי RAW בסייר הקבצים ובתמונות",
+      "Microsoft.WebpImageExtension": "קודק לתמונות ‎.webp — הסרתו תשבור את פתיחת תמונות ‎.webp, שבהן משתמשים כיום רוב האתרים",
+      "Microsoft.WebMediaExtensions": "קודקים ל-OGG ול-WebM — הסרתם תשבור את הפעלת המדיה ב-OGG וב-WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "מנהל השירותים",

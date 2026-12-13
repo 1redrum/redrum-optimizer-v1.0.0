@@ -54,7 +54,237 @@
     "unknownError": "Erro desconhecido",
     "requiresSettingEnabled": "Ative primeiro \"{{label}}\"",
     "adminRequired": "Tente executar como administrador",
-    "settingNotApplied": "O sistema não comunicou a alteração — pode ser necessário reiniciar, ou a definição pode estar a ser gerida por outro perfil"
+    "settingNotApplied": "O sistema não comunicou a alteração — pode ser necessário reiniciar, ou a definição pode estar a ser gerida por outro perfil",
+    "settings": {
+      "telemetry-level": {
+        "label": "Telemetria do Windows",
+        "description": "Reduzir ao mínimo a recolha de dados de diagnóstico (apenas nível Segurança)"
+      },
+      "activity-history": {
+        "label": "Histórico de atividades",
+        "description": "Impedir que o Windows acompanhe e sincronize a sua utilização de aplicações e ficheiros"
+      },
+      "publish-activity": {
+        "label": "Publicação de atividades do utilizador",
+        "description": "Impedir que o Windows envie as suas atividades para a Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Pedidos de comentários",
+        "description": "Desativar os pedidos de comentários e inquéritos periódicos da Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Dados de escrita manual",
+        "description": "Deixar de enviar dados de escrita manual e de digitação para a Microsoft"
+      },
+      "input-personalization": {
+        "label": "Personalização da introdução de dados",
+        "description": "Desativar a recolha de dados de personalização da digitação e da escrita a caneta"
+      },
+      "tailored-experiences": {
+        "label": "Experiências personalizadas",
+        "description": "Impedir que a Microsoft use dados de diagnóstico para personalizar sugestões e anúncios"
+      },
+      "app-launch-tracking": {
+        "label": "Monitorização do início de aplicações",
+        "description": "Impedir que o Windows acompanhe que aplicações abre para \"melhorar\" o menu Iniciar"
+      },
+      "advertising-id": {
+        "label": "ID de publicidade",
+        "description": "Desativar o ID de publicidade único que as aplicações usam para o seguir"
+      },
+      "suggested-content": {
+        "label": "Conteúdo sugerido nas Definições",
+        "description": "Impedir que a Microsoft mostre sugestões de aplicações e anúncios nas Definições"
+      },
+      "tips-notifications": {
+        "label": "Sugestões e dicas",
+        "description": "Desativar as dicas, truques e notificações de sugestões do Windows"
+      },
+      "start-suggestions": {
+        "label": "Sugestões do menu Iniciar",
+        "description": "Desativar as sugestões de aplicações (anúncios) no menu Iniciar"
+      },
+      "lock-screen-spotlight": {
+        "label": "Destaques do Windows no ecrã de bloqueio",
+        "description": "Desativar os anúncios e sugestões dos Destaques da Microsoft no ecrã de bloqueio"
+      },
+      "silently-installed-apps": {
+        "label": "Aplicações instaladas silenciosamente",
+        "description": "Impedir que o Windows instale automaticamente aplicações promovidas"
+      },
+      "preinstalled-apps": {
+        "label": "Sugestões de aplicações pré-instaladas",
+        "description": "Impedir que o Windows sugira aplicações pré-instaladas que nunca usou"
+      },
+      "bing-start-menu": {
+        "label": "Bing no menu Iniciar",
+        "description": "Impedir o envio das pesquisas para o Bing a partir do menu Iniciar"
+      },
+      "bing-web-search": {
+        "label": "Resultados Web do Bing",
+        "description": "Desativar os resultados Web na pesquisa do Windows — pesquisas apenas locais"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Desativar a Cortana — termina o consumo de recursos em segundo plano e a recolha de dados"
+      },
+      "search-highlights": {
+        "label": "Destaques da pesquisa",
+        "description": "Desativar as sugestões de pesquisas em tendência e o conteúdo Web na caixa de pesquisa"
+      },
+      "store-search-suggestions": {
+        "label": "Sugestões de pesquisa da Store",
+        "description": "Desativar as sugestões de pesquisa da Microsoft Store, que enviam as consultas para a Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Sincronização da Área de Transferência na nuvem",
+        "description": "Impedir a sincronização dos dados da Área de Transferência entre dispositivos através da nuvem"
+      },
+      "clipboard-history": {
+        "label": "Histórico da Área de Transferência",
+        "description": "Desativar o histórico da Área de Transferência, que guarda textos e imagens copiados"
+      },
+      "settings-sync": {
+        "label": "Sincronização de definições",
+        "description": "Deixar de sincronizar definições, temas e palavras-passe do Windows com a sua conta Microsoft"
+      },
+      "find-my-device": {
+        "label": "Localizar o meu dispositivo",
+        "description": "Desativar o rastreio do dispositivo por localização efetuado pela Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Desativar o assistente de IA Microsoft Copilot em todo o Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Desativar o Windows Recall, o histórico de capturas de ecrã com IA que regista tudo o que aparece no ecrã"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Desativar a análise de texto e imagens no ecrã feita por IA pelo Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Arranque automático dos serviços de IA",
+        "description": "Impedir que os serviços de IA arranquem automaticamente em segundo plano"
+      },
+      "edge-ai-features": {
+        "label": "IA de composição do Edge",
+        "description": "Desativar as funcionalidades de IA do Edge para compor e reescrever texto"
+      },
+      "paint-ai": {
+        "label": "Funcionalidades de IA do Paint",
+        "description": "Desativar as funcionalidades de IA de geração de imagens no Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Funcionalidades de IA do Bloco de Notas",
+        "description": "Desativar as funcionalidades de IA de reescrita de texto no Bloco de Notas da Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "Serviço DiagTrack",
+        "description": "Desativar o serviço Experiências de Utilizador Ligado e Telemetria"
+      },
+      "service-dmwappush": {
+        "label": "Serviço WAP Push",
+        "description": "Desativar o serviço de encaminhamento de mensagens WAP Push usado para telemetria"
+      },
+      "service-delivery-optimization": {
+        "label": "Otimização da Entrega",
+        "description": "Desativar a partilha P2P do Windows Update — o PC deixa de enviar dados de atualizações para outros dispositivos"
+      },
+      "service-mapsbroker": {
+        "label": "Serviço de Mapas",
+        "description": "Desativar o Gestor de Mapas Transferidos — serviço em segundo plano desnecessário"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Avaliador de compatibilidade",
+        "description": "Desativar o recolhedor de telemetria da Microsoft para dados de compatibilidade"
+      },
+      "task-program-data-updater": {
+        "label": "Atualizador de dados de programas",
+        "description": "Desativar a tarefa em segundo plano que carrega a telemetria dos programas"
+      },
+      "task-autochk-proxy": {
+        "label": "Proxy Autochk",
+        "description": "Desativar a recolha de dados de telemetria através do proxy autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Consolidador CEIP",
+        "description": "Desativar o envio de dados do Programa de Melhoramento da Experiência do Cliente"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP de USB",
+        "description": "Desativar a recolha de telemetria sobre a utilização de dispositivos USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Recolhedor de diagnóstico do disco",
+        "description": "Desativar a recolha e o envio de dados de diagnóstico do disco"
+      },
+      "task-feedback-dm": {
+        "label": "Cliente DM de comentários",
+        "description": "Desativar a tarefa de telemetria de gestão de dispositivos associada aos comentários"
+      },
+      "task-maps-update": {
+        "label": "Tarefa de atualização de mapas",
+        "description": "Desativar a transferência automática de dados de mapas em segundo plano"
+      },
+      "task-maps-toast": {
+        "label": "Tarefa de notificação de mapas",
+        "description": "Desativar a tarefa de notificação dos Mapas"
+      },
+      "edge-metrics": {
+        "label": "Relatórios de métricas do Edge",
+        "description": "Impedir que o Edge envie métricas de utilização e de falhas para a Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Recolha de informações de sites do Edge",
+        "description": "Impedir que o Edge envie os URL dos sites para a Microsoft para melhorar os serviços"
+      },
+      "edge-personalization": {
+        "label": "Relatórios de personalização do Edge",
+        "description": "Impedir que o Edge envie o histórico de navegação para personalização de anúncios"
+      },
+      "edge-copilot-cdp": {
+        "label": "Acesso do Copilot às páginas no Edge (CDP)",
+        "description": "Impedir que o Copilot leia o conteúdo das suas páginas através do Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Contexto da página para o Copilot no Edge",
+        "description": "Impedir que o Copilot aceda ao contexto da página para analisar o conteúdo"
+      },
+      "edge-discover": {
+        "label": "Análise de páginas do Discover no Edge",
+        "description": "Impedir que a funcionalidade Discover analise o conteúdo das páginas"
+      },
+      "edge-sidebar": {
+        "label": "Barra lateral do Edge",
+        "description": "Desativar a barra lateral do Edge e a recolha de dados que faz em segundo plano"
+      },
+      "edge-shopping": {
+        "label": "Assistente de compras do Edge",
+        "description": "Desativar o comparador de preços do Edge que acompanha as suas compras"
+      },
+      "chrome-metrics": {
+        "label": "Relatórios de métricas do Chrome",
+        "description": "Impedir que o Chrome envie métricas de utilização e de falhas para a Google"
+      },
+      "chrome-feedback": {
+        "label": "Comentários dos utilizadores do Chrome",
+        "description": "Impedir que o Chrome recolha e envie dados de comentários dos utilizadores"
+      },
+      "chrome-extended-reporting": {
+        "label": "Navegação Segura alargada do Chrome",
+        "description": "Impedir que o Chrome envie relatórios alargados de URL e transferências para a Google"
+      },
+      "firefox-telemetry": {
+        "label": "Telemetria do Firefox",
+        "description": "Desativar a recolha e o envio dos dados de telemetria do Firefox para a Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Agente de navegador predefinido do Firefox",
+        "description": "Desativar o agente em segundo plano que comunica à Mozilla os dados de utilização do navegador"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetria e Recolha de Dados",
@@ -119,7 +349,155 @@
     "categoryGaming": "Jogos",
     "categoryMedia": "Multimédia",
     "categoryCommunication": "Comunicação",
-    "categoryUtility": "Utilitário"
+    "categoryUtility": "Utilitário",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Visualizador de modelos 3D — raramente utilizado",
+      "Microsoft.BingNews": "Agregador de notícias com anúncios",
+      "Microsoft.BingWeather": "Aplicação de meteorologia com anúncios",
+      "Clipchamp.Clipchamp": "Editor de vídeo — promove uma subscrição paga",
+      "Microsoft.549981C3F5F10": "Assistente de voz — consome recursos em segundo plano",
+      "Microsoft.WindowsFeedbackHub": "Ferramenta de envio de comentários para os Windows Insiders",
+      "Microsoft.GetHelp": "Aplicação de ajuda do Windows — remete para o suporte online",
+      "microsoft.windowscommunicationsapps": "Correio/Calendário integrados — a maioria dos utilizadores prefere o Outlook ou webmail",
+      "Microsoft.WindowsMaps": "Mapas do Windows — a maioria dos utilizadores prefere o Google Maps no navegador",
+      "Microsoft.News": "Feed de notícias com anúncios e rastreio",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitário com anúncios e integração com a Xbox",
+      "Microsoft.Getstarted": "Aplicação Sugestões — conteúdo promocional dos serviços Microsoft",
+      "Microsoft.Todos": "Gestão de tarefas — redundante se usar outras ferramentas",
+      "Microsoft.MixedReality.Portal": "Portal VR/AR — desnecessário sem auscultadores VR",
+      "Microsoft.ZuneVideo": "Leitor de vídeo — a maioria dos utilizadores prefere o VLC ou o MPC",
+      "Microsoft.MicrosoftOfficeHub": "Montra promocional do Office — não é a verdadeira suite Office",
+      "Microsoft.Office.OneNote": "Aplicação UWP do OneNote — a versão para computador é separada",
+      "Microsoft.OutlookForWindows": "Nova aplicação Outlook — substitui o Correio e usa a versão Web",
+      "Microsoft.MSPaint": "Aplicação Paint do Windows — remova-a apenas se usar outro editor de imagem",
+      "Microsoft.People": "Agregador de contactos — sincroniza com a conta Microsoft",
+      "Microsoft.YourPhone": "Aplicação de ligação telemóvel-PC — executa serviços em segundo plano",
+      "Microsoft.PowerAutomateDesktop": "Ferramenta de automatização do ambiente de trabalho — funcionalidade empresarial",
+      "MicrosoftCorporationII.QuickAssist": "Ferramenta de assistência remota",
+      "Microsoft.SkypeApp": "Skype UWP — a maioria dos utilizadores prefere o Teams ou o Discord",
+      "Microsoft.MicrosoftStickyNotes": "Notas autocolantes — sincronizam com a conta Microsoft",
+      "MSTeams": "Teams edição pessoal — arranca sozinho e fica em segundo plano",
+      "Microsoft.WindowsSoundRecorder": "Gravador de voz simples",
+      "MicrosoftWindows.Client.WebExperience": "Widgets da barra de tarefas — usam o Edge WebView e recursos em segundo plano",
+      "Microsoft.XboxApp": "Aplicação complementar da Xbox",
+      "Microsoft.XboxGamingOverlay": "Sobreposição de jogo — aumenta a latência dos comandos",
+      "Microsoft.XboxSpeechToTextOverlay": "Sobreposição de acessibilidade da Xbox",
+      "Microsoft.ZuneMusic": "Leitor de música — descontinuado, substituído pelo Reprodutor Multimédia",
+      "Microsoft.BingSearch": "Integração da pesquisa Bing — pesquisas Web a partir da barra de tarefas",
+      "Microsoft.GamingApp": "Aplicação Xbox para PC com biblioteca de jogos e funcionalidades sociais",
+      "Microsoft.Edge.GameAssist": "Assistente de sobreposição de jogo do Edge",
+      "Microsoft.Copilot": "Assistente de IA — executa serviços em segundo plano e recolhe dados",
+      "Microsoft.MicrosoftJournal": "Aplicação de diário digital — raramente utilizada",
+      "Microsoft.Windows.DevHome": "Ferramenta de configuração para programadores — desnecessária para a maioria",
+      "Microsoft.MSPaint3D": "Aplicação de pintura 3D — descontinuada pela Microsoft",
+      "Microsoft.Print3D": "Aplicação de impressão 3D — raramente utilizada",
+      "Microsoft.MicrosoftPowerBIForWindows": "Análise de negócio — funcionalidade empresarial",
+      "Microsoft.Office.Sway": "Criador de apresentações — existe uma alternativa na Web",
+      "Microsoft.OneConnect": "Aplicação de gestão de tarifários móveis",
+      "Microsoft.Microsoft365Companions": "Aplicação complementar promocional do Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Teste de velocidade — existem alternativas na Web",
+      "Microsoft.RemoteDesktop": "Cliente UWP do Ambiente de Trabalho Remoto",
+      "Microsoft.XboxIdentityProvider": "Estrutura de início de sessão da Xbox — só é necessária para jogos Xbox",
+      "Microsoft.Xbox.TCUI": "Estrutura de interface da Xbox — só é necessária para jogos Xbox",
+      "Microsoft.WindowsAlarms": "Aplicação Alarmes e Relógio — remova-a se não precisar dela",
+      "Microsoft.MicrosoftPCManager": "Ferramenta de otimização do PC — redundante com o REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Centro de IA para PCs Copilot+ — serviços de IA em segundo plano",
+      "MicrosoftCorporationII.MicrosoftFamily": "Segurança familiar e controlo parental",
+      "DellInc.DellSupportAssistforPCs": "Ferramenta de suporte da Dell — pesada em recursos e notificações",
+      "DellInc.DellDigitalDelivery": "Serviço de distribuição de software da Dell",
+      "DellInc.DellCommandUpdate": "Atualizador de controladores/BIOS da Dell",
+      "AD2F1837.HPPrinterControl": "Gestão de impressoras HP — desnecessária sem uma impressora HP",
+      "AD2F1837.HPWolfSecurity": "Pacote de segurança HP — redundante com o Windows Defender",
+      "E046963F.LenovoCompanion": "Gestão de sistema Lenovo — serviços em segundo plano pesados",
+      "E0469640.LenovoUtility": "Utilitário da Lenovo",
+      "McAfee": "Antivírus pré-instalado — redundante com o Windows Defender",
+      "Norton": "Antivírus pré-instalado — redundante com o Windows Defender",
+      "WildTangentGames": "Plataforma de jogos pré-instalada — comporta-se como adware",
+      "Disney.37853FC22B2CE": "Aplicação de streaming — promoção pré-instalada",
+      "SpotifyAB.SpotifyMusic": "Streaming de música — promoção pré-instalada",
+      "BytedancePte.Ltd.TikTok": "Rede social — promoção pré-instalada",
+      "Facebook.InstagramBeta": "Rede social — promoção pré-instalada",
+      "Facebook.Facebook": "Rede social — promoção pré-instalada",
+      "king.com.CandyCrushSaga": "Jogo pré-instalado com microtransações",
+      "king.com.CandyCrushFriends": "Jogo pré-instalado com microtransações",
+      "king.com.BubbleWitch3Saga": "Jogo pré-instalado com microtransações",
+      "Gameloft.MarchofEmpires": "Jogo pré-instalado com microtransações",
+      "Gameloft.Asphalt8Airborne": "Jogo pré-instalado com microtransações",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Jogo de casino pré-instalado",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Jogo pré-instalado com microtransações",
+      "GameloftSA.DisneyMagicKingdoms": "Jogo pré-instalado com microtransações",
+      "Zynga.FarmVille2CountryEscape": "Jogo pré-instalado com microtransações",
+      "G5Entertainment.HiddenCity": "Jogo pré-instalado com microtransações",
+      "flaaboronlineGmbH.RoyalRevolt2": "Jogo pré-instalado com microtransações",
+      "4DF9E0F8.Netflix": "Aplicação de streaming — promoção pré-instalada",
+      "AmazonVideo.PrimeVideo": "Aplicação de streaming — promoção pré-instalada",
+      "HuluLLC.HuluPlus": "Aplicação de streaming — promoção pré-instalada",
+      "7EE7776C.LinkedInforWindows": "Rede social — promoção pré-instalada",
+      "9E2F88E3.Twitter": "Rede social — promoção pré-instalada",
+      "Viber.Viber": "Aplicação de mensagens — promoção pré-instalada",
+      "PandoraMediaInc.29680B314EFC2": "Streaming de música — promoção pré-instalada",
+      "ClearChannelRadioDigital.iHeartRadio": "Streaming de rádio — promoção pré-instalada",
+      "TuneIn.TuneInRadio": "Streaming de rádio — promoção pré-instalada",
+      "CAF9E577.Plex": "Cliente de servidor multimédia — promoção pré-instalada",
+      "SlingTV.SlingTV": "Streaming de TV em direto — promoção pré-instalada",
+      "ShazamEntertainmentLtd.Shazam": "Reconhecimento de música — promoção pré-instalada",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Aprendizagem de idiomas — promoção pré-instalada",
+      "Flipboard.Flipboard": "Agregador de notícias — promoção pré-instalada",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Editor de fotografias — promoção pré-instalada",
+      "AutodeskSketchBook.SketchBook": "Aplicação de desenho — promoção pré-instalada",
+      "Drawboard.DrawboardPDF": "Editor de PDF — promoção pré-instalada",
+      "Fitbit.FitbitCoach": "Monitor de atividade física — promoção pré-instalada",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Editor de fotografias — promoção pré-instalada",
+      "AmazonMobileLLC.AmazonShopping": "Aplicação de compras — promoção pré-instalada",
+      "WinZipComputing.WinZipUniversal": "Ferramenta de arquivo — existem alternativas gratuitas",
+      "AD2F1837.HPDesktopSupportUtilities": "Utilitários de suporte para computadores HP",
+      "AD2F1837.HPQuickDrop": "Ferramenta HP de transferência de ficheiros — executa serviços em segundo plano",
+      "AD2F1837.HPSystemInformation": "Ferramenta HP de informações do sistema — redundante com o Windows",
+      "AD2F1837.HPPrivacySettings": "Ferramenta HP de configuração de privacidade",
+      "AD2F1837.HPSupportAssistant": "Ferramenta de suporte HP — pesada em recursos e notificações",
+      "AD2F1837.HPEasyClean": "Bloqueio do teclado HP para limpeza",
+      "AD2F1837.HPSureShieldAI": "Segurança HP baseada em IA — redundante com o Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Centro de funcionalidades de IA da HP",
+      "AD2F1837.HPWorkWell": "Monitor HP de bem-estar e produtividade",
+      "AD2F1837.HPPowerManager": "Ferramenta HP de gestão da bateria",
+      "AD2F1837.myHP": "Gestão da conta e dos dispositivos HP",
+      "DellInc.DellMobileConnect": "Integração telefónica da Dell — executa serviços em segundo plano",
+      "E046963F.LenovoSettingsforEnterprise": "Serviço Lenovo de definições empresariais",
+      "Microsoft.3DBuilder": "Aplicação de modelação 3D retirada pela Microsoft em 2019",
+      "Microsoft.AppConnector": "Serviço descontinuado de ligação entre aplicações",
+      "Microsoft.BingFoodAndDrink": "Aplicação de conteúdos Bing descontinuada",
+      "Microsoft.BingHealthAndFitness": "Aplicação de conteúdos Bing descontinuada",
+      "Microsoft.BingTranslator": "Substituída pela versão Web",
+      "Microsoft.BingTravel": "Aplicação de conteúdos Bing descontinuada",
+      "Microsoft.BingFinance": "Aplicação de conteúdos Bing descontinuada",
+      "Microsoft.BingSports": "Aplicação de conteúdos Bing descontinuada",
+      "Microsoft.Office.Lens": "Scanner de documentos, retirado pela Microsoft",
+      "Microsoft.Wallet": "Serviço de pagamentos descontinuado",
+      "Microsoft.Whiteboard": "Quadro branco colaborativo, requer uma conta profissional ou escolar",
+      "UserExperienceImprovementProgram": "Componente de telemetria do programa CEIP",
+      "Microsoft.CommsPhone": "Antiga aplicação de chamadas do Windows Phone",
+      "Microsoft.WindowsPhone": "Antiga aplicação complementar do Windows Phone",
+      "Microsoft.Messaging": "Antiga aplicação de SMS para Windows Phone",
+      "Microsoft.GroupMe10": "Aplicação de conversas em grupo incluída no Windows",
+      "Microsoft.MinecraftUWP": "Versão de avaliação pré-instalada em muitas máquinas OEM",
+      "ACGMediaPlayer": "Leitor multimédia de terceiros incluído pelos OEM",
+      "ActiproSoftwareLLC": "Demonstração de controlo para programadores incluída pelos OEM",
+      "DropboxOEM": "Promoção do Dropbox pré-instalada",
+      "EclipseManager": "Aplicação de terceiros incluída pelos OEM",
+      "OneCalendar": "Calendário de terceiros incluído pelos OEM",
+      "RandomSaladGamesLLC": "Jogos casuais pré-instalados",
+      "Royal Revolt": "Jogo pré-instalado com compras na aplicação",
+      "Speed Test": "Teste de velocidade da rede pré-instalado",
+      "Wunderlist": "Aplicação de tarefas descontinuada, substituída pelo To Do",
+      "HiddenCityMysteryofShadows": "Jogo pré-instalado com compras na aplicação",
+      "Dolby": "Versão de avaliação do Dolby Atmos pré-instalada pelos OEM",
+      "Microsoft.HEIFImageExtension": "Codec para imagens .heic — removê-lo impede as miniaturas de fotografias no Explorador e a abertura de imagens .heic do iPhone",
+      "Microsoft.HEVCVideoExtension": "Codec para vídeo H.265 — removê-lo impede a reprodução de vídeo H.265/HEVC, incluindo quase todas as gravações feitas com telemóvel",
+      "Microsoft.VP9VideoExtensions": "Codec para vídeo VP9 — removê-lo impede a reprodução de vídeo VP9, usado pelo YouTube e pelos ficheiros WebM",
+      "Microsoft.RawImageExtension": "Codec para ficheiros RAW de câmara — removê-lo impede a pré-visualização de ficheiros RAW no Explorador e em Fotografias",
+      "Microsoft.WebpImageExtension": "Codec para imagens .webp — removê-lo impede a abertura de imagens .webp, que a maioria dos sites já usa",
+      "Microsoft.WebMediaExtensions": "Codecs para OGG e WebM — removê-los impede a reprodução de conteúdos OGG e WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Gestor de Serviços",

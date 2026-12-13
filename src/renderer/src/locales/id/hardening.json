@@ -54,7 +54,237 @@
     "unknownError": "Kesalahan tidak diketahui",
     "requiresSettingEnabled": "Aktifkan \"{{label}}\" terlebih dahulu",
     "adminRequired": "Coba jalankan sebagai administrator",
-    "settingNotApplied": "Sistem tidak melaporkan perubahan — mungkin memerlukan mulai ulang, atau pengaturan dikelola oleh profil lain"
+    "settingNotApplied": "Sistem tidak melaporkan perubahan — mungkin memerlukan mulai ulang, atau pengaturan dikelola oleh profil lain",
+    "settings": {
+      "telemetry-level": {
+        "label": "Telemetri Windows",
+        "description": "Setel pengumpulan data diagnostik ke tingkat minimum (hanya tingkat Keamanan)"
+      },
+      "activity-history": {
+        "label": "Riwayat Aktivitas",
+        "description": "Cegah Windows melacak dan menyinkronkan penggunaan aplikasi dan berkas Anda"
+      },
+      "publish-activity": {
+        "label": "Publikasi Aktivitas Pengguna",
+        "description": "Cegah Windows mengirimkan aktivitas Anda ke Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Permintaan Masukan",
+        "description": "Nonaktifkan permintaan masukan dan survei berkala dari Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Data Tulisan Tangan",
+        "description": "Hentikan pengiriman data tulisan tangan dan pengetikan ke Microsoft"
+      },
+      "input-personalization": {
+        "label": "Personalisasi Masukan",
+        "description": "Nonaktifkan pengumpulan data personalisasi pengetikan dan tulisan pena"
+      },
+      "tailored-experiences": {
+        "label": "Pengalaman yang Disesuaikan",
+        "description": "Cegah Microsoft menggunakan data diagnostik untuk mempersonalisasi tips dan iklan"
+      },
+      "app-launch-tracking": {
+        "label": "Pelacakan Peluncuran Aplikasi",
+        "description": "Cegah Windows melacak aplikasi yang Anda buka demi \"menyempurnakan\" menu Start"
+      },
+      "advertising-id": {
+        "label": "ID Iklan",
+        "description": "Nonaktifkan ID iklan unik yang dipakai aplikasi untuk melacak Anda"
+      },
+      "suggested-content": {
+        "label": "Konten yang Disarankan di Pengaturan",
+        "description": "Cegah Microsoft menampilkan saran aplikasi dan iklan di Pengaturan"
+      },
+      "tips-notifications": {
+        "label": "Tips & Saran",
+        "description": "Nonaktifkan tips, trik, dan notifikasi saran dari Windows"
+      },
+      "start-suggestions": {
+        "label": "Saran Menu Start",
+        "description": "Nonaktifkan saran aplikasi (iklan) di menu Start"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight di Layar Kunci",
+        "description": "Nonaktifkan iklan dan saran Microsoft Spotlight di layar kunci"
+      },
+      "silently-installed-apps": {
+        "label": "Aplikasi yang Dipasang Diam-diam",
+        "description": "Cegah Windows memasang aplikasi yang dipromosikan secara otomatis"
+      },
+      "preinstalled-apps": {
+        "label": "Saran Aplikasi Prainstal",
+        "description": "Cegah Windows menyarankan aplikasi prainstal yang tidak pernah Anda gunakan"
+      },
+      "bing-start-menu": {
+        "label": "Bing di Menu Start",
+        "description": "Cegah kueri pencarian dikirim ke Bing melalui menu Start"
+      },
+      "bing-web-search": {
+        "label": "Hasil Web Bing",
+        "description": "Nonaktifkan hasil web di Pencarian Windows — cari hanya secara lokal"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Nonaktifkan Cortana — menghentikan pemakaian sumber daya di latar belakang dan pengumpulan data"
+      },
+      "search-highlights": {
+        "label": "Sorotan Pencarian",
+        "description": "Nonaktifkan saran pencarian yang sedang tren dan konten web di kotak pencarian"
+      },
+      "store-search-suggestions": {
+        "label": "Saran Pencarian Store",
+        "description": "Nonaktifkan saran pencarian Microsoft Store yang mengirim kueri ke Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Sinkronisasi Clipboard via Cloud",
+        "description": "Cegah data clipboard disinkronkan antarperangkat melalui cloud"
+      },
+      "clipboard-history": {
+        "label": "Riwayat Clipboard",
+        "description": "Nonaktifkan riwayat clipboard yang menyimpan teks dan gambar yang disalin"
+      },
+      "settings-sync": {
+        "label": "Sinkronisasi Pengaturan",
+        "description": "Hentikan sinkronisasi pengaturan, tema, dan kata sandi Windows dengan akun Microsoft Anda"
+      },
+      "find-my-device": {
+        "label": "Temukan Perangkat Saya",
+        "description": "Nonaktifkan pelacakan perangkat berbasis lokasi oleh Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Nonaktifkan asisten AI Microsoft Copilot di seluruh Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Nonaktifkan Windows Recall, riwayat tangkapan layar AI yang merekam segala hal di layar"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Nonaktifkan analisis teks dan gambar di layar oleh AI pada Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Mulai Otomatis Layanan AI",
+        "description": "Cegah layanan AI berjalan otomatis di latar belakang"
+      },
+      "edge-ai-features": {
+        "label": "AI Penyusunan Edge",
+        "description": "Nonaktifkan fitur AI Edge untuk menyusun dan menulis ulang teks"
+      },
+      "paint-ai": {
+        "label": "Fitur AI Paint",
+        "description": "Nonaktifkan fitur AI pembuatan gambar di Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Fitur AI Notepad",
+        "description": "Nonaktifkan fitur AI penulisan ulang teks di Microsoft Notepad"
+      },
+      "service-diagtrack": {
+        "label": "Layanan DiagTrack",
+        "description": "Nonaktifkan layanan Connected User Experiences and Telemetry"
+      },
+      "service-dmwappush": {
+        "label": "Layanan WAP Push",
+        "description": "Nonaktifkan layanan perutean pesan WAP Push yang dipakai untuk telemetri"
+      },
+      "service-delivery-optimization": {
+        "label": "Optimalisasi Pengiriman",
+        "description": "Nonaktifkan berbagi P2P Windows Update — PC Anda berhenti mengunggah data pembaruan ke perangkat lain"
+      },
+      "service-mapsbroker": {
+        "label": "Maps Broker",
+        "description": "Nonaktifkan Downloaded Maps Manager — layanan latar belakang yang tidak perlu"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Compatibility Appraiser",
+        "description": "Nonaktifkan pengumpul telemetri Microsoft untuk data kompatibilitas"
+      },
+      "task-program-data-updater": {
+        "label": "Program Data Updater",
+        "description": "Nonaktifkan tugas latar belakang yang mengunggah telemetri program"
+      },
+      "task-autochk-proxy": {
+        "label": "Proxy Autochk",
+        "description": "Nonaktifkan pengumpulan data telemetri melalui proxy autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Konsolidator CEIP",
+        "description": "Nonaktifkan pengunggahan data Program Peningkatan Pengalaman Pelanggan"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP USB",
+        "description": "Nonaktifkan pengumpulan telemetri tentang penggunaan perangkat USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Pengumpul Diagnostik Disk",
+        "description": "Nonaktifkan pengumpulan dan pengunggahan data diagnostik disk"
+      },
+      "task-feedback-dm": {
+        "label": "Klien DM Masukan",
+        "description": "Nonaktifkan tugas telemetri pengelolaan perangkat yang terkait masukan"
+      },
+      "task-maps-update": {
+        "label": "Tugas Pembaruan Peta",
+        "description": "Nonaktifkan pengunduhan data peta secara otomatis di latar belakang"
+      },
+      "task-maps-toast": {
+        "label": "Tugas Notifikasi Peta",
+        "description": "Nonaktifkan tugas notifikasi aplikasi Peta"
+      },
+      "edge-metrics": {
+        "label": "Pelaporan Metrik Edge",
+        "description": "Cegah Edge mengirim metrik penggunaan dan kerusakan ke Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Pengumpulan Info Situs oleh Edge",
+        "description": "Cegah Edge mengirim URL situs ke Microsoft untuk menyempurnakan layanan"
+      },
+      "edge-personalization": {
+        "label": "Pelaporan Personalisasi Edge",
+        "description": "Cegah Edge mengirim riwayat penjelajahan untuk personalisasi iklan"
+      },
+      "edge-copilot-cdp": {
+        "label": "Akses Halaman Copilot di Edge (CDP)",
+        "description": "Cegah Copilot membaca konten halaman Anda melalui Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Konteks Halaman untuk Copilot di Edge",
+        "description": "Cegah Copilot mengakses konteks halaman untuk analisis konten"
+      },
+      "edge-discover": {
+        "label": "Pemindaian Halaman Discover di Edge",
+        "description": "Cegah fitur Discover memindai konten halaman"
+      },
+      "edge-sidebar": {
+        "label": "Bilah Sisi Edge",
+        "description": "Nonaktifkan bilah sisi Edge dan pengumpulan data yang dilakukannya di latar belakang"
+      },
+      "edge-shopping": {
+        "label": "Asisten Belanja Edge",
+        "description": "Nonaktifkan pembanding harga di Edge yang melacak pembelian Anda"
+      },
+      "chrome-metrics": {
+        "label": "Pelaporan Metrik Chrome",
+        "description": "Cegah Chrome mengirim metrik penggunaan dan kerusakan ke Google"
+      },
+      "chrome-feedback": {
+        "label": "Masukan Pengguna Chrome",
+        "description": "Cegah Chrome mengumpulkan dan mengirim data masukan pengguna"
+      },
+      "chrome-extended-reporting": {
+        "label": "Penjelajahan Aman Diperluas Chrome",
+        "description": "Cegah Chrome mengirim laporan URL dan unduhan yang diperluas ke Google"
+      },
+      "firefox-telemetry": {
+        "label": "Telemetri Firefox",
+        "description": "Nonaktifkan pengumpulan dan pengunggahan data telemetri Firefox ke Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Agen Peramban Default Firefox",
+        "description": "Nonaktifkan agen latar belakang yang melaporkan data penggunaan peramban ke Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetri & Pengumpulan Data",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Media",
     "categoryCommunication": "Komunikasi",
-    "categoryUtility": "Utilitas"
+    "categoryUtility": "Utilitas",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Penampil model 3D — jarang dipakai",
+      "Microsoft.BingNews": "Agregator berita dengan iklan",
+      "Microsoft.BingWeather": "Aplikasi cuaca dengan iklan",
+      "Clipchamp.Clipchamp": "Editor video — mempromosikan langganan berbayar",
+      "Microsoft.549981C3F5F10": "Asisten suara — memakai sumber daya di latar belakang",
+      "Microsoft.WindowsFeedbackHub": "Alat pengiriman masukan untuk anggota Windows Insider",
+      "Microsoft.GetHelp": "Aplikasi bantuan Windows — mengarah ke dukungan daring",
+      "microsoft.windowscommunicationsapps": "Mail/Kalender bawaan — kebanyakan pengguna lebih suka Outlook atau webmail",
+      "Microsoft.WindowsMaps": "Peta Windows — kebanyakan pengguna lebih suka Google Maps di peramban",
+      "Microsoft.News": "Umpan berita dengan iklan dan pelacakan",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire dengan iklan dan integrasi Xbox",
+      "Microsoft.Getstarted": "Aplikasi Tips — konten promosi untuk layanan Microsoft",
+      "Microsoft.Todos": "Pengelolaan tugas — mubazir jika Anda memakai alat lain",
+      "Microsoft.MixedReality.Portal": "Portal VR/AR — tidak perlu tanpa headset VR",
+      "Microsoft.ZuneVideo": "Pemutar video — kebanyakan pengguna lebih suka VLC atau MPC",
+      "Microsoft.MicrosoftOfficeHub": "Pusat promosi Office — bukan paket Office yang sebenarnya",
+      "Microsoft.Office.OneNote": "Aplikasi UWP OneNote — versi desktop terpisah",
+      "Microsoft.OutlookForWindows": "Aplikasi Outlook baru — menggantikan Mail dan memakai versi web",
+      "Microsoft.MSPaint": "Aplikasi Paint Windows — hapus hanya jika Anda memakai editor gambar lain",
+      "Microsoft.People": "Agregator kontak — menyinkronkan dengan akun Microsoft",
+      "Microsoft.YourPhone": "Aplikasi penghubung ponsel dan PC — menjalankan layanan latar belakang",
+      "Microsoft.PowerAutomateDesktop": "Alat otomatisasi desktop — fitur perusahaan",
+      "MicrosoftCorporationII.QuickAssist": "Alat bantuan jarak jauh",
+      "Microsoft.SkypeApp": "Skype UWP — kebanyakan pengguna lebih suka Teams atau Discord",
+      "Microsoft.MicrosoftStickyNotes": "Catatan tempel — menyinkronkan dengan akun Microsoft",
+      "MSTeams": "Teams edisi pribadi — mulai sendiri dan berjalan di latar belakang",
+      "Microsoft.WindowsSoundRecorder": "Perekam suara sederhana",
+      "MicrosoftWindows.Client.WebExperience": "Widget bilah tugas — memakai Edge WebView dan sumber daya latar belakang",
+      "Microsoft.XboxApp": "Aplikasi pendamping Xbox",
+      "Microsoft.XboxGamingOverlay": "Hamparan game — menambah latensi masukan",
+      "Microsoft.XboxSpeechToTextOverlay": "Hamparan aksesibilitas Xbox",
+      "Microsoft.ZuneMusic": "Pemutar musik — dihentikan, digantikan Media Player",
+      "Microsoft.BingSearch": "Integrasi pencarian Bing — pencarian web dari bilah tugas",
+      "Microsoft.GamingApp": "Aplikasi Xbox untuk PC dengan pustaka game dan fitur sosial",
+      "Microsoft.Edge.GameAssist": "Asisten hamparan game Edge",
+      "Microsoft.Copilot": "Asisten AI — menjalankan layanan latar belakang dan mengumpulkan data",
+      "Microsoft.MicrosoftJournal": "Aplikasi jurnal digital — jarang dipakai",
+      "Microsoft.Windows.DevHome": "Alat penyiapan untuk pengembang — tidak perlu bagi kebanyakan pengguna",
+      "Microsoft.MSPaint3D": "Aplikasi melukis 3D — dihentikan Microsoft",
+      "Microsoft.Print3D": "Aplikasi cetak 3D — jarang dipakai",
+      "Microsoft.MicrosoftPowerBIForWindows": "Analitik bisnis — fitur perusahaan",
+      "Microsoft.Office.Sway": "Pembuat presentasi — tersedia alternatif berbasis web",
+      "Microsoft.OneConnect": "Aplikasi pengelolaan paket seluler",
+      "Microsoft.Microsoft365Companions": "Aplikasi pendamping promosi Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Uji kecepatan — tersedia alternatif berbasis web",
+      "Microsoft.RemoteDesktop": "Klien UWP Remote Desktop",
+      "Microsoft.XboxIdentityProvider": "Kerangka kerja masuk Xbox — hanya dibutuhkan untuk game Xbox",
+      "Microsoft.Xbox.TCUI": "Kerangka kerja antarmuka Xbox — hanya dibutuhkan untuk game Xbox",
+      "Microsoft.WindowsAlarms": "Aplikasi Alarm dan jam — hapus jika tidak dibutuhkan",
+      "Microsoft.MicrosoftPCManager": "Alat optimalisasi PC — mubazir berdampingan dengan REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Pusat AI untuk PC Copilot+ — layanan AI di latar belakang",
+      "MicrosoftCorporationII.MicrosoftFamily": "Keamanan keluarga dan kontrol orang tua",
+      "DellInc.DellSupportAssistforPCs": "Alat dukungan Dell — berat pada sumber daya dan notifikasi",
+      "DellInc.DellDigitalDelivery": "Layanan pengiriman perangkat lunak Dell",
+      "DellInc.DellCommandUpdate": "Pembaru driver/BIOS Dell",
+      "AD2F1837.HPPrinterControl": "Pengelolaan printer HP — tidak perlu tanpa printer HP",
+      "AD2F1837.HPWolfSecurity": "Paket keamanan HP — mubazir berdampingan dengan Windows Defender",
+      "E046963F.LenovoCompanion": "Pengelolaan sistem Lenovo — layanan latar belakang yang berat",
+      "E0469640.LenovoUtility": "Alat bantu Lenovo",
+      "McAfee": "Antivirus prainstal — mubazir berdampingan dengan Windows Defender",
+      "Norton": "Antivirus prainstal — mubazir berdampingan dengan Windows Defender",
+      "WildTangentGames": "Platform game prainstal — berperilaku seperti adware",
+      "Disney.37853FC22B2CE": "Aplikasi streaming — promosi prainstal",
+      "SpotifyAB.SpotifyMusic": "Streaming musik — promosi prainstal",
+      "BytedancePte.Ltd.TikTok": "Media sosial — promosi prainstal",
+      "Facebook.InstagramBeta": "Media sosial — promosi prainstal",
+      "Facebook.Facebook": "Media sosial — promosi prainstal",
+      "king.com.CandyCrushSaga": "Game prainstal dengan transaksi mikro",
+      "king.com.CandyCrushFriends": "Game prainstal dengan transaksi mikro",
+      "king.com.BubbleWitch3Saga": "Game prainstal dengan transaksi mikro",
+      "Gameloft.MarchofEmpires": "Game prainstal dengan transaksi mikro",
+      "Gameloft.Asphalt8Airborne": "Game prainstal dengan transaksi mikro",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Game kasino prainstal",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Game prainstal dengan transaksi mikro",
+      "GameloftSA.DisneyMagicKingdoms": "Game prainstal dengan transaksi mikro",
+      "Zynga.FarmVille2CountryEscape": "Game prainstal dengan transaksi mikro",
+      "G5Entertainment.HiddenCity": "Game prainstal dengan transaksi mikro",
+      "flaaboronlineGmbH.RoyalRevolt2": "Game prainstal dengan transaksi mikro",
+      "4DF9E0F8.Netflix": "Aplikasi streaming — promosi prainstal",
+      "AmazonVideo.PrimeVideo": "Aplikasi streaming — promosi prainstal",
+      "HuluLLC.HuluPlus": "Aplikasi streaming — promosi prainstal",
+      "7EE7776C.LinkedInforWindows": "Media sosial — promosi prainstal",
+      "9E2F88E3.Twitter": "Media sosial — promosi prainstal",
+      "Viber.Viber": "Aplikasi perpesanan — promosi prainstal",
+      "PandoraMediaInc.29680B314EFC2": "Streaming musik — promosi prainstal",
+      "ClearChannelRadioDigital.iHeartRadio": "Streaming radio — promosi prainstal",
+      "TuneIn.TuneInRadio": "Streaming radio — promosi prainstal",
+      "CAF9E577.Plex": "Klien server media — promosi prainstal",
+      "SlingTV.SlingTV": "Streaming TV langsung — promosi prainstal",
+      "ShazamEntertainmentLtd.Shazam": "Pengenalan musik — promosi prainstal",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Belajar bahasa — promosi prainstal",
+      "Flipboard.Flipboard": "Agregator berita — promosi prainstal",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Editor foto — promosi prainstal",
+      "AutodeskSketchBook.SketchBook": "Aplikasi menggambar — promosi prainstal",
+      "Drawboard.DrawboardPDF": "Editor PDF — promosi prainstal",
+      "Fitbit.FitbitCoach": "Pelacak kebugaran — promosi prainstal",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Editor foto — promosi prainstal",
+      "AmazonMobileLLC.AmazonShopping": "Aplikasi belanja — promosi prainstal",
+      "WinZipComputing.WinZipUniversal": "Alat pengarsipan — tersedia alternatif gratis",
+      "AD2F1837.HPDesktopSupportUtilities": "Utilitas dukungan desktop HP",
+      "AD2F1837.HPQuickDrop": "Alat transfer berkas HP — menjalankan layanan latar belakang",
+      "AD2F1837.HPSystemInformation": "Alat info sistem HP — mubazir berdampingan dengan Windows",
+      "AD2F1837.HPPrivacySettings": "Alat konfigurasi privasi HP",
+      "AD2F1837.HPSupportAssistant": "Alat dukungan HP — berat pada sumber daya dan notifikasi",
+      "AD2F1837.HPEasyClean": "Kunci papan ketik HP untuk pembersihan",
+      "AD2F1837.HPSureShieldAI": "Keamanan HP berbasis AI — mubazir berdampingan dengan Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Pusat fitur AI HP",
+      "AD2F1837.HPWorkWell": "Pelacak kesejahteraan dan produktivitas HP",
+      "AD2F1837.HPPowerManager": "Alat pengelolaan baterai HP",
+      "AD2F1837.myHP": "Pengelolaan akun dan perangkat HP",
+      "DellInc.DellMobileConnect": "Integrasi ponsel Dell — menjalankan layanan latar belakang",
+      "E046963F.LenovoSettingsforEnterprise": "Layanan pengaturan perusahaan Lenovo",
+      "Microsoft.3DBuilder": "Aplikasi pemodelan 3D yang dihentikan Microsoft pada 2019",
+      "Microsoft.AppConnector": "Layanan penautan aplikasi yang dihentikan",
+      "Microsoft.BingFoodAndDrink": "Aplikasi konten Bing yang dihentikan",
+      "Microsoft.BingHealthAndFitness": "Aplikasi konten Bing yang dihentikan",
+      "Microsoft.BingTranslator": "Digantikan oleh versi web",
+      "Microsoft.BingTravel": "Aplikasi konten Bing yang dihentikan",
+      "Microsoft.BingFinance": "Aplikasi konten Bing yang dihentikan",
+      "Microsoft.BingSports": "Aplikasi konten Bing yang dihentikan",
+      "Microsoft.Office.Lens": "Pemindai dokumen, dihentikan Microsoft",
+      "Microsoft.Wallet": "Layanan pembayaran yang dihentikan",
+      "Microsoft.Whiteboard": "Papan tulis kolaboratif, memerlukan akun kerja atau sekolah",
+      "UserExperienceImprovementProgram": "Komponen telemetri untuk program CEIP",
+      "Microsoft.CommsPhone": "Aplikasi panggilan lama dari Windows Phone",
+      "Microsoft.WindowsPhone": "Aplikasi pendamping lama Windows Phone",
+      "Microsoft.Messaging": "Aplikasi SMS lama untuk Windows Phone",
+      "Microsoft.GroupMe10": "Aplikasi obrolan grup yang disertakan dengan Windows",
+      "Microsoft.MinecraftUWP": "Versi uji coba prainstal pada banyak mesin OEM",
+      "ACGMediaPlayer": "Pemutar media pihak ketiga yang disertakan OEM",
+      "ActiproSoftwareLLC": "Demo kontrol pengembang yang disertakan OEM",
+      "DropboxOEM": "Promosi Dropbox prainstal",
+      "EclipseManager": "Aplikasi pihak ketiga yang disertakan OEM",
+      "OneCalendar": "Kalender pihak ketiga yang disertakan OEM",
+      "RandomSaladGamesLLC": "Game kasual prainstal",
+      "Royal Revolt": "Game prainstal dengan pembelian dalam aplikasi",
+      "Speed Test": "Uji kecepatan jaringan prainstal",
+      "Wunderlist": "Aplikasi tugas yang dihentikan, digantikan To Do",
+      "HiddenCityMysteryofShadows": "Game prainstal dengan pembelian dalam aplikasi",
+      "Dolby": "Versi uji coba Dolby Atmos yang diprainstal OEM",
+      "Microsoft.HEIFImageExtension": "Codec untuk gambar .heic — menghapusnya merusak gambar mini foto di Explorer dan pembukaan gambar .heic dari iPhone",
+      "Microsoft.HEVCVideoExtension": "Codec untuk video H.265 — menghapusnya merusak pemutaran video H.265/HEVC, termasuk sebagian besar rekaman dari ponsel",
+      "Microsoft.VP9VideoExtensions": "Codec untuk video VP9 — menghapusnya merusak pemutaran video VP9, yang dipakai YouTube dan berkas WebM",
+      "Microsoft.RawImageExtension": "Codec untuk berkas RAW kamera — menghapusnya merusak pratinjau berkas RAW di Explorer dan Foto",
+      "Microsoft.WebpImageExtension": "Codec untuk gambar .webp — menghapusnya merusak pembukaan gambar .webp, yang kini dipakai sebagian besar situs",
+      "Microsoft.WebMediaExtensions": "Codec untuk OGG dan WebM — menghapusnya merusak pemutaran media OGG dan WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Pengelola Layanan",

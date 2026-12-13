@@ -54,7 +54,237 @@
     "unknownError": "Lỗi không xác định",
     "requiresSettingEnabled": "Hãy bật \"{{label}}\" trước",
     "adminRequired": "Hãy thử chạy với quyền quản trị viên",
-    "settingNotApplied": "Hệ thống không báo nhận thay đổi — có thể cần khởi động lại hoặc cài đặt này đang được quản lý bởi một cấu hình khác"
+    "settingNotApplied": "Hệ thống không báo nhận thay đổi — có thể cần khởi động lại hoặc cài đặt này đang được quản lý bởi một cấu hình khác",
+    "settings": {
+      "telemetry-level": {
+        "label": "Đo từ xa của Windows",
+        "description": "Đặt việc thu thập dữ liệu chẩn đoán ở mức tối thiểu (chỉ mức Bảo mật)"
+      },
+      "activity-history": {
+        "label": "Lịch sử hoạt động",
+        "description": "Ngăn Windows theo dõi và đồng bộ cách bạn dùng ứng dụng và tệp"
+      },
+      "publish-activity": {
+        "label": "Xuất bản hoạt động của người dùng",
+        "description": "Ngăn Windows gửi các hoạt động của bạn tới Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Lời mời gửi phản hồi",
+        "description": "Tắt các lời mời gửi phản hồi và khảo sát định kỳ của Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Dữ liệu chữ viết tay",
+        "description": "Ngừng gửi dữ liệu chữ viết tay và gõ phím tới Microsoft"
+      },
+      "input-personalization": {
+        "label": "Cá nhân hóa đầu vào",
+        "description": "Tắt việc thu thập dữ liệu cá nhân hóa cho gõ phím và viết bằng bút"
+      },
+      "tailored-experiences": {
+        "label": "Trải nghiệm riêng cho bạn",
+        "description": "Ngăn Microsoft dùng dữ liệu chẩn đoán để cá nhân hóa mẹo và quảng cáo"
+      },
+      "app-launch-tracking": {
+        "label": "Theo dõi việc mở ứng dụng",
+        "description": "Ngăn Windows theo dõi những ứng dụng bạn mở nhằm \"cải thiện\" menu Start"
+      },
+      "advertising-id": {
+        "label": "ID quảng cáo",
+        "description": "Tắt ID quảng cáo duy nhất mà các ứng dụng dùng để theo dõi bạn"
+      },
+      "suggested-content": {
+        "label": "Nội dung gợi ý trong Cài đặt",
+        "description": "Chặn Microsoft hiển thị gợi ý ứng dụng và quảng cáo trong Cài đặt"
+      },
+      "tips-notifications": {
+        "label": "Mẹo và gợi ý",
+        "description": "Tắt mẹo, thủ thuật và thông báo gợi ý của Windows"
+      },
+      "start-suggestions": {
+        "label": "Gợi ý trong menu Start",
+        "description": "Tắt gợi ý ứng dụng (quảng cáo) trong menu Start"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight trên màn hình khóa",
+        "description": "Tắt quảng cáo và gợi ý Microsoft Spotlight trên màn hình khóa"
+      },
+      "silently-installed-apps": {
+        "label": "Ứng dụng cài đặt âm thầm",
+        "description": "Ngăn Windows tự động cài các ứng dụng được quảng bá"
+      },
+      "preinstalled-apps": {
+        "label": "Gợi ý ứng dụng cài sẵn",
+        "description": "Ngăn Windows gợi ý những ứng dụng cài sẵn mà bạn chưa từng dùng"
+      },
+      "bing-start-menu": {
+        "label": "Bing trong menu Start",
+        "description": "Ngăn truy vấn tìm kiếm được gửi tới Bing qua menu Start"
+      },
+      "bing-web-search": {
+        "label": "Kết quả web của Bing",
+        "description": "Tắt kết quả web trong Tìm kiếm Windows — chỉ tìm cục bộ"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Tắt Cortana — dừng việc tiêu tốn tài nguyên nền và thu thập dữ liệu"
+      },
+      "search-highlights": {
+        "label": "Nội dung nổi bật khi tìm kiếm",
+        "description": "Tắt gợi ý tìm kiếm thịnh hành và nội dung web trong hộp tìm kiếm"
+      },
+      "store-search-suggestions": {
+        "label": "Gợi ý tìm kiếm của Store",
+        "description": "Tắt gợi ý tìm kiếm của Microsoft Store, vốn gửi truy vấn tới Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Đồng bộ Clipboard qua đám mây",
+        "description": "Ngăn dữ liệu Clipboard được đồng bộ giữa các thiết bị qua đám mây"
+      },
+      "clipboard-history": {
+        "label": "Lịch sử Clipboard",
+        "description": "Tắt lịch sử Clipboard, nơi lưu văn bản và hình ảnh đã sao chép"
+      },
+      "settings-sync": {
+        "label": "Đồng bộ cài đặt",
+        "description": "Ngừng đồng bộ cài đặt, chủ đề và mật khẩu Windows với tài khoản Microsoft của bạn"
+      },
+      "find-my-device": {
+        "label": "Tìm thiết bị của tôi",
+        "description": "Tắt việc Microsoft theo dõi thiết bị dựa trên vị trí"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Tắt trợ lý AI Microsoft Copilot trên toàn Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Tắt Windows Recall, lịch sử ảnh chụp màn hình bằng AI ghi lại mọi thứ trên màn hình"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Tắt việc Click To Do dùng AI phân tích văn bản và hình ảnh trên màn hình"
+      },
+      "ai-service-autostart": {
+        "label": "Tự khởi động dịch vụ AI",
+        "description": "Ngăn các dịch vụ AI tự khởi động trong nền"
+      },
+      "edge-ai-features": {
+        "label": "AI soạn thảo của Edge",
+        "description": "Tắt các tính năng AI của Edge dùng để soạn và viết lại văn bản"
+      },
+      "paint-ai": {
+        "label": "Tính năng AI của Paint",
+        "description": "Tắt các tính năng AI tạo hình ảnh trong Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Tính năng AI của Notepad",
+        "description": "Tắt các tính năng AI viết lại văn bản trong Microsoft Notepad"
+      },
+      "service-diagtrack": {
+        "label": "Dịch vụ DiagTrack",
+        "description": "Tắt dịch vụ Trải nghiệm người dùng được kết nối và đo từ xa"
+      },
+      "service-dmwappush": {
+        "label": "Dịch vụ WAP Push",
+        "description": "Tắt dịch vụ định tuyến tin nhắn WAP Push được dùng cho đo từ xa"
+      },
+      "service-delivery-optimization": {
+        "label": "Tối ưu hóa phân phối",
+        "description": "Tắt chia sẻ P2P của Windows Update — máy của bạn sẽ ngừng tải dữ liệu cập nhật lên các thiết bị khác"
+      },
+      "service-mapsbroker": {
+        "label": "Môi giới bản đồ",
+        "description": "Tắt Trình quản lý bản đồ đã tải xuống — dịch vụ nền không cần thiết"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Trình đánh giá tương thích",
+        "description": "Tắt bộ thu thập đo từ xa của Microsoft cho dữ liệu tương thích"
+      },
+      "task-program-data-updater": {
+        "label": "Trình cập nhật dữ liệu chương trình",
+        "description": "Tắt tác vụ nền tải dữ liệu đo từ xa của chương trình lên"
+      },
+      "task-autochk-proxy": {
+        "label": "Proxy autochk",
+        "description": "Tắt việc thu thập dữ liệu đo từ xa qua proxy autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Bộ hợp nhất CEIP",
+        "description": "Tắt việc tải lên dữ liệu của Chương trình Cải thiện Trải nghiệm Khách hàng"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP cho USB",
+        "description": "Tắt việc thu thập đo từ xa về cách dùng thiết bị USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Bộ thu thập chẩn đoán ổ đĩa",
+        "description": "Tắt việc thu thập và tải lên dữ liệu chẩn đoán ổ đĩa"
+      },
+      "task-feedback-dm": {
+        "label": "Ứng dụng khách DM phản hồi",
+        "description": "Tắt tác vụ đo từ xa quản lý thiết bị liên quan tới phản hồi"
+      },
+      "task-maps-update": {
+        "label": "Tác vụ cập nhật bản đồ",
+        "description": "Tắt việc tự động tải dữ liệu bản đồ trong nền"
+      },
+      "task-maps-toast": {
+        "label": "Tác vụ thông báo bản đồ",
+        "description": "Tắt tác vụ thông báo của ứng dụng Bản đồ"
+      },
+      "edge-metrics": {
+        "label": "Báo cáo số liệu của Edge",
+        "description": "Ngăn Edge gửi số liệu sử dụng và sự cố tới Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Thu thập thông tin trang của Edge",
+        "description": "Ngăn Edge gửi URL của các trang tới Microsoft để cải thiện dịch vụ"
+      },
+      "edge-personalization": {
+        "label": "Báo cáo cá nhân hóa của Edge",
+        "description": "Ngăn Edge gửi lịch sử duyệt web phục vụ cá nhân hóa quảng cáo"
+      },
+      "edge-copilot-cdp": {
+        "label": "Quyền truy cập trang của Copilot trong Edge (CDP)",
+        "description": "Ngăn Copilot đọc nội dung trang của bạn qua Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Bối cảnh trang cho Copilot trong Edge",
+        "description": "Ngăn Copilot truy cập bối cảnh trang để phân tích nội dung"
+      },
+      "edge-discover": {
+        "label": "Quét trang của Discover trong Edge",
+        "description": "Ngăn tính năng Discover quét nội dung trang"
+      },
+      "edge-sidebar": {
+        "label": "Thanh bên của Edge",
+        "description": "Tắt thanh bên của Edge và việc nó thu thập dữ liệu trong nền"
+      },
+      "edge-shopping": {
+        "label": "Trợ lý mua sắm của Edge",
+        "description": "Tắt công cụ so sánh giá của Edge vốn theo dõi các giao dịch mua của bạn"
+      },
+      "chrome-metrics": {
+        "label": "Báo cáo số liệu của Chrome",
+        "description": "Ngăn Chrome gửi số liệu sử dụng và sự cố tới Google"
+      },
+      "chrome-feedback": {
+        "label": "Phản hồi người dùng của Chrome",
+        "description": "Ngăn Chrome thu thập và gửi dữ liệu phản hồi của người dùng"
+      },
+      "chrome-extended-reporting": {
+        "label": "Duyệt web an toàn mở rộng của Chrome",
+        "description": "Ngăn Chrome gửi báo cáo URL và tải xuống mở rộng tới Google"
+      },
+      "firefox-telemetry": {
+        "label": "Đo từ xa của Firefox",
+        "description": "Tắt việc thu thập và tải dữ liệu đo từ xa của Firefox lên Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Tác nhân trình duyệt mặc định của Firefox",
+        "description": "Tắt tác nhân nền báo cáo dữ liệu sử dụng trình duyệt cho Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetry & Thu thập dữ liệu",
@@ -119,7 +349,155 @@
     "categoryGaming": "Trò chơi",
     "categoryMedia": "Đa phương tiện",
     "categoryCommunication": "Liên lạc",
-    "categoryUtility": "Tiện ích"
+    "categoryUtility": "Tiện ích",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Trình xem mô hình 3D — hiếm khi được dùng",
+      "Microsoft.BingNews": "Trình tổng hợp tin tức có quảng cáo",
+      "Microsoft.BingWeather": "Ứng dụng thời tiết có quảng cáo",
+      "Clipchamp.Clipchamp": "Trình chỉnh sửa video — quảng bá gói đăng ký trả phí",
+      "Microsoft.549981C3F5F10": "Trợ lý giọng nói — tiêu tốn tài nguyên trong nền",
+      "Microsoft.WindowsFeedbackHub": "Công cụ gửi phản hồi dành cho thành viên Windows Insider",
+      "Microsoft.GetHelp": "Ứng dụng trợ giúp của Windows — dẫn tới hỗ trợ trực tuyến",
+      "microsoft.windowscommunicationsapps": "Thư/Lịch tích hợp — phần lớn người dùng thích Outlook hoặc webmail hơn",
+      "Microsoft.WindowsMaps": "Bản đồ Windows — phần lớn người dùng thích Google Maps trên trình duyệt hơn",
+      "Microsoft.News": "Nguồn cấp tin tức có quảng cáo và theo dõi",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire có quảng cáo và tích hợp Xbox",
+      "Microsoft.Getstarted": "Ứng dụng Mẹo — nội dung quảng bá cho các dịch vụ của Microsoft",
+      "Microsoft.Todos": "Quản lý công việc — thừa nếu bạn dùng công cụ khác",
+      "Microsoft.MixedReality.Portal": "Cổng VR/AR — không cần thiết nếu không có kính VR",
+      "Microsoft.ZuneVideo": "Trình phát video — phần lớn người dùng thích VLC hoặc MPC hơn",
+      "Microsoft.MicrosoftOfficeHub": "Trung tâm quảng bá Office — không phải bộ Office thực sự",
+      "Microsoft.Office.OneNote": "Ứng dụng OneNote UWP — bản dành cho máy tính là riêng biệt",
+      "Microsoft.OutlookForWindows": "Ứng dụng Outlook mới — thay thế Thư và dùng bản web",
+      "Microsoft.MSPaint": "Ứng dụng Paint của Windows — chỉ gỡ nếu bạn dùng trình chỉnh sửa ảnh khác",
+      "Microsoft.People": "Trình tổng hợp danh bạ — đồng bộ với tài khoản Microsoft",
+      "Microsoft.YourPhone": "Ứng dụng kết nối điện thoại với máy tính — chạy dịch vụ nền",
+      "Microsoft.PowerAutomateDesktop": "Công cụ tự động hóa máy tính — tính năng dành cho doanh nghiệp",
+      "MicrosoftCorporationII.QuickAssist": "Công cụ hỗ trợ từ xa",
+      "Microsoft.SkypeApp": "Skype UWP — phần lớn người dùng thích Teams hoặc Discord hơn",
+      "Microsoft.MicrosoftStickyNotes": "Ghi chú dán — đồng bộ với tài khoản Microsoft",
+      "MSTeams": "Teams bản cá nhân — tự khởi động và chạy trong nền",
+      "Microsoft.WindowsSoundRecorder": "Máy ghi âm đơn giản",
+      "MicrosoftWindows.Client.WebExperience": "Tiện ích thanh tác vụ — dùng Edge WebView và tài nguyên nền",
+      "Microsoft.XboxApp": "Ứng dụng đồng hành của Xbox",
+      "Microsoft.XboxGamingOverlay": "Lớp phủ trò chơi — tăng độ trễ đầu vào",
+      "Microsoft.XboxSpeechToTextOverlay": "Lớp phủ trợ năng của Xbox",
+      "Microsoft.ZuneMusic": "Trình phát nhạc — đã ngừng, được thay bằng Media Player",
+      "Microsoft.BingSearch": "Tích hợp tìm kiếm Bing — tìm kiếm web từ thanh tác vụ",
+      "Microsoft.GamingApp": "Ứng dụng Xbox cho PC với thư viện trò chơi và tính năng xã hội",
+      "Microsoft.Edge.GameAssist": "Trợ lý lớp phủ trò chơi của Edge",
+      "Microsoft.Copilot": "Trợ lý AI — chạy dịch vụ nền và thu thập dữ liệu",
+      "Microsoft.MicrosoftJournal": "Ứng dụng nhật ký số — hiếm khi được dùng",
+      "Microsoft.Windows.DevHome": "Công cụ thiết lập cho nhà phát triển — không cần thiết với phần lớn người dùng",
+      "Microsoft.MSPaint3D": "Ứng dụng vẽ 3D — Microsoft đã ngừng",
+      "Microsoft.Print3D": "Ứng dụng in 3D — hiếm khi được dùng",
+      "Microsoft.MicrosoftPowerBIForWindows": "Phân tích kinh doanh — tính năng dành cho doanh nghiệp",
+      "Microsoft.Office.Sway": "Công cụ tạo bản trình bày — đã có lựa chọn thay thế trên web",
+      "Microsoft.OneConnect": "Ứng dụng quản lý gói cước di động",
+      "Microsoft.Microsoft365Companions": "Ứng dụng đồng hành quảng bá của Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Kiểm tra tốc độ — đã có lựa chọn thay thế trên web",
+      "Microsoft.RemoteDesktop": "Ứng dụng khách UWP của Remote Desktop",
+      "Microsoft.XboxIdentityProvider": "Khung đăng nhập Xbox — chỉ cần cho trò chơi Xbox",
+      "Microsoft.Xbox.TCUI": "Khung giao diện Xbox — chỉ cần cho trò chơi Xbox",
+      "Microsoft.WindowsAlarms": "Ứng dụng Báo thức và đồng hồ — gỡ nếu bạn không cần",
+      "Microsoft.MicrosoftPCManager": "Công cụ tối ưu hóa máy tính — thừa khi đã có REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Trung tâm AI cho máy tính Copilot+ — dịch vụ AI chạy nền",
+      "MicrosoftCorporationII.MicrosoftFamily": "An toàn gia đình và kiểm soát của phụ huynh",
+      "DellInc.DellSupportAssistforPCs": "Công cụ hỗ trợ của Dell — ngốn tài nguyên và thông báo nhiều",
+      "DellInc.DellDigitalDelivery": "Dịch vụ phân phối phần mềm của Dell",
+      "DellInc.DellCommandUpdate": "Trình cập nhật trình điều khiển/BIOS của Dell",
+      "AD2F1837.HPPrinterControl": "Quản lý máy in HP — không cần thiết nếu không có máy in HP",
+      "AD2F1837.HPWolfSecurity": "Bộ bảo mật của HP — thừa khi đã có Windows Defender",
+      "E046963F.LenovoCompanion": "Quản lý hệ thống của Lenovo — dịch vụ nền ngốn tài nguyên",
+      "E0469640.LenovoUtility": "Tiện ích của Lenovo",
+      "McAfee": "Phần mềm diệt virus cài sẵn — thừa khi đã có Windows Defender",
+      "Norton": "Phần mềm diệt virus cài sẵn — thừa khi đã có Windows Defender",
+      "WildTangentGames": "Nền tảng trò chơi cài sẵn — hành xử như phần mềm quảng cáo",
+      "Disney.37853FC22B2CE": "Ứng dụng phát trực tuyến — quảng bá cài sẵn",
+      "SpotifyAB.SpotifyMusic": "Phát nhạc trực tuyến — quảng bá cài sẵn",
+      "BytedancePte.Ltd.TikTok": "Mạng xã hội — quảng bá cài sẵn",
+      "Facebook.InstagramBeta": "Mạng xã hội — quảng bá cài sẵn",
+      "Facebook.Facebook": "Mạng xã hội — quảng bá cài sẵn",
+      "king.com.CandyCrushSaga": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "king.com.CandyCrushFriends": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "king.com.BubbleWitch3Saga": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "Gameloft.MarchofEmpires": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "Gameloft.Asphalt8Airborne": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Trò chơi sòng bạc cài sẵn",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "GameloftSA.DisneyMagicKingdoms": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "Zynga.FarmVille2CountryEscape": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "G5Entertainment.HiddenCity": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "flaaboronlineGmbH.RoyalRevolt2": "Trò chơi cài sẵn có giao dịch nhỏ",
+      "4DF9E0F8.Netflix": "Ứng dụng phát trực tuyến — quảng bá cài sẵn",
+      "AmazonVideo.PrimeVideo": "Ứng dụng phát trực tuyến — quảng bá cài sẵn",
+      "HuluLLC.HuluPlus": "Ứng dụng phát trực tuyến — quảng bá cài sẵn",
+      "7EE7776C.LinkedInforWindows": "Mạng xã hội — quảng bá cài sẵn",
+      "9E2F88E3.Twitter": "Mạng xã hội — quảng bá cài sẵn",
+      "Viber.Viber": "Ứng dụng nhắn tin — quảng bá cài sẵn",
+      "PandoraMediaInc.29680B314EFC2": "Phát nhạc trực tuyến — quảng bá cài sẵn",
+      "ClearChannelRadioDigital.iHeartRadio": "Phát radio trực tuyến — quảng bá cài sẵn",
+      "TuneIn.TuneInRadio": "Phát radio trực tuyến — quảng bá cài sẵn",
+      "CAF9E577.Plex": "Ứng dụng khách máy chủ đa phương tiện — quảng bá cài sẵn",
+      "SlingTV.SlingTV": "Phát truyền hình trực tiếp — quảng bá cài sẵn",
+      "ShazamEntertainmentLtd.Shazam": "Nhận dạng nhạc — quảng bá cài sẵn",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Học ngoại ngữ — quảng bá cài sẵn",
+      "Flipboard.Flipboard": "Trình tổng hợp tin tức — quảng bá cài sẵn",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Trình chỉnh sửa ảnh — quảng bá cài sẵn",
+      "AutodeskSketchBook.SketchBook": "Ứng dụng vẽ — quảng bá cài sẵn",
+      "Drawboard.DrawboardPDF": "Trình chỉnh sửa PDF — quảng bá cài sẵn",
+      "Fitbit.FitbitCoach": "Trình theo dõi thể dục — quảng bá cài sẵn",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Trình chỉnh sửa ảnh — quảng bá cài sẵn",
+      "AmazonMobileLLC.AmazonShopping": "Ứng dụng mua sắm — quảng bá cài sẵn",
+      "WinZipComputing.WinZipUniversal": "Công cụ nén — đã có lựa chọn thay thế miễn phí",
+      "AD2F1837.HPDesktopSupportUtilities": "Tiện ích hỗ trợ máy tính để bàn của HP",
+      "AD2F1837.HPQuickDrop": "Công cụ truyền tệp của HP — chạy dịch vụ nền",
+      "AD2F1837.HPSystemInformation": "Công cụ thông tin hệ thống của HP — thừa khi đã có Windows",
+      "AD2F1837.HPPrivacySettings": "Công cụ cấu hình quyền riêng tư của HP",
+      "AD2F1837.HPSupportAssistant": "Công cụ hỗ trợ của HP — ngốn tài nguyên và thông báo nhiều",
+      "AD2F1837.HPEasyClean": "Khóa bàn phím HP để vệ sinh",
+      "AD2F1837.HPSureShieldAI": "Bảo mật dựa trên AI của HP — thừa khi đã có Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Trung tâm tính năng AI của HP",
+      "AD2F1837.HPWorkWell": "Trình theo dõi sức khỏe và năng suất của HP",
+      "AD2F1837.HPPowerManager": "Công cụ quản lý pin của HP",
+      "AD2F1837.myHP": "Quản lý tài khoản và thiết bị HP",
+      "DellInc.DellMobileConnect": "Tích hợp điện thoại của Dell — chạy dịch vụ nền",
+      "E046963F.LenovoSettingsforEnterprise": "Dịch vụ cài đặt doanh nghiệp của Lenovo",
+      "Microsoft.3DBuilder": "Ứng dụng dựng hình 3D bị Microsoft ngừng vào năm 2019",
+      "Microsoft.AppConnector": "Dịch vụ liên kết ứng dụng đã ngừng",
+      "Microsoft.BingFoodAndDrink": "Ứng dụng nội dung Bing đã ngừng",
+      "Microsoft.BingHealthAndFitness": "Ứng dụng nội dung Bing đã ngừng",
+      "Microsoft.BingTranslator": "Đã được thay bằng bản web",
+      "Microsoft.BingTravel": "Ứng dụng nội dung Bing đã ngừng",
+      "Microsoft.BingFinance": "Ứng dụng nội dung Bing đã ngừng",
+      "Microsoft.BingSports": "Ứng dụng nội dung Bing đã ngừng",
+      "Microsoft.Office.Lens": "Máy quét tài liệu, bị Microsoft ngừng",
+      "Microsoft.Wallet": "Dịch vụ thanh toán đã ngừng",
+      "Microsoft.Whiteboard": "Bảng trắng cộng tác, cần tài khoản cơ quan hoặc trường học",
+      "UserExperienceImprovementProgram": "Thành phần đo từ xa cho chương trình CEIP",
+      "Microsoft.CommsPhone": "Ứng dụng gọi điện cũ của Windows Phone",
+      "Microsoft.WindowsPhone": "Ứng dụng đồng hành cũ của Windows Phone",
+      "Microsoft.Messaging": "Ứng dụng SMS cũ dành cho Windows Phone",
+      "Microsoft.GroupMe10": "Ứng dụng trò chuyện nhóm đi kèm Windows",
+      "Microsoft.MinecraftUWP": "Bản dùng thử cài sẵn trên nhiều máy OEM",
+      "ACGMediaPlayer": "Trình phát đa phương tiện của bên thứ ba do OEM kèm theo",
+      "ActiproSoftwareLLC": "Bản demo điều khiển dành cho nhà phát triển do OEM kèm theo",
+      "DropboxOEM": "Quảng bá Dropbox cài sẵn",
+      "EclipseManager": "Ứng dụng của bên thứ ba do OEM kèm theo",
+      "OneCalendar": "Lịch của bên thứ ba do OEM kèm theo",
+      "RandomSaladGamesLLC": "Trò chơi giải trí nhẹ cài sẵn",
+      "Royal Revolt": "Trò chơi cài sẵn có mua hàng trong ứng dụng",
+      "Speed Test": "Kiểm tra tốc độ mạng cài sẵn",
+      "Wunderlist": "Ứng dụng công việc đã ngừng, được thay bằng To Do",
+      "HiddenCityMysteryofShadows": "Trò chơi cài sẵn có mua hàng trong ứng dụng",
+      "Dolby": "Bản dùng thử Dolby Atmos do OEM cài sẵn",
+      "Microsoft.HEIFImageExtension": "Codec cho ảnh .heic — gỡ nó sẽ làm hỏng hình thu nhỏ ảnh trong Explorer và việc mở ảnh .heic từ iPhone",
+      "Microsoft.HEVCVideoExtension": "Codec cho video H.265 — gỡ nó sẽ làm hỏng việc phát video H.265/HEVC, gồm cả phần lớn bản ghi từ điện thoại",
+      "Microsoft.VP9VideoExtensions": "Codec cho video VP9 — gỡ nó sẽ làm hỏng việc phát video VP9, định dạng mà YouTube và tệp WebM sử dụng",
+      "Microsoft.RawImageExtension": "Codec cho tệp RAW từ máy ảnh — gỡ nó sẽ làm hỏng việc xem trước tệp RAW trong Explorer và Photos",
+      "Microsoft.WebpImageExtension": "Codec cho ảnh .webp — gỡ nó sẽ làm hỏng việc mở ảnh .webp, định dạng mà phần lớn trang web hiện dùng",
+      "Microsoft.WebMediaExtensions": "Codec cho OGG và WebM — gỡ chúng sẽ làm hỏng việc phát nội dung OGG và WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Trình quản lý dịch vụ",

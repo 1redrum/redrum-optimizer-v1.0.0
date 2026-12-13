@@ -54,7 +54,237 @@
     "unknownError": "Onbekende fout",
     "requiresSettingEnabled": "Schakel eerst \"{{label}}\" in",
     "adminRequired": "Probeer uit te voeren als administrator",
-    "settingNotApplied": "Het systeem heeft de wijziging niet gemeld — mogelijk is een herstart nodig, of wordt de instelling beheerd door een ander profiel"
+    "settingNotApplied": "Het systeem heeft de wijziging niet gemeld — mogelijk is een herstart nodig, of wordt de instelling beheerd door een ander profiel",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows-telemetrie",
+        "description": "Het verzamelen van diagnostische gegevens tot een minimum beperken (alleen beveiligingsniveau)"
+      },
+      "activity-history": {
+        "label": "Activiteitengeschiedenis",
+        "description": "Voorkomen dat Windows je app- en bestandsgebruik bijhoudt en synchroniseert"
+      },
+      "publish-activity": {
+        "label": "Gebruikersactiviteiten publiceren",
+        "description": "Voorkomen dat Windows je activiteiten naar Microsoft stuurt"
+      },
+      "feedback-frequency": {
+        "label": "Feedbackverzoeken",
+        "description": "Periodieke feedbackverzoeken en enquêtes van Microsoft uitschakelen"
+      },
+      "handwriting-telemetry": {
+        "label": "Handschriftgegevens",
+        "description": "Stoppen met het verzenden van handschrift- en typegegevens naar Microsoft"
+      },
+      "input-personalization": {
+        "label": "Invoerpersonalisatie",
+        "description": "Het verzamelen van personalisatiegegevens voor typen en pennen uitschakelen"
+      },
+      "tailored-experiences": {
+        "label": "Aangepaste ervaringen",
+        "description": "Voorkomen dat Microsoft diagnostische gegevens gebruikt om tips en advertenties te personaliseren"
+      },
+      "app-launch-tracking": {
+        "label": "Bijhouden van app-starts",
+        "description": "Voorkomen dat Windows bijhoudt welke apps je opent om het startmenu te \"verbeteren\""
+      },
+      "advertising-id": {
+        "label": "Advertentie-id",
+        "description": "De unieke advertentie-id uitschakelen waarmee apps je volgen"
+      },
+      "suggested-content": {
+        "label": "Voorgestelde inhoud in Instellingen",
+        "description": "Voorkomen dat Microsoft app-suggesties en advertenties in Instellingen toont"
+      },
+      "tips-notifications": {
+        "label": "Tips en suggesties",
+        "description": "Tips, trucs en suggestiemeldingen van Windows uitschakelen"
+      },
+      "start-suggestions": {
+        "label": "Suggesties in het startmenu",
+        "description": "App-suggesties (advertenties) in het startmenu uitschakelen"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight op het vergrendelingsscherm",
+        "description": "Spotlight-advertenties en -suggesties van Microsoft op het vergrendelingsscherm uitschakelen"
+      },
+      "silently-installed-apps": {
+        "label": "Stil geïnstalleerde apps",
+        "description": "Voorkomen dat Windows gepromote apps automatisch installeert"
+      },
+      "preinstalled-apps": {
+        "label": "Suggesties voor vooraf geïnstalleerde apps",
+        "description": "Voorkomen dat Windows vooraf geïnstalleerde apps voorstelt die je nooit hebt gebruikt"
+      },
+      "bing-start-menu": {
+        "label": "Bing in het startmenu",
+        "description": "Voorkomen dat zoekopdrachten via het startmenu naar Bing worden gestuurd"
+      },
+      "bing-web-search": {
+        "label": "Bing-webresultaten",
+        "description": "Webresultaten in Windows Zoeken uitschakelen — alleen lokaal zoeken"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana uitschakelen — stopt het resourcegebruik op de achtergrond en het verzamelen van gegevens"
+      },
+      "search-highlights": {
+        "label": "Zoekhoogtepunten",
+        "description": "Suggesties voor trending zoekopdrachten en webinhoud in het zoekvak uitschakelen"
+      },
+      "store-search-suggestions": {
+        "label": "Zoeksuggesties van de Store",
+        "description": "Zoeksuggesties van de Microsoft Store uitschakelen, die zoekopdrachten naar Microsoft sturen"
+      },
+      "clipboard-sync": {
+        "label": "Cloudsynchronisatie van het klembord",
+        "description": "Voorkomen dat klembordgegevens via de cloud tussen apparaten worden gesynchroniseerd"
+      },
+      "clipboard-history": {
+        "label": "Klembordgeschiedenis",
+        "description": "De klembordgeschiedenis uitschakelen, die gekopieerde tekst en afbeeldingen bewaart"
+      },
+      "settings-sync": {
+        "label": "Synchronisatie van instellingen",
+        "description": "Stoppen met het synchroniseren van Windows-instellingen, thema's en wachtwoorden met je Microsoft-account"
+      },
+      "find-my-device": {
+        "label": "Mijn apparaat zoeken",
+        "description": "Het op locatie gebaseerde volgen van apparaten door Microsoft uitschakelen"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "De AI-assistent Microsoft Copilot in heel Windows uitschakelen"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Windows Recall uitschakelen, de AI-schermafbeeldingsgeschiedenis die alles op het scherm vastlegt"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "De AI-analyse van tekst en afbeeldingen op het scherm door Click To Do uitschakelen"
+      },
+      "ai-service-autostart": {
+        "label": "Automatisch starten van AI-services",
+        "description": "Voorkomen dat AI-services automatisch op de achtergrond starten"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose-AI",
+        "description": "De AI-functies van Edge voor het opstellen en herschrijven van tekst uitschakelen"
+      },
+      "paint-ai": {
+        "label": "AI-functies van Paint",
+        "description": "De AI-functies voor beeldgeneratie in Microsoft Paint uitschakelen"
+      },
+      "notepad-ai": {
+        "label": "AI-functies van Kladblok",
+        "description": "De AI-functies voor het herschrijven van tekst in Microsoft Kladblok uitschakelen"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack-service",
+        "description": "De service Connected User Experiences and Telemetry uitschakelen"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push-service",
+        "description": "De routeringsservice voor WAP Push-berichten uitschakelen, die voor telemetrie wordt gebruikt"
+      },
+      "service-delivery-optimization": {
+        "label": "Leveringsoptimalisatie",
+        "description": "P2P-delen van Windows Update uitschakelen — je pc stuurt dan geen updategegevens meer naar andere apparaten"
+      },
+      "service-mapsbroker": {
+        "label": "Maps Broker",
+        "description": "Downloaded Maps Manager uitschakelen — onnodige achtergrondservice"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Compatibiliteitsbeoordelaar",
+        "description": "De telemetrieverzamelaar van Microsoft voor compatibiliteitsgegevens uitschakelen"
+      },
+      "task-program-data-updater": {
+        "label": "Programmagegevens-updater",
+        "description": "De achtergrondtaak die programmatelemetrie uploadt uitschakelen"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-proxy",
+        "description": "Het verzamelen van telemetriegegevens via de autochk-proxy uitschakelen"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-consolidator",
+        "description": "Het uploaden van gegevens van het Programma voor verbetering van de gebruikerservaring uitschakelen"
+      },
+      "task-usb-ceip": {
+        "label": "USB-CEIP",
+        "description": "Het verzamelen van telemetrie over het gebruik van USB-apparaten uitschakelen"
+      },
+      "task-disk-diagnostic": {
+        "label": "Schijfdiagnoseverzamelaar",
+        "description": "Het verzamelen en uploaden van diagnostische schijfgegevens uitschakelen"
+      },
+      "task-feedback-dm": {
+        "label": "Feedback-DM-client",
+        "description": "De telemetrietaak voor apparaatbeheer rond feedback uitschakelen"
+      },
+      "task-maps-update": {
+        "label": "Maps-updatetaak",
+        "description": "Het automatisch downloaden van kaartgegevens op de achtergrond uitschakelen"
+      },
+      "task-maps-toast": {
+        "label": "Maps-meldingstaak",
+        "description": "De meldingstaak van Kaarten uitschakelen"
+      },
+      "edge-metrics": {
+        "label": "Metrierapportage van Edge",
+        "description": "Voorkomen dat Edge gebruiks- en crashgegevens naar Microsoft stuurt"
+      },
+      "edge-site-info": {
+        "label": "Verzamelen van site-informatie door Edge",
+        "description": "Voorkomen dat Edge site-URL's naar Microsoft stuurt om de services te verbeteren"
+      },
+      "edge-personalization": {
+        "label": "Personalisatierapportage van Edge",
+        "description": "Voorkomen dat Edge je browsegeschiedenis stuurt voor advertentiepersonalisatie"
+      },
+      "edge-copilot-cdp": {
+        "label": "Paginatoegang van Copilot in Edge (CDP)",
+        "description": "Voorkomen dat Copilot de inhoud van je pagina's leest via het Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Paginacontext voor Copilot in Edge",
+        "description": "Voorkomen dat Copilot toegang krijgt tot de paginacontext om de inhoud te analyseren"
+      },
+      "edge-discover": {
+        "label": "Paginascan door Discover in Edge",
+        "description": "Voorkomen dat de functie Discover de inhoud van pagina's scant"
+      },
+      "edge-sidebar": {
+        "label": "Edge-zijbalk",
+        "description": "De zijbalk van Edge en het verzamelen van gegevens op de achtergrond uitschakelen"
+      },
+      "edge-shopping": {
+        "label": "Winkelassistent van Edge",
+        "description": "De prijsvergelijker van Edge uitschakelen die je aankopen volgt"
+      },
+      "chrome-metrics": {
+        "label": "Metrierapportage van Chrome",
+        "description": "Voorkomen dat Chrome gebruiks- en crashgegevens naar Google stuurt"
+      },
+      "chrome-feedback": {
+        "label": "Gebruikersfeedback van Chrome",
+        "description": "Voorkomen dat Chrome gegevens over gebruikersfeedback verzamelt en verstuurt"
+      },
+      "chrome-extended-reporting": {
+        "label": "Uitgebreid veilig browsen in Chrome",
+        "description": "Voorkomen dat Chrome uitgebreide URL- en downloadrapporten naar Google stuurt"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox-telemetrie",
+        "description": "Het verzamelen en naar Mozilla sturen van Firefox-telemetriegegevens uitschakelen"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox-agent voor de standaardbrowser",
+        "description": "De achtergrondagent uitschakelen die browsergebruiksgegevens aan Mozilla doorgeeft"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetrie en gegevensverzameling",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Media",
     "categoryCommunication": "Communicatie",
-    "categoryUtility": "Hulpprogramma"
+    "categoryUtility": "Hulpprogramma",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D-modelviewer — zelden gebruikt",
+      "Microsoft.BingNews": "Nieuwsaggregator met advertenties",
+      "Microsoft.BingWeather": "Weer-app met advertenties",
+      "Clipchamp.Clipchamp": "Video-editor — promoot een betaald abonnement",
+      "Microsoft.549981C3F5F10": "Spraakassistent — verbruikt resources op de achtergrond",
+      "Microsoft.WindowsFeedbackHub": "Hulpmiddel om feedback in te dienen voor Windows Insiders",
+      "Microsoft.GetHelp": "Windows Help-app — verwijst naar onlineondersteuning",
+      "microsoft.windowscommunicationsapps": "Ingebouwde Mail/Agenda — de meeste gebruikers geven de voorkeur aan Outlook of webmail",
+      "Microsoft.WindowsMaps": "Windows Kaarten — de meeste gebruikers geven de voorkeur aan Google Maps in de browser",
+      "Microsoft.News": "Nieuwsfeed met advertenties en tracking",
+      "Microsoft.MicrosoftSolitaireCollection": "Patience met advertenties en Xbox-integratie",
+      "Microsoft.Getstarted": "Tips-app — promotionele inhoud voor Microsoft-services",
+      "Microsoft.Todos": "Taakbeheer — overbodig als je andere hulpmiddelen gebruikt",
+      "Microsoft.MixedReality.Portal": "VR/AR-portaal — onnodig zonder VR-headset",
+      "Microsoft.ZuneVideo": "Videospeler — de meeste gebruikers geven de voorkeur aan VLC of MPC",
+      "Microsoft.MicrosoftOfficeHub": "Promotiehub voor Office — niet de eigenlijke Office-suite",
+      "Microsoft.Office.OneNote": "OneNote UWP-app — de desktopversie staat los hiervan",
+      "Microsoft.OutlookForWindows": "Nieuwe Outlook-app — vervangt Mail en gebruikt de webversie",
+      "Microsoft.MSPaint": "Windows Paint — alleen verwijderen als je een andere afbeeldingseditor gebruikt",
+      "Microsoft.People": "Contactenaggregator — synchroniseert met het Microsoft-account",
+      "Microsoft.YourPhone": "App voor telefoon-pc-koppeling — draait achtergrondservices",
+      "Microsoft.PowerAutomateDesktop": "Hulpmiddel voor desktopautomatisering — zakelijke functie",
+      "MicrosoftCorporationII.QuickAssist": "Hulpmiddel voor hulp op afstand",
+      "Microsoft.SkypeApp": "Skype UWP — de meeste gebruikers geven de voorkeur aan Teams of Discord",
+      "Microsoft.MicrosoftStickyNotes": "Plaknotities — synchroniseren met het Microsoft-account",
+      "MSTeams": "Teams persoonlijke editie — start automatisch en draait op de achtergrond",
+      "Microsoft.WindowsSoundRecorder": "Eenvoudige spraakrecorder",
+      "MicrosoftWindows.Client.WebExperience": "Taakbalkwidgets — gebruiken Edge WebView en resources op de achtergrond",
+      "Microsoft.XboxApp": "Xbox-metgezel-app",
+      "Microsoft.XboxGamingOverlay": "Game-overlay — verhoogt de invoervertraging",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox-toegankelijkheidsoverlay",
+      "Microsoft.ZuneMusic": "Muziekspeler — stopgezet, vervangen door Mediaspeler",
+      "Microsoft.BingSearch": "Integratie van Bing-zoeken — webzoekopdrachten vanaf de taakbalk",
+      "Microsoft.GamingApp": "Xbox-pc-app voor gamebibliotheek en sociale functies",
+      "Microsoft.Edge.GameAssist": "Game-overlayassistent van Edge",
+      "Microsoft.Copilot": "AI-assistent — draait achtergrondservices en verzamelt gegevens",
+      "Microsoft.MicrosoftJournal": "Digitale dagboek-app — zelden gebruikt",
+      "Microsoft.Windows.DevHome": "Installatiehulpmiddel voor ontwikkelaars — onnodig voor de meeste gebruikers",
+      "Microsoft.MSPaint3D": "3D-teken-app — stopgezet door Microsoft",
+      "Microsoft.Print3D": "3D-print-app — zelden gebruikt",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business analytics — zakelijke functie",
+      "Microsoft.Office.Sway": "Presentatiemaker — er bestaat een webalternatief",
+      "Microsoft.OneConnect": "App voor het beheer van mobiele abonnementen",
+      "Microsoft.Microsoft365Companions": "Promotionele metgezel-app van Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Snelheidstest — er zijn webalternatieven",
+      "Microsoft.RemoteDesktop": "UWP-client voor Extern bureaublad",
+      "Microsoft.XboxIdentityProvider": "Xbox-aanmeldingsframework — alleen nodig voor Xbox-games",
+      "Microsoft.Xbox.TCUI": "Xbox-interfaceframework — alleen nodig voor Xbox-games",
+      "Microsoft.WindowsAlarms": "App Alarmen en klok — verwijderen als je die niet nodig hebt",
+      "Microsoft.MicrosoftPCManager": "Hulpmiddel voor pc-optimalisatie — overbodig naast REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "AI-hub voor Copilot+ pc's — AI-services op de achtergrond",
+      "MicrosoftCorporationII.MicrosoftFamily": "Gezinsveiligheid en ouderlijk toezicht",
+      "DellInc.DellSupportAssistforPCs": "Dell-ondersteuningshulpmiddel — zwaar qua resources en meldingen",
+      "DellInc.DellDigitalDelivery": "Dell-service voor softwarelevering",
+      "DellInc.DellCommandUpdate": "Dell stuurprogramma-/BIOS-updater",
+      "AD2F1837.HPPrinterControl": "HP-printerbeheer — onnodig zonder HP-printer",
+      "AD2F1837.HPWolfSecurity": "HP-beveiligingspakket — overbodig naast Windows Defender",
+      "E046963F.LenovoCompanion": "Lenovo-systeembeheer — zware achtergrondservices",
+      "E0469640.LenovoUtility": "Lenovo-hulpprogramma",
+      "McAfee": "Vooraf geïnstalleerde antivirus — overbodig naast Windows Defender",
+      "Norton": "Vooraf geïnstalleerde antivirus — overbodig naast Windows Defender",
+      "WildTangentGames": "Vooraf geïnstalleerd gameplatform — gedraagt zich als adware",
+      "Disney.37853FC22B2CE": "Streaming-app — vooraf geïnstalleerde promotie",
+      "SpotifyAB.SpotifyMusic": "Muziekstreaming — vooraf geïnstalleerde promotie",
+      "BytedancePte.Ltd.TikTok": "Sociale media — vooraf geïnstalleerde promotie",
+      "Facebook.InstagramBeta": "Sociale media — vooraf geïnstalleerde promotie",
+      "Facebook.Facebook": "Sociale media — vooraf geïnstalleerde promotie",
+      "king.com.CandyCrushSaga": "Vooraf geïnstalleerde game met microtransacties",
+      "king.com.CandyCrushFriends": "Vooraf geïnstalleerde game met microtransacties",
+      "king.com.BubbleWitch3Saga": "Vooraf geïnstalleerde game met microtransacties",
+      "Gameloft.MarchofEmpires": "Vooraf geïnstalleerde game met microtransacties",
+      "Gameloft.Asphalt8Airborne": "Vooraf geïnstalleerde game met microtransacties",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Vooraf geïnstalleerd casinospel",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Vooraf geïnstalleerde game met microtransacties",
+      "GameloftSA.DisneyMagicKingdoms": "Vooraf geïnstalleerde game met microtransacties",
+      "Zynga.FarmVille2CountryEscape": "Vooraf geïnstalleerde game met microtransacties",
+      "G5Entertainment.HiddenCity": "Vooraf geïnstalleerde game met microtransacties",
+      "flaaboronlineGmbH.RoyalRevolt2": "Vooraf geïnstalleerde game met microtransacties",
+      "4DF9E0F8.Netflix": "Streaming-app — vooraf geïnstalleerde promotie",
+      "AmazonVideo.PrimeVideo": "Streaming-app — vooraf geïnstalleerde promotie",
+      "HuluLLC.HuluPlus": "Streaming-app — vooraf geïnstalleerde promotie",
+      "7EE7776C.LinkedInforWindows": "Sociale media — vooraf geïnstalleerde promotie",
+      "9E2F88E3.Twitter": "Sociale media — vooraf geïnstalleerde promotie",
+      "Viber.Viber": "Berichten-app — vooraf geïnstalleerde promotie",
+      "PandoraMediaInc.29680B314EFC2": "Muziekstreaming — vooraf geïnstalleerde promotie",
+      "ClearChannelRadioDigital.iHeartRadio": "Radiostreaming — vooraf geïnstalleerde promotie",
+      "TuneIn.TuneInRadio": "Radiostreaming — vooraf geïnstalleerde promotie",
+      "CAF9E577.Plex": "Mediaserverclient — vooraf geïnstalleerde promotie",
+      "SlingTV.SlingTV": "Live tv-streaming — vooraf geïnstalleerde promotie",
+      "ShazamEntertainmentLtd.Shazam": "Muziekherkenning — vooraf geïnstalleerde promotie",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Talen leren — vooraf geïnstalleerde promotie",
+      "Flipboard.Flipboard": "Nieuwsaggregator — vooraf geïnstalleerde promotie",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fotobewerker — vooraf geïnstalleerde promotie",
+      "AutodeskSketchBook.SketchBook": "Teken-app — vooraf geïnstalleerde promotie",
+      "Drawboard.DrawboardPDF": "PDF-editor — vooraf geïnstalleerde promotie",
+      "Fitbit.FitbitCoach": "Fitnesstracker — vooraf geïnstalleerde promotie",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fotobewerker — vooraf geïnstalleerde promotie",
+      "AmazonMobileLLC.AmazonShopping": "Winkel-app — vooraf geïnstalleerde promotie",
+      "WinZipComputing.WinZipUniversal": "Archiefhulpmiddel — er zijn gratis alternatieven",
+      "AD2F1837.HPDesktopSupportUtilities": "HP-hulpprogramma's voor desktopondersteuning",
+      "AD2F1837.HPQuickDrop": "HP-hulpmiddel voor bestandsoverdracht — draait achtergrondservices",
+      "AD2F1837.HPSystemInformation": "HP-hulpmiddel voor systeeminformatie — overbodig naast Windows",
+      "AD2F1837.HPPrivacySettings": "HP-hulpmiddel voor privacyconfiguratie",
+      "AD2F1837.HPSupportAssistant": "HP-ondersteuningshulpmiddel — zwaar qua resources en meldingen",
+      "AD2F1837.HPEasyClean": "HP-toetsenbordvergrendeling om schoon te maken",
+      "AD2F1837.HPSureShieldAI": "Op AI gebaseerde HP-beveiliging — overbodig naast Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Hub voor HP AI-functies",
+      "AD2F1837.HPWorkWell": "HP-tracker voor welzijn en productiviteit",
+      "AD2F1837.HPPowerManager": "HP-hulpmiddel voor batterijbeheer",
+      "AD2F1837.myHP": "HP-account- en apparaatbeheer",
+      "DellInc.DellMobileConnect": "Dell-telefoonintegratie — draait achtergrondservices",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo-service voor bedrijfsinstellingen",
+      "Microsoft.3DBuilder": "3D-modelleer-app die Microsoft in 2019 heeft stopgezet",
+      "Microsoft.AppConnector": "Stopgezette service voor het koppelen van apps",
+      "Microsoft.BingFoodAndDrink": "Stopgezette Bing-inhoud-app",
+      "Microsoft.BingHealthAndFitness": "Stopgezette Bing-inhoud-app",
+      "Microsoft.BingTranslator": "Vervangen door de webversie",
+      "Microsoft.BingTravel": "Stopgezette Bing-inhoud-app",
+      "Microsoft.BingFinance": "Stopgezette Bing-inhoud-app",
+      "Microsoft.BingSports": "Stopgezette Bing-inhoud-app",
+      "Microsoft.Office.Lens": "Documentscanner, stopgezet door Microsoft",
+      "Microsoft.Wallet": "Stopgezette betaaldienst",
+      "Microsoft.Whiteboard": "Samenwerkingswhiteboard, vereist een werk- of schoolaccount",
+      "UserExperienceImprovementProgram": "Telemetriecomponent voor het CEIP-programma",
+      "Microsoft.CommsPhone": "Oude Windows Phone-app om te bellen",
+      "Microsoft.WindowsPhone": "Oude Windows Phone-metgezel-app",
+      "Microsoft.Messaging": "Oude sms-app voor Windows Phone",
+      "Microsoft.GroupMe10": "App voor groepschats die bij Windows wordt geleverd",
+      "Microsoft.MinecraftUWP": "Vooraf geïnstalleerde proefversie op veel OEM-machines",
+      "ACGMediaPlayer": "Mediaspeler van derden die door OEM's wordt meegeleverd",
+      "ActiproSoftwareLLC": "Demo van een ontwikkelaarsbesturingselement die door OEM's wordt meegeleverd",
+      "DropboxOEM": "Vooraf geïnstalleerde Dropbox-promotie",
+      "EclipseManager": "App van derden die door OEM's wordt meegeleverd",
+      "OneCalendar": "Agenda van derden die door OEM's wordt meegeleverd",
+      "RandomSaladGamesLLC": "Vooraf geïnstalleerde casual games",
+      "Royal Revolt": "Vooraf geïnstalleerde game met in-app-aankopen",
+      "Speed Test": "Vooraf geïnstalleerde netwerksnelheidstest",
+      "Wunderlist": "Stopgezette taken-app, vervangen door To Do",
+      "HiddenCityMysteryofShadows": "Vooraf geïnstalleerde game met in-app-aankopen",
+      "Dolby": "Proefversie van Dolby Atmos die door OEM's vooraf wordt geïnstalleerd",
+      "Microsoft.HEIFImageExtension": "Codec voor .heic-afbeeldingen — als je deze verwijdert, werken fotominiaturen in Verkenner en het openen van .heic-afbeeldingen van de iPhone niet meer",
+      "Microsoft.HEVCVideoExtension": "Codec voor H.265-video — als je deze verwijdert, kun je H.265/HEVC-video niet meer afspelen, waaronder de meeste telefoonopnamen",
+      "Microsoft.VP9VideoExtensions": "Codec voor VP9-video — als je deze verwijdert, kun je VP9-video niet meer afspelen, dat YouTube en WebM-bestanden gebruiken",
+      "Microsoft.RawImageExtension": "Codec voor RAW-camerabestanden — als je deze verwijdert, kun je RAW-camerabestanden niet meer bekijken in Verkenner en Foto's",
+      "Microsoft.WebpImageExtension": "Codec voor .webp-afbeeldingen — als je deze verwijdert, kun je .webp-afbeeldingen niet meer openen, die de meeste websites inmiddels gebruiken",
+      "Microsoft.WebMediaExtensions": "Codecs voor OGG en WebM — als je deze verwijdert, kun je OGG- en WebM-media niet meer afspelen"
+    }
   },
   "serviceManager": {
     "pageTitle": "Servicesbeheer",

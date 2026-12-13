@@ -54,7 +54,237 @@
     "unknownError": "Ismeretlen hiba",
     "requiresSettingEnabled": "Először engedélyezze ezt: „{{label}}”",
     "adminRequired": "Próbálja meg rendszergazdaként futtatni",
-    "settingNotApplied": "A rendszer nem jelezte a módosítást — lehet, hogy újraindítás szükséges, vagy a beállítást egy másik profil kezeli"
+    "settingNotApplied": "A rendszer nem jelezte a módosítást — lehet, hogy újraindítás szükséges, vagy a beállítást egy másik profil kezeli",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows-telemetria",
+        "description": "A diagnosztikai adatok gyűjtésének minimumra csökkentése (csak Biztonsági szint)"
+      },
+      "activity-history": {
+        "label": "Tevékenységelőzmények",
+        "description": "A Windows ne kövesse és ne szinkronizálja az alkalmazás- és fájlhasználatát"
+      },
+      "publish-activity": {
+        "label": "Felhasználói tevékenységek közzététele",
+        "description": "A Windows ne küldje el a tevékenységeit a Microsoftnak"
+      },
+      "feedback-frequency": {
+        "label": "Visszajelzési kérések",
+        "description": "A Microsoft rendszeres visszajelzési kéréseinek és kérdőíveinek letiltása"
+      },
+      "handwriting-telemetry": {
+        "label": "Kézírásadatok",
+        "description": "A kézírás- és gépelési adatok küldésének leállítása a Microsoftnak"
+      },
+      "input-personalization": {
+        "label": "A bevitel személyre szabása",
+        "description": "A gépelés és a tollal való írás személyre szabási adatai gyűjtésének letiltása"
+      },
+      "tailored-experiences": {
+        "label": "Személyre szabott élmények",
+        "description": "A Microsoft ne használja a diagnosztikai adatokat tippek és hirdetések személyre szabásához"
+      },
+      "app-launch-tracking": {
+        "label": "Alkalmazásindítások követése",
+        "description": "A Windows ne kövesse, mely alkalmazásokat nyitja meg, a Start menü \"javítása\" érdekében"
+      },
+      "advertising-id": {
+        "label": "Hirdetési azonosító",
+        "description": "Az egyedi hirdetési azonosító letiltása, amellyel az alkalmazások nyomon követik Önt"
+      },
+      "suggested-content": {
+        "label": "Javasolt tartalom a Beállításokban",
+        "description": "A Microsoft ne jelenítsen meg alkalmazásjavaslatokat és hirdetéseket a Beállításokban"
+      },
+      "tips-notifications": {
+        "label": "Tippek és javaslatok",
+        "description": "A Windows tippjeinek, trükkjeinek és javaslatértesítéseinek letiltása"
+      },
+      "start-suggestions": {
+        "label": "Start menübeli javaslatok",
+        "description": "Az alkalmazásjavaslatok (hirdetések) letiltása a Start menüben"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Reflektorfény a zárolási képernyőn",
+        "description": "A Microsoft Reflektorfény hirdetéseinek és javaslatainak letiltása a zárolási képernyőn"
+      },
+      "silently-installed-apps": {
+        "label": "Csendben telepített alkalmazások",
+        "description": "A Windows ne telepítsen automatikusan reklámozott alkalmazásokat"
+      },
+      "preinstalled-apps": {
+        "label": "Előre telepített alkalmazások javaslatai",
+        "description": "A Windows ne javasoljon olyan előre telepített alkalmazásokat, amelyeket soha nem használt"
+      },
+      "bing-start-menu": {
+        "label": "Bing a Start menüben",
+        "description": "A keresési lekérdezések ne jussanak el a Binghez a Start menün keresztül"
+      },
+      "bing-web-search": {
+        "label": "Bing webes találatok",
+        "description": "A webes találatok letiltása a Windows keresőjében — csak helyi keresés"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "A Cortana letiltása — megszünteti a háttérben való erőforrás-használatot és az adatgyűjtést"
+      },
+      "search-highlights": {
+        "label": "Keresési kiemelések",
+        "description": "A felkapott keresési javaslatok és a webes tartalom letiltása a keresőmezőben"
+      },
+      "store-search-suggestions": {
+        "label": "Store keresési javaslatok",
+        "description": "A Microsoft Store keresési javaslatainak letiltása, amelyek lekérdezéseket küldenek a Microsoftnak"
+      },
+      "clipboard-sync": {
+        "label": "A vágólap felhőalapú szinkronizálása",
+        "description": "A vágólapadatok ne szinkronizálódjanak az eszközök között a felhőn keresztül"
+      },
+      "clipboard-history": {
+        "label": "Vágólap-előzmények",
+        "description": "A vágólap-előzmények letiltása, amelyek a másolt szövegeket és képeket tárolják"
+      },
+      "settings-sync": {
+        "label": "Beállítások szinkronizálása",
+        "description": "A Windows beállításainak, témáinak és jelszavainak szinkronizálása a Microsoft-fiókkal leáll"
+      },
+      "find-my-device": {
+        "label": "Eszközkereső",
+        "description": "A Microsoft helyalapú eszközkövetésének letiltása"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "A Microsoft Copilot MI-asszisztens letiltása az egész Windowsban"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "A Windows Recall letiltása — az MI által készített képernyőkép-előzmény, amely mindent rögzít a képernyőn"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "A Click To Do MI-alapú szöveg- és képelemzésének letiltása a képernyőtartalmon"
+      },
+      "ai-service-autostart": {
+        "label": "MI-szolgáltatások automatikus indítása",
+        "description": "Az MI-szolgáltatások ne induljanak el automatikusan a háttérben"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose MI",
+        "description": "Az Edge szövegalkotó és -átíró MI-funkcióinak letiltása"
+      },
+      "paint-ai": {
+        "label": "A Paint MI-funkciói",
+        "description": "A képgeneráló MI-funkciók letiltása a Microsoft Paintben"
+      },
+      "notepad-ai": {
+        "label": "A Jegyzettömb MI-funkciói",
+        "description": "A szövegátíró MI-funkciók letiltása a Microsoft Jegyzettömbben"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack szolgáltatás",
+        "description": "A Csatlakoztatott felhasználói élmények és telemetria szolgáltatás letiltása"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push szolgáltatás",
+        "description": "A telemetriához használt WAP Push üzenet-útválasztó szolgáltatás letiltása"
+      },
+      "service-delivery-optimization": {
+        "label": "Kézbesítésoptimalizálás",
+        "description": "A Windows Update P2P-megosztásának letiltása — a gép nem tölt fel többé frissítési adatokat más eszközökre"
+      },
+      "service-mapsbroker": {
+        "label": "Térképközvetítő",
+        "description": "A Letöltött térképek kezelője letiltása — szükségtelen háttérszolgáltatás"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Kompatibilitásértékelő",
+        "description": "A Microsoft kompatibilitási adatokat gyűjtő telemetriamodulja letiltása"
+      },
+      "task-program-data-updater": {
+        "label": "Programadat-frissítő",
+        "description": "A programtelemetriát feltöltő háttérfeladat letiltása"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-proxy",
+        "description": "A telemetriaadatok gyűjtésének letiltása az autochk-proxyn keresztül"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-összesítő",
+        "description": "Az Ügyfélélmény-javító program adatfeltöltésének letiltása"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "Az USB-eszközök használatára vonatkozó telemetriagyűjtés letiltása"
+      },
+      "task-disk-diagnostic": {
+        "label": "Lemezdiagnosztika-gyűjtő",
+        "description": "A lemez diagnosztikai adatai gyűjtésének és feltöltésének letiltása"
+      },
+      "task-feedback-dm": {
+        "label": "Visszajelzési DM-ügyfél",
+        "description": "A visszajelzéshez kapcsolódó eszközkezelési telemetriafeladat letiltása"
+      },
+      "task-maps-update": {
+        "label": "Térképfrissítési feladat",
+        "description": "A térképadatok automatikus letöltésének letiltása a háttérben"
+      },
+      "task-maps-toast": {
+        "label": "Térképértesítési feladat",
+        "description": "A Térképek alkalmazás értesítési feladatának letiltása"
+      },
+      "edge-metrics": {
+        "label": "Az Edge metrikajelentései",
+        "description": "Az Edge ne küldjön használati és összeomlási metrikákat a Microsoftnak"
+      },
+      "edge-site-info": {
+        "label": "Az Edge webhelyinformáció-gyűjtése",
+        "description": "Az Edge ne küldje el a webhelyek URL-címeit a Microsoftnak a szolgáltatások javításához"
+      },
+      "edge-personalization": {
+        "label": "Az Edge személyre szabási jelentései",
+        "description": "Az Edge ne küldje el a böngészési előzményeket a hirdetések személyre szabásához"
+      },
+      "edge-copilot-cdp": {
+        "label": "A Copilot oldalhozzáférése az Edge-ben (CDP)",
+        "description": "A Copilot ne olvassa az oldalai tartalmát a Chrome DevTools Protocolon keresztül"
+      },
+      "edge-copilot-page": {
+        "label": "Oldalkörnyezet a Copilot számára az Edge-ben",
+        "description": "A Copilot ne férjen hozzá az oldal környezetéhez a tartalom elemzéséhez"
+      },
+      "edge-discover": {
+        "label": "A Discover oldalvizsgálata az Edge-ben",
+        "description": "A Discover funkció ne vizsgálja az oldalak tartalmát"
+      },
+      "edge-sidebar": {
+        "label": "Az Edge oldalsávja",
+        "description": "Az Edge oldalsávjának és a háttérben végzett adatgyűjtésének letiltása"
+      },
+      "edge-shopping": {
+        "label": "Az Edge vásárlási asszisztense",
+        "description": "Az Edge árösszehasonlítójának letiltása, amely követi a vásárlásait"
+      },
+      "chrome-metrics": {
+        "label": "A Chrome metrikajelentései",
+        "description": "A Chrome ne küldjön használati és összeomlási metrikákat a Google-nak"
+      },
+      "chrome-feedback": {
+        "label": "Chrome felhasználói visszajelzés",
+        "description": "A Chrome ne gyűjtsön és ne küldjön felhasználói visszajelzési adatokat"
+      },
+      "chrome-extended-reporting": {
+        "label": "Kibővített biztonságos böngészés a Chrome-ban",
+        "description": "A Chrome ne küldjön kibővített URL- és letöltési jelentéseket a Google-nak"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox-telemetria",
+        "description": "A Firefox telemetriaadatai gyűjtésének és a Mozillának való feltöltésének letiltása"
+      },
+      "firefox-default-agent": {
+        "label": "A Firefox alapértelmezett böngésző ügynöke",
+        "description": "A háttérben futó ügynök letiltása, amely böngészőhasználati adatokat jelent a Mozillának"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetria és adatgyűjtés",
@@ -119,7 +349,155 @@
     "categoryGaming": "Játékok",
     "categoryMedia": "Média",
     "categoryCommunication": "Kommunikáció",
-    "categoryUtility": "Segédprogram"
+    "categoryUtility": "Segédprogram",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D-modellmegjelenítő — ritkán használják",
+      "Microsoft.BingNews": "Hírgyűjtő hirdetésekkel",
+      "Microsoft.BingWeather": "Időjárás-alkalmazás hirdetésekkel",
+      "Clipchamp.Clipchamp": "Videoszerkesztő — fizetős előfizetést reklámoz",
+      "Microsoft.549981C3F5F10": "Hangasszisztens — erőforrásokat fogyaszt a háttérben",
+      "Microsoft.WindowsFeedbackHub": "Visszajelzésküldő eszköz a Windows Insider tagoknak",
+      "Microsoft.GetHelp": "A Windows súgóalkalmazása — az online támogatásra mutat",
+      "microsoft.windowscommunicationsapps": "Beépített Levelezés/Naptár — a legtöbben az Outlookot vagy webes levelezést részesítik előnyben",
+      "Microsoft.WindowsMaps": "Windows Térképek — a legtöbben a böngészőben futó Google Térképet részesítik előnyben",
+      "Microsoft.News": "Hírfolyam hirdetésekkel és nyomkövetéssel",
+      "Microsoft.MicrosoftSolitaireCollection": "Pasziánsz hirdetésekkel és Xbox-integrációval",
+      "Microsoft.Getstarted": "Tippek alkalmazás — reklámtartalom a Microsoft szolgáltatásaihoz",
+      "Microsoft.Todos": "Feladatkezelés — felesleges, ha más eszközöket használ",
+      "Microsoft.MixedReality.Portal": "VR/AR-portál — VR-headset nélkül szükségtelen",
+      "Microsoft.ZuneVideo": "Videolejátszó — a legtöbben a VLC-t vagy az MPC-t részesítik előnyben",
+      "Microsoft.MicrosoftOfficeHub": "Office-reklámközpont — nem maga az Office csomag",
+      "Microsoft.Office.OneNote": "OneNote UWP-alkalmazás — az asztali verzió külön van",
+      "Microsoft.OutlookForWindows": "Az új Outlook alkalmazás — a Levelezést váltja fel, és a webes verziót használja",
+      "Microsoft.MSPaint": "A Windows Paint alkalmazása — csak akkor távolítsa el, ha más képszerkesztőt használ",
+      "Microsoft.People": "Névjegygyűjtő — szinkronizál a Microsoft-fiókkal",
+      "Microsoft.YourPhone": "Telefon–PC összekötő alkalmazás — háttérszolgáltatásokat futtat",
+      "Microsoft.PowerAutomateDesktop": "Asztali automatizálási eszköz — vállalati funkció",
+      "MicrosoftCorporationII.QuickAssist": "Távsegítség eszköz",
+      "Microsoft.SkypeApp": "Skype UWP — a legtöbben a Teamst vagy a Discordot részesítik előnyben",
+      "Microsoft.MicrosoftStickyNotes": "Öntapadó cédulák — szinkronizálnak a Microsoft-fiókkal",
+      "MSTeams": "A Teams személyes kiadása — magától elindul, és a háttérben fut",
+      "Microsoft.WindowsSoundRecorder": "Egyszerű hangrögzítő",
+      "MicrosoftWindows.Client.WebExperience": "Tálca-widgetek — az Edge WebView-t és háttér-erőforrásokat használnak",
+      "Microsoft.XboxApp": "Xbox kísérőalkalmazás",
+      "Microsoft.XboxGamingOverlay": "Játékfedvény — növeli a bemeneti késleltetést",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox kisegítő lehetőségek fedvénye",
+      "Microsoft.ZuneMusic": "Zenelejátszó — megszüntették, a Médialejátszó váltotta fel",
+      "Microsoft.BingSearch": "Bing-keresés integrációja — webes keresések a tálcáról",
+      "Microsoft.GamingApp": "Xbox PC-alkalmazás játékkönyvtárral és közösségi funkciókkal",
+      "Microsoft.Edge.GameAssist": "Az Edge játékfedvény-asszisztense",
+      "Microsoft.Copilot": "MI-asszisztens — háttérszolgáltatásokat futtat és adatokat gyűjt",
+      "Microsoft.MicrosoftJournal": "Digitális napló alkalmazás — ritkán használják",
+      "Microsoft.Windows.DevHome": "Fejlesztői beállítóeszköz — a legtöbbeknek szükségtelen",
+      "Microsoft.MSPaint3D": "3D-festőalkalmazás — a Microsoft megszüntette",
+      "Microsoft.Print3D": "3D-nyomtatási alkalmazás — ritkán használják",
+      "Microsoft.MicrosoftPowerBIForWindows": "Üzleti elemzés — vállalati funkció",
+      "Microsoft.Office.Sway": "Prezentációkészítő — létezik webes alternatíva",
+      "Microsoft.OneConnect": "Mobiltarifa-kezelő alkalmazás",
+      "Microsoft.Microsoft365Companions": "A Microsoft 365 reklámcélú kísérőalkalmazása",
+      "Microsoft.NetworkSpeedTest": "Sebességteszt — webes alternatívák érhetők el",
+      "Microsoft.RemoteDesktop": "Távoli asztal UWP-ügyfele",
+      "Microsoft.XboxIdentityProvider": "Xbox-bejelentkezési keretrendszer — csak Xbox-játékokhoz kell",
+      "Microsoft.Xbox.TCUI": "Xbox-felületi keretrendszer — csak Xbox-játékokhoz kell",
+      "Microsoft.WindowsAlarms": "Ébresztések és óra alkalmazás — távolítsa el, ha nincs rá szüksége",
+      "Microsoft.MicrosoftPCManager": "PC-optimalizáló eszköz — felesleges a REDRUM mellett",
+      "Microsoft.Windows.Ai.Copilot.Provider": "MI-központ a Copilot+ PC-khez — MI-szolgáltatások a háttérben",
+      "MicrosoftCorporationII.MicrosoftFamily": "Családbiztonság és szülői felügyelet",
+      "DellInc.DellSupportAssistforPCs": "Dell támogatási eszköz — erőforrás- és értesítésigényes",
+      "DellInc.DellDigitalDelivery": "Dell szoftverkézbesítési szolgáltatás",
+      "DellInc.DellCommandUpdate": "Dell illesztőprogram- és BIOS-frissítő",
+      "AD2F1837.HPPrinterControl": "HP nyomtatókezelés — HP nyomtató nélkül szükségtelen",
+      "AD2F1837.HPWolfSecurity": "HP biztonsági csomag — felesleges a Windows Defender mellett",
+      "E046963F.LenovoCompanion": "Lenovo rendszerkezelés — erőforrásigényes háttérszolgáltatások",
+      "E0469640.LenovoUtility": "Lenovo segédprogram",
+      "McAfee": "Előre telepített víruskereső — felesleges a Windows Defender mellett",
+      "Norton": "Előre telepített víruskereső — felesleges a Windows Defender mellett",
+      "WildTangentGames": "Előre telepített játékplatform — reklámprogramként viselkedik",
+      "Disney.37853FC22B2CE": "Streamelő alkalmazás — előre telepített reklám",
+      "SpotifyAB.SpotifyMusic": "Zenestreamelés — előre telepített reklám",
+      "BytedancePte.Ltd.TikTok": "Közösségi média — előre telepített reklám",
+      "Facebook.InstagramBeta": "Közösségi média — előre telepített reklám",
+      "Facebook.Facebook": "Közösségi média — előre telepített reklám",
+      "king.com.CandyCrushSaga": "Előre telepített játék mikrotranzakciókkal",
+      "king.com.CandyCrushFriends": "Előre telepített játék mikrotranzakciókkal",
+      "king.com.BubbleWitch3Saga": "Előre telepített játék mikrotranzakciókkal",
+      "Gameloft.MarchofEmpires": "Előre telepített játék mikrotranzakciókkal",
+      "Gameloft.Asphalt8Airborne": "Előre telepített játék mikrotranzakciókkal",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Előre telepített kaszinójáték",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Előre telepített játék mikrotranzakciókkal",
+      "GameloftSA.DisneyMagicKingdoms": "Előre telepített játék mikrotranzakciókkal",
+      "Zynga.FarmVille2CountryEscape": "Előre telepített játék mikrotranzakciókkal",
+      "G5Entertainment.HiddenCity": "Előre telepített játék mikrotranzakciókkal",
+      "flaaboronlineGmbH.RoyalRevolt2": "Előre telepített játék mikrotranzakciókkal",
+      "4DF9E0F8.Netflix": "Streamelő alkalmazás — előre telepített reklám",
+      "AmazonVideo.PrimeVideo": "Streamelő alkalmazás — előre telepített reklám",
+      "HuluLLC.HuluPlus": "Streamelő alkalmazás — előre telepített reklám",
+      "7EE7776C.LinkedInforWindows": "Közösségi média — előre telepített reklám",
+      "9E2F88E3.Twitter": "Közösségi média — előre telepített reklám",
+      "Viber.Viber": "Üzenetküldő alkalmazás — előre telepített reklám",
+      "PandoraMediaInc.29680B314EFC2": "Zenestreamelés — előre telepített reklám",
+      "ClearChannelRadioDigital.iHeartRadio": "Rádióstreamelés — előre telepített reklám",
+      "TuneIn.TuneInRadio": "Rádióstreamelés — előre telepített reklám",
+      "CAF9E577.Plex": "Médiaszerver-ügyfél — előre telepített reklám",
+      "SlingTV.SlingTV": "Élő tévéstreamelés — előre telepített reklám",
+      "ShazamEntertainmentLtd.Shazam": "Zenefelismerés — előre telepített reklám",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Nyelvtanulás — előre telepített reklám",
+      "Flipboard.Flipboard": "Hírgyűjtő — előre telepített reklám",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fényképszerkesztő — előre telepített reklám",
+      "AutodeskSketchBook.SketchBook": "Rajzolóalkalmazás — előre telepített reklám",
+      "Drawboard.DrawboardPDF": "PDF-szerkesztő — előre telepített reklám",
+      "Fitbit.FitbitCoach": "Fitneszkövető — előre telepített reklám",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fényképszerkesztő — előre telepített reklám",
+      "AmazonMobileLLC.AmazonShopping": "Vásárlási alkalmazás — előre telepített reklám",
+      "WinZipComputing.WinZipUniversal": "Tömörítőeszköz — ingyenes alternatívák érhetők el",
+      "AD2F1837.HPDesktopSupportUtilities": "HP támogatási segédprogramok asztali gépekhez",
+      "AD2F1837.HPQuickDrop": "HP fájlátviteli eszköz — háttérszolgáltatásokat futtat",
+      "AD2F1837.HPSystemInformation": "HP rendszerinformációs eszköz — felesleges a Windows mellett",
+      "AD2F1837.HPPrivacySettings": "HP adatvédelmi beállítóeszköz",
+      "AD2F1837.HPSupportAssistant": "HP támogatási eszköz — erőforrás- és értesítésigényes",
+      "AD2F1837.HPEasyClean": "HP billentyűzetzár tisztításhoz",
+      "AD2F1837.HPSureShieldAI": "HP MI-alapú biztonság — felesleges a Windows Defender mellett",
+      "AD2F1837.HPAIExperienceCenter": "HP MI-funkciók központja",
+      "AD2F1837.HPWorkWell": "HP jóllét- és termelékenységkövető",
+      "AD2F1837.HPPowerManager": "HP akkumulátorkezelő eszköz",
+      "AD2F1837.myHP": "HP fiók- és eszközkezelés",
+      "DellInc.DellMobileConnect": "Dell telefonintegráció — háttérszolgáltatásokat futtat",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo vállalati beállítások szolgáltatás",
+      "Microsoft.3DBuilder": "3D-modellező alkalmazás, amelyet a Microsoft 2019-ben megszüntetett",
+      "Microsoft.AppConnector": "Megszüntetett alkalmazás-összekapcsolási szolgáltatás",
+      "Microsoft.BingFoodAndDrink": "Megszüntetett Bing-tartalomalkalmazás",
+      "Microsoft.BingHealthAndFitness": "Megszüntetett Bing-tartalomalkalmazás",
+      "Microsoft.BingTranslator": "A webes verzió váltotta fel",
+      "Microsoft.BingTravel": "Megszüntetett Bing-tartalomalkalmazás",
+      "Microsoft.BingFinance": "Megszüntetett Bing-tartalomalkalmazás",
+      "Microsoft.BingSports": "Megszüntetett Bing-tartalomalkalmazás",
+      "Microsoft.Office.Lens": "Dokumentumszkenner, amelyet a Microsoft megszüntetett",
+      "Microsoft.Wallet": "Megszüntetett fizetési szolgáltatás",
+      "Microsoft.Whiteboard": "Együttműködő tábla, munkahelyi vagy iskolai fiókot igényel",
+      "UserExperienceImprovementProgram": "A CEIP program telemetriakomponense",
+      "Microsoft.CommsPhone": "Régi Windows Phone hívásalkalmazás",
+      "Microsoft.WindowsPhone": "Régi Windows Phone kísérőalkalmazás",
+      "Microsoft.Messaging": "Régi SMS-alkalmazás Windows Phone-hoz",
+      "Microsoft.GroupMe10": "A Windowshoz mellékelt csoportos csevegőalkalmazás",
+      "Microsoft.MinecraftUWP": "Sok OEM-gépen előre telepített próbaverzió",
+      "ACGMediaPlayer": "Harmadik féltől származó médialejátszó, amelyet OEM-gyártók mellékelnek",
+      "ActiproSoftwareLLC": "Fejlesztői vezérlő bemutatója, amelyet OEM-gyártók mellékelnek",
+      "DropboxOEM": "Előre telepített Dropbox-reklám",
+      "EclipseManager": "Harmadik féltől származó alkalmazás, amelyet OEM-gyártók mellékelnek",
+      "OneCalendar": "Harmadik féltől származó naptár, amelyet OEM-gyártók mellékelnek",
+      "RandomSaladGamesLLC": "Előre telepített egyszerű játékok",
+      "Royal Revolt": "Előre telepített játék alkalmazáson belüli vásárlásokkal",
+      "Speed Test": "Előre telepített hálózati sebességteszt",
+      "Wunderlist": "Megszüntetett feladatalkalmazás, a To Do váltotta fel",
+      "HiddenCityMysteryofShadows": "Előre telepített játék alkalmazáson belüli vásárlásokkal",
+      "Dolby": "A Dolby Atmos próbaverziója, amelyet OEM-gyártók telepítenek előre",
+      "Microsoft.HEIFImageExtension": "Kodek a .heic képekhez — eltávolítása tönkreteszi a fényképek bélyegképeit az Intézőben és az iPhone .heic képeinek megnyitását",
+      "Microsoft.HEVCVideoExtension": "Kodek a H.265 videóhoz — eltávolítása tönkreteszi a H.265/HEVC videók lejátszását, köztük a legtöbb telefonos felvételét",
+      "Microsoft.VP9VideoExtensions": "Kodek a VP9 videóhoz — eltávolítása tönkreteszi a VP9 videók lejátszását, amelyet a YouTube és a WebM fájlok használnak",
+      "Microsoft.RawImageExtension": "Kodek a fényképezőgépek RAW fájljaihoz — eltávolítása tönkreteszi a RAW fájlok előnézetét az Intézőben és a Fényképekben",
+      "Microsoft.WebpImageExtension": "Kodek a .webp képekhez — eltávolítása tönkreteszi a .webp képek megnyitását, amelyeket ma már a legtöbb webhely használ",
+      "Microsoft.WebMediaExtensions": "Kodekek az OGG-hez és a WebM-hez — eltávolításuk tönkreteszi az OGG és WebM médiatartalmak lejátszását"
+    }
   },
   "serviceManager": {
     "pageTitle": "Szolgáltatáskezelő",

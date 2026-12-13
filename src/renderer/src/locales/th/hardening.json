@@ -54,7 +54,237 @@
     "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
     "requiresSettingEnabled": "เปิดใช้งาน \"{{label}}\" ก่อน",
     "adminRequired": "ลองเรียกใช้ในฐานะผู้ดูแลระบบ",
-    "settingNotApplied": "ระบบไม่ได้รายงานการเปลี่ยนแปลง — อาจต้องรีสตาร์ท หรือการตั้งค่านี้อาจถูกจัดการโดยโปรไฟล์อื่น"
+    "settingNotApplied": "ระบบไม่ได้รายงานการเปลี่ยนแปลง — อาจต้องรีสตาร์ท หรือการตั้งค่านี้อาจถูกจัดการโดยโปรไฟล์อื่น",
+    "settings": {
+      "telemetry-level": {
+        "label": "การวัดและส่งข้อมูลทางไกลของ Windows",
+        "description": "ตั้งค่าการเก็บข้อมูลการวินิจฉัยให้ต่ำที่สุด (ระดับความปลอดภัยเท่านั้น)"
+      },
+      "activity-history": {
+        "label": "ประวัติกิจกรรม",
+        "description": "ไม่ให้ Windows ติดตามและซิงค์การใช้งานแอปและไฟล์ของคุณ"
+      },
+      "publish-activity": {
+        "label": "การเผยแพร่กิจกรรมของผู้ใช้",
+        "description": "ไม่ให้ Windows ส่งกิจกรรมของคุณไปยัง Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "คำขอความคิดเห็น",
+        "description": "ปิดคำขอความคิดเห็นและแบบสำรวจตามรอบของ Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "ข้อมูลการเขียนด้วยลายมือ",
+        "description": "หยุดส่งข้อมูลการเขียนด้วยลายมือและการพิมพ์ไปยัง Microsoft"
+      },
+      "input-personalization": {
+        "label": "การปรับแต่งการป้อนข้อมูล",
+        "description": "ปิดการเก็บข้อมูลการปรับแต่งสำหรับการพิมพ์และการเขียนด้วยปากกา"
+      },
+      "tailored-experiences": {
+        "label": "ประสบการณ์ที่ปรับให้เหมาะกับคุณ",
+        "description": "ไม่ให้ Microsoft ใช้ข้อมูลการวินิจฉัยเพื่อปรับแต่งเคล็ดลับและโฆษณา"
+      },
+      "app-launch-tracking": {
+        "label": "การติดตามการเปิดแอป",
+        "description": "ไม่ให้ Windows ติดตามว่าคุณเปิดแอปใดบ้างเพื่อ \"ปรับปรุง\" เมนูเริ่ม"
+      },
+      "advertising-id": {
+        "label": "รหัสโฆษณา",
+        "description": "ปิดรหัสโฆษณาเฉพาะที่แอปใช้ติดตามคุณ"
+      },
+      "suggested-content": {
+        "label": "เนื้อหาที่แนะนำในการตั้งค่า",
+        "description": "ไม่ให้ Microsoft แสดงคำแนะนำแอปและโฆษณาในการตั้งค่า"
+      },
+      "tips-notifications": {
+        "label": "เคล็ดลับและคำแนะนำ",
+        "description": "ปิดเคล็ดลับ เทคนิค และการแจ้งเตือนคำแนะนำของ Windows"
+      },
+      "start-suggestions": {
+        "label": "คำแนะนำในเมนูเริ่ม",
+        "description": "ปิดคำแนะนำแอป (โฆษณา) ในเมนูเริ่ม"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight บนหน้าจอล็อก",
+        "description": "ปิดโฆษณาและคำแนะนำของ Microsoft Spotlight บนหน้าจอล็อก"
+      },
+      "silently-installed-apps": {
+        "label": "แอปที่ติดตั้งแบบเงียบ",
+        "description": "ไม่ให้ Windows ติดตั้งแอปที่โปรโมตโดยอัตโนมัติ"
+      },
+      "preinstalled-apps": {
+        "label": "คำแนะนำแอปที่ติดตั้งมาล่วงหน้า",
+        "description": "ไม่ให้ Windows แนะนำแอปที่ติดตั้งมาล่วงหน้าซึ่งคุณไม่เคยใช้"
+      },
+      "bing-start-menu": {
+        "label": "Bing ในเมนูเริ่ม",
+        "description": "ไม่ให้ส่งคำค้นหาไปยัง Bing ผ่านเมนูเริ่ม"
+      },
+      "bing-web-search": {
+        "label": "ผลลัพธ์เว็บจาก Bing",
+        "description": "ปิดผลลัพธ์เว็บในการค้นหาของ Windows — ค้นหาเฉพาะในเครื่อง"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "ปิด Cortana — หยุดการใช้ทรัพยากรเบื้องหลังและการเก็บข้อมูล"
+      },
+      "search-highlights": {
+        "label": "ไฮไลต์การค้นหา",
+        "description": "ปิดคำแนะนำการค้นหายอดนิยมและเนื้อหาเว็บในกล่องค้นหา"
+      },
+      "store-search-suggestions": {
+        "label": "คำแนะนำการค้นหาใน Store",
+        "description": "ปิดคำแนะนำการค้นหาใน Microsoft Store ที่ส่งคำค้นหาไปยัง Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "การซิงค์คลิปบอร์ดผ่านคลาวด์",
+        "description": "ไม่ให้ซิงค์ข้อมูลคลิปบอร์ดระหว่างอุปกรณ์ผ่านคลาวด์"
+      },
+      "clipboard-history": {
+        "label": "ประวัติคลิปบอร์ด",
+        "description": "ปิดประวัติคลิปบอร์ดที่เก็บข้อความและรูปภาพที่คัดลอกไว้"
+      },
+      "settings-sync": {
+        "label": "การซิงค์การตั้งค่า",
+        "description": "หยุดซิงค์การตั้งค่า ธีม และรหัสผ่านของ Windows กับบัญชี Microsoft ของคุณ"
+      },
+      "find-my-device": {
+        "label": "ค้นหาอุปกรณ์ของฉัน",
+        "description": "ปิดการติดตามอุปกรณ์ตามตำแหน่งที่ตั้งโดย Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "ปิดผู้ช่วย AI Microsoft Copilot ทั่วทั้ง Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "ปิด Windows Recall ประวัติภาพหน้าจอจาก AI ที่บันทึกทุกอย่างบนหน้าจอ"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "ปิดการวิเคราะห์ข้อความและรูปภาพบนหน้าจอด้วย AI ของ Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "การเริ่มทำงานอัตโนมัติของบริการ AI",
+        "description": "ไม่ให้บริการ AI เริ่มทำงานอัตโนมัติในเบื้องหลัง"
+      },
+      "edge-ai-features": {
+        "label": "AI เรียบเรียงข้อความของ Edge",
+        "description": "ปิดฟีเจอร์ AI ของ Edge สำหรับการเรียบเรียงและเขียนข้อความใหม่"
+      },
+      "paint-ai": {
+        "label": "ฟีเจอร์ AI ของ Paint",
+        "description": "ปิดฟีเจอร์ AI สร้างรูปภาพใน Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "ฟีเจอร์ AI ของ Notepad",
+        "description": "ปิดฟีเจอร์ AI เขียนข้อความใหม่ใน Microsoft Notepad"
+      },
+      "service-diagtrack": {
+        "label": "บริการ DiagTrack",
+        "description": "ปิดบริการประสบการณ์ผู้ใช้ที่เชื่อมต่อและการวัดและส่งข้อมูลทางไกล"
+      },
+      "service-dmwappush": {
+        "label": "บริการ WAP Push",
+        "description": "ปิดบริการกำหนดเส้นทางข้อความ WAP Push ที่ใช้สำหรับการวัดและส่งข้อมูลทางไกล"
+      },
+      "service-delivery-optimization": {
+        "label": "การเพิ่มประสิทธิภาพการจัดส่ง",
+        "description": "ปิดการแชร์แบบ P2P ของ Windows Update — พีซีของคุณจะหยุดอัปโหลดข้อมูลอัปเดตไปยังอุปกรณ์อื่น"
+      },
+      "service-mapsbroker": {
+        "label": "ตัวกลางแผนที่",
+        "description": "ปิดตัวจัดการแผนที่ที่ดาวน์โหลด — บริการเบื้องหลังที่ไม่จำเป็น"
+      },
+      "task-compatibility-appraiser": {
+        "label": "ตัวประเมินความเข้ากันได้",
+        "description": "ปิดตัวเก็บข้อมูลทางไกลของ Microsoft สำหรับข้อมูลความเข้ากันได้"
+      },
+      "task-program-data-updater": {
+        "label": "ตัวอัปเดตข้อมูลโปรแกรม",
+        "description": "ปิดงานเบื้องหลังที่อัปโหลดข้อมูลทางไกลของโปรแกรม"
+      },
+      "task-autochk-proxy": {
+        "label": "พร็อกซี autochk",
+        "description": "ปิดการเก็บข้อมูลทางไกลผ่านพร็อกซี autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "ตัวรวบรวม CEIP",
+        "description": "ปิดการอัปโหลดข้อมูลของโปรแกรมปรับปรุงประสบการณ์ลูกค้า"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP สำหรับ USB",
+        "description": "ปิดการเก็บข้อมูลทางไกลเกี่ยวกับการใช้งานอุปกรณ์ USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "ตัวเก็บข้อมูลวินิจฉัยดิสก์",
+        "description": "ปิดการเก็บและอัปโหลดข้อมูลวินิจฉัยของดิสก์"
+      },
+      "task-feedback-dm": {
+        "label": "ไคลเอ็นต์ DM สำหรับความคิดเห็น",
+        "description": "ปิดงานข้อมูลทางไกลของการจัดการอุปกรณ์ที่เกี่ยวกับความคิดเห็น"
+      },
+      "task-maps-update": {
+        "label": "งานอัปเดตแผนที่",
+        "description": "ปิดการดาวน์โหลดข้อมูลแผนที่อัตโนมัติในเบื้องหลัง"
+      },
+      "task-maps-toast": {
+        "label": "งานการแจ้งเตือนแผนที่",
+        "description": "ปิดงานการแจ้งเตือนของแอปแผนที่"
+      },
+      "edge-metrics": {
+        "label": "การรายงานเมตริกของ Edge",
+        "description": "ไม่ให้ Edge ส่งเมตริกการใช้งานและการขัดข้องไปยัง Microsoft"
+      },
+      "edge-site-info": {
+        "label": "การเก็บข้อมูลไซต์ของ Edge",
+        "description": "ไม่ให้ Edge ส่ง URL ของไซต์ไปยัง Microsoft เพื่อปรับปรุงบริการ"
+      },
+      "edge-personalization": {
+        "label": "การรายงานการปรับแต่งของ Edge",
+        "description": "ไม่ให้ Edge ส่งประวัติการเรียกดูเพื่อปรับแต่งโฆษณา"
+      },
+      "edge-copilot-cdp": {
+        "label": "การเข้าถึงหน้าเว็บของ Copilot ใน Edge (CDP)",
+        "description": "ไม่ให้ Copilot อ่านเนื้อหาหน้าเว็บของคุณผ่าน Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "บริบทของหน้าเว็บสำหรับ Copilot ใน Edge",
+        "description": "ไม่ให้ Copilot เข้าถึงบริบทของหน้าเว็บเพื่อวิเคราะห์เนื้อหา"
+      },
+      "edge-discover": {
+        "label": "การสแกนหน้าเว็บของ Discover ใน Edge",
+        "description": "ไม่ให้ฟีเจอร์ Discover สแกนเนื้อหาหน้าเว็บ"
+      },
+      "edge-sidebar": {
+        "label": "แถบด้านข้างของ Edge",
+        "description": "ปิดแถบด้านข้างของ Edge และการเก็บข้อมูลที่ทำในเบื้องหลัง"
+      },
+      "edge-shopping": {
+        "label": "ผู้ช่วยช้อปปิ้งของ Edge",
+        "description": "ปิดตัวเปรียบเทียบราคาใน Edge ที่ติดตามการซื้อของคุณ"
+      },
+      "chrome-metrics": {
+        "label": "การรายงานเมตริกของ Chrome",
+        "description": "ไม่ให้ Chrome ส่งเมตริกการใช้งานและการขัดข้องไปยัง Google"
+      },
+      "chrome-feedback": {
+        "label": "ความคิดเห็นผู้ใช้ของ Chrome",
+        "description": "ไม่ให้ Chrome เก็บและส่งข้อมูลความคิดเห็นของผู้ใช้"
+      },
+      "chrome-extended-reporting": {
+        "label": "การท่องเว็บอย่างปลอดภัยแบบขยายของ Chrome",
+        "description": "ไม่ให้ Chrome ส่งรายงาน URL และการดาวน์โหลดแบบขยายไปยัง Google"
+      },
+      "firefox-telemetry": {
+        "label": "การวัดและส่งข้อมูลทางไกลของ Firefox",
+        "description": "ปิดการเก็บและอัปโหลดข้อมูลทางไกลของ Firefox ไปยัง Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "เอเจนต์เบราว์เซอร์เริ่มต้นของ Firefox",
+        "description": "ปิดเอเจนต์เบื้องหลังที่รายงานข้อมูลการใช้งานเบราว์เซอร์ไปยัง Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetry และการเก็บรวบรวมข้อมูล",
@@ -119,7 +349,155 @@
     "categoryGaming": "เกม",
     "categoryMedia": "สื่อ",
     "categoryCommunication": "การสื่อสาร",
-    "categoryUtility": "ยูทิลิตี้"
+    "categoryUtility": "ยูทิลิตี้",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "โปรแกรมดูโมเดล 3 มิติ — ใช้งานน้อยมาก",
+      "Microsoft.BingNews": "ตัวรวบรวมข่าวที่มีโฆษณา",
+      "Microsoft.BingWeather": "แอปสภาพอากาศที่มีโฆษณา",
+      "Clipchamp.Clipchamp": "โปรแกรมตัดต่อวิดีโอ — โปรโมตการสมัครสมาชิกแบบเสียเงิน",
+      "Microsoft.549981C3F5F10": "ผู้ช่วยด้วยเสียง — ใช้ทรัพยากรในเบื้องหลัง",
+      "Microsoft.WindowsFeedbackHub": "เครื่องมือส่งความคิดเห็นสำหรับสมาชิก Windows Insider",
+      "Microsoft.GetHelp": "แอปวิธีใช้ของ Windows — ลิงก์ไปยังการสนับสนุนออนไลน์",
+      "microsoft.windowscommunicationsapps": "เมล/ปฏิทินในตัว — ผู้ใช้ส่วนใหญ่ชอบ Outlook หรือเว็บเมลมากกว่า",
+      "Microsoft.WindowsMaps": "แผนที่ Windows — ผู้ใช้ส่วนใหญ่ชอบ Google Maps ในเบราว์เซอร์มากกว่า",
+      "Microsoft.News": "ฟีดข่าวที่มีโฆษณาและการติดตาม",
+      "Microsoft.MicrosoftSolitaireCollection": "โซลิแทร์ที่มีโฆษณาและการเชื่อมต่อกับ Xbox",
+      "Microsoft.Getstarted": "แอปเคล็ดลับ — เนื้อหาโปรโมตบริการของ Microsoft",
+      "Microsoft.Todos": "การจัดการงาน — ไม่จำเป็นหากคุณใช้เครื่องมืออื่น",
+      "Microsoft.MixedReality.Portal": "พอร์ทัล VR/AR — ไม่จำเป็นหากไม่มีชุดหูฟัง VR",
+      "Microsoft.ZuneVideo": "โปรแกรมเล่นวิดีโอ — ผู้ใช้ส่วนใหญ่ชอบ VLC หรือ MPC มากกว่า",
+      "Microsoft.MicrosoftOfficeHub": "ศูนย์โปรโมต Office — ไม่ใช่ชุด Office จริง",
+      "Microsoft.Office.OneNote": "แอป OneNote แบบ UWP — เวอร์ชันเดสก์ท็อปแยกต่างหาก",
+      "Microsoft.OutlookForWindows": "แอป Outlook ใหม่ — แทนที่เมลและใช้เวอร์ชันเว็บ",
+      "Microsoft.MSPaint": "แอป Paint ของ Windows — ลบเฉพาะเมื่อคุณใช้โปรแกรมแก้ไขรูปภาพอื่น",
+      "Microsoft.People": "ตัวรวบรวมรายชื่อติดต่อ — ซิงค์กับบัญชี Microsoft",
+      "Microsoft.YourPhone": "แอปเชื่อมโทรศัพท์กับพีซี — เรียกใช้บริการเบื้องหลัง",
+      "Microsoft.PowerAutomateDesktop": "เครื่องมืออัตโนมัติบนเดสก์ท็อป — ฟีเจอร์สำหรับองค์กร",
+      "MicrosoftCorporationII.QuickAssist": "เครื่องมือช่วยเหลือระยะไกล",
+      "Microsoft.SkypeApp": "Skype แบบ UWP — ผู้ใช้ส่วนใหญ่ชอบ Teams หรือ Discord มากกว่า",
+      "Microsoft.MicrosoftStickyNotes": "โน้ตติด — ซิงค์กับบัญชี Microsoft",
+      "MSTeams": "Teams รุ่นส่วนบุคคล — เริ่มทำงานเองและทำงานในเบื้องหลัง",
+      "Microsoft.WindowsSoundRecorder": "เครื่องบันทึกเสียงอย่างง่าย",
+      "MicrosoftWindows.Client.WebExperience": "วิดเจ็ตบนแถบงาน — ใช้ Edge WebView และทรัพยากรในเบื้องหลัง",
+      "Microsoft.XboxApp": "แอปคู่หูของ Xbox",
+      "Microsoft.XboxGamingOverlay": "โอเวอร์เลย์เกม — เพิ่มความหน่วงของการป้อนข้อมูล",
+      "Microsoft.XboxSpeechToTextOverlay": "โอเวอร์เลย์การช่วยสำหรับการเข้าถึงของ Xbox",
+      "Microsoft.ZuneMusic": "โปรแกรมเล่นเพลง — เลิกใช้แล้ว แทนที่ด้วย Media Player",
+      "Microsoft.BingSearch": "การเชื่อมต่อกับการค้นหา Bing — ค้นหาเว็บจากแถบงาน",
+      "Microsoft.GamingApp": "แอป Xbox สำหรับพีซี พร้อมคลังเกมและฟีเจอร์ทางสังคม",
+      "Microsoft.Edge.GameAssist": "ผู้ช่วยโอเวอร์เลย์เกมของ Edge",
+      "Microsoft.Copilot": "ผู้ช่วย AI — เรียกใช้บริการเบื้องหลังและเก็บข้อมูล",
+      "Microsoft.MicrosoftJournal": "แอปสมุดบันทึกดิจิทัล — ใช้งานน้อยมาก",
+      "Microsoft.Windows.DevHome": "เครื่องมือตั้งค่าสำหรับนักพัฒนา — ไม่จำเป็นสำหรับผู้ใช้ส่วนใหญ่",
+      "Microsoft.MSPaint3D": "แอปวาดภาพ 3 มิติ — Microsoft เลิกใช้แล้ว",
+      "Microsoft.Print3D": "แอปพิมพ์ 3 มิติ — ใช้งานน้อยมาก",
+      "Microsoft.MicrosoftPowerBIForWindows": "การวิเคราะห์ธุรกิจ — ฟีเจอร์สำหรับองค์กร",
+      "Microsoft.Office.Sway": "เครื่องมือสร้างงานนำเสนอ — มีทางเลือกบนเว็บ",
+      "Microsoft.OneConnect": "แอปจัดการแพ็กเกจมือถือ",
+      "Microsoft.Microsoft365Companions": "แอปคู่หูเชิงโปรโมตของ Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "การทดสอบความเร็ว — มีทางเลือกบนเว็บ",
+      "Microsoft.RemoteDesktop": "ไคลเอ็นต์ UWP ของ Remote Desktop",
+      "Microsoft.XboxIdentityProvider": "เฟรมเวิร์กการลงชื่อเข้าใช้ Xbox — จำเป็นเฉพาะกับเกม Xbox",
+      "Microsoft.Xbox.TCUI": "เฟรมเวิร์ก UI ของ Xbox — จำเป็นเฉพาะกับเกม Xbox",
+      "Microsoft.WindowsAlarms": "แอปนาฬิกาปลุกและนาฬิกา — ลบออกหากไม่ต้องการ",
+      "Microsoft.MicrosoftPCManager": "เครื่องมือเพิ่มประสิทธิภาพพีซี — ซ้ำซ้อนกับ REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "ศูนย์ AI สำหรับพีซี Copilot+ — บริการ AI ในเบื้องหลัง",
+      "MicrosoftCorporationII.MicrosoftFamily": "ความปลอดภัยของครอบครัวและการควบคุมโดยผู้ปกครอง",
+      "DellInc.DellSupportAssistforPCs": "เครื่องมือสนับสนุนของ Dell — กินทรัพยากรและแจ้งเตือนบ่อย",
+      "DellInc.DellDigitalDelivery": "บริการจัดส่งซอฟต์แวร์ของ Dell",
+      "DellInc.DellCommandUpdate": "ตัวอัปเดตไดรเวอร์/BIOS ของ Dell",
+      "AD2F1837.HPPrinterControl": "การจัดการเครื่องพิมพ์ HP — ไม่จำเป็นหากไม่มีเครื่องพิมพ์ HP",
+      "AD2F1837.HPWolfSecurity": "ชุดความปลอดภัยของ HP — ซ้ำซ้อนกับ Windows Defender",
+      "E046963F.LenovoCompanion": "การจัดการระบบของ Lenovo — บริการเบื้องหลังที่กินทรัพยากร",
+      "E0469640.LenovoUtility": "เครื่องมืออรรถประโยชน์ของ Lenovo",
+      "McAfee": "แอนตี้ไวรัสที่ติดตั้งมาล่วงหน้า — ซ้ำซ้อนกับ Windows Defender",
+      "Norton": "แอนตี้ไวรัสที่ติดตั้งมาล่วงหน้า — ซ้ำซ้อนกับ Windows Defender",
+      "WildTangentGames": "แพลตฟอร์มเกมที่ติดตั้งมาล่วงหน้า — ทำตัวคล้ายแอดแวร์",
+      "Disney.37853FC22B2CE": "แอปสตรีมมิง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "SpotifyAB.SpotifyMusic": "สตรีมมิงเพลง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "BytedancePte.Ltd.TikTok": "โซเชียลมีเดีย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Facebook.InstagramBeta": "โซเชียลมีเดีย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Facebook.Facebook": "โซเชียลมีเดีย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "king.com.CandyCrushSaga": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "king.com.CandyCrushFriends": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "king.com.BubbleWitch3Saga": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "Gameloft.MarchofEmpires": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "Gameloft.Asphalt8Airborne": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "เกมคาสิโนที่ติดตั้งมาล่วงหน้า",
+      "JEGOROVVLADIMIR.46390A297A2C4": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "GameloftSA.DisneyMagicKingdoms": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "Zynga.FarmVille2CountryEscape": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "G5Entertainment.HiddenCity": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "flaaboronlineGmbH.RoyalRevolt2": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อย่อย",
+      "4DF9E0F8.Netflix": "แอปสตรีมมิง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "AmazonVideo.PrimeVideo": "แอปสตรีมมิง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "HuluLLC.HuluPlus": "แอปสตรีมมิง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "7EE7776C.LinkedInforWindows": "โซเชียลมีเดีย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "9E2F88E3.Twitter": "โซเชียลมีเดีย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Viber.Viber": "แอปส่งข้อความ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "PandoraMediaInc.29680B314EFC2": "สตรีมมิงเพลง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "ClearChannelRadioDigital.iHeartRadio": "สตรีมมิงวิทยุ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "TuneIn.TuneInRadio": "สตรีมมิงวิทยุ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "CAF9E577.Plex": "ไคลเอ็นต์มีเดียเซิร์ฟเวอร์ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "SlingTV.SlingTV": "สตรีมมิงทีวีสด — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "ShazamEntertainmentLtd.Shazam": "การจดจำเพลง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "การเรียนภาษา — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Flipboard.Flipboard": "ตัวรวบรวมข่าว — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "โปรแกรมแก้ไขรูปภาพ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "AutodeskSketchBook.SketchBook": "แอปวาดภาพ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Drawboard.DrawboardPDF": "โปรแกรมแก้ไข PDF — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "Fitbit.FitbitCoach": "ตัวติดตามการออกกำลังกาย — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "โปรแกรมแก้ไขรูปภาพ — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "AmazonMobileLLC.AmazonShopping": "แอปช้อปปิ้ง — โปรโมตที่ติดตั้งมาล่วงหน้า",
+      "WinZipComputing.WinZipUniversal": "เครื่องมือบีบอัดไฟล์ — มีทางเลือกฟรี",
+      "AD2F1837.HPDesktopSupportUtilities": "เครื่องมืออรรถประโยชน์สนับสนุนเดสก์ท็อปของ HP",
+      "AD2F1837.HPQuickDrop": "เครื่องมือถ่ายโอนไฟล์ของ HP — เรียกใช้บริการเบื้องหลัง",
+      "AD2F1837.HPSystemInformation": "เครื่องมือข้อมูลระบบของ HP — ซ้ำซ้อนกับ Windows",
+      "AD2F1837.HPPrivacySettings": "เครื่องมือกำหนดค่าความเป็นส่วนตัวของ HP",
+      "AD2F1837.HPSupportAssistant": "เครื่องมือสนับสนุนของ HP — กินทรัพยากรและแจ้งเตือนบ่อย",
+      "AD2F1837.HPEasyClean": "การล็อกแป้นพิมพ์ของ HP สำหรับทำความสะอาด",
+      "AD2F1837.HPSureShieldAI": "ความปลอดภัยของ HP ที่ใช้ AI — ซ้ำซ้อนกับ Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "ศูนย์ฟีเจอร์ AI ของ HP",
+      "AD2F1837.HPWorkWell": "ตัวติดตามสุขภาวะและประสิทธิภาพการทำงานของ HP",
+      "AD2F1837.HPPowerManager": "เครื่องมือจัดการแบตเตอรี่ของ HP",
+      "AD2F1837.myHP": "การจัดการบัญชีและอุปกรณ์ของ HP",
+      "DellInc.DellMobileConnect": "การเชื่อมต่อโทรศัพท์ของ Dell — เรียกใช้บริการเบื้องหลัง",
+      "E046963F.LenovoSettingsforEnterprise": "บริการการตั้งค่าสำหรับองค์กรของ Lenovo",
+      "Microsoft.3DBuilder": "แอปสร้างโมเดล 3 มิติที่ Microsoft ยุติในปี 2019",
+      "Microsoft.AppConnector": "บริการเชื่อมโยงแอปที่เลิกใช้แล้ว",
+      "Microsoft.BingFoodAndDrink": "แอปเนื้อหา Bing ที่เลิกใช้แล้ว",
+      "Microsoft.BingHealthAndFitness": "แอปเนื้อหา Bing ที่เลิกใช้แล้ว",
+      "Microsoft.BingTranslator": "ถูกแทนที่ด้วยเวอร์ชันเว็บ",
+      "Microsoft.BingTravel": "แอปเนื้อหา Bing ที่เลิกใช้แล้ว",
+      "Microsoft.BingFinance": "แอปเนื้อหา Bing ที่เลิกใช้แล้ว",
+      "Microsoft.BingSports": "แอปเนื้อหา Bing ที่เลิกใช้แล้ว",
+      "Microsoft.Office.Lens": "เครื่องสแกนเอกสาร ที่ Microsoft ยุติแล้ว",
+      "Microsoft.Wallet": "บริการชำระเงินที่เลิกใช้แล้ว",
+      "Microsoft.Whiteboard": "ไวท์บอร์ดสำหรับทำงานร่วมกัน ต้องใช้บัญชีที่ทำงานหรือโรงเรียน",
+      "UserExperienceImprovementProgram": "ส่วนประกอบการวัดและส่งข้อมูลทางไกลสำหรับโปรแกรม CEIP",
+      "Microsoft.CommsPhone": "แอปโทรออกรุ่นเก่าของ Windows Phone",
+      "Microsoft.WindowsPhone": "แอปคู่หูรุ่นเก่าของ Windows Phone",
+      "Microsoft.Messaging": "แอป SMS รุ่นเก่าสำหรับ Windows Phone",
+      "Microsoft.GroupMe10": "แอปแชทกลุ่มที่มาพร้อม Windows",
+      "Microsoft.MinecraftUWP": "รุ่นทดลองที่ติดตั้งมาล่วงหน้าในเครื่อง OEM หลายรุ่น",
+      "ACGMediaPlayer": "โปรแกรมเล่นมีเดียจากบุคคลที่สามที่ OEM แถมมา",
+      "ActiproSoftwareLLC": "ตัวอย่างคอนโทรลสำหรับนักพัฒนาที่ OEM แถมมา",
+      "DropboxOEM": "โปรโมต Dropbox ที่ติดตั้งมาล่วงหน้า",
+      "EclipseManager": "แอปจากบุคคลที่สามที่ OEM แถมมา",
+      "OneCalendar": "ปฏิทินจากบุคคลที่สามที่ OEM แถมมา",
+      "RandomSaladGamesLLC": "เกมแคชชวลที่ติดตั้งมาล่วงหน้า",
+      "Royal Revolt": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อในแอป",
+      "Speed Test": "การทดสอบความเร็วเครือข่ายที่ติดตั้งมาล่วงหน้า",
+      "Wunderlist": "แอปงานที่เลิกใช้แล้ว ถูกแทนที่ด้วย To Do",
+      "HiddenCityMysteryofShadows": "เกมที่ติดตั้งมาล่วงหน้าพร้อมการซื้อในแอป",
+      "Dolby": "รุ่นทดลองของ Dolby Atmos ที่ OEM ติดตั้งมาล่วงหน้า",
+      "Microsoft.HEIFImageExtension": "ตัวถอดรหัสสำหรับรูปภาพ .heic — การลบออกจะทำให้ภาพขนาดย่อใน Explorer และการเปิดรูปภาพ .heic จาก iPhone ใช้งานไม่ได้",
+      "Microsoft.HEVCVideoExtension": "ตัวถอดรหัสสำหรับวิดีโอ H.265 — การลบออกจะทำให้เล่นวิดีโอ H.265/HEVC ไม่ได้ รวมถึงวิดีโอที่ถ่ายจากโทรศัพท์ส่วนใหญ่",
+      "Microsoft.VP9VideoExtensions": "ตัวถอดรหัสสำหรับวิดีโอ VP9 — การลบออกจะทำให้เล่นวิดีโอ VP9 ไม่ได้ ซึ่ง YouTube และไฟล์ WebM ใช้อยู่",
+      "Microsoft.RawImageExtension": "ตัวถอดรหัสสำหรับไฟล์ RAW จากกล้อง — การลบออกจะทำให้ดูตัวอย่างไฟล์ RAW ใน Explorer และ Photos ไม่ได้",
+      "Microsoft.WebpImageExtension": "ตัวถอดรหัสสำหรับรูปภาพ .webp — การลบออกจะทำให้เปิดรูปภาพ .webp ไม่ได้ ซึ่งเว็บไซต์ส่วนใหญ่ใช้อยู่ในปัจจุบัน",
+      "Microsoft.WebMediaExtensions": "ตัวถอดรหัสสำหรับ OGG และ WebM — การลบออกจะทำให้เล่นสื่อ OGG และ WebM ไม่ได้"
+    }
   },
   "serviceManager": {
     "pageTitle": "ตัวจัดการบริการ",

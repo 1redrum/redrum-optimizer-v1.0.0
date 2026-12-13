@@ -1,6 +1,6 @@
 # Plan de integración — v1.0.1 → v1.0.0
 
-> ## Estado al 2026-12-12
+> ## Estado al 2026-12-13
 >
 > Rama de trabajo: `feat/integracion-v1.0.1` (subida a GitHub, árbol limpio).
 >
@@ -13,12 +13,13 @@
 > | 4 — App Installer (350 apps × choco/winget) | hecha |
 > | 5 — Unattended Setup (UI del generador) | hecha |
 > | 6 — Rediseño de navegación y pulido | hecha |
-> | 7 — i18n: nuevos namespaces × 32 idiomas | **siguiente** (14 ya cubiertos) |
-> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | `npm run check` verde; falta la prueba manual y el changelog |
+> | 7 — i18n: `hardening.json` en los 30 idiomas | hecha |
+> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | **siguiente** — `npm run check` verde; falta la prueba manual y el changelog |
 >
-> **Lo que ya funciona:** `npm run check` pasa entero — 3731 tests en verde, 0
-> fallos. Los 7 fallos que arrastraba la rama están resueltos: dos eran restos
-> del rebrand en los **tests** (`registry-backups` esperaba "Relaunch Kudu",
+> **Lo que ya funciona:** `npm run check` pasa entero — 3875 tests en verde, 0
+> fallos (3731 antes de la fase 7; las 144 nuevas son el barrido de locales que
+> se describe abajo). Los 7 fallos que arrastraba la rama están resueltos: dos
+> eran restos del rebrand en los **tests** (`registry-backups` esperaba "Relaunch Kudu",
 > `build-portable-zip` esperaba `Kudu-Portable-*.zip`, y en ambos el código ya
 > decía REDRUM), y los otros cinco describían la implementación de
 > `electron-updater` que se quitó a propósito: 1.0.0 es una versión única sin
@@ -47,10 +48,26 @@
 > y nunca pasó por traducción: los 57 ajustes del Escudo de privacidad y las 146
 > descripciones del catálogo de bloatware. El proceso principal las sigue
 > mandando en inglés como `defaultValue`, porque la CLI no tiene renderer; el
-> renderer las resuelve por id contra `hardening.json`. Inglés y español
-> escritos; los otros 30 idiomas caen en la fase 7 y hasta entonces leen el
-> inglés, igual que antes. **Es decir: el grueso de la fase 7 ya no es generar
-> namespaces nuevos, sino traducir estos dos a los 30 idiomas que faltan.**
+> renderer las resuelve por id contra `hardening.json`.
+>
+> **Fase 7 (hecha).** Los 203 textos — los 57 ajustes del Escudo de privacidad,
+> con rótulo y descripción, más las 146 descripciones del catálogo de bloatware —
+> están traducidos a los 28 idiomas que faltaban, sin pasar por
+> `scripts/translate.js` ni por una `OPENAI_API_KEY`: los tradujo Claude
+> directamente y se fusionaron con un script posicional, de modo que cada fichero
+> conserva intactas el resto de sus claves. Ninguno cae ya en el inglés. Conviene
+> saber que los idiomas son **30, no 32**: `src/renderer/src/locales` tiene 30
+> carpetas, y las tablas de este documento que dicen 32 vienen del análisis
+> inicial, no del repositorio.
+>
+> `hardening.test.ts` pasa de comprobar sólo inglés y español a barrer las 30
+> carpetas: por cada idioma verifica que no falte ningún ajuste ni paquete, que
+> ninguna descripción siga siendo la inglesa y que no sobre ninguna clave. Son
+> 150 pruebas donde antes había 6, así que un idioma nuevo queda cubierto en
+> cuanto aparece su carpeta, y uno que se quede en el *fallback* inglés falla.
+> Los rótulos se excluyen de la comprobación de traducción a propósito: varios
+> son nombres de producto (`Cortana`, `Microsoft Copilot`, `Click To Do`,
+> `Windows Recall`) y son iguales en todos los idiomas.
 >
 > Enlaces rotos corregidos de camino: `/privacy-shield` y `/network-cleanup` en
 > `tools-mapping.ts` nunca existieron, y el catch-all de React Router los mandaba
