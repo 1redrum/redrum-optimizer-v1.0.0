@@ -1,7 +1,5 @@
 import { registerCustomFoldersIpc } from './custom-folders.ipc'
-import { registerAppSpaceIpc } from './app-space.ipc'
 import { registerAppPrivacyIpc } from './app-privacy.ipc'
-import { registerStorageHistoryIpc } from './storage-history.ipc'
 import { userInfo } from 'os'
 import { isPortable } from '../services/portable'
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
@@ -23,7 +21,6 @@ import { registerStartupManagerIpc } from './startup-manager.ipc'
 import { registerDebloaterIpc } from './debloater.ipc'
 import { registerTweaksIpc } from './tweaks.ipc'
 import { registerDiskAnalyzerIpc } from './disk-analyzer.ipc'
-import { registerDiskTrimIpc } from './disk-trim.ipc'
 import { registerNetworkCleanupIpc } from './network-cleanup.ipc'
 import { registerMalwareScannerIpc } from './malware-scanner.ipc'
 import { registerPrivacyShieldIpc } from './privacy-shield.ipc'
@@ -101,7 +98,6 @@ function currentUserName(): string | undefined {
 
 export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerCustomFoldersIpc(getWindow)
-  registerAppSpaceIpc()
   registerAppPrivacyIpc()
   registerRecoveryIpc()
   registerCleanupReceiptsIpc()
@@ -119,9 +115,7 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerStartupManagerIpc()
   registerDebloaterIpc(getWindow)
   registerTweaksIpc(getWindow)
-  registerStorageHistoryIpc(getWindow)
   registerDiskAnalyzerIpc(getWindow)
-  registerDiskTrimIpc(getWindow)
   registerNetworkCleanupIpc()
   registerMalwareScannerIpc(getWindow)
   registerUninstallLeftoversIpc(getWindow)

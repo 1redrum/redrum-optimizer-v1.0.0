@@ -1,5 +1,3 @@
-import { AppSpacePage } from './pages/AppSpacePage'
-import { StorageHistoryPage } from './pages/StorageHistoryPage'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
@@ -19,7 +17,6 @@ import { AppInstallerPage } from './pages/AppInstallerPage'
 import { DriverManagerPage } from './pages/DriverManagerPage'
 import { DiskAnalyzerPage } from './pages/DiskAnalyzerPage'
 import { DiskRepairPage } from './pages/DiskRepairPage'
-import { DiskMaintenancePage } from './pages/DiskMaintenancePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { NetworkCleanupPage } from './pages/NetworkCleanupPage'
 import { MalwareScannerPage } from './pages/MalwareScannerPage'
@@ -157,11 +154,8 @@ export function App() {
             <Route path="/registry" element={<RegistryPage />} />
             <Route path="/context-menu" element={<ContextMenuCleanerPage />} />
             <Route path="/startup" element={<StartupPage />} />
-            <Route path="/storage-history" element={<StorageHistoryPage />} />
             <Route path="/disk" element={<DiskAnalyzerPage />} />
-            <Route path="/app-space" element={<AppSpacePage />} />
             <Route path="/disk-repair" element={<DiskRepairPage />} />
-            <Route path="/disk-maintenance" element={<DiskMaintenancePage />} />
             <Route path="/network" element={<NetworkCleanupPage />} />
             <Route path="/malware" element={<MalwareScannerPage />} />
             <Route path="/game-mode" element={<GameModePage />} />

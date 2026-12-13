@@ -264,7 +264,7 @@
   "tweaks.adobetelemetry.description": "Blocks Adobe's telemetry and licensing endpoints in the hosts file. May break Creative Cloud sign-in",
   "tweaks.powershelltelemetry.description": "Opts every account on this PC out of PowerShell telemetry, not just yours",
   "tweaks.cleantemp.mappedReason": "Handled by the Cleaner, with exclusion rules and a deletion log",
-  "tweaks.cleanmgr.mappedReason": "Handled by Disk Maintenance, where you choose what to clean",
+  "tweaks.cleanmgr.mappedReason": "Handled by the Cleaner, which shows what it will remove first",
   "tweaks.emptyrecycle.mappedReason": "Handled by the Cleaner, which shows what it will empty first",
   "tweaks.browserhistory.mappedReason": "Handled by the Browser Cleaner, which checks the browser is closed first",
   "tweaks.sfc.mappedReason": "Handled by Disk Repair, with live progress",

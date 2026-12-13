@@ -20,7 +20,6 @@ import {
   RotateCcw,
   ChevronRight,
   Wrench,
-  Eraser,
   Cpu,
   Package,
   Eye,
@@ -48,7 +47,6 @@ interface SubItemDef {
   path: string
   badge?: boolean
   cloudTier?: 'basic' | 'pro'
-  section?: 'storageOverview' | 'storageDiskCare'
 }
 
 interface NavItemDef {
@@ -175,38 +173,15 @@ const navGroups: NavGroup[] = [
       },
       {
         icon: HardDrive,
-        labelKey: 'diskTools',
-        label: 'Storage',
-        path: '/disk',
-        children: [
-          {
-            icon: HardDrive,
-            labelKey: 'disk:pageTitle',
-            label: 'Storage Overview',
-            path: '/disk',
-            section: 'storageOverview'
-          },
-          { icon: Package, labelKey: 'appSpace:pageTitle', label: 'App Space', path: '/app-space' },
-          {
-            icon: History,
-            labelKey: 'disk:storage.title',
-            label: 'Storage History',
-            path: '/storage-history'
-          },
-          {
-            icon: Wrench,
-            labelKey: 'disk:repairTitle',
-            label: 'Windows Repair',
-            path: '/disk-repair',
-            section: 'storageDiskCare'
-          },
-          {
-            icon: Eraser,
-            labelKey: 'disk:maintenanceTitle',
-            label: 'Disk Maintenance',
-            path: '/disk-maintenance'
-          }
-        ]
+        labelKey: 'disk:pageTitle',
+        label: 'Disk Analyzer',
+        path: '/disk'
+      },
+      {
+        icon: Wrench,
+        labelKey: 'disk:repairTitle',
+        label: 'Windows Repair',
+        path: '/disk-repair'
       }
     ]
   },
@@ -644,7 +619,6 @@ function NavItem({
               : (child.label ?? '')
             return (
               <Fragment key={child.path}>
-                {child.section && <SubmenuSection section={child.section} />}
                 <button
                   type="button"
                   onClick={() => navigate(child.path)}
@@ -691,15 +665,6 @@ function NavItem({
   )
 }
 
-function SubmenuSection({ section }: { section: NonNullable<SubItemDef['section']> }) {
-  const { t } = useTranslation('sidebar')
-  return (
-    <div className="sidebar-submenu-heading" role="presentation">
-      {t(section)}
-    </div>
-  )
-}
-
 function FlyoutMenu({
   buttonRef,
   popoverRef,
@@ -724,8 +689,7 @@ function FlyoutMenu({
     const rect = buttonRef.current.getBoundingClientRect()
     // If near the bottom of the screen, open upward
     const spaceBelow = window.innerHeight - rect.top
-    const sectionHeight = items.filter((item) => item.section).length * 30
-    const menuHeight = Math.min(items.length * 36 + sectionHeight + 12, window.innerHeight - 24)
+    const menuHeight = Math.min(items.length * 36 + 12, window.innerHeight - 24)
     const top = Math.max(12, spaceBelow < menuHeight + 20 ? rect.bottom - menuHeight : rect.top)
     setPos({ top, left: rect.right + 6 })
   }, [buttonRef, items.length])
@@ -788,7 +752,6 @@ function FlyoutMenu({
             : (child.label ?? '')
           return (
             <Fragment key={child.path}>
-              {child.section && <SubmenuSection section={child.section} />}
               <button
                 role="menuitem"
                 onClick={() => onSelect(child.path)}

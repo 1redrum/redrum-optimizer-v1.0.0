@@ -51,7 +51,7 @@ export const MAPPED_TOOLS: MappedTool[] = [
   {
     v101Id: 'cleanmgr',
     labelKey: 'tweaks.cleanmgr.label',
-    route: '/disk-maintenance',
+    route: '/cleaner',
     channel: IPC.SYSTEM_CLEAN,
     reasonKey: 'tweaks.cleanmgr.mappedReason'
   },
@@ -65,7 +65,7 @@ export const MAPPED_TOOLS: MappedTool[] = [
   {
     v101Id: 'browserhistory',
     labelKey: 'tweaks.browserhistory.label',
-    route: '/privacy-shield',
+    route: '/privacy',
     channel: IPC.BROWSER_CLEAN,
     reasonKey: 'tweaks.browserhistory.mappedReason'
   },
@@ -86,7 +86,7 @@ export const MAPPED_TOOLS: MappedTool[] = [
   {
     v101Id: 'resetnetwork',
     labelKey: 'tweaks.resetnetwork.label',
-    route: '/network-cleanup',
+    route: '/network',
     channel: IPC.NETWORK_CLEAN,
     reasonKey: 'tweaks.resetnetwork.mappedReason'
   }

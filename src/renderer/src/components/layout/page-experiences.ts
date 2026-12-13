@@ -42,13 +42,6 @@ export interface PageExperience {
 
 // Each tool describes its own workflow. These are instructions, never progress or scan results.
 export const pageExperiences: Record<string, PageExperience> = {
-  '/app-space': { key: 'appSpace', icon: AppWindow, family: 'storage' },
-  '/storage-history': {
-    key: 'storageHistory',
-    icon: FolderClock,
-    family: 'storage',
-    steps: ['trackFolder', 'captureSnapshot', 'compareGrowth']
-  },
   '/recovery': {
     key: 'recovery',
     icon: RotateCcw,
@@ -90,12 +83,6 @@ export const pageExperiences: Record<string, PageExperience> = {
     icon: Wrench,
     family: 'storage',
     steps: ['chooseCheck', 'runCheck', 'readReport']
-  },
-  '/disk-maintenance': {
-    key: 'maintenance',
-    icon: HardDrive,
-    family: 'storage',
-    steps: ['reviewDrives', 'chooseMaintenance', 'runSelected']
   },
   '/network': {
     key: 'network',

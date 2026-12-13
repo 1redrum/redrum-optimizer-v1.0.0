@@ -5,21 +5,9 @@ export const IPC = {
   CUSTOM_FOLDERS_REMOVE: 'custom-folders:remove',
   CUSTOM_FOLDERS_SCAN: 'custom-folders:scan',
   CUSTOM_FOLDERS_TRASH: 'custom-folders:trash',
-  APP_SPACE_SCAN: 'app-space:scan',
-  APP_SPACE_REVIEW: 'app-space:review',
-  APP_SPACE_RETAIN: 'app-space:retain',
   SCHEDULE_AUTHORIZE: 'schedule:authorize',
   SCHEDULE_RUNTIME: 'schedule:runtime',
   SCHEDULE_RUN_NOW: 'schedule:run-now',
-  STORAGE_HISTORY_LIST: 'storage-history:list',
-  STORAGE_HISTORY_ADD: 'storage-history:add',
-  STORAGE_HISTORY_CONFIGURE: 'storage-history:configure',
-  STORAGE_HISTORY_CAPTURE: 'storage-history:capture',
-  STORAGE_HISTORY_CANCEL: 'storage-history:cancel',
-  STORAGE_HISTORY_DELETE: 'storage-history:delete',
-  STORAGE_HISTORY_COMPARE: 'storage-history:compare',
-  STORAGE_HISTORY_EXPORT: 'storage-history:export',
-  STORAGE_HISTORY_OPEN: 'storage-history:open',
   RECOVERY_REMOVE: 'recovery:remove',
   RECOVERY_LIST: 'recovery:list',
   RECOVERY_RESTORE: 'recovery:restore',
@@ -116,9 +104,6 @@ export const IPC = {
   DISK_REPAIR_PROGRESS: 'disk:repair:progress',
 
   // Disk maintenance (SSD TRIM)
-  DISK_TRIM_LIST: 'disk:trim:list',
-  DISK_TRIM_RUN: 'disk:trim:run',
-  DISK_TRIM_PROGRESS: 'disk:trim:progress',
 
   // Network cleanup
   NETWORK_SCAN: 'cleaner:network:scan',

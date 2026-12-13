@@ -264,7 +264,7 @@
   "tweaks.adobetelemetry.description": "Bloquea en el fichero hosts los dominios de telemetría y licencias de Adobe. Puede romper el inicio de sesión de Creative Cloud",
   "tweaks.powershelltelemetry.description": "Excluye de la telemetría de PowerShell a todas las cuentas del equipo, no solo a la tuya",
   "tweaks.cleantemp.mappedReason": "Lo hace el Limpiador, con reglas de exclusión y registro de borrado",
-  "tweaks.cleanmgr.mappedReason": "Lo hace Mantenimiento de disco, donde eliges qué limpiar",
+  "tweaks.cleanmgr.mappedReason": "Lo hace el Limpiador, que primero te enseña lo que va a borrar",
   "tweaks.emptyrecycle.mappedReason": "Lo hace el Limpiador, que antes muestra qué va a vaciar",
   "tweaks.browserhistory.mappedReason": "Lo hace el Limpiador de navegadores, que antes comprueba que el navegador está cerrado",
   "tweaks.sfc.mappedReason": "Lo hace el Reparador de disco, con progreso en vivo",
