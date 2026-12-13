@@ -14,7 +14,7 @@
 > | 5 — Unattended Setup (UI del generador) | hecha |
 > | 6 — Rediseño de navegación y pulido | hecha |
 > | 7 — i18n: `hardening.json` en los 30 idiomas | hecha |
-> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | **siguiente** — `npm run check` verde; falta la prueba manual y el changelog |
+> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | **en curso** — `npm run check` verde y protocolo escrito; falta ejecutarlo y el changelog |
 >
 > **Lo que ya funciona:** `npm run check` pasa entero — 3875 tests en verde, 0
 > fallos (3731 antes de la fase 7; las 144 nuevas son el barrido de locales que
@@ -101,6 +101,20 @@
 > proceso principal escribe el guion. Los validadores que antes estaban
 > duplicados viven ahora en `shared/tweaks/validation.ts`, una sola copia para
 > el motor, los writers y el generador.
+>
+> **Fase 8 (en curso).** El protocolo de la prueba manual está en
+> [`PRUEBA-MANUAL-FASE-8.md`](PRUEBA-MANUAL-FASE-8.md), y se **genera** desde el
+> catálogo con `npx tsx scripts/phase8-checklist.ts`: escribirlo a mano era
+> garantizar que se desviara en cuanto se añadiera o renombrara un tweak. Para
+> cada uno de los 120 lleva su id, grupo, riesgo, si pide elevación o reinicio, y
+> el comando concreto que confirma el cambio en la máquina con el valor que se
+> espera ver — derivado de sus acciones declarativas, no transcrito. Va en cuatro
+> pasadas por riesgo (35 bajo, 67 medio, 12 alto, 6 irreversible), porque a partir
+> de medio el motor exige punto de restauración y los irreversibles sólo deben
+> tocarse sobre una instantánea desechable. `phase8-checklist.test.ts` lo trata
+> como un snapshot: si el catálogo cambia y nadie regenera el documento, falla.
+>
+> Pendiente: **ejecutarlo en la máquina de pruebas** y el changelog.
 >
 > **Lo que NO se ha probado todavía:** ningún tweak se ha aplicado a una
 > máquina Windows real, y no se ha instalado ninguna app de verdad: el
