@@ -14,12 +14,20 @@
 > | 5 — Unattended Setup (UI del generador) | hecha |
 > | 6 — Rediseño de navegación y pulido | hecha |
 > | 7 — i18n: nuevos namespaces × 32 idiomas | **siguiente** (14 ya cubiertos) |
-> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | pendiente |
+> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | `npm run check` verde; falta la prueba manual y el changelog |
 >
-> **Lo que ya funciona:** `npm run build` pasa. 3975 tests en verde; la suite
-> completa tiene 7 fallos **pre-existentes** en `auto-updater`,
-> `registry-backups` y `build-portable-zip`, todos restos del rebrand
-> Kudu→REDRUM y ninguno introducido por esta integración.
+> **Lo que ya funciona:** `npm run check` pasa entero — 3731 tests en verde, 0
+> fallos. Los 7 fallos que arrastraba la rama están resueltos: dos eran restos
+> del rebrand en los **tests** (`registry-backups` esperaba "Relaunch Kudu",
+> `build-portable-zip` esperaba `Kudu-Portable-*.zip`, y en ambos el código ya
+> decía REDRUM), y los otros cinco describían la implementación de
+> `electron-updater` que se quitó a propósito: 1.0.0 es una versión única sin
+> canal de actualización, así que `auto-updater.ts` conserva sus funciones
+> exportadas pero no comprueba, descarga ni instala nada. La suite nueva fija
+> eso: que no se toque `electron-updater` por ninguna vía, que cada entrada
+> avise en vez de callarse, y que no quede ningún temporizador. Con el updater
+> desactivado, `appimage-launchers.ts` se quedó sin nadie que lo llamara salvo
+> su propio test, y se elimina.
 >
 > La fase 4 añade `services/app-installer.ts` (plan puro + ejecución por
 > winget/choco), su capa IPC y `AppInstallerPage` en `/installer`. El plan se
