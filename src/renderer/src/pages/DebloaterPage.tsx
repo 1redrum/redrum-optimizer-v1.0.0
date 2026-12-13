@@ -409,7 +409,16 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
                   </span>
                 </div>
                 <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                  {app.description}
+                  {/*
+                    The catalogue in the main process still carries the English
+                    description, because the CLI has no renderer to translate
+                    through. Here it is only the fallback: a package whose
+                    translation is missing reads as it did before, never as a
+                    raw key. App names stay as the publisher writes them.
+                  */}
+                  {t(`debloater.packages.${app.packageName}`, {
+                    defaultValue: app.description
+                  })}
                 </p>
               </div>
 

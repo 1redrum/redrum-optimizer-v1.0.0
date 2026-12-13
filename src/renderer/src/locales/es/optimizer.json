@@ -27,7 +27,7 @@
   "state.unknown": "No se ha podido determinar el estado",
   "state.unreadable": "No se ha podido leer el estado actual en este equipo",
   "group.all": "Todos",
-  "group.debloat": "Debloat",
+  "group.debloat": "Bloatware",
   "group.privacy": "Privacidad",
   "group.telemetry": "Telemetría",
   "group.performance": "Rendimiento",

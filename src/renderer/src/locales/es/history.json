@@ -35,7 +35,7 @@
     "loading": "¿Cargando historial de recuperación?",
     "emptyTitle": "Su historial de recuperación comienza aquí",
     "source": {
-      "privacy": "Privacy Shield",
+      "privacy": "Escudo de privacidad",
       "services": "Administrador de servicios",
       "registry": "Limpiador del registro"
     },
@@ -109,7 +109,7 @@
     "retryConfirm": "Reintentar limpieza",
     "clearTitle": "¿Borrar los comprobantes de limpieza?",
     "clearDescription": "Esto elimina permanentemente los comprobantes guardados y su información de reintento. El historial de análisis y el registro de eliminación independiente no cambian.",
-    "loading": "Loading cleanup receipts?"
+    "loading": "Cargando los recibos de limpieza…"
   },
   "pageTitle": "Historial de análisis",
   "pageDescription": "Ver resultados detallados de análisis y limpiezas anteriores.",
@@ -127,7 +127,7 @@
   "typeLabels": {
     "cleaner": "Limpieza del sistema",
     "registry": "Reparación del registro",
-    "debloater": "Debloater",
+    "debloater": "Bloatware",
     "network": "Limpieza de red",
     "drivers": "Limpieza de controladores",
     "malware": "Análisis de malware",
@@ -156,9 +156,9 @@
   },
   "timeline": {
     "filterAll": "Todos",
-    "filterCleaner": "Cleaner",
-    "filterRegistry": "Registry",
-    "filterDebloater": "Debloater",
+    "filterCleaner": "Limpieza",
+    "filterRegistry": "Registro",
+    "filterDebloater": "Bloatware",
     "filterNetwork": "Red",
     "filterDrivers": "Controladores",
     "filterMalware": "Malware",

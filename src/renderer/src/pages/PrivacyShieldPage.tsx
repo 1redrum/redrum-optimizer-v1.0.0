@@ -141,6 +141,24 @@ const categories: CategoryDef[] = [
   }
 ]
 
+/**
+ * The main process still ships every setting's English name and description,
+ * because the CLI and the error reports need them without a renderer. The UI
+ * resolves them through i18n instead, keyed by the setting's id, and falls back
+ * to that English — so a locale that has not been translated yet reads exactly
+ * as it did before, and a new setting never renders as a raw key.
+ */
+function useSettingText(): {
+  label: (s: { id: string; label: string }) => string
+  description: (s: { id: string; description: string }) => string
+} {
+  const { t } = useTranslation('hardening')
+  return {
+    label: (s) => t(`privacy.settings.${s.id}.label`, { defaultValue: s.label }),
+    description: (s) => t(`privacy.settings.${s.id}.description`, { defaultValue: s.description })
+  }
+}
+
 function ScoreRing({ score, size = 80 }: { score: number; size?: number }) {
   const r = (size - 6) / 2
   const circumference = 2 * Math.PI * r
@@ -225,6 +243,7 @@ export function PrivacyShieldPage({ embedded }: { embedded?: boolean }) {
 
 function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
   const { t } = useTranslation('hardening')
+  const settingText = useSettingText()
   // On macOS/Linux elevation happens per-action via a password prompt, so
   // "run as administrator" advice is meaningless there.
   const isWindows = usePlatform().platform === 'win32'
@@ -442,7 +461,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           const reason = result.errors[0]?.reason || t('privacy.unknownError')
           toast.error(
             t(isEnabling ? 'privacy.settingApplyFailed' : 'privacy.settingRevertFailed', {
-              label: setting.label
+              label: settingText.label(setting)
             }),
             { description: reason }
           )
@@ -450,14 +469,14 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           // Operation reported success but system state didn't change (e.g. needs admin)
           toast.error(
             t(isEnabling ? 'privacy.settingApplyFailed' : 'privacy.settingRevertFailed', {
-              label: setting.label
+              label: settingText.label(setting)
             }),
             { description: t(isWindows ? 'privacy.adminRequired' : 'privacy.settingNotApplied') }
           )
         } else {
           toast.success(
             t(newSetting.enabled ? 'privacy.settingEnabled' : 'privacy.settingDisabled', {
-              label: setting.label
+              label: settingText.label(setting)
             })
           )
         }
@@ -753,7 +772,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                   className="text-[11px] font-mono"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  {err.label}: {err.reason}
+                  {settingText.label(err)}: {err.reason}
                 </p>
               ))}
             </div>
@@ -902,7 +921,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="text-[13px] font-medium text-zinc-300">
-                                {setting.label}
+                                {settingText.label(setting)}
                               </span>
                               {setting.requiresAdmin && (
                                 <span
@@ -917,11 +936,13 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                               )}
                             </div>
                             <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-dim)' }}>
-                              {setting.description}
+                              {settingText.description(setting)}
                             </p>
                             {depMissing && depSetting && (
                               <p className="mt-0.5 text-[10px]" style={{ color: 'var(--accent)' }}>
-                                {t('privacy.requiresSettingEnabled', { label: depSetting.label })}
+                                {t('privacy.requiresSettingEnabled', {
+                                  label: settingText.label(depSetting)
+                                })}
                               </p>
                             )}
                           </div>

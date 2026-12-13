@@ -256,7 +256,7 @@
     "viewProtection": "Ver protección"
   },
   "schedules": {
-    "upcoming": "Próximamente",
+    "upcoming": "Próximas",
     "enabled_one": "{{count}} rutina activa",
     "enabled_other": "{{count}} rutinas activas",
     "conditions": "Horarios planificados. Las condiciones de ejecución pueden aplazar una tarea."

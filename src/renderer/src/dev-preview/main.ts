@@ -328,8 +328,15 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   privacyScan: () => ({
     settings: empty
       ? []
-      : ['Diagnostic data', 'Advertising ID', 'Activity history'].map((label, i) => ({
-          id: 'preview-privacy-' + i,
+      : // Real ids from the shipped catalogue, so the preview resolves the same
+        // translations the app does. Invented ids always fell back to English,
+        // which is exactly the bug this fixture should be able to show.
+        [
+          { id: 'telemetry-level', label: 'Windows Telemetry' },
+          { id: 'advertising-id', label: 'Advertising ID' },
+          { id: 'activity-history', label: 'Activity History' }
+        ].map(({ id, label }, i) => ({
+          id,
           category: 'telemetry',
           label,
           description: 'Review this Windows privacy preference.',
