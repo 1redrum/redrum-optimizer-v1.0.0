@@ -2,7 +2,16 @@ import { lstat, opendir, realpath, stat } from 'fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { isExcluded } from './file-utils'
 import { mountPoints } from './mount-points'
-import type { StorageRow } from '../../shared/storage-history'
+/**
+ * One directory's measured size. It used to live in shared/storage-history,
+ * which went with the Storage History page; measureStorageScope is still used
+ * by custom folders and the downloads claim, so the shape moves here with it.
+ */
+export interface StorageRow {
+  path: string
+  bytes: number
+  files: number
+}
 
 /** Check every ancestor; lstat on only the final path would follow parent junctions. */
 export async function validateStorageRoot(path: string): Promise<string> {

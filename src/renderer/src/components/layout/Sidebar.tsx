@@ -2,8 +2,8 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  LayoutDashboard,
   Sparkles,
+  SlidersHorizontal,
   Database,
   Zap,
   HardDrive,
@@ -13,40 +13,30 @@ import {
   Info,
   ShieldAlert,
   Shield,
-  Radar,
-  Activity,
   Trash2,
   Download,
   CalendarClock,
   Gamepad2,
   RotateCcw,
-  Bug,
   ChevronRight,
-  CopyCheck,
-  FileUp,
-  FolderX,
-  ShieldAlert as ShieldAlertIcon,
   Wrench,
-  Eraser,
   Cpu,
   Package,
   Eye,
   Server,
   Flame,
+  Home,
   PackageMinus,
-  Cloud,
-  Mail,
+  PackagePlus,
+  FileCode2,
   MousePointerClick,
   X
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { LucideIcon } from 'lucide-react'
-import { useThreatMonitorStore } from '@/stores/threat-monitor-store'
 import { useUpdaterStore } from '@/stores/updater-store'
 import { useDriverStore } from '@/stores/driver-store'
 import { useGameModeStore } from '@/stores/game-mode-store'
-import { useCveStore } from '@/stores/cve-store'
-import { useBreachStore } from '@/stores/breach-store'
 import { usePlatform } from '@/hooks/usePlatform'
 import { useSettingsStore } from '@/stores/settings-store'
 
@@ -57,7 +47,6 @@ interface SubItemDef {
   path: string
   badge?: boolean
   cloudTier?: 'basic' | 'pro'
-  section?: 'storageOverview' | 'storageFileCleanup' | 'storageDiskCare'
 }
 
 interface NavItemDef {
@@ -74,10 +63,70 @@ interface NavGroup {
   items: NavItemDef[]
 }
 
+/**
+ * Four groups, in the order the work usually happens: tune the machine, clean
+ * and protect it, then manage what is installed on it. Home stays ungrouped at
+ * the top because it is the landing page, not a category.
+ *
+ * Optimizer, Bloatware Remover and Unattended Setup are the three pages ported
+ * from v1.0.1 and they share one model — pick declarative tweaks, review, apply
+ * — so they sit together under Optimize. Unattended Setup used to live under
+ * Software, where it read as a package manager and nobody found it.
+ */
 const navGroups: NavGroup[] = [
   {
     items: [
-      { icon: LayoutDashboard, labelKey: 'dashboard', label: 'Home', path: '/' },
+      {
+        icon: Home,
+        labelKey: 'dashboard',
+        label: 'Home',
+        path: '/performance'
+      }
+    ]
+  },
+  {
+    headingKey: 'optimizeHeading',
+    heading: 'Optimize',
+    items: [
+      {
+        icon: SlidersHorizontal,
+        labelKey: 'optimizer:title',
+        label: 'Optimizer',
+        path: '/optimizer'
+      },
+      {
+        icon: PackageMinus,
+        labelKey: 'hardening:debloater.pageTitle',
+        label: 'Bloatware Remover',
+        path: '/debloater'
+      },
+      {
+        icon: FileCode2,
+        labelKey: 'optimizer:unattended.pageTitle',
+        label: 'Unattended Setup',
+        path: '/unattended'
+      },
+      {
+        icon: Zap,
+        labelKey: 'performance',
+        label: 'Performance',
+        path: '/services',
+        children: [
+          {
+            icon: Server,
+            labelKey: 'hardening:serviceManager.pageTitle',
+            label: 'Services',
+            path: '/services'
+          },
+          { icon: Gamepad2, labelKey: 'gameMode', label: 'Game Mode', path: '/game-mode' }
+        ]
+      }
+    ]
+  },
+  {
+    headingKey: 'cleanProtectHeading',
+    heading: 'Clean & Protect',
+    items: [
       {
         icon: Sparkles,
         labelKey: 'cleaner',
@@ -119,34 +168,26 @@ const navGroups: NavGroup[] = [
             label: 'Privacy',
             path: '/privacy'
           },
-          { icon: Flame, labelKey: 'firewallAudit', label: 'Firewall Audit', path: '/firewall' },
+          { icon: Flame, labelKey: 'firewallAudit', label: 'Firewall Audit', path: '/firewall' }
         ]
       },
       {
-        icon: Activity,
-        labelKey: 'performance',
-        label: 'Performance',
-        path: '/performance',
-        children: [
-          {
-            icon: Activity,
-            labelKey: 'performance:pageTitle',
-            label: 'Live Performance',
-            path: '/performance'
-          },
-          {
-            icon: Server,
-            labelKey: 'hardening:serviceManager.pageTitle',
-            label: 'Services',
-            path: '/services'
-          },
-          { icon: Gamepad2, labelKey: 'gameMode', label: 'Game Mode', path: '/game-mode' }
-        ]
+        icon: HardDrive,
+        labelKey: 'disk:pageTitle',
+        label: 'Disk Analyzer',
+        path: '/disk'
+      },
+      {
+        icon: Wrench,
+        labelKey: 'disk:repairTitle',
+        label: 'Windows Repair',
+        path: '/disk-repair'
       }
     ]
   },
   {
     headingKey: 'maintainHeading',
+    heading: 'Manage',
     items: [
       {
         icon: Package,
@@ -154,6 +195,12 @@ const navGroups: NavGroup[] = [
         label: 'Software',
         path: '/software',
         children: [
+          {
+            icon: PackagePlus,
+            labelKey: 'updates:appInstaller.pageTitle',
+            label: 'App Installer',
+            path: '/installer'
+          },
           {
             icon: Download,
             labelKey: 'updates:softwareUpdater.pageTitle',
@@ -173,82 +220,10 @@ const navGroups: NavGroup[] = [
             path: '/uninstaller'
           },
           {
-            icon: PackageMinus,
-            labelKey: 'hardening:debloater.pageTitle',
-            label: 'Bloatware Remover',
-            path: '/debloater'
-          },
-          {
             icon: MousePointerClick,
             labelKey: 'contextMenu:pageTitle',
             label: 'Context Menu',
             path: '/context-menu'
-          }
-        ]
-      },
-      {
-        icon: HardDrive,
-        labelKey: 'diskTools',
-        label: 'Storage',
-        path: '/disk',
-        children: [
-          {
-            icon: HardDrive,
-            labelKey: 'disk:pageTitle',
-            label: 'Storage Overview',
-            path: '/disk',
-            section: 'storageOverview'
-          },
-          { icon: Package, labelKey: 'appSpace:pageTitle', label: 'App Space', path: '/app-space' },
-          {
-            icon: History,
-            labelKey: 'disk:storage.title',
-            label: 'Storage History',
-            path: '/storage-history'
-          },
-          {
-            icon: FileUp,
-            labelKey: 'downloads:pageTitle',
-            label: 'Downloads Review',
-            path: '/downloads',
-            section: 'storageFileCleanup'
-          },
-          {
-            icon: CopyCheck,
-            labelKey: 'duplicates:pageTitle',
-            label: 'Duplicate Finder',
-            path: '/duplicates'
-          },
-          {
-            icon: FileUp,
-            labelKey: 'largeFiles:pageTitle',
-            label: 'Large File Finder',
-            path: '/large-files'
-          },
-          {
-            icon: FolderX,
-            labelKey: 'emptyFolders:pageTitle',
-            label: 'Empty Folder Cleaner',
-            path: '/empty-folders'
-          },
-          {
-            icon: ShieldAlertIcon,
-            labelKey: 'fileShredder:pageTitle',
-            label: 'File Shredder',
-            path: '/file-shredder'
-          },
-          {
-            icon: Wrench,
-            labelKey: 'disk:repairTitle',
-            label: 'Windows Repair',
-            path: '/disk-repair',
-            section: 'storageDiskCare'
-          },
-          {
-            icon: Eraser,
-            labelKey: 'disk:maintenanceTitle',
-            label: 'Disk Maintenance',
-            path: '/disk-maintenance'
           }
         ]
       },
@@ -298,16 +273,7 @@ function useBadgeCounts(): Record<string, number> {
   )
   const updaterApps = useUpdaterStore((s) => s.apps)
   const driverUpdates = useDriverStore((s) => s.updates)
-  const threatSnapshot = useThreatMonitorStore((s) => s.snapshot)
-  const threatCount =
-    (threatSnapshot?.flaggedConnections.length ?? 0) + (threatSnapshot?.flaggedDns.length ?? 0)
   const gameModeActive = useGameModeStore((s) => s.active)
-  const cveTotal = useCveStore((s) => s.total)
-  const breachEmails = useBreachStore((s) => s.emails)
-  const breachTotal = breachEmails.reduce(
-    (sum, e) => sum + e.breaches.filter((b) => !b.acknowledgedAt).length,
-    0
-  )
 
   const softwareUpdateCount = softwareUpdaterNotifications ? updaterApps.length : 0
   const updatesCount = softwareUpdateCount + driverUpdates.length
@@ -316,10 +282,7 @@ function useBadgeCounts(): Record<string, number> {
     '/updates': softwareUpdateCount,
     '/software': updatesCount,
     '/drivers': driverUpdates.length,
-    '/threat-monitor': threatCount,
-    '/game-mode': gameModeActive ? 1 : 0,
-    '/cve': cveTotal,
-    '/breach-monitor': breachTotal
+    '/game-mode': gameModeActive ? 1 : 0
   }
 }
 
@@ -348,9 +311,10 @@ export function Sidebar() {
   const filteredNavGroups = navGroups.map((group) => ({
     ...group,
     items: group.items
+      // Bloatware Remover is a top-level item now, so its platform check has to
+      // run here; as a child it was filtered one level down.
       .filter((item) => {
-        if (item.path === '/registry' && !features.registry) return false
-        if (item.path === '/game-mode' && !features.gameMode) return false
+        if (item.path === '/debloater' && !features.debloater) return false
         return true
       })
       .map((item) => {
@@ -358,7 +322,6 @@ export function Sidebar() {
         const filtered = item.children.filter((child) => {
           if (child.path === '/game-mode' && !features.gameMode) return false
           if (child.path === '/registry' && !features.registry) return false
-          if (child.path === '/debloater' && !features.debloater) return false
           if (child.path === '/drivers' && !features.drivers) return false
           if (child.path === '/context-menu' && !features.contextMenu) return false
           if (child.path === '/firewall' && !features.firewallAudit) return false
@@ -377,8 +340,7 @@ export function Sidebar() {
       .flatMap((group) => group.items)
       .find((item) => item.children?.some((child) => child.path === location.pathname))
     if (activeParent) setOpenSubmenu(activeParent.path)
-    else if (['/settings', '/about'].includes(location.pathname))
-      setOpenSubmenu('/settings')
+    else if (['/settings', '/about'].includes(location.pathname)) setOpenSubmenu('/settings')
   }, [location.pathname])
 
   // Keep group totals separate: a parent can share its path with a child.
@@ -435,7 +397,9 @@ export function Sidebar() {
                   className="text-[10px] font-semibold uppercase tracking-[0.15em]"
                   style={{ color: 'var(--text-faint)' }}
                 >
-                  {group.heading ?? (group.headingKey ? t(group.headingKey) : '')}
+                  {group.headingKey
+                    ? t(group.headingKey, { defaultValue: group.heading ?? '' })
+                    : (group.heading ?? '')}
                 </span>
                 <div className="h-px flex-1" style={{ background: 'var(--border-subtle)' }} />
               </div>
@@ -591,7 +555,7 @@ function NavItem({
             ? {
                 background: 'var(--nav-active-bg)',
                 color: 'var(--nav-active-fg)',
-                boxShadow: '0 6px 18px rgba(11,40,31,.12)'
+                boxShadow: 'var(--nav-active-shadow)'
               }
             : { color: 'var(--nav-inactive-fg)' }
         }
@@ -620,7 +584,7 @@ function NavItem({
             className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none"
             style={{
               background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-              color: '#0a0600',
+              color: 'var(--text-on-accent)',
               boxShadow: '0 0 8px rgba(244, 244, 245,0.3)'
             }}
             aria-label={`${badgeCount ?? 1}`}
@@ -655,7 +619,6 @@ function NavItem({
               : (child.label ?? '')
             return (
               <Fragment key={child.path}>
-                {child.section && <SubmenuSection section={child.section} />}
                 <button
                   type="button"
                   onClick={() => navigate(child.path)}
@@ -702,15 +665,6 @@ function NavItem({
   )
 }
 
-function SubmenuSection({ section }: { section: NonNullable<SubItemDef['section']> }) {
-  const { t } = useTranslation('sidebar')
-  return (
-    <div className="sidebar-submenu-heading" role="presentation">
-      {t(section)}
-    </div>
-  )
-}
-
 function FlyoutMenu({
   buttonRef,
   popoverRef,
@@ -735,8 +689,7 @@ function FlyoutMenu({
     const rect = buttonRef.current.getBoundingClientRect()
     // If near the bottom of the screen, open upward
     const spaceBelow = window.innerHeight - rect.top
-    const sectionHeight = items.filter((item) => item.section).length * 30
-    const menuHeight = Math.min(items.length * 36 + sectionHeight + 12, window.innerHeight - 24)
+    const menuHeight = Math.min(items.length * 36 + 12, window.innerHeight - 24)
     const top = Math.max(12, spaceBelow < menuHeight + 20 ? rect.bottom - menuHeight : rect.top)
     setPos({ top, left: rect.right + 6 })
   }, [buttonRef, items.length])
@@ -799,7 +752,6 @@ function FlyoutMenu({
             : (child.label ?? '')
           return (
             <Fragment key={child.path}>
-              {child.section && <SubmenuSection section={child.section} />}
               <button
                 role="menuitem"
                 onClick={() => onSelect(child.path)}
@@ -824,7 +776,7 @@ function FlyoutMenu({
                     className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none"
                     style={{
                       background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                      color: '#0a0600',
+                      color: 'var(--text-on-accent)',
                       boxShadow: '0 0 6px rgba(244, 244, 245,0.3)'
                     }}
                     aria-hidden="true"
@@ -838,7 +790,7 @@ function FlyoutMenu({
                     className="flex h-[16px] min-w-[16px] items-center justify-center rounded-full px-1 text-[8px] font-bold leading-none"
                     style={{
                       background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                      color: '#0a0600',
+                      color: 'var(--text-on-accent)',
                       boxShadow: '0 0 6px rgba(244, 244, 245,0.3)'
                     }}
                   >

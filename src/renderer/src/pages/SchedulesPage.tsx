@@ -506,7 +506,7 @@ function ScheduleCard({
             {entry.autoApply && (
               <span
                 className="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
-                style={{ background: 'var(--accent-muted-bg)', color: 'var(--accent)' }}
+                style={{ color: 'var(--accent)' }}
               >
                 {t('card.autoApplyBadge')}
               </span>
@@ -604,21 +604,21 @@ function ScheduleCard({
           {entry.lastRunStatus === 'success' && (
             <CheckCircle2
               className="h-3.5 w-3.5 shrink-0"
-              style={{ color: '#22c55e' }}
+              style={{ color: 'var(--text-primary)' }}
               strokeWidth={1.8}
             />
           )}
           {entry.lastRunStatus === 'partial' && (
             <AlertTriangle
               className="h-3.5 w-3.5 shrink-0"
-              style={{ color: '#eab308' }}
+              style={{ color: 'var(--warning)' }}
               strokeWidth={1.8}
             />
           )}
           {entry.lastRunStatus === 'failed' && (
             <XCircle
               className="h-3.5 w-3.5 shrink-0"
-              style={{ color: '#ef4444' }}
+              style={{ color: 'var(--danger)' }}
               strokeWidth={1.8}
             />
           )}
@@ -1150,13 +1150,7 @@ function ScheduleDialog({
         </div>
 
         {autoApply && (
-          <div
-            className="mb-6 flex items-start gap-3 rounded-xl p-3"
-            style={{
-              background: 'var(--accent-muted-bg)',
-              border: '1px solid rgba(244, 244, 245,0.12)'
-            }}
-          >
+          <div className="mb-6 flex items-start gap-3 rounded-xl p-3">
             <AlertTriangle
               className="mt-0.5 h-4 w-4 shrink-0"
               style={{ color: 'var(--accent)' }}

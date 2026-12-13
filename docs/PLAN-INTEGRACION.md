@@ -1,5 +1,146 @@
 # Plan de integración — v1.0.1 → v1.0.0
 
+> ## Estado al 2026-12-13
+>
+> Rama de trabajo: `feat/integracion-v1.0.1` (subida a GitHub, árbol limpio).
+>
+> | Fase | Estado |
+> |---|---|
+> | 0 — Red de seguridad (git, baseline) | hecha |
+> | 1 — Catálogo: 120 tweaks, 350 apps, autounattend, fusión del Debloater | hecha |
+> | 2 — Motor, lector de estado, 5 escritores, capa IPC | hecha |
+> | 3 — OptimizerPage + panel de licencia + paleta de marca | hecha |
+> | 4 — App Installer (350 apps × choco/winget) | hecha |
+> | 5 — Unattended Setup (UI del generador) | hecha |
+> | 6 — Rediseño de navegación y pulido | hecha |
+> | 7 — i18n: `hardening.json` en los 30 idiomas | hecha |
+> | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | **en curso** — `npm run check` verde y protocolo escrito; falta ejecutarlo y el changelog |
+>
+> **Lo que ya funciona:** `npm run check` pasa entero — 3875 tests en verde, 0
+> fallos (3731 antes de la fase 7; las 144 nuevas son el barrido de locales que
+> se describe abajo). Los 7 fallos que arrastraba la rama están resueltos: dos
+> eran restos del rebrand en los **tests** (`registry-backups` esperaba "Relaunch Kudu",
+> `build-portable-zip` esperaba `Kudu-Portable-*.zip`, y en ambos el código ya
+> decía REDRUM), y los otros cinco describían la implementación de
+> `electron-updater` que se quitó a propósito: 1.0.0 es una versión única sin
+> canal de actualización, así que `auto-updater.ts` conserva sus funciones
+> exportadas pero no comprueba, descarga ni instala nada. La suite nueva fija
+> eso: que no se toque `electron-updater` por ninguna vía, que cada entrada
+> avise en vez de callarse, y que no quede ningún temporizador. Con el updater
+> desactivado, `appimage-launchers.ts` se quedó sin nadie que lo llamara salvo
+> su propio test, y se elimina.
+>
+> La fase 4 añade `services/app-installer.ts` (plan puro + ejecución por
+> winget/choco), su capa IPC y `AppInstallerPage` en `/installer`. El plan se
+> calcula sin tocar la máquina, así que la página puede decir de antemano qué
+> app no se puede instalar y por qué.
+>
+> **Poda posterior a la fase 6 (petición del usuario).** Se eliminan ocho
+> páginas enteras, no sólo del menú: las cinco de Limpieza de archivos
+> (Revisión de Descargas, Buscador de duplicados, Buscador de archivos grandes,
+> Limpiador de carpetas vacías, Destructor de archivos) y tres más —
+> Mantenimiento del disco (una página para un solo botón), Historial de
+> almacenamiento (capturas manuales) y Espacio de aplicaciones (lo cubren el
+> Desinstalador y el Limpiador). De 33 rutas a 25, y la barra lateral cabe sin
+> desplazarse. Almacenamiento deja de tener submenú.
+>
+> También se saca a i18n lo que el proceso principal mandaba escrito en inglés
+> y nunca pasó por traducción: los 57 ajustes del Escudo de privacidad y las 146
+> descripciones del catálogo de bloatware. El proceso principal las sigue
+> mandando en inglés como `defaultValue`, porque la CLI no tiene renderer; el
+> renderer las resuelve por id contra `hardening.json`.
+>
+> **Fase 7 (hecha).** Los 203 textos — los 57 ajustes del Escudo de privacidad,
+> con rótulo y descripción, más las 146 descripciones del catálogo de bloatware —
+> están traducidos a los 28 idiomas que faltaban, sin pasar por
+> `scripts/translate.js` ni por una `OPENAI_API_KEY`: los tradujo Claude
+> directamente y se fusionaron con un script posicional, de modo que cada fichero
+> conserva intactas el resto de sus claves. Ninguno cae ya en el inglés. Conviene
+> saber que los idiomas son **30, no 32**: `src/renderer/src/locales` tiene 30
+> carpetas, y las tablas de este documento que dicen 32 vienen del análisis
+> inicial, no del repositorio.
+>
+> `hardening.test.ts` pasa de comprobar sólo inglés y español a barrer las 30
+> carpetas: por cada idioma verifica que no falte ningún ajuste ni paquete, que
+> ninguna descripción siga siendo la inglesa y que no sobre ninguna clave. Son
+> 150 pruebas donde antes había 6, así que un idioma nuevo queda cubierto en
+> cuanto aparece su carpeta, y uno que se quede en el *fallback* inglés falla.
+> Los rótulos se excluyen de la comprobación de traducción a propósito: varios
+> son nombres de producto (`Cortana`, `Microsoft Copilot`, `Click To Do`,
+> `Windows Recall`) y son iguales en todos los idiomas.
+>
+> Enlaces rotos corregidos de camino: `/privacy-shield` y `/network-cleanup` en
+> `tools-mapping.ts` nunca existieron, y el catch-all de React Router los mandaba
+> a Inicio. Los plurales del Modo de juego usaban `_plural`, que i18next 26 no
+> resuelve. Tres tests nuevos (`navigation.test.ts`, `hardening.test.ts`) cierran
+> esas puertas.
+>
+> La fase 6 reorganiza la barra lateral en cuatro grupos con título —
+> **Optimize**, **Clean & Protect**, **Manage**, con Inicio suelto arriba — y
+> sube Unattended Setup a Optimize, junto a Optimizer y Bloatware Remover: las
+> tres páginas portadas de v1.0.1 comparten modelo (elegir ajustes declarativos,
+> revisar, aplicar) y estaba enterrada bajo Software, donde se leía como un
+> gestor de paquetes. También limpia lo que apuntaba a páginas que ya no
+> existen: cinco entradas de `page-experiences.ts` y tres contadores de badge
+> (`/threat-monitor`, `/cve`, `/breach-monitor`, `/cloud`,
+> `/performance-diagnostics`). `/optimizer` no tenía entrada de experiencia, así
+> que su cabecera salía sin el rótulo de familia ni los tres pasos que sí
+> muestran sus dos páginas hermanas; ahora las 33 rutas tienen experiencia y no
+> sobra ninguna. El centinela `KUDU_SYSTEM_PROTECTION_DISABLED` del aviso 7 pasa
+> a `REDRUM_`. En las tres páginas nuevas, los filtros del Optimizer van dentro
+> de una tarjeta como los presets, el estado de carga dice qué está leyendo en
+> vez de girar en silencio, y los dos estados vacíos ofrecen quitar los filtros
+> en vez de dejar al usuario encallado.
+>
+> La fase 5 añade `shared/tweaks/script.ts`, que convierte los ajustes
+> declarativos en el PowerShell del primer inicio, y `UnattendedPage` en
+> `/unattended`. 118 de los 120 ajustes se renderizan; `onedrive` y `aifiles`
+> quedan fuera a propósito, porque mueven o borran archivos y las
+> comprobaciones que hacen eso seguro viven en el motor. La página los nombra
+> en vez de callarlos. El renderer nunca envía PowerShell: manda ids y el
+> proceso principal escribe el guion. Los validadores que antes estaban
+> duplicados viven ahora en `shared/tweaks/validation.ts`, una sola copia para
+> el motor, los writers y el generador.
+>
+> **Fase 8 (en curso).** El protocolo de la prueba manual está en
+> [`PRUEBA-MANUAL-FASE-8.md`](PRUEBA-MANUAL-FASE-8.md), y se **genera** desde el
+> catálogo con `npx tsx scripts/phase8-checklist.ts`: escribirlo a mano era
+> garantizar que se desviara en cuanto se añadiera o renombrara un tweak. Para
+> cada uno de los 120 lleva su id, grupo, riesgo, si pide elevación o reinicio, y
+> el comando concreto que confirma el cambio en la máquina con el valor que se
+> espera ver — derivado de sus acciones declarativas, no transcrito. Va en cuatro
+> pasadas por riesgo (35 bajo, 67 medio, 12 alto, 6 irreversible), porque a partir
+> de medio el motor exige punto de restauración y los irreversibles sólo deben
+> tocarse sobre una instantánea desechable. `phase8-checklist.test.ts` lo trata
+> como un snapshot: si el catálogo cambia y nadie regenera el documento, falla.
+>
+> Pendiente: **ejecutarlo en la máquina de pruebas** y el changelog.
+>
+> **Lo que NO se ha probado todavía:** ningún tweak se ha aplicado a una
+> máquina Windows real, y no se ha instalado ninguna app de verdad: el
+> instalador está verificado por tests y por la vista previa, no contra winget
+> ni Chocolatey reales. Todo está verificado por tests y por la vista previa de
+> producto (`npm run dev:ui`, datos de muestra, no toca el sistema). La
+> verificación real necesita `npm run dev` y una máquina de pruebas.
+>
+> **Para ver la UI sin tocar el equipo:**
+> `npm run dev:ui` → http://127.0.0.1:5186/ui-preview.html
+> `#/optimizer` y `#/installer` para las páginas nuevas, `?onboarding=1` para
+> el asistente de bienvenida, `?theme=light` para el modo claro.
+>
+> **Generadores del port** (idempotentes, se re-ejecutan contra el checkout de
+> v1.0.1 que está en el Escritorio):
+> ```
+> node scripts/port-v101-tweaks.js  <ruta-v1.0.1> --write
+> node scripts/port-v101-apps.js    <ruta-v1.0.1> --write
+> node scripts/port-v101-labels.js  <ruta-v1.0.1> --write
+> ```
+>
+> **Decisiones que conviene no revisar desde cero:** la sección 6 (lo que no se
+> porta y por qué), la 7 (avisos técnicos) y el denylist de `manualservices` en
+> `src/shared/tweaks/catalog/services.ts`.
+
+
 Fecha del análisis: 2026-12-08
 Base definitiva: **redrum-optimizer-v1.0.0**
 Referencia (no se modifica): **redrum-optimizer-v1.0.1**
@@ -155,7 +296,7 @@ src/renderer/src/
 | 0 | Red de seguridad | git en v1.0.0 (hecho), rama de trabajo, baseline de `typecheck` + `test` | ambos verdes antes de empezar |
 | 1 | Datos | portar los 128 tweaks a `shared/tweaks/catalog` con `read`/`apply`/`revert`/riesgo. Fusionar los 31 Appx nuevos. Catálogo de 350 apps. | tests unitarios por tweak; `validate:rules` |
 | 2 | Motor | `tweak-engine`, `tweak-registry`, IPC, undo vía `recovery-store` | tests del motor; dry-run que no toca el sistema |
-| 3 | UI base | `OptimizerPage` con grupos, estado real, filtro, presets, cajón de aplicación con progreso | funciona en `npm run dev` |
+| 3 | UI base | `OptimizerPage` con grupos, estado real, filtro, presets, cajón de aplicación con progreso. Incluye el panel de **Estado de licencia** (lee `SoftwareLicensingProduct` y enlaza a la activación oficial de Windows), que sustituye a `installmas`. | funciona en `npm run dev` |
 | 4 | App Installer | ruta de instalación winget/choco + buscador + 13 categorías + instalación masiva | instalación real de 2-3 apps |
 | 5 | Unattended | generador de `autounattend.xml` | XML validado |
 | 6 | Rediseño UI | reorganizar la sidebar (38 páginas → grupos coherentes), espaciado, jerarquía, motion, estados vacíos y de carga | capturas antes/después |
@@ -171,7 +312,20 @@ siguiente. Si algo rompe una función existente de v1.0.0, se revierte esa fase.
 
 **`installmas`** (tab tools) — ejecuta *Microsoft Activation Scripts*, que evita la
 activación de licencia de Windows y Office. Es el único de los 129 que queda fuera.
-Los otros 128 se portan completos.
+Los otros 128 se portan completos. En su lugar, la fase 3 añade un panel de
+**Estado de licencia** que lee la activación real del sistema.
+
+### Tres funciones separadas, no recortadas
+
+A petición del usuario, las tres partes destructivas que v1.0.1 ejecutaba como
+efecto secundario de otra cosa se portan completas, pero como entradas propias y
+etiquetadas, y fuera de los presets:
+
+| Entrada | Qué recupera | Qué se añade respecto a v1.0.1 |
+|---|---|---|
+| `onedrive` | la migración de archivos fuera de la carpeta OneDrive | aborta si hay archivos sólo-en-nube; no borra la carpeta hasta verificar que todo llegó; mueve antes de desinstalar |
+| `resetsecuritypolicy` | el `secedit /configure` que corría dentro de `defaultupdate` | es un tweak con su nombre real, no una línea oculta en el radio de updates |
+| `manualservicesfull` | la lista de 190 servicios sin filtrar | convive con `manualservices`, que es la filtrada; la UI dice qué rompe cada servicio crítico |
 
 ---
 

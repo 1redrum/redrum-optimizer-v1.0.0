@@ -54,7 +54,237 @@
     "unknownError": "Tuntematon virhe",
     "requiresSettingEnabled": "Ota ensin käyttöön \"{{label}}\"",
     "adminRequired": "Yritä suorittaa järjestelmänvalvojana",
-    "settingNotApplied": "Järjestelmä ei ilmoittanut muutoksesta — se saattaa vaatia uudelleenkäynnistyksen tai asetusta voi hallita toinen profiili"
+    "settingNotApplied": "Järjestelmä ei ilmoittanut muutoksesta — se saattaa vaatia uudelleenkäynnistyksen tai asetusta voi hallita toinen profiili",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windowsin telemetria",
+        "description": "Rajoita diagnostiikkatietojen keruu vähimmäistasolle (vain suojaustaso)"
+      },
+      "activity-history": {
+        "label": "Toimintohistoria",
+        "description": "Estä Windowsia seuraamasta ja synkronoimasta sovellusten ja tiedostojen käyttöäsi"
+      },
+      "publish-activity": {
+        "label": "Käyttäjän toimintojen julkaiseminen",
+        "description": "Estä Windowsia lähettämästä toimintojasi Microsoftille"
+      },
+      "feedback-frequency": {
+        "label": "Palautepyynnöt",
+        "description": "Poista käytöstä Microsoftin säännölliset palautepyynnöt ja kyselyt"
+      },
+      "handwriting-telemetry": {
+        "label": "Käsinkirjoitustiedot",
+        "description": "Lopeta käsinkirjoitus- ja kirjoitustietojen lähettäminen Microsoftille"
+      },
+      "input-personalization": {
+        "label": "Syötteen mukauttaminen",
+        "description": "Poista käytöstä kirjoittamisen ja kynäsyötteen mukautustietojen keruu"
+      },
+      "tailored-experiences": {
+        "label": "Räätälöidyt kokemukset",
+        "description": "Estä Microsoftia käyttämästä diagnostiikkatietoja vinkkien ja mainosten mukauttamiseen"
+      },
+      "app-launch-tracking": {
+        "label": "Sovellusten käynnistyksen seuranta",
+        "description": "Estä Windowsia seuraamasta, mitä sovelluksia avaat, Käynnistä-valikon \"parantamiseksi\""
+      },
+      "advertising-id": {
+        "label": "Mainostunnus",
+        "description": "Poista käytöstä yksilöllinen mainostunnus, jolla sovellukset seuraavat sinua"
+      },
+      "suggested-content": {
+        "label": "Ehdotettu sisältö Asetuksissa",
+        "description": "Estä Microsoftia näyttämästä sovellusehdotuksia ja mainoksia Asetuksissa"
+      },
+      "tips-notifications": {
+        "label": "Vinkit ja ehdotukset",
+        "description": "Poista käytöstä Windowsin vinkit, niksit ja ehdotusilmoitukset"
+      },
+      "start-suggestions": {
+        "label": "Käynnistä-valikon ehdotukset",
+        "description": "Poista käytöstä sovellusehdotukset (mainokset) Käynnistä-valikossa"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight lukitusnäytössä",
+        "description": "Poista käytöstä Microsoft Spotlight -mainokset ja -ehdotukset lukitusnäytössä"
+      },
+      "silently-installed-apps": {
+        "label": "Hiljaisesti asennetut sovellukset",
+        "description": "Estä Windowsia asentamasta automaattisesti mainostettuja sovelluksia"
+      },
+      "preinstalled-apps": {
+        "label": "Esiasennettujen sovellusten ehdotukset",
+        "description": "Estä Windowsia ehdottamasta esiasennettuja sovelluksia, joita et ole koskaan käyttänyt"
+      },
+      "bing-start-menu": {
+        "label": "Bing Käynnistä-valikossa",
+        "description": "Estä hakukyselyjen lähettäminen Bingiin Käynnistä-valikosta"
+      },
+      "bing-web-search": {
+        "label": "Bingin verkkotulokset",
+        "description": "Poista käytöstä verkkotulokset Windowsin haussa — hae vain paikallisesti"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Poista Cortana käytöstä — lopettaa resurssien kulutuksen taustalla ja tietojen keruun"
+      },
+      "search-highlights": {
+        "label": "Haun kohokohdat",
+        "description": "Poista käytöstä suosittujen hakujen ehdotukset ja verkkosisältö hakukentässä"
+      },
+      "store-search-suggestions": {
+        "label": "Storen hakuehdotukset",
+        "description": "Poista käytöstä Microsoft Storen hakuehdotukset, jotka lähettävät kyselyt Microsoftille"
+      },
+      "clipboard-sync": {
+        "label": "Leikepöydän pilvisynkronointi",
+        "description": "Estä leikepöydän tietojen synkronointi laitteiden välillä pilven kautta"
+      },
+      "clipboard-history": {
+        "label": "Leikepöydän historia",
+        "description": "Poista käytöstä leikepöydän historia, joka säilyttää kopioidut tekstit ja kuvat"
+      },
+      "settings-sync": {
+        "label": "Asetusten synkronointi",
+        "description": "Lopeta Windowsin asetusten, teemojen ja salasanojen synkronointi Microsoft-tilillesi"
+      },
+      "find-my-device": {
+        "label": "Etsi laitteeni",
+        "description": "Poista käytöstä Microsoftin sijaintiin perustuva laitteen seuranta"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Poista tekoälyavustaja Microsoft Copilot käytöstä koko Windowsissa"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Poista käytöstä Windows Recall, tekoälyn luoma kuvakaappaushistoria, joka tallentaa kaiken näytöllä"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Poista käytöstä Click To Don tekoälyanalyysi näytön tekstistä ja kuvista"
+      },
+      "ai-service-autostart": {
+        "label": "Tekoälypalvelujen automaattinen käynnistys",
+        "description": "Estä tekoälypalveluja käynnistymästä automaattisesti taustalla"
+      },
+      "edge-ai-features": {
+        "label": "Edgen Compose-tekoäly",
+        "description": "Poista käytöstä Edgen tekoälytoiminnot tekstin laatimiseen ja uudelleenkirjoittamiseen"
+      },
+      "paint-ai": {
+        "label": "Paintin tekoälytoiminnot",
+        "description": "Poista käytöstä kuvien luonnin tekoälytoiminnot Microsoft Paintissa"
+      },
+      "notepad-ai": {
+        "label": "Muistion tekoälytoiminnot",
+        "description": "Poista käytöstä tekstin uudelleenkirjoituksen tekoälytoiminnot Microsoftin Muistiossa"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack-palvelu",
+        "description": "Poista käytöstä Yhdistetyt käyttökokemukset ja telemetria -palvelu"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push -palvelu",
+        "description": "Poista käytöstä telemetriaan käytetty WAP Push -viestien reitityspalvelu"
+      },
+      "service-delivery-optimization": {
+        "label": "Toimituksen optimointi",
+        "description": "Poista käytöstä Windows Updaten P2P-jakaminen — tietokone lakkaa lähettämästä päivitystietoja muille laitteille"
+      },
+      "service-mapsbroker": {
+        "label": "Karttojen välityspalvelu",
+        "description": "Poista käytöstä Ladattujen karttojen hallinta — tarpeeton taustapalvelu"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Yhteensopivuuden arvioija",
+        "description": "Poista käytöstä Microsoftin telemetriankerääjä yhteensopivuustiedoille"
+      },
+      "task-program-data-updater": {
+        "label": "Ohjelmatietojen päivitin",
+        "description": "Poista käytöstä taustatehtävä, joka lähettää ohjelmien telemetriaa"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-välityspalvelin",
+        "description": "Poista käytöstä telemetriatietojen keruu autochk-välityspalvelimen kautta"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-koostaja",
+        "description": "Poista käytöstä asiakaskokemuksen parannusohjelman tietojen lähetys"
+      },
+      "task-usb-ceip": {
+        "label": "USB-CEIP",
+        "description": "Poista käytöstä USB-laitteiden käyttöä koskevan telemetrian keruu"
+      },
+      "task-disk-diagnostic": {
+        "label": "Levydiagnostiikan kerääjä",
+        "description": "Poista käytöstä levyn diagnostiikkatietojen keruu ja lähetys"
+      },
+      "task-feedback-dm": {
+        "label": "Palautteen DM-asiakas",
+        "description": "Poista käytöstä palautteeseen liittyvä laitehallinnan telemetriatehtävä"
+      },
+      "task-maps-update": {
+        "label": "Karttojen päivitystehtävä",
+        "description": "Poista käytöstä karttatietojen automaattinen lataus taustalla"
+      },
+      "task-maps-toast": {
+        "label": "Karttojen ilmoitustehtävä",
+        "description": "Poista käytöstä Kartat-sovelluksen ilmoitustehtävä"
+      },
+      "edge-metrics": {
+        "label": "Edgen mittaritietojen raportointi",
+        "description": "Estä Edgeä lähettämästä käyttö- ja kaatumistietoja Microsoftille"
+      },
+      "edge-site-info": {
+        "label": "Edgen sivustotietojen keruu",
+        "description": "Estä Edgeä lähettämästä sivustojen URL-osoitteita Microsoftille palvelujen parantamiseksi"
+      },
+      "edge-personalization": {
+        "label": "Edgen mukauttamisraportointi",
+        "description": "Estä Edgeä lähettämästä selaushistoriaa mainosten mukauttamiseen"
+      },
+      "edge-copilot-cdp": {
+        "label": "Copilotin sivujen käyttöoikeus Edgessä (CDP)",
+        "description": "Estä Copilotia lukemasta sivujesi sisältöä Chrome DevTools Protocolin kautta"
+      },
+      "edge-copilot-page": {
+        "label": "Sivun konteksti Copilotille Edgessä",
+        "description": "Estä Copilotia käyttämästä sivun kontekstia sisällön analysointiin"
+      },
+      "edge-discover": {
+        "label": "Discoverin sivujen skannaus Edgessä",
+        "description": "Estä Discover-toimintoa skannaamasta sivujen sisältöä"
+      },
+      "edge-sidebar": {
+        "label": "Edgen sivupalkki",
+        "description": "Poista käytöstä Edgen sivupalkki ja sen taustalla tekemä tietojen keruu"
+      },
+      "edge-shopping": {
+        "label": "Edgen ostosavustaja",
+        "description": "Poista käytöstä Edgen hintavertailu, joka seuraa ostoksiasi"
+      },
+      "chrome-metrics": {
+        "label": "Chromen mittaritietojen raportointi",
+        "description": "Estä Chromea lähettämästä käyttö- ja kaatumistietoja Googlelle"
+      },
+      "chrome-feedback": {
+        "label": "Chromen käyttäjäpalaute",
+        "description": "Estä Chromea keräämästä ja lähettämästä käyttäjäpalautetietoja"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chromen laajennettu turvallinen selaus",
+        "description": "Estä Chromea lähettämästä laajennettuja URL- ja latausraportteja Googlelle"
+      },
+      "firefox-telemetry": {
+        "label": "Firefoxin telemetria",
+        "description": "Poista käytöstä Firefoxin telemetriatietojen keruu ja lähetys Mozillalle"
+      },
+      "firefox-default-agent": {
+        "label": "Firefoxin oletusselainagentti",
+        "description": "Poista käytöstä taustaagentti, joka raportoi selaimen käyttötiedot Mozillalle"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetria ja tiedonkeruu",
@@ -119,7 +349,155 @@
     "categoryGaming": "Pelaaminen",
     "categoryMedia": "Media",
     "categoryCommunication": "Viestintä",
-    "categoryUtility": "Apuohjelmat"
+    "categoryUtility": "Apuohjelmat",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D-mallien katseluohjelma — käytetään harvoin",
+      "Microsoft.BingNews": "Uutiskokooja, jossa on mainoksia",
+      "Microsoft.BingWeather": "Sääsovellus, jossa on mainoksia",
+      "Clipchamp.Clipchamp": "Videoeditori — markkinoi maksullista tilausta",
+      "Microsoft.549981C3F5F10": "Ääniavustaja — kuluttaa resursseja taustalla",
+      "Microsoft.WindowsFeedbackHub": "Palautteen lähetystyökalu Windows Insider -käyttäjille",
+      "Microsoft.GetHelp": "Windowsin ohjesovellus — ohjaa verkkotukeen",
+      "microsoft.windowscommunicationsapps": "Sisäänrakennetut Sähköposti ja Kalenteri — useimmat suosivat Outlookia tai verkkosähköpostia",
+      "Microsoft.WindowsMaps": "Windows Kartat — useimmat suosivat Google Mapsia selaimessa",
+      "Microsoft.News": "Uutissyöte, jossa on mainoksia ja seurantaa",
+      "Microsoft.MicrosoftSolitaireCollection": "Pasianssi, jossa on mainoksia ja Xbox-integraatio",
+      "Microsoft.Getstarted": "Vinkit-sovellus — Microsoftin palvelujen mainossisältöä",
+      "Microsoft.Todos": "Tehtävienhallinta — tarpeeton, jos käytät muita työkaluja",
+      "Microsoft.MixedReality.Portal": "VR/AR-portaali — tarpeeton ilman VR-kuulokkeita",
+      "Microsoft.ZuneVideo": "Videosoitin — useimmat suosivat VLC:tä tai MPC:tä",
+      "Microsoft.MicrosoftOfficeHub": "Officen mainoskeskus — ei itse Office-paketti",
+      "Microsoft.Office.OneNote": "OneNoten UWP-sovellus — työpöytäversio on erillinen",
+      "Microsoft.OutlookForWindows": "Uusi Outlook-sovellus — korvaa Sähköpostin ja käyttää verkkoversiota",
+      "Microsoft.MSPaint": "Windowsin Paint — poista vain, jos käytät toista kuvankäsittelyohjelmaa",
+      "Microsoft.People": "Yhteystietojen kokooja — synkronoituu Microsoft-tilin kanssa",
+      "Microsoft.YourPhone": "Puhelimen ja tietokoneen yhdistävä sovellus — suorittaa taustapalveluja",
+      "Microsoft.PowerAutomateDesktop": "Työpöydän automatisointityökalu — yritysominaisuus",
+      "MicrosoftCorporationII.QuickAssist": "Etäavun työkalu",
+      "Microsoft.SkypeApp": "Skypen UWP-versio — useimmat suosivat Teamsia tai Discordia",
+      "Microsoft.MicrosoftStickyNotes": "Muistilaput — synkronoituvat Microsoft-tilin kanssa",
+      "MSTeams": "Teamsin henkilökohtainen versio — käynnistyy itsestään ja pyörii taustalla",
+      "Microsoft.WindowsSoundRecorder": "Yksinkertainen äänitallennin",
+      "MicrosoftWindows.Client.WebExperience": "Tehtäväpalkin pienoisohjelmat — käyttävät Edge WebViewia ja resursseja taustalla",
+      "Microsoft.XboxApp": "Xboxin kumppanisovellus",
+      "Microsoft.XboxGamingOverlay": "Pelipeite — lisää syötteen viivettä",
+      "Microsoft.XboxSpeechToTextOverlay": "Xboxin helppokäyttöisyyspeite",
+      "Microsoft.ZuneMusic": "Musiikkisoitin — lopetettu, korvattu Mediasoittimella",
+      "Microsoft.BingSearch": "Bing-haun integrointi — verkkohaut tehtäväpalkista",
+      "Microsoft.GamingApp": "Xboxin PC-sovellus pelikirjastolle ja sosiaalisille toiminnoille",
+      "Microsoft.Edge.GameAssist": "Edgen pelipeitteen avustaja",
+      "Microsoft.Copilot": "Tekoälyavustaja — suorittaa taustapalveluja ja kerää tietoja",
+      "Microsoft.MicrosoftJournal": "Digitaalinen päiväkirjasovellus — käytetään harvoin",
+      "Microsoft.Windows.DevHome": "Kehittäjien määritystyökalu — useimmille tarpeeton",
+      "Microsoft.MSPaint3D": "3D-maalaussovellus — Microsoft on lopettanut sen",
+      "Microsoft.Print3D": "3D-tulostussovellus — käytetään harvoin",
+      "Microsoft.MicrosoftPowerBIForWindows": "Liiketoiminta-analytiikka — yritysominaisuus",
+      "Microsoft.Office.Sway": "Esitysten luontityökalu — verkkopohjainen vaihtoehto on olemassa",
+      "Microsoft.OneConnect": "Matkapuhelinliittymien hallintasovellus",
+      "Microsoft.Microsoft365Companions": "Microsoft 365:n mainostava kumppanisovellus",
+      "Microsoft.NetworkSpeedTest": "Nopeustesti — verkkovaihtoehtoja on saatavilla",
+      "Microsoft.RemoteDesktop": "Etätyöpöydän UWP-asiakasohjelma",
+      "Microsoft.XboxIdentityProvider": "Xbox-kirjautumisen kehys — tarvitaan vain Xbox-peleihin",
+      "Microsoft.Xbox.TCUI": "Xbox-käyttöliittymän kehys — tarvitaan vain Xbox-peleihin",
+      "Microsoft.WindowsAlarms": "Hälytykset ja kello -sovellus — poista, jos et tarvitse sitä",
+      "Microsoft.MicrosoftPCManager": "Tietokoneen optimointityökalu — tarpeeton REDRUMin rinnalla",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Tekoälykeskus Copilot+-tietokoneille — tekoälypalveluja taustalla",
+      "MicrosoftCorporationII.MicrosoftFamily": "Perheturvallisuus ja lapsilukko",
+      "DellInc.DellSupportAssistforPCs": "Dellin tukityökalu — raskas resursseille ja ilmoituksille",
+      "DellInc.DellDigitalDelivery": "Dellin ohjelmistojen toimituspalvelu",
+      "DellInc.DellCommandUpdate": "Dellin ohjain- ja BIOS-päivitin",
+      "AD2F1837.HPPrinterControl": "HP-tulostimen hallinta — tarpeeton ilman HP-tulostinta",
+      "AD2F1837.HPWolfSecurity": "HP:n suojauspaketti — tarpeeton Windows Defenderin rinnalla",
+      "E046963F.LenovoCompanion": "Lenovon järjestelmänhallinta — raskaita taustapalveluja",
+      "E0469640.LenovoUtility": "Lenovon apuohjelma",
+      "McAfee": "Esiasennettu virustorjunta — tarpeeton Windows Defenderin rinnalla",
+      "Norton": "Esiasennettu virustorjunta — tarpeeton Windows Defenderin rinnalla",
+      "WildTangentGames": "Esiasennettu pelialusta — käyttäytyy mainosohjelman tavoin",
+      "Disney.37853FC22B2CE": "Suoratoistosovellus — esiasennettu mainos",
+      "SpotifyAB.SpotifyMusic": "Musiikin suoratoisto — esiasennettu mainos",
+      "BytedancePte.Ltd.TikTok": "Sosiaalinen media — esiasennettu mainos",
+      "Facebook.InstagramBeta": "Sosiaalinen media — esiasennettu mainos",
+      "Facebook.Facebook": "Sosiaalinen media — esiasennettu mainos",
+      "king.com.CandyCrushSaga": "Esiasennettu peli, jossa on mikromaksuja",
+      "king.com.CandyCrushFriends": "Esiasennettu peli, jossa on mikromaksuja",
+      "king.com.BubbleWitch3Saga": "Esiasennettu peli, jossa on mikromaksuja",
+      "Gameloft.MarchofEmpires": "Esiasennettu peli, jossa on mikromaksuja",
+      "Gameloft.Asphalt8Airborne": "Esiasennettu peli, jossa on mikromaksuja",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Esiasennettu kasinopeli",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Esiasennettu peli, jossa on mikromaksuja",
+      "GameloftSA.DisneyMagicKingdoms": "Esiasennettu peli, jossa on mikromaksuja",
+      "Zynga.FarmVille2CountryEscape": "Esiasennettu peli, jossa on mikromaksuja",
+      "G5Entertainment.HiddenCity": "Esiasennettu peli, jossa on mikromaksuja",
+      "flaaboronlineGmbH.RoyalRevolt2": "Esiasennettu peli, jossa on mikromaksuja",
+      "4DF9E0F8.Netflix": "Suoratoistosovellus — esiasennettu mainos",
+      "AmazonVideo.PrimeVideo": "Suoratoistosovellus — esiasennettu mainos",
+      "HuluLLC.HuluPlus": "Suoratoistosovellus — esiasennettu mainos",
+      "7EE7776C.LinkedInforWindows": "Sosiaalinen media — esiasennettu mainos",
+      "9E2F88E3.Twitter": "Sosiaalinen media — esiasennettu mainos",
+      "Viber.Viber": "Viestisovellus — esiasennettu mainos",
+      "PandoraMediaInc.29680B314EFC2": "Musiikin suoratoisto — esiasennettu mainos",
+      "ClearChannelRadioDigital.iHeartRadio": "Radion suoratoisto — esiasennettu mainos",
+      "TuneIn.TuneInRadio": "Radion suoratoisto — esiasennettu mainos",
+      "CAF9E577.Plex": "Mediapalvelimen asiakasohjelma — esiasennettu mainos",
+      "SlingTV.SlingTV": "Suoran television suoratoisto — esiasennettu mainos",
+      "ShazamEntertainmentLtd.Shazam": "Musiikin tunnistus — esiasennettu mainos",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Kielten oppiminen — esiasennettu mainos",
+      "Flipboard.Flipboard": "Uutiskokooja — esiasennettu mainos",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Kuvankäsittelyohjelma — esiasennettu mainos",
+      "AutodeskSketchBook.SketchBook": "Piirustussovellus — esiasennettu mainos",
+      "Drawboard.DrawboardPDF": "PDF-editori — esiasennettu mainos",
+      "Fitbit.FitbitCoach": "Kuntoilumittari — esiasennettu mainos",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Kuvankäsittelyohjelma — esiasennettu mainos",
+      "AmazonMobileLLC.AmazonShopping": "Ostossovellus — esiasennettu mainos",
+      "WinZipComputing.WinZipUniversal": "Pakkaustyökalu — ilmaisia vaihtoehtoja on saatavilla",
+      "AD2F1837.HPDesktopSupportUtilities": "HP:n tukiapuohjelmat pöytäkoneille",
+      "AD2F1837.HPQuickDrop": "HP:n tiedostonsiirtotyökalu — suorittaa taustapalveluja",
+      "AD2F1837.HPSystemInformation": "HP:n järjestelmätietotyökalu — tarpeeton Windowsin rinnalla",
+      "AD2F1837.HPPrivacySettings": "HP:n tietosuojan määritystyökalu",
+      "AD2F1837.HPSupportAssistant": "HP:n tukityökalu — raskas resursseille ja ilmoituksille",
+      "AD2F1837.HPEasyClean": "HP:n näppäimistölukko puhdistusta varten",
+      "AD2F1837.HPSureShieldAI": "HP:n tekoälypohjainen suojaus — tarpeeton Windows Defenderin rinnalla",
+      "AD2F1837.HPAIExperienceCenter": "HP:n tekoälytoimintojen keskus",
+      "AD2F1837.HPWorkWell": "HP:n hyvinvoinnin ja tuottavuuden seuranta",
+      "AD2F1837.HPPowerManager": "HP:n akunhallintatyökalu",
+      "AD2F1837.myHP": "HP:n tilin ja laitteiden hallinta",
+      "DellInc.DellMobileConnect": "Dellin puhelinintegraatio — suorittaa taustapalveluja",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovon yritysasetusten palvelu",
+      "Microsoft.3DBuilder": "3D-mallinnussovellus, jonka Microsoft lopetti vuonna 2019",
+      "Microsoft.AppConnector": "Lopetettu sovellusten linkityspalvelu",
+      "Microsoft.BingFoodAndDrink": "Lopetettu Bing-sisältösovellus",
+      "Microsoft.BingHealthAndFitness": "Lopetettu Bing-sisältösovellus",
+      "Microsoft.BingTranslator": "Korvattu verkkoversiolla",
+      "Microsoft.BingTravel": "Lopetettu Bing-sisältösovellus",
+      "Microsoft.BingFinance": "Lopetettu Bing-sisältösovellus",
+      "Microsoft.BingSports": "Lopetettu Bing-sisältösovellus",
+      "Microsoft.Office.Lens": "Asiakirjaskanneri, jonka Microsoft lopetti",
+      "Microsoft.Wallet": "Lopetettu maksupalvelu",
+      "Microsoft.Whiteboard": "Yhteiskäyttöinen taulu, vaatii työ- tai koulutilin",
+      "UserExperienceImprovementProgram": "CEIP-ohjelman telemetriakomponentti",
+      "Microsoft.CommsPhone": "Vanha Windows Phonen puhelusovellus",
+      "Microsoft.WindowsPhone": "Vanha Windows Phonen kumppanisovellus",
+      "Microsoft.Messaging": "Vanha Windows Phonen tekstiviestisovellus",
+      "Microsoft.GroupMe10": "Windowsin mukana toimitettava ryhmäkeskustelusovellus",
+      "Microsoft.MinecraftUWP": "Esiasennettu kokeiluversio monissa OEM-koneissa",
+      "ACGMediaPlayer": "Kolmannen osapuolen mediasoitin, jonka OEM-valmistajat toimittavat",
+      "ActiproSoftwareLLC": "Kehittäjien ohjausobjektin esittely, jonka OEM-valmistajat toimittavat",
+      "DropboxOEM": "Esiasennettu Dropbox-mainos",
+      "EclipseManager": "Kolmannen osapuolen sovellus, jonka OEM-valmistajat toimittavat",
+      "OneCalendar": "Kolmannen osapuolen kalenteri, jonka OEM-valmistajat toimittavat",
+      "RandomSaladGamesLLC": "Esiasennettuja kevyitä pelejä",
+      "Royal Revolt": "Esiasennettu peli, jossa on sovelluksen sisäisiä ostoksia",
+      "Speed Test": "Esiasennettu verkon nopeustesti",
+      "Wunderlist": "Lopetettu tehtäväsovellus, korvattu To Do -sovelluksella",
+      "HiddenCityMysteryofShadows": "Esiasennettu peli, jossa on sovelluksen sisäisiä ostoksia",
+      "Dolby": "Dolby Atmoksen kokeiluversio, jonka OEM-valmistajat esiasentavat",
+      "Microsoft.HEIFImageExtension": "Koodekki .heic-kuville — sen poistaminen rikkoo valokuvien pikkukuvat Resurssienhallinnassa ja iPhonen .heic-kuvien avaamisen",
+      "Microsoft.HEVCVideoExtension": "Koodekki H.265-videolle — sen poistaminen rikkoo H.265/HEVC-videon toiston, mukaan lukien useimmat puhelintallenteet",
+      "Microsoft.VP9VideoExtensions": "Koodekki VP9-videolle — sen poistaminen rikkoo VP9-videon toiston, jota YouTube ja WebM-tiedostot käyttävät",
+      "Microsoft.RawImageExtension": "Koodekki kameran RAW-tiedostoille — sen poistaminen rikkoo RAW-tiedostojen esikatselun Resurssienhallinnassa ja Kuvissa",
+      "Microsoft.WebpImageExtension": "Koodekki .webp-kuville — sen poistaminen rikkoo .webp-kuvien avaamisen, ja niitä käyttää nykyään useimmat sivustot",
+      "Microsoft.WebMediaExtensions": "Koodekit OGG:lle ja WebM:lle — niiden poistaminen rikkoo OGG- ja WebM-median toiston"
+    }
   },
   "serviceManager": {
     "pageTitle": "Palvelujen hallinta",

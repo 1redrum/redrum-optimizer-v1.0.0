@@ -1,5 +1,6 @@
 import { memo, useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { chartTooltipPropsWithGuide } from '@/lib/chart-theme'
 import {
   AreaChart,
   Area,
@@ -67,13 +68,7 @@ export const TimeSeriesChart = memo(function TimeSeriesChart({
             tickFormatter={(value) => (isDisk ? String(value) : value + '%')}
           />
           <Tooltip
-            contentStyle={{
-              background: 'var(--flyout-bg)',
-              border: '1px solid var(--border-strong)',
-              borderRadius: 8,
-              fontSize: 12,
-              color: 'var(--text-primary)'
-            }}
+            {...chartTooltipPropsWithGuide}
             labelFormatter={(value) => new Date(Number(value)).toLocaleTimeString()}
             formatter={(value) => [
               Number(value).toFixed(1) + (isDisk ? ' ' + t('chartDiskUnit') : '%')

@@ -54,7 +54,237 @@
     "unknownError": "未知错误",
     "requiresSettingEnabled": "请先启用“{{label}}”",
     "adminRequired": "请尝试以管理员身份运行",
-    "settingNotApplied": "系统未报告此更改 —— 可能需要重启，或该设置由其他配置文件管理"
+    "settingNotApplied": "系统未报告此更改 —— 可能需要重启，或该设置由其他配置文件管理",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows 遥测",
+        "description": "将诊断数据收集设为最低（仅安全级别）"
+      },
+      "activity-history": {
+        "label": "活动历史记录",
+        "description": "阻止 Windows 跟踪并同步你的应用和文件使用情况"
+      },
+      "publish-activity": {
+        "label": "发布用户活动",
+        "description": "阻止 Windows 将你的活动发送给 Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "反馈提示",
+        "description": "禁用 Microsoft 的定期反馈提示和问卷调查"
+      },
+      "handwriting-telemetry": {
+        "label": "手写数据",
+        "description": "停止向 Microsoft 发送手写和键入数据"
+      },
+      "input-personalization": {
+        "label": "输入个性化",
+        "description": "禁用键入和手写笔个性化数据的收集"
+      },
+      "tailored-experiences": {
+        "label": "定制体验",
+        "description": "阻止 Microsoft 利用诊断数据来个性化提示和广告"
+      },
+      "app-launch-tracking": {
+        "label": "应用启动跟踪",
+        "description": "阻止 Windows 以“改进”开始菜单为由跟踪你打开了哪些应用"
+      },
+      "advertising-id": {
+        "label": "广告 ID",
+        "description": "禁用应用用来跟踪你的唯一广告 ID"
+      },
+      "suggested-content": {
+        "label": "设置中的建议内容",
+        "description": "阻止 Microsoft 在设置中显示应用建议和广告"
+      },
+      "tips-notifications": {
+        "label": "提示与建议",
+        "description": "禁用 Windows 的提示、技巧和建议通知"
+      },
+      "start-suggestions": {
+        "label": "开始菜单建议",
+        "description": "禁用开始菜单中的应用建议（广告）"
+      },
+      "lock-screen-spotlight": {
+        "label": "锁屏界面的 Windows 聚焦",
+        "description": "禁用锁屏界面上的 Microsoft 聚焦广告和建议"
+      },
+      "silently-installed-apps": {
+        "label": "静默安装的应用",
+        "description": "阻止 Windows 自动安装推广的应用"
+      },
+      "preinstalled-apps": {
+        "label": "预装应用建议",
+        "description": "阻止 Windows 推荐你从未使用过的预装应用"
+      },
+      "bing-start-menu": {
+        "label": "开始菜单中的 Bing",
+        "description": "阻止搜索查询通过开始菜单发送到 Bing"
+      },
+      "bing-web-search": {
+        "label": "Bing 网页结果",
+        "description": "禁用 Windows 搜索中的网页结果——只搜索本地内容"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "禁用 Cortana——停止后台资源占用和数据收集"
+      },
+      "search-highlights": {
+        "label": "搜索亮点",
+        "description": "禁用搜索框中的热门搜索建议和网页内容"
+      },
+      "store-search-suggestions": {
+        "label": "应用商店搜索建议",
+        "description": "禁用会把查询发送给 Microsoft 的 Microsoft Store 搜索建议"
+      },
+      "clipboard-sync": {
+        "label": "剪贴板云同步",
+        "description": "阻止剪贴板数据通过云在设备之间同步"
+      },
+      "clipboard-history": {
+        "label": "剪贴板历史记录",
+        "description": "禁用保存已复制文本和图片的剪贴板历史记录"
+      },
+      "settings-sync": {
+        "label": "设置同步",
+        "description": "停止将 Windows 设置、主题和密码同步到你的 Microsoft 帐户"
+      },
+      "find-my-device": {
+        "label": "查找我的设备",
+        "description": "禁用 Microsoft 基于位置的设备跟踪"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "在整个 Windows 中禁用 AI 助手 Microsoft Copilot"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "禁用 Windows Recall——这项 AI 截图历史记录会记下屏幕上的一切"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "禁用 Click To Do 对屏幕内容的 AI 文本和图像分析"
+      },
+      "ai-service-autostart": {
+        "label": "AI 服务自动启动",
+        "description": "阻止 AI 服务在后台自动启动"
+      },
+      "edge-ai-features": {
+        "label": "Edge 撰写 AI",
+        "description": "禁用 Edge 用于撰写和改写文本的 AI 功能"
+      },
+      "paint-ai": {
+        "label": "画图 AI 功能",
+        "description": "禁用 Microsoft 画图中的 AI 图像生成功能"
+      },
+      "notepad-ai": {
+        "label": "记事本 AI 功能",
+        "description": "禁用 Microsoft 记事本中的 AI 文本改写功能"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack 服务",
+        "description": "禁用“连接用户体验和遥测”服务"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push 服务",
+        "description": "禁用用于遥测的 WAP Push 消息路由服务"
+      },
+      "service-delivery-optimization": {
+        "label": "传递优化",
+        "description": "禁用 Windows 更新的 P2P 共享——你的电脑将不再向其他设备上传更新数据"
+      },
+      "service-mapsbroker": {
+        "label": "地图代理",
+        "description": "禁用“已下载的地图管理器”——不必要的后台服务"
+      },
+      "task-compatibility-appraiser": {
+        "label": "兼容性评估程序",
+        "description": "禁用 Microsoft 收集兼容性数据的遥测收集器"
+      },
+      "task-program-data-updater": {
+        "label": "程序数据更新程序",
+        "description": "禁用上传程序遥测的后台任务"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk 代理",
+        "description": "禁用通过 autochk 代理收集遥测数据"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP 整合程序",
+        "description": "禁用客户体验改善计划的数据上传"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "禁用关于 USB 设备使用情况的遥测收集"
+      },
+      "task-disk-diagnostic": {
+        "label": "磁盘诊断收集器",
+        "description": "禁用磁盘诊断数据的收集和上传"
+      },
+      "task-feedback-dm": {
+        "label": "反馈 DM 客户端",
+        "description": "禁用与反馈相关的设备管理遥测任务"
+      },
+      "task-maps-update": {
+        "label": "地图更新任务",
+        "description": "禁用在后台自动下载地图数据"
+      },
+      "task-maps-toast": {
+        "label": "地图通知任务",
+        "description": "禁用地图应用的通知任务"
+      },
+      "edge-metrics": {
+        "label": "Edge 指标报告",
+        "description": "阻止 Edge 向 Microsoft 发送使用情况和崩溃指标"
+      },
+      "edge-site-info": {
+        "label": "Edge 站点信息收集",
+        "description": "阻止 Edge 以改进服务为由向 Microsoft 发送站点网址"
+      },
+      "edge-personalization": {
+        "label": "Edge 个性化报告",
+        "description": "阻止 Edge 为个性化广告发送浏览历史记录"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge 中 Copilot 的页面访问 (CDP)",
+        "description": "阻止 Copilot 通过 Chrome DevTools Protocol 读取你的页面内容"
+      },
+      "edge-copilot-page": {
+        "label": "Edge 中 Copilot 的页面上下文",
+        "description": "阻止 Copilot 为分析内容而访问页面上下文"
+      },
+      "edge-discover": {
+        "label": "Edge 中 Discover 的页面扫描",
+        "description": "阻止 Discover 功能扫描页面内容"
+      },
+      "edge-sidebar": {
+        "label": "Edge 边栏",
+        "description": "禁用 Edge 边栏及其在后台进行的数据收集"
+      },
+      "edge-shopping": {
+        "label": "Edge 购物助手",
+        "description": "禁用 Edge 中跟踪你购物行为的比价功能"
+      },
+      "chrome-metrics": {
+        "label": "Chrome 指标报告",
+        "description": "阻止 Chrome 向 Google 发送使用情况和崩溃指标"
+      },
+      "chrome-feedback": {
+        "label": "Chrome 用户反馈",
+        "description": "阻止 Chrome 收集并发送用户反馈数据"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome 增强型安全浏览",
+        "description": "阻止 Chrome 向 Google 发送增强型网址和下载报告"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox 遥测",
+        "description": "禁用 Firefox 遥测数据的收集以及向 Mozilla 的上传"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox 默认浏览器代理",
+        "description": "禁用向 Mozilla 报告浏览器使用数据的后台代理"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "遥测与数据收集",
@@ -119,7 +349,155 @@
     "categoryGaming": "游戏",
     "categoryMedia": "媒体",
     "categoryCommunication": "通信",
-    "categoryUtility": "实用工具"
+    "categoryUtility": "实用工具",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D 模型查看器——很少有人使用",
+      "Microsoft.BingNews": "带广告的新闻聚合应用",
+      "Microsoft.BingWeather": "带广告的天气应用",
+      "Clipchamp.Clipchamp": "视频编辑器——推销付费订阅",
+      "Microsoft.549981C3F5F10": "语音助手——在后台占用资源",
+      "Microsoft.WindowsFeedbackHub": "面向 Windows 预览体验成员的反馈提交工具",
+      "Microsoft.GetHelp": "Windows 帮助应用——指向在线支持",
+      "microsoft.windowscommunicationsapps": "内置邮件/日历——多数用户更愿意用 Outlook 或网页邮箱",
+      "Microsoft.WindowsMaps": "Windows 地图——多数用户更愿意在浏览器里用 Google 地图",
+      "Microsoft.News": "带广告和跟踪的新闻源",
+      "Microsoft.MicrosoftSolitaireCollection": "带广告和 Xbox 集成的纸牌游戏",
+      "Microsoft.Getstarted": "提示应用——Microsoft 服务的推广内容",
+      "Microsoft.Todos": "任务管理——如果你用别的工具就是多余的",
+      "Microsoft.MixedReality.Portal": "VR/AR 门户——没有 VR 头显就用不上",
+      "Microsoft.ZuneVideo": "视频播放器——多数用户更愿意用 VLC 或 MPC",
+      "Microsoft.MicrosoftOfficeHub": "Office 推广入口——并非真正的 Office 套件",
+      "Microsoft.Office.OneNote": "OneNote UWP 应用——桌面版是单独的",
+      "Microsoft.OutlookForWindows": "新版 Outlook 应用——取代邮件应用，使用网页版",
+      "Microsoft.MSPaint": "Windows 画图应用——只有在你使用其他图像编辑器时才移除",
+      "Microsoft.People": "联系人聚合应用——与 Microsoft 帐户同步",
+      "Microsoft.YourPhone": "手机与电脑互联应用——运行后台服务",
+      "Microsoft.PowerAutomateDesktop": "桌面自动化工具——企业功能",
+      "MicrosoftCorporationII.QuickAssist": "远程协助工具",
+      "Microsoft.SkypeApp": "Skype UWP 版——多数用户更愿意用 Teams 或 Discord",
+      "Microsoft.MicrosoftStickyNotes": "便笺——与 Microsoft 帐户同步",
+      "MSTeams": "Teams 个人版——自动启动并在后台运行",
+      "Microsoft.WindowsSoundRecorder": "简易录音机",
+      "MicrosoftWindows.Client.WebExperience": "任务栏小组件——使用 Edge WebView 和后台资源",
+      "Microsoft.XboxApp": "Xbox 主机伴侣应用",
+      "Microsoft.XboxGamingOverlay": "游戏叠加层——会增加输入延迟",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox 辅助功能叠加层",
+      "Microsoft.ZuneMusic": "音乐播放器——已停用，由媒体播放器取代",
+      "Microsoft.BingSearch": "Bing 搜索集成——从任务栏进行网页搜索",
+      "Microsoft.GamingApp": "带游戏库和社交功能的 Xbox PC 应用",
+      "Microsoft.Edge.GameAssist": "Edge 的游戏叠加层助手",
+      "Microsoft.Copilot": "AI 助手——运行后台服务并收集数据",
+      "Microsoft.MicrosoftJournal": "数字日记应用——很少有人使用",
+      "Microsoft.Windows.DevHome": "开发者安装工具——对多数用户来说是多余的",
+      "Microsoft.MSPaint3D": "3D 绘图应用——已被 Microsoft 停用",
+      "Microsoft.Print3D": "3D 打印应用——很少有人使用",
+      "Microsoft.MicrosoftPowerBIForWindows": "商业分析——企业功能",
+      "Microsoft.Office.Sway": "演示文稿制作工具——已有网页版替代方案",
+      "Microsoft.OneConnect": "手机套餐管理应用",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 的推广伴侣应用",
+      "Microsoft.NetworkSpeedTest": "网速测试——已有网页版替代方案",
+      "Microsoft.RemoteDesktop": "远程桌面 UWP 客户端",
+      "Microsoft.XboxIdentityProvider": "Xbox 登录框架——仅 Xbox 游戏需要",
+      "Microsoft.Xbox.TCUI": "Xbox 界面框架——仅 Xbox 游戏需要",
+      "Microsoft.WindowsAlarms": "闹钟和时钟应用——用不上就移除",
+      "Microsoft.MicrosoftPCManager": "电脑优化工具——有了 REDRUM 就是多余的",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Copilot+ 电脑的 AI 中心——后台 AI 服务",
+      "MicrosoftCorporationII.MicrosoftFamily": "家庭安全和家长控制",
+      "DellInc.DellSupportAssistforPCs": "Dell 支持工具——占资源且通知频繁",
+      "DellInc.DellDigitalDelivery": "Dell 软件分发服务",
+      "DellInc.DellCommandUpdate": "Dell 驱动程序/BIOS 更新工具",
+      "AD2F1837.HPPrinterControl": "HP 打印机管理——没有 HP 打印机就用不上",
+      "AD2F1837.HPWolfSecurity": "HP 安全套件——有了 Windows Defender 就是多余的",
+      "E046963F.LenovoCompanion": "Lenovo 系统管理——后台服务开销大",
+      "E0469640.LenovoUtility": "Lenovo 实用工具",
+      "McAfee": "预装杀毒软件——有了 Windows Defender 就是多余的",
+      "Norton": "预装杀毒软件——有了 Windows Defender 就是多余的",
+      "WildTangentGames": "预装游戏平台——行为类似广告软件",
+      "Disney.37853FC22B2CE": "流媒体应用——预装推广",
+      "SpotifyAB.SpotifyMusic": "音乐流媒体——预装推广",
+      "BytedancePte.Ltd.TikTok": "社交媒体——预装推广",
+      "Facebook.InstagramBeta": "社交媒体——预装推广",
+      "Facebook.Facebook": "社交媒体——预装推广",
+      "king.com.CandyCrushSaga": "带微交易的预装游戏",
+      "king.com.CandyCrushFriends": "带微交易的预装游戏",
+      "king.com.BubbleWitch3Saga": "带微交易的预装游戏",
+      "Gameloft.MarchofEmpires": "带微交易的预装游戏",
+      "Gameloft.Asphalt8Airborne": "带微交易的预装游戏",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "预装赌场游戏",
+      "JEGOROVVLADIMIR.46390A297A2C4": "带微交易的预装游戏",
+      "GameloftSA.DisneyMagicKingdoms": "带微交易的预装游戏",
+      "Zynga.FarmVille2CountryEscape": "带微交易的预装游戏",
+      "G5Entertainment.HiddenCity": "带微交易的预装游戏",
+      "flaaboronlineGmbH.RoyalRevolt2": "带微交易的预装游戏",
+      "4DF9E0F8.Netflix": "流媒体应用——预装推广",
+      "AmazonVideo.PrimeVideo": "流媒体应用——预装推广",
+      "HuluLLC.HuluPlus": "流媒体应用——预装推广",
+      "7EE7776C.LinkedInforWindows": "社交媒体——预装推广",
+      "9E2F88E3.Twitter": "社交媒体——预装推广",
+      "Viber.Viber": "即时通讯应用——预装推广",
+      "PandoraMediaInc.29680B314EFC2": "音乐流媒体——预装推广",
+      "ClearChannelRadioDigital.iHeartRadio": "广播流媒体——预装推广",
+      "TuneIn.TuneInRadio": "广播流媒体——预装推广",
+      "CAF9E577.Plex": "媒体服务器客户端——预装推广",
+      "SlingTV.SlingTV": "直播电视流媒体——预装推广",
+      "ShazamEntertainmentLtd.Shazam": "音乐识别——预装推广",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "语言学习——预装推广",
+      "Flipboard.Flipboard": "新闻聚合应用——预装推广",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "照片编辑器——预装推广",
+      "AutodeskSketchBook.SketchBook": "绘画应用——预装推广",
+      "Drawboard.DrawboardPDF": "PDF 编辑器——预装推广",
+      "Fitbit.FitbitCoach": "健身追踪器——预装推广",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "照片编辑器——预装推广",
+      "AmazonMobileLLC.AmazonShopping": "购物应用——预装推广",
+      "WinZipComputing.WinZipUniversal": "压缩工具——已有免费替代方案",
+      "AD2F1837.HPDesktopSupportUtilities": "HP 台式机支持实用工具",
+      "AD2F1837.HPQuickDrop": "HP 文件传输工具——运行后台服务",
+      "AD2F1837.HPSystemInformation": "HP 系统信息工具——有了 Windows 就是多余的",
+      "AD2F1837.HPPrivacySettings": "HP 隐私配置工具",
+      "AD2F1837.HPSupportAssistant": "HP 支持工具——占资源且通知频繁",
+      "AD2F1837.HPEasyClean": "用于清洁的 HP 键盘锁",
+      "AD2F1837.HPSureShieldAI": "基于 AI 的 HP 安全功能——有了 Windows Defender 就是多余的",
+      "AD2F1837.HPAIExperienceCenter": "HP AI 功能中心",
+      "AD2F1837.HPWorkWell": "HP 健康与效率追踪器",
+      "AD2F1837.HPPowerManager": "HP 电池管理工具",
+      "AD2F1837.myHP": "HP 帐户和设备管理",
+      "DellInc.DellMobileConnect": "Dell 手机互联——运行后台服务",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo 企业设置服务",
+      "Microsoft.3DBuilder": "Microsoft 于 2019 年停用的 3D 建模应用",
+      "Microsoft.AppConnector": "已停用的应用关联服务",
+      "Microsoft.BingFoodAndDrink": "已停用的 Bing 内容应用",
+      "Microsoft.BingHealthAndFitness": "已停用的 Bing 内容应用",
+      "Microsoft.BingTranslator": "已被网页版取代",
+      "Microsoft.BingTravel": "已停用的 Bing 内容应用",
+      "Microsoft.BingFinance": "已停用的 Bing 内容应用",
+      "Microsoft.BingSports": "已停用的 Bing 内容应用",
+      "Microsoft.Office.Lens": "文档扫描应用，已被 Microsoft 停用",
+      "Microsoft.Wallet": "已停用的支付服务",
+      "Microsoft.Whiteboard": "协作白板，需要工作或学校帐户",
+      "UserExperienceImprovementProgram": "CEIP 计划的遥测组件",
+      "Microsoft.CommsPhone": "Windows Phone 的旧版通话应用",
+      "Microsoft.WindowsPhone": "Windows Phone 的旧版伴侣应用",
+      "Microsoft.Messaging": "Windows Phone 的旧版短信应用",
+      "Microsoft.GroupMe10": "随 Windows 捆绑的群聊应用",
+      "Microsoft.MinecraftUWP": "许多 OEM 机器上预装的试用版",
+      "ACGMediaPlayer": "OEM 捆绑的第三方媒体播放器",
+      "ActiproSoftwareLLC": "OEM 捆绑的开发者控件演示",
+      "DropboxOEM": "预装的 Dropbox 推广",
+      "EclipseManager": "OEM 捆绑的第三方应用",
+      "OneCalendar": "OEM 捆绑的第三方日历",
+      "RandomSaladGamesLLC": "预装的休闲游戏",
+      "Royal Revolt": "带应用内购买的预装游戏",
+      "Speed Test": "预装的网络测速工具",
+      "Wunderlist": "已停用的任务应用，由 To Do 取代",
+      "HiddenCityMysteryofShadows": "带应用内购买的预装游戏",
+      "Dolby": "OEM 预装的 Dolby Atmos 试用版",
+      "Microsoft.HEIFImageExtension": ".heic 图像的编解码器——移除后，文件资源管理器中的照片缩略图和打开 iPhone 的 .heic 图像都会失效",
+      "Microsoft.HEVCVideoExtension": "H.265 视频的编解码器——移除后，H.265/HEVC 视频（包括大多数手机录制的视频）将无法播放",
+      "Microsoft.VP9VideoExtensions": "VP9 视频的编解码器——移除后，YouTube 和 WebM 文件使用的 VP9 视频将无法播放",
+      "Microsoft.RawImageExtension": "相机 RAW 文件的编解码器——移除后，将无法在文件资源管理器和照片应用中预览 RAW 文件",
+      "Microsoft.WebpImageExtension": ".webp 图像的编解码器——移除后，将无法打开如今多数网站都在使用的 .webp 图像",
+      "Microsoft.WebMediaExtensions": "OGG 和 WebM 的编解码器——移除后，OGG 和 WebM 媒体将无法播放"
+    }
   },
   "serviceManager": {
     "pageTitle": "服务管理器",

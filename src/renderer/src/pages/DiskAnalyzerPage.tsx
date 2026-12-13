@@ -454,7 +454,7 @@ export function DiskAnalyzerPage() {
                             <div className="flex flex-1 items-center gap-2.5 min-w-0">
                               {child.children ? (
                                 <Folder
-                                  className="h-4 w-4 shrink-0 text-amber-500"
+                                  className="h-4 w-4 shrink-0 text-[var(--accent)]"
                                   strokeWidth={1.8}
                                 />
                               ) : (

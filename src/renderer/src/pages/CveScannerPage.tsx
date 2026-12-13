@@ -22,8 +22,8 @@ import { useCloudConnection } from '@/hooks/useCloudConnection'
 import type { CveVulnerability, CveSeverity } from '@shared/types'
 
 const severityConfig: Record<string, { color: string; bg: string; border: string }> = {
-  critical: { color: '#ef4444', bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.15)' },
-  high: { color: '#f97316', bg: 'rgba(249,115,22,0.08)', border: 'rgba(249,115,22,0.15)' }
+  critical: { color: 'var(--danger)', bg: 'var(--bg-hover)', border: 'var(--bg-hover)' },
+  high: { color: 'var(--warning)', bg: 'rgba(249,115,22,0.08)', border: 'rgba(249,115,22,0.15)' }
 }
 
 const shownSeverities: CveSeverity[] = ['critical', 'high']

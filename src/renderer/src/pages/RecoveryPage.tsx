@@ -136,7 +136,7 @@ export function RecoveryPage() {
         </button>
       </div>
       {error && (
-        <p role="alert" className="rounded-lg border border-red-500 p-3">
+        <p role="alert" className="rounded-lg border border-[var(--danger)] p-3">
           {error}
         </p>
       )}
@@ -399,7 +399,9 @@ function RegistryBackupCard({
       {result && (
         <p
           role={result.ok ? 'status' : 'alert'}
-          className={'mt-2 text-sm' + (result.ok ? '' : ' rounded-lg border border-red-500 p-2')}
+          className={
+            'mt-2 text-sm' + (result.ok ? '' : ' rounded-lg border border-[var(--danger)] p-2')
+          }
         >
           {result.message}
         </p>

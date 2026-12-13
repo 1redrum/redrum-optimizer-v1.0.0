@@ -186,48 +186,48 @@ const CATEGORIES: CategoryDef[] = [
     labelKey: 'categoryServices',
     descKey: 'categoryServicesDesc',
     icon: Server,
-    color: '#9cb8d6',
-    glow: 'rgba(166,210,184,0.12)'
+    color: 'var(--text-secondary)',
+    glow: 'var(--bg-hover)'
   },
   {
     id: 'processes',
     labelKey: 'categoryProcesses',
     descKey: 'categoryProcessesDesc',
     icon: Cpu,
-    color: '#b6aecf',
-    glow: 'rgba(139,92,246,0.12)'
+    color: 'var(--text-secondary)',
+    glow: 'var(--bg-hover)'
   },
   {
     id: 'memory',
     labelKey: 'categoryMemory',
     descKey: 'categoryMemoryDesc',
     icon: MemoryStick,
-    color: '#a6d2b8',
-    glow: 'rgba(34,197,94,0.12)'
+    color: 'var(--text-secondary)',
+    glow: 'var(--bg-hover)'
   },
   {
     id: 'system',
     labelKey: 'categorySystem',
     descKey: 'categorySystemDesc',
     icon: Monitor,
-    color: '#f4f4f5',
-    glow: 'rgba(244, 244, 245,0.12)'
+    color: 'var(--text-secondary)',
+    glow: 'var(--bg-hover)'
   },
   {
     id: 'network',
     labelKey: 'categoryNetwork',
     descKey: 'categoryNetworkDesc',
     icon: Wifi,
-    color: '#d4a5bb',
-    glow: 'rgba(236,72,153,0.12)'
+    color: 'var(--text-secondary)',
+    glow: 'var(--bg-hover)'
   }
 ]
 
 // ── Colors ───────────────────────────────────────────────────
 
-const CYAN = '#a6d2b8'
+const CYAN = 'var(--text-secondary)'
 const PURPLE = '#f4f4f5'
-const CYAN_BORDER = 'rgba(166,210,184,0.15)'
+const CYAN_BORDER = 'var(--bg-hover)'
 
 // ── Timer helper ─────────────────────────────────────────────
 
@@ -485,7 +485,7 @@ export function GameModePage() {
                   icon: Timer,
                   label: t('statSessionTimer'),
                   value: formatElapsed(elapsed),
-                  color: '#a6d2b8'
+                  color: 'var(--text-secondary)'
                 }
               ].map((stat) => (
                 <div
@@ -570,19 +570,23 @@ export function GameModePage() {
               exit={{ opacity: 0, y: -8 }}
               className="flex items-center gap-3 rounded-xl px-5 py-3.5"
               style={{
-                background:
-                  lastResult.failed > 0 ? 'var(--accent-muted-bg)' : 'rgba(34,197,94,0.08)',
-                border: `1px solid ${lastResult.failed > 0 ? 'var(--accent-muted-border)' : 'rgba(34,197,94,0.15)'}`
+                background: lastResult.failed > 0 ? 'var(--accent-muted-bg)' : 'var(--bg-hover)',
+                border: `1px solid ${lastResult.failed > 0 ? 'var(--accent-muted-border)' : 'var(--bg-hover)'}`
               }}
             >
               {lastResult.failed > 0 ? (
                 <AlertTriangle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
               ) : (
-                <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: '#a6d2b8' }} />
+                <CheckCircle2
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: 'var(--text-secondary)' }}
+                />
               )}
               <span
                 className="text-[13px]"
-                style={{ color: lastResult.failed > 0 ? 'var(--accent-hover)' : '#86efac' }}
+                style={{
+                  color: lastResult.failed > 0 ? 'var(--accent-hover)' : 'var(--text-primary)'
+                }}
               >
                 {lastResult.type === 'activate'
                   ? t('resultActivated', { count: lastResult.succeeded })
@@ -598,11 +602,7 @@ export function GameModePage() {
         {active && (
           <div
             className="flex items-center gap-2.5 rounded-lg px-4 py-2.5 text-[12px]"
-            style={{
-              background: 'rgba(166,210,184,0.06)',
-              border: `1px solid ${CYAN_BORDER}`,
-              color: CYAN
-            }}
+            style={{ color: CYAN }}
           >
             <Shield className="h-3.5 w-3.5 shrink-0" />
             {t('configLockedWhileActive')}
@@ -613,11 +613,7 @@ export function GameModePage() {
         {!active && pendingRestore && (
           <div
             className="flex items-start gap-3 rounded-lg px-4 py-3 text-[12px]"
-            style={{
-              background: 'rgba(244, 244, 245,0.08)',
-              border: '1px solid rgba(244, 244, 245,0.2)',
-              color: '#f4f4f5'
-            }}
+            style={{ color: '#f4f4f5' }}
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <div className="flex-1">
@@ -671,11 +667,7 @@ export function GameModePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               className="flex items-center gap-2.5 rounded-lg px-4 py-2.5 text-[12px]"
-              style={{
-                background: 'rgba(34,197,94,0.08)',
-                border: '1px solid rgba(34,197,94,0.15)',
-                color: '#a6d2b8'
-              }}
+              style={{ color: 'var(--text-secondary)' }}
             >
               <Radar className="h-3.5 w-3.5 shrink-0" />
               {t('autoDetectedBanner', { name: detectedGame })}
@@ -690,7 +682,7 @@ export function GameModePage() {
           transition={{ delay: 0.02, duration: 0.3 }}
           className="overflow-hidden rounded-xl"
           style={{
-            border: `1px solid ${config.autoDetect ? 'rgba(34,197,94,0.15)' : 'var(--border-default)'}`,
+            border: `1px solid ${config.autoDetect ? 'var(--bg-hover)' : 'var(--border-default)'}`,
             background: config.autoDetect
               ? 'linear-gradient(135deg, rgba(34,197,94,0.06), transparent)'
               : 'var(--bg-subtle)'
@@ -700,9 +692,13 @@ export function GameModePage() {
           <div className="flex items-center gap-4 px-5 py-4">
             <div
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-              style={{ background: 'rgba(34,197,94,0.12)' }}
+              style={{ background: 'var(--bg-hover)' }}
             >
-              <Radar className="h-[18px] w-[18px]" style={{ color: '#a6d2b8' }} strokeWidth={1.8} />
+              <Radar
+                className="h-[18px] w-[18px]"
+                style={{ color: 'var(--text-secondary)' }}
+                strokeWidth={1.8}
+              />
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
@@ -715,7 +711,7 @@ export function GameModePage() {
             <button
               onClick={() => store.getState().setAutoDetect(!config.autoDetect)}
               className="toggle-switch relative h-6 w-11 shrink-0 rounded-full transition-colors"
-              style={{ background: config.autoDetect ? '#a6d2b8' : 'var(--bg-active)' }}
+              style={{ background: config.autoDetect ? 'var(--bg-hover)' : 'var(--bg-active)' }}
             >
               <motion.div
                 className="absolute top-0.5 h-5 w-5 rounded-full"
@@ -753,7 +749,9 @@ export function GameModePage() {
                   <button
                     onClick={() => store.getState().setAutoDeactivate(!config.autoDeactivate)}
                     className="toggle-switch relative h-6 w-11 shrink-0 rounded-full transition-colors"
-                    style={{ background: config.autoDeactivate ? '#a6d2b8' : 'var(--bg-active)' }}
+                    style={{
+                      background: config.autoDeactivate ? 'var(--bg-hover)' : 'var(--bg-active)'
+                    }}
                   >
                     <motion.div
                       className="absolute top-0.5 h-5 w-5 rounded-full"
@@ -783,13 +781,13 @@ export function GameModePage() {
                       onChange={(e) => setGameInput(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleAddGameProcess()}
                       placeholder={t('customGamePlaceholder')}
-                      className="flex-1 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-1.5 text-[12px] text-zinc-300 outline-none placeholder:text-zinc-600 focus:border-emerald-500/30"
+                      className="flex-1 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-1.5 text-[12px] text-zinc-300 outline-none placeholder:text-zinc-600 focus:border-[var(--border-strong)]"
                     />
                     <button
                       onClick={handleAddGameProcess}
                       disabled={!gameInput.trim()}
                       className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-medium transition-colors disabled:opacity-40"
-                      style={{ background: 'rgba(34,197,94,0.12)', color: '#a6d2b8' }}
+                      style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)' }}
                     >
                       <Plus className="h-3 w-3" />
                       {t('customGameAdd')}
@@ -809,7 +807,7 @@ export function GameModePage() {
                           {name}
                           <button
                             onClick={() => handleRemoveGameProcess(name)}
-                            className="hover:text-red-400"
+                            className="hover:text-[var(--danger)]"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -915,10 +913,7 @@ export function GameModePage() {
                               {opt.requiresAdmin && (
                                 <span
                                   className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide"
-                                  style={{
-                                    background: 'var(--accent-muted-bg)',
-                                    color: 'var(--accent)'
-                                  }}
+                                  style={{ color: 'var(--accent)' }}
                                 >
                                   {t('adminBadge')}
                                 </span>
@@ -961,7 +956,7 @@ export function GameModePage() {
                             onKeyDown={(e) => e.key === 'Enter' && handleAddCustomProcess()}
                             placeholder={t('customProcessPlaceholder')}
                             disabled={active}
-                            className="flex-1 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-1.5 text-[12px] text-zinc-300 outline-none placeholder:text-zinc-600 focus:border-cyan-500/30 disabled:opacity-40"
+                            className="flex-1 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-1.5 text-[12px] text-zinc-300 outline-none placeholder:text-zinc-600 focus:border-[var(--border-strong)] disabled:opacity-40"
                           />
                           <button
                             onClick={handleAddCustomProcess}
@@ -988,7 +983,7 @@ export function GameModePage() {
                                 {!active && (
                                   <button
                                     onClick={() => handleRemoveCustomProcess(name)}
-                                    className="hover:text-red-400"
+                                    className="hover:text-[var(--danger)]"
                                   >
                                     <X className="h-3 w-3" />
                                   </button>
@@ -1003,7 +998,7 @@ export function GameModePage() {
                         )}
                         {enabledSet.has('proc-kill-custom') &&
                           config.customProcessKillList.length > 0 && (
-                            <p className="mt-2 text-[10px] text-amber-500/70">
+                            <p className="mt-2 text-[10px] text-[var(--accent)]/70">
                               {t('warningProcesses')}
                             </p>
                           )}

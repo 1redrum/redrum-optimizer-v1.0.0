@@ -11,15 +11,8 @@ interface GoalTool {
 
 const tools: Record<DashboardGoal, GoalTool[]> = {
   space: [
-    { path: '/app-space', titleKey: 'appSpace:pageTitle' },
     { path: '/cleaner', titleKey: 'sidebar:cleaner' },
-    { path: '/downloads', titleKey: 'downloads:pageTitle' },
-    { path: '/large-files', titleKey: 'largeFiles:pageTitle' },
-    { path: '/duplicates', titleKey: 'duplicates:pageTitle' },
-    { path: '/disk', titleKey: 'disk:pageTitle' },
-    { path: '/storage-history', titleKey: 'disk:storage.title' },
-    { path: '/empty-folders', titleKey: 'emptyFolders:pageTitle' },
-    { path: '/file-shredder', titleKey: 'fileShredder:pageTitle' }
+    { path: '/disk', titleKey: 'disk:pageTitle' }
   ],
   speed: [
     { path: '/performance', titleKey: 'performance:pageTitle' },
@@ -27,7 +20,6 @@ const tools: Record<DashboardGoal, GoalTool[]> = {
     { path: '/services', titleKey: 'hardening:serviceManager.pageTitle' },
     { path: '/network', titleKey: 'network:pageTitle' },
     { path: '/disk-repair', titleKey: 'disk:repairTitle', windowsOnly: true },
-    { path: '/disk-maintenance', titleKey: 'disk:maintenanceTitle' },
     { path: '/game-mode', titleKey: 'gameMode:pageTitle', feature: 'gameMode' }
   ],
   protection: [

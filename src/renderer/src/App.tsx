@@ -1,6 +1,3 @@
-import { DownloadsReviewPage } from './pages/DownloadsReviewPage'
-import { AppSpacePage } from './pages/AppSpacePage'
-import { StorageHistoryPage } from './pages/StorageHistoryPage'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
@@ -8,21 +5,18 @@ import { Toaster } from 'sonner'
 import { RTL_LANGUAGES } from './lib/languages'
 import { useScheduledScan } from './hooks/useScheduledScan'
 import { AppShell } from './components/layout/AppShell'
-import { DashboardPage } from './pages/DashboardPage'
 import { CleanerPage } from './pages/CleanerPage'
 import { RegistryPage } from './pages/RegistryPage'
 import { ContextMenuCleanerPage } from './pages/ContextMenuCleanerPage'
 import { StartupPage } from './pages/StartupPage'
 import { DebloaterPage } from './pages/DebloaterPage'
+import { OptimizerPage } from './pages/OptimizerPage'
+import { UnattendedPage } from './pages/UnattendedPage'
 import { SoftwareUpdaterPage } from './pages/SoftwareUpdaterPage'
+import { AppInstallerPage } from './pages/AppInstallerPage'
 import { DriverManagerPage } from './pages/DriverManagerPage'
 import { DiskAnalyzerPage } from './pages/DiskAnalyzerPage'
-import { DuplicateFinderPage } from './pages/DuplicateFinderPage'
-import { LargeFileFinderPage } from './pages/LargeFileFinderPage'
-import { EmptyFolderCleanerPage } from './pages/EmptyFolderCleanerPage'
-import { FileShredderPage } from './pages/FileShredderPage'
 import { DiskRepairPage } from './pages/DiskRepairPage'
-import { DiskMaintenancePage } from './pages/DiskMaintenancePage'
 import { SettingsPage } from './pages/SettingsPage'
 import { NetworkCleanupPage } from './pages/NetworkCleanupPage'
 import { MalwareScannerPage } from './pages/MalwareScannerPage'
@@ -142,7 +136,7 @@ export function App() {
       >
         <div className="flex flex-col items-center gap-4">
           <div className="h-16 w-16 rounded-2xl" aria-hidden="true" />
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-700 border-t-amber-500" />
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-700 border-t-[var(--accent)]" />
         </div>
       </div>
     )
@@ -155,21 +149,13 @@ export function App() {
         {showOnboarding && <Onboarding onComplete={handleOnboardingComplete} />}
         <AppShell>
           <Routes>
-            <Route path="/" element={<DashboardPage />} />
+            <Route path="/" element={<Navigate to="/performance" replace />} />
             <Route path="/cleaner" element={<CleanerPage />} />
             <Route path="/registry" element={<RegistryPage />} />
             <Route path="/context-menu" element={<ContextMenuCleanerPage />} />
             <Route path="/startup" element={<StartupPage />} />
-            <Route path="/storage-history" element={<StorageHistoryPage />} />
             <Route path="/disk" element={<DiskAnalyzerPage />} />
-            <Route path="/duplicates" element={<DuplicateFinderPage />} />
-            <Route path="/app-space" element={<AppSpacePage />} />
-            <Route path="/large-files" element={<LargeFileFinderPage />} />
-            <Route path="/downloads" element={<DownloadsReviewPage />} />
-            <Route path="/empty-folders" element={<EmptyFolderCleanerPage />} />
-            <Route path="/file-shredder" element={<FileShredderPage />} />
             <Route path="/disk-repair" element={<DiskRepairPage />} />
-            <Route path="/disk-maintenance" element={<DiskMaintenancePage />} />
             <Route path="/network" element={<NetworkCleanupPage />} />
             <Route path="/malware" element={<MalwareScannerPage />} />
             <Route path="/game-mode" element={<GameModePage />} />
@@ -184,7 +170,10 @@ export function App() {
             <Route path="/services" element={<ServiceManagerPage />} />
             <Route path="/firewall" element={<FirewallAuditPage />} />
             <Route path="/debloater" element={<DebloaterPage />} />
+            <Route path="/optimizer" element={<OptimizerPage />} />
+            <Route path="/unattended" element={<UnattendedPage />} />
             <Route path="/updates" element={<SoftwareUpdaterPage />} />
+            <Route path="/installer" element={<AppInstallerPage />} />
             <Route path="/schedules" element={<SchedulesPage />} />
             {/* Legacy redirect */}
             <Route path="/hardening" element={<Navigate to="/privacy" replace />} />
@@ -215,7 +204,6 @@ export function App() {
 // Maps routes to page titles for the window/tab title.
 // Every route title is sourced from the same translations as its page or nav item.
 const ROUTE_TITLES: Record<string, { key: string }> = {
-  '/': { key: 'dashboard' },
   '/cleaner': { key: 'cleaner:pageTitle' },
   '/registry': { key: 'registry:pageTitle' },
   '/context-menu': { key: 'contextMenu:pageTitle' },
@@ -233,7 +221,7 @@ const ROUTE_TITLES: Record<string, { key: string }> = {
   '/network': { key: 'network:pageTitle' },
   '/malware': { key: 'malware:pageTitle' },
   '/game-mode': { key: 'gameMode:pageTitle' },
-  '/performance': { key: 'performance:pageTitle' },
+  '/performance': { key: 'dashboard' },
   '/uninstaller': { key: 'uninstaller:pageTitle' },
   '/history': { key: 'history:pageTitle' },
   '/recovery': { key: 'history:recovery.title' },
@@ -243,7 +231,10 @@ const ROUTE_TITLES: Record<string, { key: string }> = {
   '/services': { key: 'hardening:serviceManager.pageTitle' },
   '/firewall': { key: 'firewallAudit' },
   '/debloater': { key: 'hardening:debloater.pageTitle' },
+  '/optimizer': { key: 'optimizer:title' },
+  '/unattended': { key: 'optimizer:unattended.pageTitle' },
   '/updates': { key: 'updates:softwareUpdater.pageTitle' },
+  '/installer': { key: 'updates:appInstaller.pageTitle' },
   '/schedules': { key: 'schedules:pageTitle' },
   '/drivers': { key: 'updates:driverManager.pageTitle' }
 }

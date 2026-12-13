@@ -234,7 +234,9 @@ export function NetworkCleanupPage() {
               <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
                 {t('totalFound')}
               </p>
-              <p className="text-[20px] font-bold tracking-tight text-amber-400">{items.length}</p>
+              <p className="text-[20px] font-bold tracking-tight text-[var(--accent)]">
+                {items.length}
+              </p>
               <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 {t('networkItems')}
               </p>
@@ -257,7 +259,7 @@ export function NetworkCleanupPage() {
               className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
               style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
             >
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-transparent" />
               <span className="text-[13px] text-zinc-400">{t('scanningStatus')}</span>
             </div>
           )}
@@ -267,21 +269,18 @@ export function NetworkCleanupPage() {
               className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
               style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
             >
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-transparent" />
               <span className="text-[13px] text-zinc-400">{t('cleaningStatus')}</span>
             </div>
           )}
 
           {cleanResult && status === 'complete' && (
-            <div
-              className="mb-5 rounded-2xl p-4"
-              style={{
-                background: 'rgba(34,197,94,0.06)',
-                border: '1px solid rgba(34,197,94,0.1)'
-              }}
-            >
+            <div className="mb-5 rounded-2xl p-4">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" strokeWidth={1.8} />
+                <CheckCircle2
+                  className="h-5 w-5 text-[var(--text-primary)] shrink-0"
+                  strokeWidth={1.8}
+                />
                 <div>
                   <p className="text-[13px] font-medium text-zinc-200">{t('cleanupComplete')}</p>
                   <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
@@ -342,7 +341,7 @@ export function NetworkCleanupPage() {
                 {categoryItems.length > 0 && (
                   <button
                     onClick={() => useNetworkStore.getState().toggleCategory(activeCategory)}
-                    className="text-[12px] font-medium text-amber-500 hover:text-amber-400"
+                    className="text-[12px] font-medium text-[var(--accent)] hover:text-[var(--accent)]"
                   >
                     {t('toggleAll')}
                   </button>
@@ -367,7 +366,7 @@ export function NetworkCleanupPage() {
                       key={item.id}
                       className={cn(
                         'flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3.5 transition-all',
-                        checked && 'ring-1 ring-amber-500/20'
+                        checked && 'ring-1 ring-[var(--border-strong)]'
                       )}
                       style={{
                         background: checked ? 'rgba(244, 244, 245,0.04)' : 'var(--card-bg)',

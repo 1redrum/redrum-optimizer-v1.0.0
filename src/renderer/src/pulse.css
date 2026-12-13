@@ -996,21 +996,6 @@
   white-space: normal;
   text-align: start;
 }
-.app-content[data-route='/duplicates'] .utility-empty-stage > svg {
-  color: var(--info) !important;
-}
-.app-content[data-route='/large-files'] .utility-empty-stage > svg {
-  color: var(--accent) !important;
-}
-.app-content[data-route='/empty-folders'] .utility-empty-stage > svg {
-  color: var(--success) !important;
-}
-.app-content[data-route='/file-shredder'] .pulse-workflow li:last-child {
-  color: var(--danger);
-}
-.app-content[data-route='/file-shredder'] .utility-empty-stage > svg {
-  color: var(--danger) !important;
-}
 .app-content[data-route='/malware'] .empty-state > div:first-child svg,
 .app-content[data-route='/privacy'] .empty-state > div:first-child svg {
   color: var(--success) !important;

@@ -54,7 +54,237 @@
     "unknownError": "Неизвестная ошибка",
     "requiresSettingEnabled": "Сначала включите «{{label}}»",
     "adminRequired": "Попробуйте запустить от имени администратора",
-    "settingNotApplied": "Система не подтвердила изменение — может потребоваться перезагрузка, либо параметр управляется другим профилем"
+    "settingNotApplied": "Система не подтвердила изменение — может потребоваться перезагрузка, либо параметр управляется другим профилем",
+    "settings": {
+      "telemetry-level": {
+        "label": "Телеметрия Windows",
+        "description": "Свести сбор диагностических данных к минимуму (только уровень «Безопасность»)"
+      },
+      "activity-history": {
+        "label": "Журнал действий",
+        "description": "Запретить Windows отслеживать и синхронизировать использование приложений и файлов"
+      },
+      "publish-activity": {
+        "label": "Публикация действий пользователя",
+        "description": "Запретить Windows передавать ваши действия в Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Запросы отзывов",
+        "description": "Отключить периодические запросы отзывов и опросы Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Данные рукописного ввода",
+        "description": "Прекратить отправку в Microsoft данных рукописного и клавиатурного ввода"
+      },
+      "input-personalization": {
+        "label": "Персонализация ввода",
+        "description": "Отключить сбор данных для персонализации ввода с клавиатуры и пером"
+      },
+      "tailored-experiences": {
+        "label": "Индивидуальные возможности",
+        "description": "Запретить Microsoft использовать диагностические данные для персонализации советов и рекламы"
+      },
+      "app-launch-tracking": {
+        "label": "Отслеживание запуска приложений",
+        "description": "Запретить Windows отслеживать, какие приложения вы открываете, ради «улучшения» меню «Пуск»"
+      },
+      "advertising-id": {
+        "label": "Идентификатор рекламы",
+        "description": "Отключить уникальный рекламный идентификатор, по которому приложения вас отслеживают"
+      },
+      "suggested-content": {
+        "label": "Рекомендуемое содержимое в параметрах",
+        "description": "Запретить Microsoft показывать рекомендации приложений и рекламу в параметрах"
+      },
+      "tips-notifications": {
+        "label": "Советы и рекомендации",
+        "description": "Отключить советы, подсказки и уведомления с рекомендациями Windows"
+      },
+      "start-suggestions": {
+        "label": "Рекомендации в меню «Пуск»",
+        "description": "Отключить рекомендации приложений (рекламу) в меню «Пуск»"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows: интересное на экране блокировки",
+        "description": "Отключить рекламу и рекомендации «Windows: интересное» на экране блокировки"
+      },
+      "silently-installed-apps": {
+        "label": "Приложения, устанавливаемые без уведомления",
+        "description": "Запретить Windows автоматически устанавливать продвигаемые приложения"
+      },
+      "preinstalled-apps": {
+        "label": "Рекомендации предустановленных приложений",
+        "description": "Запретить Windows предлагать предустановленные приложения, которыми вы не пользовались"
+      },
+      "bing-start-menu": {
+        "label": "Bing в меню «Пуск»",
+        "description": "Запретить отправку поисковых запросов в Bing из меню «Пуск»"
+      },
+      "bing-web-search": {
+        "label": "Веб-результаты Bing",
+        "description": "Отключить веб-результаты в поиске Windows — искать только локально"
+      },
+      "cortana": {
+        "label": "Кортана",
+        "description": "Отключить Кортану — прекращает расход ресурсов в фоне и сбор данных"
+      },
+      "search-highlights": {
+        "label": "Основные моменты поиска",
+        "description": "Отключить подсказки популярных запросов и веб-содержимое в поле поиска"
+      },
+      "store-search-suggestions": {
+        "label": "Поисковые подсказки Store",
+        "description": "Отключить поисковые подсказки Microsoft Store, которые отправляют запросы в Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Облачная синхронизация буфера обмена",
+        "description": "Запретить синхронизацию данных буфера обмена между устройствами через облако"
+      },
+      "clipboard-history": {
+        "label": "Журнал буфера обмена",
+        "description": "Отключить журнал буфера обмена, в котором хранятся скопированные тексты и изображения"
+      },
+      "settings-sync": {
+        "label": "Синхронизация параметров",
+        "description": "Прекратить синхронизацию параметров, тем и паролей Windows с учётной записью Microsoft"
+      },
+      "find-my-device": {
+        "label": "Поиск устройства",
+        "description": "Отключить отслеживание устройства по местоположению со стороны Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Отключить ИИ-помощника Microsoft Copilot во всей системе Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Отключить Windows Recall — созданный ИИ журнал снимков экрана, который фиксирует всё происходящее на экране"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Отключить выполняемый ИИ анализ текста и изображений на экране в Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Автозапуск служб ИИ",
+        "description": "Запретить автоматический запуск служб ИИ в фоновом режиме"
+      },
+      "edge-ai-features": {
+        "label": "ИИ-составление текста в Edge",
+        "description": "Отключить функции ИИ в Edge для составления и перефразирования текста"
+      },
+      "paint-ai": {
+        "label": "Функции ИИ в Paint",
+        "description": "Отключить функции ИИ для создания изображений в Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Функции ИИ в «Блокноте»",
+        "description": "Отключить функции ИИ для перефразирования текста в «Блокноте» Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "Служба DiagTrack",
+        "description": "Отключить службу «Функциональные возможности для подключённых пользователей и телеметрия»"
+      },
+      "service-dmwappush": {
+        "label": "Служба WAP Push",
+        "description": "Отключить службу маршрутизации сообщений WAP Push, используемую для телеметрии"
+      },
+      "service-delivery-optimization": {
+        "label": "Оптимизация доставки",
+        "description": "Отключить P2P-раздачу в Центре обновления Windows — компьютер перестанет отдавать данные обновлений другим устройствам"
+      },
+      "service-mapsbroker": {
+        "label": "Диспетчер карт",
+        "description": "Отключить «Диспетчер скачанных карт» — ненужную фоновую службу"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Оценщик совместимости",
+        "description": "Отключить сборщик телеметрии Microsoft для данных о совместимости"
+      },
+      "task-program-data-updater": {
+        "label": "Обновление данных программ",
+        "description": "Отключить фоновую задачу отправки телеметрии программ"
+      },
+      "task-autochk-proxy": {
+        "label": "Прокси-сервер autochk",
+        "description": "Отключить сбор данных телеметрии через прокси-сервер autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Консолидатор CEIP",
+        "description": "Отключить отправку данных программы улучшения качества ПО"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP для USB",
+        "description": "Отключить сбор телеметрии об использовании USB-устройств"
+      },
+      "task-disk-diagnostic": {
+        "label": "Сборщик диагностики диска",
+        "description": "Отключить сбор и отправку диагностических данных диска"
+      },
+      "task-feedback-dm": {
+        "label": "Клиент DM для отзывов",
+        "description": "Отключить задачу телеметрии управления устройствами, связанную с отзывами"
+      },
+      "task-maps-update": {
+        "label": "Задача обновления карт",
+        "description": "Отключить автоматическое скачивание данных карт в фоновом режиме"
+      },
+      "task-maps-toast": {
+        "label": "Задача уведомлений карт",
+        "description": "Отключить задачу уведомлений приложения «Карты»"
+      },
+      "edge-metrics": {
+        "label": "Отчёты о метриках Edge",
+        "description": "Запретить Edge отправлять в Microsoft метрики использования и сбоев"
+      },
+      "edge-site-info": {
+        "label": "Сбор сведений о сайтах в Edge",
+        "description": "Запретить Edge отправлять URL-адреса сайтов в Microsoft для улучшения служб"
+      },
+      "edge-personalization": {
+        "label": "Отчёты о персонализации в Edge",
+        "description": "Запретить Edge отправлять журнал браузера для персонализации рекламы"
+      },
+      "edge-copilot-cdp": {
+        "label": "Доступ Copilot к страницам в Edge (CDP)",
+        "description": "Запретить Copilot читать содержимое ваших страниц через Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Контекст страницы для Copilot в Edge",
+        "description": "Запретить Copilot обращаться к контексту страницы для анализа содержимого"
+      },
+      "edge-discover": {
+        "label": "Сканирование страниц функцией Discover в Edge",
+        "description": "Запретить функции Discover сканировать содержимое страниц"
+      },
+      "edge-sidebar": {
+        "label": "Боковая панель Edge",
+        "description": "Отключить боковую панель Edge и собираемые ею в фоне данные"
+      },
+      "edge-shopping": {
+        "label": "Помощник по покупкам в Edge",
+        "description": "Отключить в Edge сравнение цен, отслеживающее ваши покупки"
+      },
+      "chrome-metrics": {
+        "label": "Отчёты о метриках Chrome",
+        "description": "Запретить Chrome отправлять в Google метрики использования и сбоев"
+      },
+      "chrome-feedback": {
+        "label": "Отзывы пользователей Chrome",
+        "description": "Запретить Chrome собирать и отправлять данные отзывов пользователей"
+      },
+      "chrome-extended-reporting": {
+        "label": "Расширенный безопасный просмотр в Chrome",
+        "description": "Запретить Chrome отправлять в Google расширенные отчёты об URL-адресах и загрузках"
+      },
+      "firefox-telemetry": {
+        "label": "Телеметрия Firefox",
+        "description": "Отключить сбор и отправку в Mozilla данных телеметрии Firefox"
+      },
+      "firefox-default-agent": {
+        "label": "Агент браузера по умолчанию Firefox",
+        "description": "Отключить фоновый агент, передающий в Mozilla данные об использовании браузера"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Телеметрия и сбор данных",
@@ -119,7 +349,155 @@
     "categoryGaming": "Игры",
     "categoryMedia": "Мультимедиа",
     "categoryCommunication": "Связь",
-    "categoryUtility": "Утилиты"
+    "categoryUtility": "Утилиты",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Просмотрщик 3D-моделей — используется редко",
+      "Microsoft.BingNews": "Агрегатор новостей с рекламой",
+      "Microsoft.BingWeather": "Приложение погоды с рекламой",
+      "Clipchamp.Clipchamp": "Видеоредактор — продвигает платную подписку",
+      "Microsoft.549981C3F5F10": "Голосовой помощник — расходует ресурсы в фоне",
+      "Microsoft.WindowsFeedbackHub": "Инструмент отправки отзывов для участников Windows Insider",
+      "Microsoft.GetHelp": "Приложение справки Windows — отсылает к онлайн-поддержке",
+      "microsoft.windowscommunicationsapps": "Встроенные «Почта» и «Календарь» — большинство предпочитает Outlook или веб-почту",
+      "Microsoft.WindowsMaps": "«Карты Windows» — большинство предпочитает Google Карты в браузере",
+      "Microsoft.News": "Лента новостей с рекламой и отслеживанием",
+      "Microsoft.MicrosoftSolitaireCollection": "«Косынка» с рекламой и интеграцией с Xbox",
+      "Microsoft.Getstarted": "Приложение «Советы» — рекламное содержимое служб Microsoft",
+      "Microsoft.Todos": "Управление задачами — избыточно, если вы пользуетесь другими инструментами",
+      "Microsoft.MixedReality.Portal": "Портал VR/AR — не нужен без VR-гарнитуры",
+      "Microsoft.ZuneVideo": "Видеоплеер — большинство предпочитает VLC или MPC",
+      "Microsoft.MicrosoftOfficeHub": "Витрина продвижения Office — это не сам пакет Office",
+      "Microsoft.Office.OneNote": "UWP-приложение OneNote — версия для компьютера отдельная",
+      "Microsoft.OutlookForWindows": "Новое приложение Outlook — заменяет «Почту» и использует веб-версию",
+      "Microsoft.MSPaint": "Приложение Paint — удаляйте, только если пользуетесь другим графическим редактором",
+      "Microsoft.People": "Агрегатор контактов — синхронизируется с учётной записью Microsoft",
+      "Microsoft.YourPhone": "Приложение связи телефона с ПК — запускает фоновые службы",
+      "Microsoft.PowerAutomateDesktop": "Средство автоматизации рабочего стола — корпоративная функция",
+      "MicrosoftCorporationII.QuickAssist": "Средство удалённой помощи",
+      "Microsoft.SkypeApp": "Skype UWP — большинство предпочитает Teams или Discord",
+      "Microsoft.MicrosoftStickyNotes": "Записки — синхронизируются с учётной записью Microsoft",
+      "MSTeams": "Teams в личной версии — запускается сам и работает в фоне",
+      "Microsoft.WindowsSoundRecorder": "Простой диктофон",
+      "MicrosoftWindows.Client.WebExperience": "Мини-приложения панели задач — используют Edge WebView и ресурсы в фоне",
+      "Microsoft.XboxApp": "Приложение-компаньон Xbox",
+      "Microsoft.XboxGamingOverlay": "Игровой оверлей — увеличивает задержку ввода",
+      "Microsoft.XboxSpeechToTextOverlay": "Оверлей специальных возможностей Xbox",
+      "Microsoft.ZuneMusic": "Музыкальный плеер — снят с поддержки, заменён на «Проигрыватель»",
+      "Microsoft.BingSearch": "Интеграция поиска Bing — веб-поиск с панели задач",
+      "Microsoft.GamingApp": "Приложение Xbox для ПК с библиотекой игр и социальными функциями",
+      "Microsoft.Edge.GameAssist": "Помощник игрового оверлея Edge",
+      "Microsoft.Copilot": "ИИ-помощник — запускает фоновые службы и собирает данные",
+      "Microsoft.MicrosoftJournal": "Приложение цифрового дневника — используется редко",
+      "Microsoft.Windows.DevHome": "Средство настройки для разработчиков — большинству не нужно",
+      "Microsoft.MSPaint3D": "Приложение 3D-рисования — снято с поддержки Microsoft",
+      "Microsoft.Print3D": "Приложение 3D-печати — используется редко",
+      "Microsoft.MicrosoftPowerBIForWindows": "Бизнес-аналитика — корпоративная функция",
+      "Microsoft.Office.Sway": "Конструктор презентаций — есть веб-альтернатива",
+      "Microsoft.OneConnect": "Приложение управления тарифами мобильной связи",
+      "Microsoft.Microsoft365Companions": "Рекламное приложение-компаньон Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Проверка скорости — есть веб-альтернативы",
+      "Microsoft.RemoteDesktop": "UWP-клиент удалённого рабочего стола",
+      "Microsoft.XboxIdentityProvider": "Платформа входа Xbox — нужна только для игр Xbox",
+      "Microsoft.Xbox.TCUI": "Платформа интерфейса Xbox — нужна только для игр Xbox",
+      "Microsoft.WindowsAlarms": "Приложение «Будильники и часы» — удалите, если оно вам не нужно",
+      "Microsoft.MicrosoftPCManager": "Средство оптимизации ПК — избыточно рядом с REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "ИИ-центр для ПК Copilot+ — фоновые службы ИИ",
+      "MicrosoftCorporationII.MicrosoftFamily": "Семейная безопасность и родительский контроль",
+      "DellInc.DellSupportAssistforPCs": "Средство поддержки Dell — прожорливо к ресурсам и уведомлениям",
+      "DellInc.DellDigitalDelivery": "Служба доставки программного обеспечения Dell",
+      "DellInc.DellCommandUpdate": "Средство обновления драйверов и BIOS Dell",
+      "AD2F1837.HPPrinterControl": "Управление принтерами HP — не нужно без принтера HP",
+      "AD2F1837.HPWolfSecurity": "Пакет безопасности HP — избыточен рядом с Windows Defender",
+      "E046963F.LenovoCompanion": "Управление системой Lenovo — тяжёлые фоновые службы",
+      "E0469640.LenovoUtility": "Служебная программа Lenovo",
+      "McAfee": "Предустановленный антивирус — избыточен рядом с Windows Defender",
+      "Norton": "Предустановленный антивирус — избыточен рядом с Windows Defender",
+      "WildTangentGames": "Предустановленная игровая платформа — ведёт себя как рекламное ПО",
+      "Disney.37853FC22B2CE": "Приложение потокового вещания — предустановленная реклама",
+      "SpotifyAB.SpotifyMusic": "Потоковая музыка — предустановленная реклама",
+      "BytedancePte.Ltd.TikTok": "Социальная сеть — предустановленная реклама",
+      "Facebook.InstagramBeta": "Социальная сеть — предустановленная реклама",
+      "Facebook.Facebook": "Социальная сеть — предустановленная реклама",
+      "king.com.CandyCrushSaga": "Предустановленная игра с микротранзакциями",
+      "king.com.CandyCrushFriends": "Предустановленная игра с микротранзакциями",
+      "king.com.BubbleWitch3Saga": "Предустановленная игра с микротранзакциями",
+      "Gameloft.MarchofEmpires": "Предустановленная игра с микротранзакциями",
+      "Gameloft.Asphalt8Airborne": "Предустановленная игра с микротранзакциями",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Предустановленная игра-казино",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Предустановленная игра с микротранзакциями",
+      "GameloftSA.DisneyMagicKingdoms": "Предустановленная игра с микротранзакциями",
+      "Zynga.FarmVille2CountryEscape": "Предустановленная игра с микротранзакциями",
+      "G5Entertainment.HiddenCity": "Предустановленная игра с микротранзакциями",
+      "flaaboronlineGmbH.RoyalRevolt2": "Предустановленная игра с микротранзакциями",
+      "4DF9E0F8.Netflix": "Приложение потокового вещания — предустановленная реклама",
+      "AmazonVideo.PrimeVideo": "Приложение потокового вещания — предустановленная реклама",
+      "HuluLLC.HuluPlus": "Приложение потокового вещания — предустановленная реклама",
+      "7EE7776C.LinkedInforWindows": "Социальная сеть — предустановленная реклама",
+      "9E2F88E3.Twitter": "Социальная сеть — предустановленная реклама",
+      "Viber.Viber": "Мессенджер — предустановленная реклама",
+      "PandoraMediaInc.29680B314EFC2": "Потоковая музыка — предустановленная реклама",
+      "ClearChannelRadioDigital.iHeartRadio": "Потоковое радио — предустановленная реклама",
+      "TuneIn.TuneInRadio": "Потоковое радио — предустановленная реклама",
+      "CAF9E577.Plex": "Клиент медиасервера — предустановленная реклама",
+      "SlingTV.SlingTV": "Потоковое ТВ в прямом эфире — предустановленная реклама",
+      "ShazamEntertainmentLtd.Shazam": "Распознавание музыки — предустановленная реклама",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Изучение языков — предустановленная реклама",
+      "Flipboard.Flipboard": "Агрегатор новостей — предустановленная реклама",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Фоторедактор — предустановленная реклама",
+      "AutodeskSketchBook.SketchBook": "Приложение для рисования — предустановленная реклама",
+      "Drawboard.DrawboardPDF": "Редактор PDF — предустановленная реклама",
+      "Fitbit.FitbitCoach": "Фитнес-трекер — предустановленная реклама",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Фоторедактор — предустановленная реклама",
+      "AmazonMobileLLC.AmazonShopping": "Приложение для покупок — предустановленная реклама",
+      "WinZipComputing.WinZipUniversal": "Архиватор — есть бесплатные альтернативы",
+      "AD2F1837.HPDesktopSupportUtilities": "Служебные программы поддержки настольных ПК HP",
+      "AD2F1837.HPQuickDrop": "Средство передачи файлов HP — запускает фоновые службы",
+      "AD2F1837.HPSystemInformation": "Средство сведений о системе HP — избыточно рядом с Windows",
+      "AD2F1837.HPPrivacySettings": "Средство настройки конфиденциальности HP",
+      "AD2F1837.HPSupportAssistant": "Средство поддержки HP — прожорливо к ресурсам и уведомлениям",
+      "AD2F1837.HPEasyClean": "Блокировка клавиатуры HP для очистки",
+      "AD2F1837.HPSureShieldAI": "Безопасность HP на базе ИИ — избыточна рядом с Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Центр функций ИИ HP",
+      "AD2F1837.HPWorkWell": "Трекер самочувствия и продуктивности HP",
+      "AD2F1837.HPPowerManager": "Средство управления батареей HP",
+      "AD2F1837.myHP": "Управление учётной записью и устройствами HP",
+      "DellInc.DellMobileConnect": "Интеграция телефона Dell — запускает фоновые службы",
+      "E046963F.LenovoSettingsforEnterprise": "Служба корпоративных параметров Lenovo",
+      "Microsoft.3DBuilder": "Приложение 3D-моделирования, снятое Microsoft с поддержки в 2019 году",
+      "Microsoft.AppConnector": "Снятая с поддержки служба связывания приложений",
+      "Microsoft.BingFoodAndDrink": "Снятое с поддержки приложение содержимого Bing",
+      "Microsoft.BingHealthAndFitness": "Снятое с поддержки приложение содержимого Bing",
+      "Microsoft.BingTranslator": "Заменено веб-версией",
+      "Microsoft.BingTravel": "Снятое с поддержки приложение содержимого Bing",
+      "Microsoft.BingFinance": "Снятое с поддержки приложение содержимого Bing",
+      "Microsoft.BingSports": "Снятое с поддержки приложение содержимого Bing",
+      "Microsoft.Office.Lens": "Сканер документов, снятый Microsoft с поддержки",
+      "Microsoft.Wallet": "Закрытая платёжная служба",
+      "Microsoft.Whiteboard": "Совместная доска, требует рабочей или учебной учётной записи",
+      "UserExperienceImprovementProgram": "Компонент телеметрии программы CEIP",
+      "Microsoft.CommsPhone": "Старое приложение звонков Windows Phone",
+      "Microsoft.WindowsPhone": "Старое приложение-компаньон Windows Phone",
+      "Microsoft.Messaging": "Старое приложение SMS для Windows Phone",
+      "Microsoft.GroupMe10": "Приложение группового чата, поставляемое с Windows",
+      "Microsoft.MinecraftUWP": "Предустановленная пробная версия на многих OEM-компьютерах",
+      "ACGMediaPlayer": "Сторонний медиаплеер, поставляемый OEM-производителями",
+      "ActiproSoftwareLLC": "Демонстрация элемента управления для разработчиков от OEM-производителей",
+      "DropboxOEM": "Предустановленная реклама Dropbox",
+      "EclipseManager": "Стороннее приложение, поставляемое OEM-производителями",
+      "OneCalendar": "Сторонний календарь, поставляемый OEM-производителями",
+      "RandomSaladGamesLLC": "Предустановленные казуальные игры",
+      "Royal Revolt": "Предустановленная игра с покупками внутри приложения",
+      "Speed Test": "Предустановленная проверка скорости сети",
+      "Wunderlist": "Снятое с поддержки приложение задач, заменено на To Do",
+      "HiddenCityMysteryofShadows": "Предустановленная игра с покупками внутри приложения",
+      "Dolby": "Пробная версия Dolby Atmos, предустановленная OEM-производителями",
+      "Microsoft.HEIFImageExtension": "Кодек для изображений .heic — без него перестанут работать эскизы фотографий в «Проводнике» и открытие изображений .heic с iPhone",
+      "Microsoft.HEVCVideoExtension": "Кодек для видео H.265 — без него перестанет воспроизводиться видео H.265/HEVC, включая большинство записей с телефона",
+      "Microsoft.VP9VideoExtensions": "Кодек для видео VP9 — без него перестанет воспроизводиться видео VP9, которое используют YouTube и файлы WebM",
+      "Microsoft.RawImageExtension": "Кодек для файлов RAW с камер — без него перестанет работать предпросмотр файлов RAW в «Проводнике» и «Фотографиях»",
+      "Microsoft.WebpImageExtension": "Кодек для изображений .webp — без него перестанут открываться изображения .webp, которые сейчас отдаёт большинство сайтов",
+      "Microsoft.WebMediaExtensions": "Кодеки для OGG и WebM — без них перестанут воспроизводиться файлы OGG и WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Диспетчер служб",

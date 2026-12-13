@@ -54,7 +54,237 @@
     "unknownError": "不明なエラー",
     "requiresSettingEnabled": "先に「{{label}}」を有効にしてください",
     "adminRequired": "管理者として実行してみてください",
-    "settingNotApplied": "システムから変更が報告されませんでした — 再起動が必要な場合があるか、別のプロファイルによって設定が管理されている可能性があります"
+    "settingNotApplied": "システムから変更が報告されませんでした — 再起動が必要な場合があるか、別のプロファイルによって設定が管理されている可能性があります",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows の診断データ送信",
+        "description": "診断データの収集を最小限（セキュリティ レベルのみ）に設定します"
+      },
+      "activity-history": {
+        "label": "アクティビティの履歴",
+        "description": "アプリとファイルの使用状況を Windows が追跡・同期しないようにします"
+      },
+      "publish-activity": {
+        "label": "ユーザー アクティビティの公開",
+        "description": "Windows がアクティビティを Microsoft に送信しないようにします"
+      },
+      "feedback-frequency": {
+        "label": "フィードバックの要求",
+        "description": "Microsoft による定期的なフィードバックの要求とアンケートを無効にします"
+      },
+      "handwriting-telemetry": {
+        "label": "手書きデータ",
+        "description": "手書きと入力のデータを Microsoft に送信しないようにします"
+      },
+      "input-personalization": {
+        "label": "入力のカスタマイズ",
+        "description": "キーボード入力とペン入力のカスタマイズ データ収集を無効にします"
+      },
+      "tailored-experiences": {
+        "label": "カスタマイズされたエクスペリエンス",
+        "description": "Microsoft が診断データを使ってヒントや広告をカスタマイズしないようにします"
+      },
+      "app-launch-tracking": {
+        "label": "アプリ起動の追跡",
+        "description": "スタート メニューを「改善」するために開いたアプリを Windows が追跡しないようにします"
+      },
+      "advertising-id": {
+        "label": "広告 ID",
+        "description": "アプリがユーザーを追跡するために使う一意の広告 ID を無効にします"
+      },
+      "suggested-content": {
+        "label": "設定内のおすすめコンテンツ",
+        "description": "Microsoft が設定内にアプリのおすすめや広告を表示しないようにします"
+      },
+      "tips-notifications": {
+        "label": "ヒントとおすすめ",
+        "description": "Windows のヒント、便利な使い方、おすすめの通知を無効にします"
+      },
+      "start-suggestions": {
+        "label": "スタート メニューのおすすめ",
+        "description": "スタート メニューのアプリのおすすめ（広告）を無効にします"
+      },
+      "lock-screen-spotlight": {
+        "label": "ロック画面のスポットライト",
+        "description": "ロック画面での Microsoft スポットライトの広告とおすすめを無効にします"
+      },
+      "silently-installed-apps": {
+        "label": "自動的にインストールされるアプリ",
+        "description": "Windows が宣伝対象のアプリを自動的にインストールしないようにします"
+      },
+      "preinstalled-apps": {
+        "label": "プリインストール アプリのおすすめ",
+        "description": "一度も使っていないプリインストール アプリを Windows がすすめないようにします"
+      },
+      "bing-start-menu": {
+        "label": "スタート メニューの Bing",
+        "description": "スタート メニュー経由で検索クエリが Bing に送信されないようにします"
+      },
+      "bing-web-search": {
+        "label": "Bing の Web 検索結果",
+        "description": "Windows Search の Web 検索結果を無効にし、検索をローカルのみに保ちます"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana を無効にします。バックグラウンドでのリソース消費とデータ収集が止まります"
+      },
+      "search-highlights": {
+        "label": "検索のハイライト",
+        "description": "検索ボックスの急上昇ワードのおすすめと Web コンテンツを無効にします"
+      },
+      "store-search-suggestions": {
+        "label": "ストアの検索候補",
+        "description": "クエリを Microsoft に送信する Microsoft Store の検索候補を無効にします"
+      },
+      "clipboard-sync": {
+        "label": "クリップボードのクラウド同期",
+        "description": "クリップボードのデータがクラウド経由でデバイス間で同期されないようにします"
+      },
+      "clipboard-history": {
+        "label": "クリップボードの履歴",
+        "description": "コピーしたテキストと画像を保存するクリップボードの履歴を無効にします"
+      },
+      "settings-sync": {
+        "label": "設定の同期",
+        "description": "Windows の設定、テーマ、パスワードを Microsoft アカウントと同期しないようにします"
+      },
+      "find-my-device": {
+        "label": "デバイスの検索",
+        "description": "Microsoft による位置情報に基づくデバイス追跡を無効にします"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Windows 全体で AI アシスタント Microsoft Copilot を無効にします"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "画面上のすべてを記録する AI のスクリーンショット履歴 Windows Recall を無効にします"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Click To Do による画面上のテキストと画像の AI 解析を無効にします"
+      },
+      "ai-service-autostart": {
+        "label": "AI サービスの自動起動",
+        "description": "AI サービスがバックグラウンドで自動的に起動しないようにします"
+      },
+      "edge-ai-features": {
+        "label": "Edge の文章作成 AI",
+        "description": "Edge の文章の作成と書き換えを行う AI 機能を無効にします"
+      },
+      "paint-ai": {
+        "label": "ペイントの AI 機能",
+        "description": "Microsoft ペイントの AI 画像生成機能を無効にします"
+      },
+      "notepad-ai": {
+        "label": "メモ帳の AI 機能",
+        "description": "Microsoft メモ帳の AI による文章書き換え機能を無効にします"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack サービス",
+        "description": "「接続済みユーザー エクスペリエンスとテレメトリ」サービスを無効にします"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push サービス",
+        "description": "テレメトリに使われる WAP Push メッセージのルーティング サービスを無効にします"
+      },
+      "service-delivery-optimization": {
+        "label": "配信の最適化",
+        "description": "Windows Update の P2P 共有を無効にします。PC が更新データを他のデバイスへアップロードしなくなります"
+      },
+      "service-mapsbroker": {
+        "label": "マップ ブローカー",
+        "description": "「ダウンロードしたマップ マネージャー」を無効にします。不要なバックグラウンド サービスです"
+      },
+      "task-compatibility-appraiser": {
+        "label": "互換性アプレイザー",
+        "description": "互換性データを集める Microsoft のテレメトリ コレクターを無効にします"
+      },
+      "task-program-data-updater": {
+        "label": "プログラム データ アップデーター",
+        "description": "プログラムのテレメトリをアップロードするバックグラウンド タスクを無効にします"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk プロキシ",
+        "description": "autochk プロキシ経由のテレメトリ データ収集を無効にします"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP コンソリデーター",
+        "description": "カスタマー エクスペリエンス向上プログラムのデータ アップロードを無効にします"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "USB デバイスの使用状況に関するテレメトリ収集を無効にします"
+      },
+      "task-disk-diagnostic": {
+        "label": "ディスク診断コレクター",
+        "description": "ディスクの診断データの収集とアップロードを無効にします"
+      },
+      "task-feedback-dm": {
+        "label": "フィードバック DM クライアント",
+        "description": "フィードバックに関わるデバイス管理のテレメトリ タスクを無効にします"
+      },
+      "task-maps-update": {
+        "label": "マップ更新タスク",
+        "description": "バックグラウンドでのマップ データの自動ダウンロードを無効にします"
+      },
+      "task-maps-toast": {
+        "label": "マップ通知タスク",
+        "description": "マップ アプリの通知タスクを無効にします"
+      },
+      "edge-metrics": {
+        "label": "Edge の指標レポート",
+        "description": "Edge が使用状況とクラッシュの指標を Microsoft に送信しないようにします"
+      },
+      "edge-site-info": {
+        "label": "Edge のサイト情報収集",
+        "description": "Edge がサービス改善のためにサイトの URL を Microsoft に送信しないようにします"
+      },
+      "edge-personalization": {
+        "label": "Edge のカスタマイズ レポート",
+        "description": "Edge が広告のカスタマイズのために閲覧履歴を送信しないようにします"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge での Copilot のページ アクセス (CDP)",
+        "description": "Copilot が Chrome DevTools Protocol 経由でページの内容を読み取らないようにします"
+      },
+      "edge-copilot-page": {
+        "label": "Edge での Copilot のページ コンテキスト",
+        "description": "Copilot がコンテンツ解析のためにページのコンテキストにアクセスしないようにします"
+      },
+      "edge-discover": {
+        "label": "Edge での Discover のページ スキャン",
+        "description": "Discover 機能がページの内容をスキャンしないようにします"
+      },
+      "edge-sidebar": {
+        "label": "Edge のサイドバー",
+        "description": "Edge のサイドバーと、それがバックグラウンドで行うデータ収集を無効にします"
+      },
+      "edge-shopping": {
+        "label": "Edge のショッピング アシスタント",
+        "description": "買い物を追跡する Edge の価格比較機能を無効にします"
+      },
+      "chrome-metrics": {
+        "label": "Chrome の指標レポート",
+        "description": "Chrome が使用状況とクラッシュの指標を Google に送信しないようにします"
+      },
+      "chrome-feedback": {
+        "label": "Chrome のユーザー フィードバック",
+        "description": "Chrome がユーザー フィードバックのデータを収集・送信しないようにします"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome のセーフ ブラウジングの拡張機能",
+        "description": "Chrome が URL とダウンロードの拡張レポートを Google に送信しないようにします"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox のテレメトリ",
+        "description": "Firefox のテレメトリ データの収集と Mozilla へのアップロードを無効にします"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox の既定のブラウザー エージェント",
+        "description": "ブラウザーの使用状況データを Mozilla に報告するバックグラウンド エージェントを無効にします"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "テレメトリとデータ収集",
@@ -119,7 +349,155 @@
     "categoryGaming": "ゲーム",
     "categoryMedia": "メディア",
     "categoryCommunication": "コミュニケーション",
-    "categoryUtility": "ユーティリティ"
+    "categoryUtility": "ユーティリティ",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D モデル ビューアー — ほとんど使われません",
+      "Microsoft.BingNews": "広告付きのニュース アグリゲーター",
+      "Microsoft.BingWeather": "広告付きの天気アプリ",
+      "Clipchamp.Clipchamp": "動画編集アプリ — 有料サブスクリプションを宣伝します",
+      "Microsoft.549981C3F5F10": "音声アシスタント — バックグラウンドでリソースを消費します",
+      "Microsoft.WindowsFeedbackHub": "Windows Insider 向けのフィードバック送信ツール",
+      "Microsoft.GetHelp": "Windows のヘルプ アプリ — オンライン サポートへ誘導します",
+      "microsoft.windowscommunicationsapps": "組み込みのメール／カレンダー — 多くのユーザーは Outlook か Web メールを好みます",
+      "Microsoft.WindowsMaps": "Windows マップ — 多くのユーザーはブラウザーの Google マップを好みます",
+      "Microsoft.News": "広告と追跡を伴うニュース フィード",
+      "Microsoft.MicrosoftSolitaireCollection": "広告と Xbox 連携付きのソリティア",
+      "Microsoft.Getstarted": "ヒント アプリ — Microsoft のサービスの宣伝コンテンツ",
+      "Microsoft.Todos": "タスク管理 — 他のツールを使っているなら不要です",
+      "Microsoft.MixedReality.Portal": "VR/AR ポータル — VR ヘッドセットがなければ不要です",
+      "Microsoft.ZuneVideo": "動画プレーヤー — 多くのユーザーは VLC か MPC を好みます",
+      "Microsoft.MicrosoftOfficeHub": "Office の宣伝ハブ — Office スイート本体ではありません",
+      "Microsoft.Office.OneNote": "OneNote の UWP アプリ — デスクトップ版は別です",
+      "Microsoft.OutlookForWindows": "新しい Outlook アプリ — メールの後継で、Web 版を使います",
+      "Microsoft.MSPaint": "Windows のペイント アプリ — 別の画像編集ソフトを使う場合のみ削除してください",
+      "Microsoft.People": "連絡先アグリゲーター — Microsoft アカウントと同期します",
+      "Microsoft.YourPhone": "スマートフォン連携アプリ — バックグラウンド サービスを実行します",
+      "Microsoft.PowerAutomateDesktop": "デスクトップ自動化ツール — 法人向け機能",
+      "MicrosoftCorporationII.QuickAssist": "リモート アシスタンス ツール",
+      "Microsoft.SkypeApp": "Skype の UWP 版 — 多くのユーザーは Teams か Discord を好みます",
+      "Microsoft.MicrosoftStickyNotes": "付箋 — Microsoft アカウントと同期します",
+      "MSTeams": "Teams の個人向けエディション — 自動的に起動してバックグラウンドで動作します",
+      "Microsoft.WindowsSoundRecorder": "シンプルなボイス レコーダー",
+      "MicrosoftWindows.Client.WebExperience": "タスク バーのウィジェット — Edge WebView とバックグラウンドのリソースを使います",
+      "Microsoft.XboxApp": "Xbox のコンパニオン アプリ",
+      "Microsoft.XboxGamingOverlay": "ゲーム オーバーレイ — 入力遅延が増えます",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox のアクセシビリティ オーバーレイ",
+      "Microsoft.ZuneMusic": "音楽プレーヤー — 提供終了。メディア プレーヤーに置き換えられました",
+      "Microsoft.BingSearch": "Bing 検索の統合 — タスク バーからの Web 検索",
+      "Microsoft.GamingApp": "ゲーム ライブラリとソーシャル機能を備えた Xbox PC アプリ",
+      "Microsoft.Edge.GameAssist": "Edge のゲーム オーバーレイ アシスタント",
+      "Microsoft.Copilot": "AI アシスタント — バックグラウンド サービスを実行し、データを収集します",
+      "Microsoft.MicrosoftJournal": "デジタル ジャーナル アプリ — ほとんど使われません",
+      "Microsoft.Windows.DevHome": "開発者向けセットアップ ツール — 多くのユーザーには不要です",
+      "Microsoft.MSPaint3D": "3D ペイント アプリ — Microsoft が提供を終了しました",
+      "Microsoft.Print3D": "3D プリント アプリ — ほとんど使われません",
+      "Microsoft.MicrosoftPowerBIForWindows": "ビジネス分析 — 法人向け機能",
+      "Microsoft.Office.Sway": "プレゼンテーション作成ツール — Web 版の代替があります",
+      "Microsoft.OneConnect": "携帯プランの管理アプリ",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 の宣伝用コンパニオン アプリ",
+      "Microsoft.NetworkSpeedTest": "速度テスト — Web の代替があります",
+      "Microsoft.RemoteDesktop": "リモート デスクトップの UWP クライアント",
+      "Microsoft.XboxIdentityProvider": "Xbox のサインイン フレームワーク — Xbox ゲームにのみ必要です",
+      "Microsoft.Xbox.TCUI": "Xbox の UI フレームワーク — Xbox ゲームにのみ必要です",
+      "Microsoft.WindowsAlarms": "アラーム & クロック アプリ — 必要なければ削除してください",
+      "Microsoft.MicrosoftPCManager": "PC 最適化ツール — REDRUM があれば不要です",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Copilot+ PC 向けの AI ハブ — バックグラウンドの AI サービス",
+      "MicrosoftCorporationII.MicrosoftFamily": "ファミリー セーフティとペアレンタル コントロール",
+      "DellInc.DellSupportAssistforPCs": "Dell のサポート ツール — リソースと通知の負荷が大きいです",
+      "DellInc.DellDigitalDelivery": "Dell のソフトウェア配信サービス",
+      "DellInc.DellCommandUpdate": "Dell のドライバー／BIOS 更新ツール",
+      "AD2F1837.HPPrinterControl": "HP プリンターの管理 — HP プリンターがなければ不要です",
+      "AD2F1837.HPWolfSecurity": "HP のセキュリティ スイート — Windows Defender があれば不要です",
+      "E046963F.LenovoCompanion": "Lenovo のシステム管理 — 負荷の大きいバックグラウンド サービス",
+      "E0469640.LenovoUtility": "Lenovo のユーティリティ ツール",
+      "McAfee": "プリインストールのウイルス対策ソフト — Windows Defender があれば不要です",
+      "Norton": "プリインストールのウイルス対策ソフト — Windows Defender があれば不要です",
+      "WildTangentGames": "プリインストールのゲーム プラットフォーム — アドウェアのような挙動をします",
+      "Disney.37853FC22B2CE": "ストリーミング アプリ — プリインストールの宣伝",
+      "SpotifyAB.SpotifyMusic": "音楽ストリーミング — プリインストールの宣伝",
+      "BytedancePte.Ltd.TikTok": "ソーシャル メディア — プリインストールの宣伝",
+      "Facebook.InstagramBeta": "ソーシャル メディア — プリインストールの宣伝",
+      "Facebook.Facebook": "ソーシャル メディア — プリインストールの宣伝",
+      "king.com.CandyCrushSaga": "マイクロトランザクションのあるプリインストール ゲーム",
+      "king.com.CandyCrushFriends": "マイクロトランザクションのあるプリインストール ゲーム",
+      "king.com.BubbleWitch3Saga": "マイクロトランザクションのあるプリインストール ゲーム",
+      "Gameloft.MarchofEmpires": "マイクロトランザクションのあるプリインストール ゲーム",
+      "Gameloft.Asphalt8Airborne": "マイクロトランザクションのあるプリインストール ゲーム",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "プリインストールのカジノ ゲーム",
+      "JEGOROVVLADIMIR.46390A297A2C4": "マイクロトランザクションのあるプリインストール ゲーム",
+      "GameloftSA.DisneyMagicKingdoms": "マイクロトランザクションのあるプリインストール ゲーム",
+      "Zynga.FarmVille2CountryEscape": "マイクロトランザクションのあるプリインストール ゲーム",
+      "G5Entertainment.HiddenCity": "マイクロトランザクションのあるプリインストール ゲーム",
+      "flaaboronlineGmbH.RoyalRevolt2": "マイクロトランザクションのあるプリインストール ゲーム",
+      "4DF9E0F8.Netflix": "ストリーミング アプリ — プリインストールの宣伝",
+      "AmazonVideo.PrimeVideo": "ストリーミング アプリ — プリインストールの宣伝",
+      "HuluLLC.HuluPlus": "ストリーミング アプリ — プリインストールの宣伝",
+      "7EE7776C.LinkedInforWindows": "ソーシャル メディア — プリインストールの宣伝",
+      "9E2F88E3.Twitter": "ソーシャル メディア — プリインストールの宣伝",
+      "Viber.Viber": "メッセージング アプリ — プリインストールの宣伝",
+      "PandoraMediaInc.29680B314EFC2": "音楽ストリーミング — プリインストールの宣伝",
+      "ClearChannelRadioDigital.iHeartRadio": "ラジオ ストリーミング — プリインストールの宣伝",
+      "TuneIn.TuneInRadio": "ラジオ ストリーミング — プリインストールの宣伝",
+      "CAF9E577.Plex": "メディア サーバーのクライアント — プリインストールの宣伝",
+      "SlingTV.SlingTV": "ライブ TV ストリーミング — プリインストールの宣伝",
+      "ShazamEntertainmentLtd.Shazam": "音楽認識 — プリインストールの宣伝",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "語学学習 — プリインストールの宣伝",
+      "Flipboard.Flipboard": "ニュース アグリゲーター — プリインストールの宣伝",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "写真編集アプリ — プリインストールの宣伝",
+      "AutodeskSketchBook.SketchBook": "お絵描きアプリ — プリインストールの宣伝",
+      "Drawboard.DrawboardPDF": "PDF 編集アプリ — プリインストールの宣伝",
+      "Fitbit.FitbitCoach": "フィットネス トラッカー — プリインストールの宣伝",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "写真編集アプリ — プリインストールの宣伝",
+      "AmazonMobileLLC.AmazonShopping": "ショッピング アプリ — プリインストールの宣伝",
+      "WinZipComputing.WinZipUniversal": "アーカイブ ツール — 無料の代替があります",
+      "AD2F1837.HPDesktopSupportUtilities": "HP のデスクトップ サポート ユーティリティ",
+      "AD2F1837.HPQuickDrop": "HP のファイル転送ツール — バックグラウンド サービスを実行します",
+      "AD2F1837.HPSystemInformation": "HP のシステム情報ツール — Windows があれば不要です",
+      "AD2F1837.HPPrivacySettings": "HP のプライバシー設定ツール",
+      "AD2F1837.HPSupportAssistant": "HP のサポート ツール — リソースと通知の負荷が大きいです",
+      "AD2F1837.HPEasyClean": "清掃用の HP キーボード ロック",
+      "AD2F1837.HPSureShieldAI": "HP の AI ベースのセキュリティ — Windows Defender があれば不要です",
+      "AD2F1837.HPAIExperienceCenter": "HP の AI 機能ハブ",
+      "AD2F1837.HPWorkWell": "HP のウェルネスと生産性のトラッカー",
+      "AD2F1837.HPPowerManager": "HP のバッテリー管理ツール",
+      "AD2F1837.myHP": "HP のアカウントとデバイスの管理",
+      "DellInc.DellMobileConnect": "Dell のスマートフォン連携 — バックグラウンド サービスを実行します",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo の法人向け設定サービス",
+      "Microsoft.3DBuilder": "Microsoft が 2019 年に提供を終了した 3D モデリング アプリ",
+      "Microsoft.AppConnector": "提供を終了したアプリ連携サービス",
+      "Microsoft.BingFoodAndDrink": "提供を終了した Bing コンテンツ アプリ",
+      "Microsoft.BingHealthAndFitness": "提供を終了した Bing コンテンツ アプリ",
+      "Microsoft.BingTranslator": "Web 版に置き換えられました",
+      "Microsoft.BingTravel": "提供を終了した Bing コンテンツ アプリ",
+      "Microsoft.BingFinance": "提供を終了した Bing コンテンツ アプリ",
+      "Microsoft.BingSports": "提供を終了した Bing コンテンツ アプリ",
+      "Microsoft.Office.Lens": "Microsoft が提供を終了したドキュメント スキャナー",
+      "Microsoft.Wallet": "提供を終了した決済サービス",
+      "Microsoft.Whiteboard": "共同作業用ホワイトボード。職場または学校のアカウントが必要です",
+      "UserExperienceImprovementProgram": "CEIP プログラムのテレメトリ コンポーネント",
+      "Microsoft.CommsPhone": "Windows Phone の古い通話アプリ",
+      "Microsoft.WindowsPhone": "Windows Phone の古いコンパニオン アプリ",
+      "Microsoft.Messaging": "Windows Phone 向けの古い SMS アプリ",
+      "Microsoft.GroupMe10": "Windows に同梱されるグループ チャット アプリ",
+      "Microsoft.MinecraftUWP": "多くの OEM 製 PC にプリインストールされる試用版",
+      "ACGMediaPlayer": "OEM が同梱するサードパーティ製メディア プレーヤー",
+      "ActiproSoftwareLLC": "OEM が同梱する開発者向けコントロールのデモ",
+      "DropboxOEM": "プリインストールの Dropbox 宣伝",
+      "EclipseManager": "OEM が同梱するサードパーティ製アプリ",
+      "OneCalendar": "OEM が同梱するサードパーティ製カレンダー",
+      "RandomSaladGamesLLC": "プリインストールのカジュアル ゲーム",
+      "Royal Revolt": "アプリ内購入のあるプリインストール ゲーム",
+      "Speed Test": "プリインストールのネットワーク速度テスト",
+      "Wunderlist": "提供を終了したタスク アプリ。To Do に置き換えられました",
+      "HiddenCityMysteryofShadows": "アプリ内購入のあるプリインストール ゲーム",
+      "Dolby": "OEM がプリインストールする Dolby Atmos の試用版",
+      "Microsoft.HEIFImageExtension": ".heic 画像のコーデック — 削除するとエクスプローラーでの写真のサムネイルと iPhone の .heic 画像を開く機能が使えなくなります",
+      "Microsoft.HEVCVideoExtension": "H.265 動画のコーデック — 削除すると、ほとんどのスマートフォン撮影を含む H.265/HEVC 動画の再生ができなくなります",
+      "Microsoft.VP9VideoExtensions": "VP9 動画のコーデック — 削除すると、YouTube や WebM ファイルが使う VP9 動画の再生ができなくなります",
+      "Microsoft.RawImageExtension": "カメラの RAW ファイルのコーデック — 削除するとエクスプローラーとフォトでの RAW ファイルのプレビューができなくなります",
+      "Microsoft.WebpImageExtension": ".webp 画像のコーデック — 削除すると、今や大半のサイトが配信する .webp 画像を開けなくなります",
+      "Microsoft.WebMediaExtensions": "OGG と WebM のコーデック — 削除すると OGG と WebM のメディアの再生ができなくなります"
+    }
   },
   "serviceManager": {
     "pageTitle": "サービス マネージャー",

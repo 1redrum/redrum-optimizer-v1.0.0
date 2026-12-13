@@ -31,10 +31,6 @@ export function AdminBanner() {
     <div
       role="status"
       className="admin-banner flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm"
-      style={{
-        background: 'var(--accent-muted-bg)',
-        border: '1px solid var(--accent-muted-border)'
-      }}
     >
       <ShieldAlert
         size={18}

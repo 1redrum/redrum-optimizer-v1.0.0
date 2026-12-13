@@ -1,45 +1,9 @@
-import {
-  projectStorageCapacity,
-  type StorageScope,
-  type StorageSnapshotSummary
-} from '@shared/storage-history'
 import type { RecoveryEntry, RegistryBackup } from '@shared/recovery'
 import type { DiagnosticSession } from '@shared/performance-diagnostics'
 import { diagnosticsFixture } from './diagnostics-fixture'
 
 const now = Date.now()
 const GB = 1024 ** 3
-const scope: StorageScope = {
-  id: 'preview-folder',
-  name: 'Downloads',
-  path: 'C:\\Users\\Preview\\Downloads',
-  volumeId: 'preview-disk',
-  relativeRoot: 'Downloads',
-  daily: false,
-  growthAlertBytes: null,
-  freeAlertPercent: null,
-  lastAttemptAt: null,
-  lastAlertAt: null
-}
-const snapshots: StorageSnapshotSummary[] = [0, 1, 2, 3, 4].map((i) => ({
-  version: 1,
-  id: 'snapshot-' + i,
-  scopeId: scope.id,
-  scopeKey: 'preview-downloads',
-  createdAt: new Date(now - (4 - i) * 86400000 * 3).toISOString(),
-  durationMs: 4800,
-  status: 'complete',
-  reason: null,
-  volumeId: scope.volumeId,
-  totalBytes: (24 + i * 2) * GB,
-  files: 2300 + i * 200,
-  skipped: 0,
-  errors: 0,
-  volumeSize: 512 * GB,
-  volumeFree: (200 - i * 2) * GB,
-  metadataBytes: 4096,
-  checksum: 'preview'
-}))
 const entries: RecoveryEntry[] = ['Diagnostic data preference', 'Background service startup'].map(
   (label, i) => ({
     version: 1,
@@ -128,12 +92,5 @@ export const featureReads = (empty: boolean) => ({
             requiresAdmin: false
           }
         ],
-  storageHistoryList: () => ({
-    scopes: empty ? [] : [scope],
-    snapshots: empty ? [] : snapshots,
-    total: empty ? 0 : snapshots.length,
-    capture: null,
-    projection: empty ? null : projectStorageCapacity(snapshots)
-  }),
   scheduleRuntime: () => []
 })

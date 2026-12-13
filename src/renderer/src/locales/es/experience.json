@@ -54,7 +54,8 @@
     "protection": "Protección y privacidad",
     "storage": "Su almacenamiento",
     "performance": "Rendimiento del sistema",
-    "workspace": "Su espacio de trabajo"
+    "workspace": "Su espacio de trabajo",
+    "home": "Inicio"
   },
   "workflow": "Cómo funciona esta herramienta",
   "steps": {
@@ -138,7 +139,14 @@
     "restoreSupported": "Restaurar elementos compatibles",
     "recordSession": "Registrar una sesión",
     "inspectRecording": "Inspeccionar el registro",
-    "consentAnalysis": "Elegir si desea compartir"
+    "consentAnalysis": "Elegir si desea compartir",
+    "browseCatalog": "Recorra el catálogo",
+    "pickApps": "Elija lo que necesita",
+    "installSelected": "Instálelas de una vez",
+    "chooseSetup": "Elija las opciones",
+    "pickTweaks": "Elija los ajustes",
+    "saveAnswerFile": "Guarde el archivo",
+    "readState": "Leer el estado actual"
   },
   "routes": {
     "downloads": "Revise las descargas olvidadas y elija qué conservar.",
@@ -175,7 +183,10 @@
     "storageHistory": "Vea qué está creciendo. Guarde instantáneas locales de carpetas y compare dónde ha cambiado el almacenamiento.",
     "recovery": "Una forma clara de volver atrás. Revise los cambios compatibles y los detalles de restauración antes de deshacer nada.",
     "diagnostics": "Convierta un momento de lentitud en evidencia. Registre localmente, inspeccione los datos y elija si desea solicitar análisis de Cloud AI.",
-    "appSpace": "Vea los tamaños informados de las aplicaciones junto con la caché y los registros medidos y revisables."
+    "appSpace": "Vea los tamaños informados de las aplicaciones junto con la caché y los registros medidos y revisables.",
+    "optimizer": "Ajusta Windows a tu gusto. Cada ajuste se lee primero de tu equipo, así que ves lo que ya está puesto antes de cambiar nada.",
+    "installer": "Deja un equipo nuevo listo de una vez. Explora el catálogo, elige lo que necesitas e instálalo todo junto.",
+    "unattended": "Decide cómo se instala Windows. Elige las opciones de Setup y los ajustes, y guarda el fichero de respuestas."
   },
   "home": {
     "eyebrow": "OPTIMIZA. PROTEGE. POTENCIA.",
@@ -245,7 +256,7 @@
     "viewProtection": "Ver protección"
   },
   "schedules": {
-    "upcoming": "Próximamente",
+    "upcoming": "Próximas",
     "enabled_one": "{{count}} rutina activa",
     "enabled_other": "{{count}} rutinas activas",
     "conditions": "Horarios planificados. Las condiciones de ejecución pueden aplazar una tarea."

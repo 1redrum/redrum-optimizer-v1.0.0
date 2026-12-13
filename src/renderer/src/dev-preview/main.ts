@@ -3,6 +3,7 @@ import { defaultSettings, useSettingsStore } from '../stores/settings-store'
 import { featureReads } from './feature-fixtures'
 import { perfFixture } from './perf-fixtures'
 import { driverReads } from './driver-fixtures'
+import { optimizerReads } from './optimizer-fixtures'
 import type { ScanHistoryEntry, StartupItem, PerfSnapshot } from '@shared/types'
 import type { CustomFolder } from '@shared/custom-folders'
 
@@ -16,7 +17,9 @@ if (cloudPreview !== 'unlinked') settings.cloud.apiKey = 'preview-only'
 settings.dashboardView =
   localStorage.getItem('kudu-preview-dashboard-view') === 'advanced' ? 'advanced' : 'simple'
 settings.theme = new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark'
-settings.language = 'en'
+// ?lang=es renders the preview in any shipped locale, which is the only way
+// to catch English text that never went through i18n.
+settings.language = new URLSearchParams(location.search).get('lang') ?? 'en'
 settings.schedules = empty
   ? []
   : [
@@ -127,67 +130,6 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     limited: false
   }),
   customFoldersTrash: (_scanId: string, ids: string[]) => ({ trashedIds: ids, skippedIds: [] }),
-  downloadsScan: () => ({
-    scanId: 'preview-downloads',
-    directory: 'C:\\Users\\Preview\\Downloads',
-    skipped: 7,
-    limited: false,
-    files: empty
-      ? []
-      : [
-          {
-            id: 'download-1',
-            name: 'Windows_11_23H2_English_x64.iso',
-            size: 5.4 * GB,
-            modified: now - 210 * 86400000,
-            kind: 'diskImage'
-          },
-          {
-            id: 'download-2',
-            name: 'Photos-backup-2025.zip',
-            size: 2.1 * GB,
-            modified: now - 182 * 86400000,
-            kind: 'archive'
-          },
-          {
-            id: 'download-3',
-            name: 'NVIDIA-566.36-desktop-driver.exe',
-            size: 820 * 1024 ** 2,
-            modified: now - 123 * 86400000,
-            kind: 'installer'
-          },
-          {
-            id: 'download-4',
-            name: 'VSCodeUserSetup-x64-1.94.2.exe',
-            size: 110 * 1024 ** 2,
-            modified: now - 68 * 86400000,
-            kind: 'installer'
-          },
-          {
-            id: 'download-5',
-            name: 'October-project-delivery.zip',
-            size: 64 * 1024 ** 2,
-            modified: now - 45 * 86400000,
-            kind: 'archive'
-          },
-          {
-            id: 'download-6',
-            name: 'Signed-contract.pdf',
-            size: 3 * 1024 ** 2,
-            modified: now - 92 * 86400000,
-            kind: 'other'
-          },
-          {
-            id: 'download-7',
-            name: 'Latest-invoice.pdf',
-            size: 1 * 1024 ** 2,
-            modified: now - 2 * 86400000,
-            kind: 'other'
-          }
-        ]
-  }),
-  downloadsTrash: (_scanId: string, ids: string[]) => ({ trashedIds: ids, skippedIds: [] }),
-  downloadsReveal: () => undefined,
   appSpaceRetain: () => undefined,
   appSpaceScan: () => ({
     scannedAt: Date.now(),
@@ -283,6 +225,8 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   platformInfo: () => ({
     platform:
       new URLSearchParams(location.search).get('state') === 'unsupported' ? 'linux' : 'win32',
+    // A sample name, so the home greeting shows its full form in the preview.
+    userName: 'Alex',
     features: {
       registry: true,
       debloater: true,
@@ -384,8 +328,15 @@ const reads: Record<string, (...args: any[]) => unknown> = {
   privacyScan: () => ({
     settings: empty
       ? []
-      : ['Diagnostic data', 'Advertising ID', 'Activity history'].map((label, i) => ({
-          id: 'preview-privacy-' + i,
+      : // Real ids from the shipped catalogue, so the preview resolves the same
+        // translations the app does. Invented ids always fell back to English,
+        // which is exactly the bug this fixture should be able to show.
+        [
+          { id: 'telemetry-level', label: 'Windows Telemetry' },
+          { id: 'advertising-id', label: 'Advertising ID' },
+          { id: 'activity-history', label: 'Activity History' }
+        ].map(({ id, label }, i) => ({
+          id,
           category: 'telemetry',
           label,
           description: 'Review this Windows privacy preference.',
@@ -444,7 +395,10 @@ const reads: Record<string, (...args: any[]) => unknown> = {
       localStorage.setItem('kudu-preview-dashboard-view', partial.dashboardView)
     return settings
   },
-  onboardingGet: () => true,
+  // `?onboarding=1` shows the first-run wizard, which is otherwise unreachable
+  // in the preview — it is not a route, so nothing navigates to it, and it is
+  // the first screen anyone sees after installing.
+  onboardingGet: () => new URLSearchParams(location.search).get('onboarding') !== '1',
   elevationCheck: () => ({ isAdmin: true, isElevated: true }),
   updaterGetStatus: () => ({ state: 'idle' }),
   historyGet: () => history,
@@ -551,7 +505,24 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     packageManagerName: 'winget',
     managers: [{ name: 'winget', available: true, updateCount: empty ? 0 : 2 }]
   }),
+  // Instalador de apps: el catálogo es estático, así que la vista previa solo
+  // tiene que decir qué gestores "hay". Los dos, para que se vea la página
+  // entera; instalar de verdad no ocurre aquí.
+  // Instalación desatendida: el guion y las omisiones se calculan en el proceso
+  // principal, así que la vista previa devuelve una muestra con una omisión —
+  // es el caso que vale la pena ver, no el feliz.
+  tweaksUnattendScript: (ids: string[]) => ({
+    script: '# muestra\n',
+    omitted: ids.includes('onedrive') ? [{ id: 'onedrive', reason: 'needs-engine-guards' }] : [],
+    included: ids.includes('onedrive') ? Math.max(ids.length - 1, 0) : ids.length
+  }),
+  tweaksUnattendSave: () => ({ path: 'D:\\autounattend.xml', omitted: [] }),
+  appInstallManagers: () => ({ winget: true, choco: true }),
+  appInstallPlan: () => ({ items: [], skipped: [] }),
+  appInstallRun: () => ({ succeeded: 0, failed: 0, errors: [] }),
+  onAppInstallProgress: () => () => {},
   ...driverReads(empty),
+  ...optimizerReads,
   gameModeStatus: () => ({ active: false, activatedAt: null, pendingRestore: false }),
   gameModeGetStatus: () => ({ active: false, activatedAt: null, pendingRestore: false }),
   malwareAllowlistList: () => [],
@@ -592,11 +563,6 @@ const reads: Record<string, (...args: any[]) => unknown> = {
           lastUsed: [now - 86400000, now - 120 * 86400000, 0, 0, now - 180 * 86400000, -1][i]
         }))
   }),
-  duplicatesSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  largeFilesSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  emptyFoldersSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  shredderSelectFiles: () => [],
-  shredderSelectFolders: () => [],
   cveFetch: () => ({ vulnerabilities: [], total: 0 }),
   breachMonitorFetch: () => ({ emails: [], breaches: [] })
 }
@@ -629,6 +595,6 @@ const badge = document.createElement('div')
 badge.setAttribute('role', 'status')
 badge.textContent = 'PRODUCT PREVIEW · SAMPLE DATA · NO SYSTEM CHANGES'
 badge.style.cssText =
-  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:#9ba7af;pointer-events:none;'
+  'position:fixed;bottom:4px;right:12px;z-index:99999;font:9px Segoe UI;letter-spacing:1px;color:var(--text-primary);background:var(--card-bg);padding:2px 6px;border-radius:4px;border:1px solid var(--border-default);pointer-events:none;'
 document.body.append(badge)
 await import('../main')

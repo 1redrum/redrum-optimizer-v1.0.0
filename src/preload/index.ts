@@ -1,4 +1,3 @@
-import type { DownloadsScanResult, DownloadsTrashResult } from '../shared/downloads-review'
 import type {
   CustomFolder,
   CustomFolderScan,
@@ -23,9 +22,6 @@ import type {
   ProgressData,
   DiskRepairProgress,
   DiskRepairResult,
-  TrimDriveInfo,
-  TrimRunResult,
-  TrimProgress,
   RegistryEntry,
   StartupItem,
   StartupBootTrace,
@@ -71,28 +67,17 @@ import type {
   UninstallResult,
   UpdateCheckResult,
   UpdateProgress,
+  InstallManager,
+  InstallManagerAvailability,
+  InstallProgress,
+  InstallRequestItem,
+  InstallResult,
+  SkippedInstall,
   UpdateRequestItem,
   UpdateResult,
   FileTypeInfo,
   CloudActionEntry,
   ThreatSnapshot,
-  DuplicateScanOptions,
-  DuplicateScanResult,
-  DuplicateScanProgress,
-  DuplicateDeleteMode,
-  DuplicateDeleteResult,
-  ShredderEntry,
-  ShredderProgress,
-  ShredderResult,
-  LargeFileScanOptions,
-  LargeFileScanResult,
-  LargeFileScanProgress,
-  LargeFileDeleteMode,
-  LargeFileDeleteResult,
-  EmptyFolderScanOptions,
-  EmptyFolderScanResult,
-  EmptyFolderScanProgress,
-  EmptyFolderDeleteResult,
   GameModeConfig,
   GameModeActivateResult,
   GameModeDeactivateResult,
@@ -108,6 +93,15 @@ import type {
   ContextMenuScanResult
 } from '../shared/types'
 
+/**
+ * What the renderer may ask for in an answer file: the switches, plus which
+ * tweaks to run at first logon. Deliberately not `Partial<UnattendOptions>`:
+ * that type includes `script`, and the renderer never supplies one.
+ */
+type UnattendInput = Partial<
+  Omit<import('../shared/tweaks/unattend').UnattendOptions, 'script' | 'productKey'>
+> & { tweakIds?: string[] }
+
 const api = {
   customFoldersPick: (): Promise<string | null> => ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_PICK),
   customFoldersList: (): Promise<CustomFolder[]> => ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_LIST),
@@ -119,40 +113,6 @@ const api = {
     ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_SCAN, id),
   customFoldersTrash: (scanId: string, ids: string[]): Promise<CustomFolderTrashResult> =>
     ipcRenderer.invoke(IPC.CUSTOM_FOLDERS_TRASH, scanId, ids),
-  storageHistoryList: (
-    scopeId?: string,
-    offset = 0
-  ): Promise<{
-    scopes: import('../shared/storage-history').StorageScope[]
-    snapshots: import('../shared/storage-history').StorageSnapshotSummary[]
-    total: number
-    capture: { scopeId: string; startedAt: string } | null
-    projection: ReturnType<typeof import('../shared/storage-history').projectStorageCapacity>
-  }> => ipcRenderer.invoke(IPC.STORAGE_HISTORY_LIST, scopeId, offset),
-  storageHistoryAdd: (): Promise<import('../shared/storage-history').StorageScope | null> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_ADD),
-  storageHistoryConfigure: (
-    id: string,
-    settings: Pick<
-      import('../shared/storage-history').StorageScope,
-      'daily' | 'growthAlertBytes' | 'freeAlertPercent'
-    >
-  ): Promise<void> => ipcRenderer.invoke(IPC.STORAGE_HISTORY_CONFIGURE, id, settings),
-  storageHistoryCapture: (id: string): Promise<string> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_CAPTURE, id),
-  storageHistoryCancel: (): Promise<void> => ipcRenderer.invoke(IPC.STORAGE_HISTORY_CANCEL),
-  storageHistoryDelete: (id: string, scope = false): Promise<void> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_DELETE, id, scope),
-  storageHistoryCompare: (
-    before: string,
-    after: string,
-    offset = 0
-  ): Promise<import('../shared/storage-history').StorageComparison & { total: number }> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_COMPARE, before, after, offset),
-  storageHistoryExport: (id: string): Promise<boolean> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_EXPORT, id),
-  storageHistoryOpen: (id: string, path: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.STORAGE_HISTORY_OPEN, id, path),
   recoveryList: (
     offset = 0
   ): Promise<{
@@ -200,15 +160,6 @@ const api = {
     ipcRenderer.send(IPC.WINDOW_SET_CHROME_THEME, theme),
 
   // System cleaner
-  appSpaceScan: (): Promise<import('../shared/types').AppSpaceReport> =>
-    ipcRenderer.invoke(IPC.APP_SPACE_SCAN),
-  appSpaceRetain: (reviewToken: string, retainedToken: string | null): Promise<void> =>
-    ipcRenderer.invoke(IPC.APP_SPACE_RETAIN, reviewToken, retainedToken),
-  appSpaceReview: (
-    ids: string[],
-    currentToken: string | null
-  ): Promise<import('../shared/types').AppSpaceReview> =>
-    ipcRenderer.invoke(IPC.APP_SPACE_REVIEW, ids, currentToken),
   systemScan: (): Promise<ScanResult[]> => ipcRenderer.invoke(IPC.SYSTEM_SCAN),
   systemClean: (itemIds: string[]): Promise<CleanResult> =>
     ipcRenderer.invoke(IPC.SYSTEM_CLEAN, itemIds),
@@ -316,6 +267,73 @@ const api = {
     }
   },
 
+  // Optimizer — the tweak catalogue ported from redrum-optimizer-v1.0.1.
+  // The renderer only ever sees ids and the view model: the action lists stay in
+  // the main process, so nothing here can be used to execute a change directly.
+  tweaksList: (): Promise<{
+    tweaks: import('../shared/tweaks/types').Tweak[]
+    mappedTools: import('../shared/tweaks/tools-mapping').MappedTool[]
+    omitted: Record<string, string>
+    elevated: boolean
+  }> => ipcRenderer.invoke(IPC.TWEAKS_LIST),
+  tweaksScan: (ids?: string[]): Promise<import('../shared/tweaks/types').TweakState[]> =>
+    ipcRenderer.invoke(IPC.TWEAKS_SCAN, ids ?? null),
+  tweaksPlan: (
+    ids: string[]
+  ): Promise<{
+    order: string[]
+    restorePoint: boolean
+    rebootAfter: boolean
+    blockedForElevation: string[]
+    conflicts: { group: string; ids: string[] }[]
+    unknown: { id: string; reason: 'omitted' | 'mapped-tool' | 'unknown' }[]
+    risks: Record<string, number>
+  }> => ipcRenderer.invoke(IPC.TWEAKS_PLAN, ids),
+  tweaksApply: (
+    ids: string[],
+    createRestorePoint?: boolean
+  ): Promise<import('../shared/tweaks/types').TweakApplyResult> =>
+    ipcRenderer.invoke(IPC.TWEAKS_APPLY, ids, createRestorePoint),
+  tweaksPreset: (
+    name: 'basic' | 'strict' | 'extreme'
+  ): Promise<import('../shared/tweaks/presets').ResolvedPreset> =>
+    ipcRenderer.invoke(IPC.TWEAKS_PRESET, name),
+  /**
+   * The renderer names tweaks; the main process writes the PowerShell. `script`
+   * and `productKey` are not part of this type because the handler rejects
+   * them — see the comment on TWEAKS_UNATTEND.
+   */
+  tweaksUnattend: (options?: UnattendInput): Promise<string> =>
+    ipcRenderer.invoke(IPC.TWEAKS_UNATTEND, options),
+  tweaksUnattendScript: (
+    tweakIds: string[]
+  ): Promise<import('../shared/tweaks/script').TweakScript> =>
+    ipcRenderer.invoke(IPC.TWEAKS_UNATTEND_SCRIPT, tweakIds),
+  tweaksUnattendSave: (
+    options?: UnattendInput
+  ): Promise<{
+    path: string
+    omitted: import('../shared/tweaks/script').OmittedTweak[]
+  } | null> => ipcRenderer.invoke(IPC.TWEAKS_UNATTEND_SAVE, options),
+  onTweaksProgress: (
+    callback: (data: import('../shared/tweaks/types').TweakProgress) => void
+  ): (() => void) => {
+    const handler = (
+      _event: Electron.IpcRendererEvent,
+      data: import('../shared/tweaks/types').TweakProgress
+    ): void => callback(data)
+    ipcRenderer.on(IPC.TWEAKS_PROGRESS, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.TWEAKS_PROGRESS, handler)
+    }
+  },
+
+  // License status. Read-only: there is no handler that can change activation.
+  licenseStatus: (): Promise<import('../shared/license').LicenseReport> =>
+    ipcRenderer.invoke(IPC.LICENSE_STATUS),
+  licenseOpenActivation: (troubleshoot?: boolean): Promise<void> =>
+    ipcRenderer.invoke(IPC.LICENSE_OPEN_ACTIVATION, troubleshoot),
+
   // Startup manager
   startupList: (): Promise<StartupItem[]> => ipcRenderer.invoke(IPC.STARTUP_LIST),
   startupToggle: (
@@ -362,18 +380,6 @@ const api = {
     ipcRenderer.on(IPC.DISK_REPAIR_PROGRESS, handler)
     return () => {
       ipcRenderer.removeListener(IPC.DISK_REPAIR_PROGRESS, handler)
-    }
-  },
-
-  // Disk maintenance (SSD TRIM)
-  diskTrimList: (): Promise<TrimDriveInfo[]> => ipcRenderer.invoke(IPC.DISK_TRIM_LIST),
-  diskTrimRun: (driveIds: string[]): Promise<TrimRunResult[]> =>
-    ipcRenderer.invoke(IPC.DISK_TRIM_RUN, driveIds),
-  onDiskTrimProgress: (callback: (data: TrimProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: TrimProgress) => callback(data)
-    ipcRenderer.on(IPC.DISK_TRIM_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.DISK_TRIM_PROGRESS, handler)
     }
   },
 
@@ -684,6 +690,24 @@ const api = {
     }
   },
 
+  // App Installer
+  appInstallManagers: (): Promise<InstallManagerAvailability> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_MANAGERS),
+  appInstallPlan: (
+    appIds: string[],
+    preference: InstallManager | 'auto'
+  ): Promise<{ items: InstallRequestItem[]; skipped: SkippedInstall[] }> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_PLAN, appIds, preference),
+  appInstallRun: (appIds: string[], preference: InstallManager | 'auto'): Promise<InstallResult> =>
+    ipcRenderer.invoke(IPC.APP_INSTALL_RUN, appIds, preference),
+  onAppInstallProgress: (callback: (data: InstallProgress) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, data: InstallProgress) => callback(data)
+    ipcRenderer.on(IPC.APP_INSTALL_PROGRESS, handler)
+    return () => {
+      ipcRenderer.removeListener(IPC.APP_INSTALL_PROGRESS, handler)
+    }
+  },
+
   // Cloud Agent
   cloudLink: (apiKey: string): Promise<{ success: boolean; error?: string }> =>
     ipcRenderer.invoke(IPC.CLOUD_LINK, apiKey),
@@ -706,86 +730,6 @@ const api = {
       cidrs: number
     } | null
   }> => ipcRenderer.invoke(IPC.CLOUD_GET_STATUS),
-
-  // Duplicate Finder
-  duplicatesSelectDir: (): Promise<string | null> => ipcRenderer.invoke(IPC.DUPLICATES_SELECT_DIR),
-  duplicatesScan: (options: DuplicateScanOptions): Promise<DuplicateScanResult> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_SCAN, options),
-  duplicatesCancel: (): Promise<void> => ipcRenderer.invoke(IPC.DUPLICATES_CANCEL),
-  duplicatesDelete: (paths: string[], mode: DuplicateDeleteMode): Promise<DuplicateDeleteResult> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_DELETE, paths, mode),
-  duplicatesOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_OPEN_LOCATION, filePath),
-  onDuplicatesProgress: (callback: (data: DuplicateScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: DuplicateScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.DUPLICATES_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.DUPLICATES_PROGRESS, handler)
-    }
-  },
-
-  // Large File Finder
-  largeFilesSelectDir: (): Promise<string | null> => ipcRenderer.invoke(IPC.LARGE_FILES_SELECT_DIR),
-  largeFilesScan: (options: LargeFileScanOptions): Promise<LargeFileScanResult> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_SCAN, options),
-  largeFilesCancel: (): Promise<void> => ipcRenderer.invoke(IPC.LARGE_FILES_CANCEL),
-  largeFilesDelete: (paths: string[], mode: LargeFileDeleteMode): Promise<LargeFileDeleteResult> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_DELETE, paths, mode),
-  largeFilesOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_OPEN_LOCATION, filePath),
-  onLargeFilesProgress: (callback: (data: LargeFileScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: LargeFileScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.LARGE_FILES_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.LARGE_FILES_PROGRESS, handler)
-    }
-  },
-
-  // Downloads Review
-  downloadsScan: (): Promise<DownloadsScanResult> => ipcRenderer.invoke(IPC.DOWNLOADS_SCAN),
-  downloadsTrash: (scanId: string, ids: string[]): Promise<DownloadsTrashResult> =>
-    ipcRenderer.invoke(IPC.DOWNLOADS_TRASH, scanId, ids),
-  downloadsReveal: (scanId: string, id: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.DOWNLOADS_REVEAL, scanId, id),
-
-  // Empty Folder Cleaner
-  emptyFoldersSelectDir: (): Promise<string | null> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_SELECT_DIR),
-  emptyFoldersScan: (options: EmptyFolderScanOptions): Promise<EmptyFolderScanResult> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_SCAN, options),
-  emptyFoldersCancel: (): Promise<void> => ipcRenderer.invoke(IPC.EMPTY_FOLDERS_CANCEL),
-  emptyFoldersDelete: (paths: string[], mode: string): Promise<EmptyFolderDeleteResult> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_DELETE, paths, mode),
-  emptyFoldersOpenLocation: (folderPath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_OPEN_LOCATION, folderPath),
-  onEmptyFoldersProgress: (callback: (data: EmptyFolderScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: EmptyFolderScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.EMPTY_FOLDERS_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.EMPTY_FOLDERS_PROGRESS, handler)
-    }
-  },
-
-  // File Shredder
-  shredderSelectFiles: (): Promise<ShredderEntry[]> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SELECT_FILES),
-  shredderSelectFolders: (): Promise<ShredderEntry[]> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SELECT_FOLDERS),
-  shredderShred: (paths: string[]): Promise<ShredderResult> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SHRED, paths),
-  shredderCancel: (): Promise<void> => ipcRenderer.invoke(IPC.SHREDDER_CANCEL),
-  shredderOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.SHREDDER_OPEN_LOCATION, filePath),
-  onShredderProgress: (callback: (data: ShredderProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: ShredderProgress) => callback(data)
-    ipcRenderer.on(IPC.SHREDDER_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.SHREDDER_PROGRESS, handler)
-    }
-  },
 
   // Threat Monitor
   threatMonitorGetSnapshot: (): Promise<ThreatSnapshot | null> =>

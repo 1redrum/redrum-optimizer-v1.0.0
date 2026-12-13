@@ -304,7 +304,7 @@ export function BreachMonitorPage() {
                 window.open('https://cloud.usekudu.com/organisation/billing', '_blank')
               }
               className="rounded-lg px-5 py-2.5 text-[13px] font-medium text-black transition-colors"
-              style={{ background: 'linear-gradient(135deg, #ffffff, #f4f4f5)' }}
+              style={{ background: 'linear-gradient(135deg, var(--p-white), var(--p-text))' }}
             >
               {t('emptyState.goToCloud')}
             </button>
@@ -318,11 +318,7 @@ export function BreachMonitorPage() {
           {error && !error.includes('not connected') && emails.length > 0 && (
             <div
               className="mb-6 flex items-center gap-3 rounded-xl px-4 py-3 text-[13px]"
-              style={{
-                background: 'rgba(239,68,68,0.08)',
-                border: '1px solid rgba(239,68,68,0.15)',
-                color: '#f87171'
-              }}
+              style={{ color: 'var(--danger)' }}
             >
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
@@ -336,12 +332,12 @@ export function BreachMonitorPage() {
             <SummaryCard
               label={t('summary.totalBreaches')}
               count={totalBreaches}
-              color={totalBreaches > 0 ? '#ef4444' : '#22c55e'}
+              color={totalBreaches > 0 ? 'var(--danger)' : 'var(--text-primary)'}
             />
             <SummaryCard
               label={t('summary.unacknowledged')}
               count={unacknowledgedCount}
-              color={unacknowledgedCount > 0 ? '#f4f4f5' : '#22c55e'}
+              color={unacknowledgedCount > 0 ? '#f4f4f5' : 'var(--text-primary)'}
             />
             <SummaryCard
               label={t('summary.emailsMonitored')}
@@ -382,7 +378,7 @@ export function BreachMonitorPage() {
                 background:
                   addingEmail || !emailInput.trim() || (usage >= limit && limit > 0)
                     ? 'var(--bg-subtle-2)'
-                    : 'linear-gradient(135deg, #ffffff, #f4f4f5)',
+                    : 'linear-gradient(135deg, var(--p-white), var(--p-text))',
                 border: '1px solid var(--border-medium)'
               }}
             >
@@ -435,7 +431,7 @@ export function BreachMonitorPage() {
                       {em.email}
                       <button
                         onClick={() => handleRemoveEmail(em.email)}
-                        className="ml-0.5 rounded p-0.5 transition-colors hover:text-red-400"
+                        className="ml-0.5 rounded p-0.5 transition-colors hover:text-[var(--danger)]"
                         title={t('emailList.remove')}
                       >
                         <X className="h-3 w-3" />
@@ -674,7 +670,7 @@ function BreachRow({
             {isSensitive ? t('table.sensitive') : breach.title}
           </span>
           {breach.isVerified && (
-            <span className="text-[10px] font-medium" style={{ color: '#60a5fa' }}>
+            <span className="text-[10px] font-medium" style={{ color: 'var(--text-secondary)' }}>
               {t('table.verified')}
             </span>
           )}
@@ -715,11 +711,7 @@ function BreachRow({
               <span
                 key={dc}
                 className="rounded px-1.5 py-0.5 text-[10px]"
-                style={{
-                  background: 'rgba(239,68,68,0.08)',
-                  color: '#f87171',
-                  border: '1px solid rgba(239,68,68,0.12)'
-                }}
+                style={{ color: 'var(--danger)' }}
               >
                 {dc}
               </span>
@@ -743,14 +735,14 @@ function BreachRow({
         {isNew ? (
           <span
             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-            style={{ background: 'rgba(244, 244, 245,0.15)', color: '#ffffff' }}
+            style={{ color: '#ffffff' }}
           >
             {t('table.new')}
           </span>
         ) : (
           <span
             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-            style={{ background: 'rgba(113,113,122,0.12)', color: '#71717a' }}
+            style={{ color: '#71717a' }}
           >
             {t('table.reviewed')}
           </span>

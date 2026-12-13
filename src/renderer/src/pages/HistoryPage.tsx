@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { CleanupReceipts } from '@/components/cleaner/CleanupReceipts'
 import { ShareCleanup } from '@/components/cleaner/ShareCleanup'
 import { shareHistory } from '@/lib/cleanup-share'
+import { chartTooltipProps } from '@/lib/chart-theme'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -72,62 +73,62 @@ const typeConfigBase: Record<
   registry: {
     labelKey: 'typeLabels.registry',
     icon: Database,
-    color: '#3b82f6',
-    bg: 'rgba(59,130,246,0.1)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)'
   },
   debloater: {
     labelKey: 'typeLabels.debloater',
     icon: PackageMinus,
-    color: '#a855f7',
-    bg: 'rgba(168,85,247,0.1)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)'
   },
   network: {
     labelKey: 'typeLabels.network',
     icon: Wifi,
-    color: '#22c55e',
-    bg: 'rgba(34,197,94,0.1)'
+    color: 'var(--text-primary)',
+    bg: 'var(--bg-hover)'
   },
   drivers: {
     labelKey: 'typeLabels.drivers',
     icon: Cpu,
-    color: '#8b5cf6',
-    bg: 'rgba(139,92,246,0.1)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)'
   },
   malware: {
     labelKey: 'typeLabels.malware',
     icon: Bug,
-    color: '#ef4444',
-    bg: 'rgba(239,68,68,0.1)'
+    color: 'var(--danger)',
+    bg: 'var(--bg-hover)'
   },
   privacy: {
     labelKey: 'typeLabels.privacy',
     icon: ShieldCheck,
-    color: '#14b8a6',
-    bg: 'rgba(20,184,166,0.1)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)'
   },
   startup: {
     labelKey: 'typeLabels.startup',
     icon: Zap,
-    color: '#f97316',
+    color: 'var(--warning)',
     bg: 'rgba(249,115,22,0.1)'
   },
   services: {
     labelKey: 'typeLabels.services',
     icon: Settings2,
-    color: '#6366f1',
-    bg: 'rgba(99,102,241,0.1)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)'
   },
   'software-update': {
     labelKey: 'typeLabels.softwareUpdate',
     icon: RefreshCw,
     color: '#d4d4d8',
-    bg: 'rgba(212, 212, 216,0.1)'
+    bg: 'var(--bg-hover)'
   },
   'cve-scan': {
     labelKey: 'typeLabels.cveScan',
     icon: Bug,
-    color: '#dc2626',
-    bg: 'rgba(220,38,38,0.1)'
+    color: 'var(--danger)',
+    bg: 'var(--bg-hover)'
   }
 }
 
@@ -337,8 +338,8 @@ export function HistoryPage() {
                 onClick={() => setViewMode('cloud')}
                 className="px-4 py-2 text-[12px] font-medium transition-colors"
                 style={{
-                  background: viewMode === 'cloud' ? 'rgba(59,130,246,0.1)' : 'var(--bg-subtle)',
-                  color: viewMode === 'cloud' ? '#3b82f6' : 'var(--text-muted)'
+                  background: viewMode === 'cloud' ? 'var(--bg-hover)' : 'var(--bg-subtle)',
+                  color: viewMode === 'cloud' ? 'var(--text-secondary)' : 'var(--text-muted)'
                 }}
               >
                 {t('viewCloud')}
@@ -503,13 +504,7 @@ function OverviewView({
                   width={60}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: 'var(--card-bg)',
-                    border: '1px solid var(--border-stronger)',
-                    borderRadius: 12,
-                    fontSize: 12
-                  }}
-                  labelStyle={{ color: 'var(--text-secondary)' }}
+                  {...chartTooltipProps}
                   formatter={(value) => [formatBytes(Number(value)), t('overview.tooltipSpace')]}
                 />
                 <Area
@@ -562,12 +557,7 @@ function OverviewView({
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{
-                      background: 'var(--card-bg)',
-                      border: '1px solid var(--border-stronger)',
-                      borderRadius: 12,
-                      fontSize: 12
-                    }}
+                    {...chartTooltipProps}
                     formatter={(value) => [Number(value), t('overview.tooltipScans')]}
                   />
                 </PieChart>
@@ -631,12 +621,7 @@ function OverviewView({
                   width={90}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: 'var(--card-bg)',
-                    border: '1px solid var(--border-stronger)',
-                    borderRadius: 12,
-                    fontSize: 12
-                  }}
+                  {...chartTooltipProps}
                   formatter={(value) => [formatBytes(Number(value)), t('overview.tooltipSpace')]}
                 />
                 <Bar dataKey="space" radius={[0, 6, 6, 0]}>
@@ -683,13 +668,7 @@ function OverviewView({
                   tickLine={false}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: 'var(--card-bg)',
-                    border: '1px solid var(--border-stronger)',
-                    borderRadius: 12,
-                    fontSize: 12
-                  }}
-                  labelStyle={{ color: 'var(--text-secondary)' }}
+                  {...chartTooltipProps}
                   formatter={(value, name) => [
                     name === 'count' ? Number(value) : formatBytes(Number(value)),
                     name === 'count' ? t('overview.tooltipScans') : t('overview.tooltipSpace')
@@ -878,7 +857,7 @@ function TimelineView({
                       {entry.scheduled && (
                         <span
                           className="rounded-full px-1.5 py-0.5 text-[9px] font-medium"
-                          style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8' }}
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           {t('timeline.scheduledBadge')}
                         </span>
@@ -903,7 +882,9 @@ function TimelineView({
                   </td>
                   <td
                     className="px-4 py-3 text-right font-mono text-[12px]"
-                    style={{ color: entry.totalSpaceSaved > 0 ? '#22c55e' : 'var(--text-muted)' }}
+                    style={{
+                      color: entry.totalSpaceSaved > 0 ? 'var(--text-primary)' : 'var(--text-muted)'
+                    }}
                   >
                     {entry.totalSpaceSaved > 0 ? formatBytes(entry.totalSpaceSaved) : '—'}
                   </td>
@@ -917,7 +898,7 @@ function TimelineView({
                     {entry.errorCount > 0 ? (
                       <span
                         className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-                        style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}
+                        style={{ color: 'var(--danger)' }}
                       >
                         <AlertCircle className="h-3 w-3" strokeWidth={2} />
                         {entry.errorCount}
@@ -925,7 +906,7 @@ function TimelineView({
                     ) : (
                       <CheckCircle2
                         className="inline h-4 w-4"
-                        style={{ color: '#22c55e' }}
+                        style={{ color: 'var(--text-primary)' }}
                         strokeWidth={1.8}
                       />
                     )}
@@ -1004,7 +985,7 @@ function ScanDetailPopup({ entry, onClose }: { entry: ScanHistoryEntry; onClose:
               {entry.scheduled && (
                 <span
                   className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium"
-                  style={{ background: 'rgba(99,102,241,0.1)', color: '#818cf8' }}
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   {t('detail.scheduledBadge')}
                 </span>
@@ -1061,7 +1042,10 @@ function ScanDetailPopup({ entry, onClose }: { entry: ScanHistoryEntry; onClose:
             {formatDuration(entry.duration, t)}
           </div>
           {entry.errorCount > 0 && (
-            <div className="flex items-center gap-1.5 text-[12px]" style={{ color: '#ef4444' }}>
+            <div
+              className="flex items-center gap-1.5 text-[12px]"
+              style={{ color: 'var(--danger)' }}
+            >
               <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.8} />
               {entry.errorCount !== 1
                 ? t('detail.errorCountPlural', { count: entry.errorCount })
@@ -1352,38 +1336,38 @@ function IconButton({
 
 const cloudCommandColors: Record<string, string> = {
   scan: '#f4f4f5',
-  clean: '#22c55e',
+  clean: 'var(--text-primary)',
   'software-update-check': '#d4d4d8',
   'software-update-run': '#d4d4d8',
   'get-status': 'var(--text-muted)',
   'get-system-info': 'var(--text-muted)',
-  'get-health-report': '#3b82f6',
+  'get-health-report': 'var(--text-secondary)',
   ping: 'var(--text-muted)',
-  shutdown: '#ef4444',
-  restart: '#f97316',
+  shutdown: 'var(--danger)',
+  restart: 'var(--warning)',
   'windows-update-check': '#d4d4d8',
   'windows-update-install': '#d4d4d8',
-  'run-sfc': '#8b5cf6',
-  'run-dism': '#8b5cf6',
-  'get-network-config': '#22c55e',
-  'get-event-log': '#6366f1',
-  'get-installed-apps': '#a855f7',
-  'driver-update-scan': '#8b5cf6',
-  'driver-update-install': '#8b5cf6',
-  'driver-clean': '#8b5cf6',
-  'startup-list': '#f97316',
-  'startup-toggle': '#f97316',
-  'disk-health': '#14b8a6',
-  'privacy-scan': '#14b8a6',
-  'privacy-apply': '#14b8a6',
-  'debloater-scan': '#a855f7',
-  'debloater-remove': '#a855f7',
-  'service-scan': '#6366f1',
-  'service-apply': '#6366f1',
-  'malware-quarantine': '#ef4444',
-  'malware-delete': '#ef4444',
-  'registry-scan': '#3b82f6',
-  'registry-fix': '#3b82f6'
+  'run-sfc': 'var(--text-secondary)',
+  'run-dism': 'var(--text-secondary)',
+  'get-network-config': 'var(--text-primary)',
+  'get-event-log': 'var(--text-secondary)',
+  'get-installed-apps': 'var(--text-secondary)',
+  'driver-update-scan': 'var(--text-secondary)',
+  'driver-update-install': 'var(--text-secondary)',
+  'driver-clean': 'var(--text-secondary)',
+  'startup-list': 'var(--warning)',
+  'startup-toggle': 'var(--warning)',
+  'disk-health': 'var(--text-secondary)',
+  'privacy-scan': 'var(--text-secondary)',
+  'privacy-apply': 'var(--text-secondary)',
+  'debloater-scan': 'var(--text-secondary)',
+  'debloater-remove': 'var(--text-secondary)',
+  'service-scan': 'var(--text-secondary)',
+  'service-apply': 'var(--text-secondary)',
+  'malware-quarantine': 'var(--danger)',
+  'malware-delete': 'var(--danger)',
+  'registry-scan': 'var(--text-secondary)',
+  'registry-fix': 'var(--text-secondary)'
 }
 
 const cloudCommandLabelKeys: Record<string, string> = {
@@ -1540,13 +1524,13 @@ function CloudView({ entries, loaded }: { entries: CloudActionEntry[]; loaded: b
                     {entry.success ? (
                       <CheckCircle2
                         className="inline h-4 w-4"
-                        style={{ color: '#22c55e' }}
+                        style={{ color: 'var(--text-primary)' }}
                         strokeWidth={1.8}
                       />
                     ) : (
                       <XCircle
                         className="inline h-4 w-4"
-                        style={{ color: '#ef4444' }}
+                        style={{ color: 'var(--danger)' }}
                         strokeWidth={1.8}
                       />
                     )}
@@ -1565,7 +1549,7 @@ function CloudView({ entries, loaded }: { entries: CloudActionEntry[]; loaded: b
                   <td className="px-4 py-3 max-w-[240px]">
                     <span
                       className="block truncate text-[12px]"
-                      style={{ color: entry.error ? '#ef4444' : 'var(--text-muted)' }}
+                      style={{ color: entry.error ? 'var(--danger)' : 'var(--text-muted)' }}
                     >
                       {entry.summary || entry.error || t('cloud.completed')}
                     </span>
@@ -1638,12 +1622,16 @@ function CloudDetailPopup({ entry, onClose }: { entry: CloudActionEntry; onClose
         <div className="mb-5 flex items-center gap-3">
           <div
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{ background: entry.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)' }}
+            style={{ background: entry.success ? 'var(--bg-hover)' : 'var(--bg-hover)' }}
           >
             {entry.success ? (
-              <CheckCircle2 className="h-5 w-5" style={{ color: '#22c55e' }} strokeWidth={1.8} />
+              <CheckCircle2
+                className="h-5 w-5"
+                style={{ color: 'var(--text-primary)' }}
+                strokeWidth={1.8}
+              />
             ) : (
-              <XCircle className="h-5 w-5" style={{ color: '#ef4444' }} strokeWidth={1.8} />
+              <XCircle className="h-5 w-5" style={{ color: 'var(--danger)' }} strokeWidth={1.8} />
             )}
           </div>
           <div className="flex-1">
@@ -1684,7 +1672,7 @@ function CloudDetailPopup({ entry, onClose }: { entry: CloudActionEntry; onClose
           <DetailRow
             label={t('cloud.detailStatus')}
             value={entry.success ? t('cloud.detailStatusSuccess') : t('cloud.detailStatusFailed')}
-            color={entry.success ? '#22c55e' : '#ef4444'}
+            color={entry.success ? 'var(--text-primary)' : 'var(--danger)'}
           />
           <DetailRow label={t('cloud.detailDuration')} value={formatDuration(entry.duration, t)} />
           <DetailRow label={t('cloud.detailRequestId')} value={entry.requestId} mono />

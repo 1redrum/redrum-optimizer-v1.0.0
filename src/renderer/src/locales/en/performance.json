@@ -114,5 +114,13 @@
     "explanation": "High RAM use alone does not mean memory pressure. Compare available RAM, commit headroom and sustained paging with actual slowdowns. Commit is memory Windows promises to back with RAM or page files, not page-file usage. Pages read can include executable and mapped files as well as page files, so a brief spike is not proof of insufficient RAM. Working-set growth can reflect normal caching or new app processes. Close unused tabs or save work and quit an app normally before considering End Process.",
     "lastAvailable": "Last observed available RAM | paused or stale",
     "loading": "Collecting Windows memory counters..."
+  },
+  "home": {
+    "greetingMorning": "Good morning",
+    "greetingAfternoon": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "greetingWithName": "{{greeting}}, {{name}}",
+    "subtitle": "Here is what your PC is doing right now.",
+    "subtitleIdle": "Your PC at a glance."
   }
 }

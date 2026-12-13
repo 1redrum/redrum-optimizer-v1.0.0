@@ -474,13 +474,10 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
       )}
 
       {/* Info banner */}
-      <div
-        className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
-        style={{ background: 'var(--accent-muted-bg)', border: '1px solid var(--accent-muted-bg)' }}
-      >
-        <Shield className="h-5 w-5 shrink-0 text-amber-500" strokeWidth={1.8} />
+      <div className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4">
+        <Shield className="h-5 w-5 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
         <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-semibold text-amber-500">
+          <span className="font-semibold text-[var(--accent)]">
             {t('driverManager.safeOperationBold')}
           </span>{' '}
           — {t('driverManager.safeOperationText')}
@@ -515,13 +512,13 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
 
       {/* Update progress (during scan or install) */}
       {(updateScanning || installing) && updateProgress && (
-        <div
-          className="mb-5 rounded-2xl p-4"
-          style={{ background: 'rgba(59,130,246,0.04)', border: '1px solid rgba(59,130,246,0.08)' }}
-        >
+        <div className="mb-5 rounded-2xl p-4">
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-blue-400" strokeWidth={2} />
+              <Loader2
+                className="h-4 w-4 animate-spin text-[var(--text-secondary)]"
+                strokeWidth={2}
+              />
               <span className="text-[13px] font-medium text-zinc-200">
                 {updateProgress.phase === 'checking'
                   ? t('driverManager.updateProgressChecking')
@@ -543,7 +540,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
               className="h-full rounded-full transition-all duration-300"
               style={{
                 width: `${updateProgress.percent}%`,
-                background: 'linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%)'
+                background: 'var(--accent)'
               }}
             />
           </div>
@@ -568,15 +565,17 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
         <div
           className="mb-5 flex items-center gap-3 rounded-2xl p-4"
           style={{
-            background:
-              installResult.failed > 0 ? 'var(--accent-muted-bg)' : 'rgba(34,197,94,0.06)',
+            background: 'var(--accent-muted-bg)',
             border: '1px solid var(--border-subtle)'
           }}
         >
           {installResult.failed > 0 ? (
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
+            <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--warning)]" />
           ) : (
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-green-500" strokeWidth={1.8} />
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 text-[var(--text-primary)]"
+              strokeWidth={1.8}
+            />
           )}
           <div className="text-[13px] text-zinc-200">
             <p>
@@ -586,14 +585,16 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                   })
                 : t('driverManager.installedDriverUpdates', { count: installResult.installed })}
               {installResult.failed > 0 && (
-                <span className="text-red-400">
+                <span className="text-[var(--danger)]">
                   {' '}
                   {t('driverManager.failedCount', { count: installResult.failed })}
                 </span>
               )}
             </p>
             {installResult.rebootRequired && (
-              <p className="mt-1 text-[12px] text-amber-400">{t('driverManager.rebootRequired')}</p>
+              <p className="mt-1 text-[12px] text-[var(--accent)]">
+                {t('driverManager.rebootRequired')}
+              </p>
             )}
             {installResult.errors.length > 0 && (
               <details className="mt-2 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
@@ -614,14 +615,17 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
         <div
           className="mb-5 flex items-center gap-3 rounded-2xl p-4"
           style={{
-            background: cleanResult.failed > 0 ? 'var(--accent-muted-bg)' : 'rgba(34,197,94,0.06)',
+            background: 'var(--accent-muted-bg)',
             border: '1px solid var(--border-subtle)'
           }}
         >
           {cleanResult.failed > 0 ? (
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
+            <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--warning)]" />
           ) : (
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-green-500" strokeWidth={1.8} />
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 text-[var(--text-primary)]"
+              strokeWidth={1.8}
+            />
           )}
           <div className="text-[13px] text-zinc-200">
             <p>
@@ -629,7 +633,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                 ? t('driverManager.removedStalePackagesPlural', { count: cleanResult.removed })
                 : t('driverManager.removedStalePackages', { count: cleanResult.removed })}
               {cleanResult.spaceRecovered > 0 && (
-                <span className="text-green-400">
+                <span className="text-[var(--text-primary)]">
                   {' '}
                   —{' '}
                   {t('driverManager.spaceRecovered', {
@@ -638,7 +642,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                 </span>
               )}
               {cleanResult.failed > 0 && (
-                <span className="text-red-400">
+                <span className="text-[var(--danger)]">
                   {' '}
                   {t('driverManager.failedCount', { count: cleanResult.failed })}
                 </span>
@@ -662,11 +666,11 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
 
       {/* Driver updates turned off in Windows */}
       {hasScanned && !isScanning && updatesDisabled && (
-        <div
-          className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4"
-          style={{ background: 'rgba(59,130,246,0.04)', border: '1px solid rgba(59,130,246,0.1)' }}
-        >
-          <AlertTriangle className="h-5 w-5 shrink-0 text-blue-400 mt-0.5" strokeWidth={1.8} />
+        <div className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4">
+          <AlertTriangle
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--text-secondary)]"
+            strokeWidth={1.8}
+          />
           <div>
             <p className="text-[13px] font-medium text-zinc-200">
               {t('driverManager.updatesDisabledTitle')}
@@ -709,11 +713,11 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
         !updateError &&
         updates.length === 0 &&
         stalePackages.length === 0 && (
-          <div
-            className="flex flex-col items-center justify-center py-16 rounded-2xl"
-            style={{ background: 'rgba(34,197,94,0.03)', border: '1px solid rgba(34,197,94,0.08)' }}
-          >
-            <CheckCircle2 className="h-12 w-12 text-green-500 mb-4" strokeWidth={1.5} />
+          <div className="flex flex-col items-center justify-center py-16 rounded-2xl">
+            <CheckCircle2
+              className="mb-4 h-12 w-12 text-[var(--text-secondary)]"
+              strokeWidth={1.5}
+            />
             <p className="text-[15px] font-medium text-zinc-200">
               {t(
                 ignoredUpdates.length > 0
@@ -736,7 +740,10 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
         <div className="mb-6">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <ArrowUpCircle className="h-4.5 w-4.5 text-blue-400" strokeWidth={1.8} />
+              <ArrowUpCircle
+                className="h-4.5 w-4.5 text-[var(--text-secondary)]"
+                strokeWidth={1.8}
+              />
               <span className="text-[13px] font-semibold text-zinc-200">
                 {t('driverManager.updatesAvailable', { count: updates.length })}
               </span>
@@ -771,8 +778,8 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                 }}
                 className="flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors cursor-pointer"
                 style={{
-                  background: upd.selected ? 'rgba(59,130,246,0.04)' : 'var(--bg-subtle)',
-                  border: `1px solid ${upd.selected ? 'rgba(59,130,246,0.1)' : 'var(--border-subtle)'}`
+                  background: upd.selected ? 'var(--bg-hover)' : 'var(--bg-subtle)',
+                  border: `1px solid ${upd.selected ? 'var(--border-strong)' : 'var(--border-subtle)'}`
                 }}
               >
                 <div className="w-6">
@@ -782,16 +789,16 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                     onChange={() => useDriverStore.getState().toggleUpdate(upd.id)}
                     disabled={isBusy}
                     aria-label={t('driverManager.selectUpdate', { name: upd.deviceName })}
-                    className="accent-blue-500 cursor-pointer"
+                    className="cursor-pointer accent-[var(--accent)]"
                   />
                 </div>
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: 'rgba(59,130,246,0.1)' }}
+                  style={{ background: 'var(--bg-hover)' }}
                 >
                   <ArrowUpCircle
                     className="h-5 w-5"
-                    style={{ color: '#3b82f6' }}
+                    style={{ color: 'var(--text-secondary)' }}
                     strokeWidth={1.8}
                   />
                 </div>
@@ -800,7 +807,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                     <span className="text-[13px] font-medium text-zinc-200">{upd.deviceName}</span>
                     <span
                       className="rounded-md px-2 py-0.5 text-[10px] font-medium"
-                      style={{ background: 'rgba(59,130,246,0.1)', color: '#60a5fa' }}
+                      style={{ color: 'var(--text-secondary)' }}
                     >
                       {upd.className}
                     </span>
@@ -880,7 +887,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                 >
                   <div
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={{ background: 'rgba(113,113,122,0.08)' }}
+                    style={{ background: 'var(--bg-hover)' }}
                   >
                     <EyeOff className="h-4 w-4 text-zinc-500" strokeWidth={1.8} />
                   </div>
@@ -919,14 +926,14 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
         <div className="mb-6">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Trash2 className="h-4.5 w-4.5 text-amber-400" strokeWidth={1.8} />
+              <Trash2 className="h-4.5 w-4.5 text-[var(--accent)]" strokeWidth={1.8} />
               <span className="text-[13px] font-semibold text-zinc-200">
                 {t('driverManager.stalePackages', { count: stalePackages.length })}
               </span>
               {totalStaleSize > 0 && (
                 <span
                   className="rounded-md px-2 py-0.5 text-[10px] font-medium"
-                  style={{ background: 'rgba(244, 244, 245,0.1)', color: '#f4f4f5' }}
+                  style={{ color: '#f4f4f5' }}
                 >
                   {formatBytes(totalStaleSize)}
                 </span>
@@ -969,7 +976,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                     onChange={() => useDriverStore.getState().togglePackage(pkg.id)}
                     disabled={isBusy}
                     aria-label={t('driverManager.selectPackage', { name: pkg.originalName })}
-                    className="accent-amber-500 cursor-pointer"
+                    className="accent-[var(--accent)] cursor-pointer"
                   />
                 </div>
                 <div
@@ -989,7 +996,7 @@ export function DriverManagerPage({ embedded }: { embedded?: boolean }) {
                     </span>
                     <span
                       className="rounded-md px-2 py-0.5 text-[10px] font-medium"
-                      style={{ background: 'rgba(139,92,246,0.1)', color: '#a78bfa' }}
+                      style={{ color: 'var(--text-dim)' }}
                     >
                       {pkg.className}
                     </span>

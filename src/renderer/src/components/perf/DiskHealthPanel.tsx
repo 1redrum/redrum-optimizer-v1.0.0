@@ -16,9 +16,9 @@ interface DiskHealthPanelProps {
 }
 
 const statusConfig = {
-  Healthy: { icon: CheckCircle, color: '#22c55e', bg: 'rgba(34,197,94,0.1)' },
+  Healthy: { icon: CheckCircle, color: 'var(--text-primary)', bg: 'var(--bg-hover)' },
   Caution: { icon: AlertTriangle, color: '#f4f4f5', bg: 'rgba(244, 244, 245,0.1)' },
-  Bad: { icon: XCircle, color: '#ef4444', bg: 'rgba(239,68,68,0.1)' },
+  Bad: { icon: XCircle, color: 'var(--danger)', bg: 'var(--bg-hover)' },
   Unknown: { icon: HelpCircle, color: 'var(--text-muted)', bg: 'rgba(110,110,118,0.1)' }
 }
 
@@ -179,8 +179,8 @@ export function DiskHealthPanel({ disks }: DiskHealthPanelProps) {
             className="flex items-center gap-1 rounded-md px-2 py-0.5"
             style={{ background: 'var(--accent-muted-bg)' }}
           >
-            <ShieldAlert className="h-3 w-3" style={{ color: '#92700c' }} />
-            <span className="text-[10px] font-medium" style={{ color: '#92700c' }}>
+            <ShieldAlert className="h-3 w-3" style={{ color: 'var(--text-secondary)' }} />
+            <span className="text-[10px] font-medium" style={{ color: 'var(--text-secondary)' }}>
               {t('diskHealthAdminHint')}
             </span>
           </div>

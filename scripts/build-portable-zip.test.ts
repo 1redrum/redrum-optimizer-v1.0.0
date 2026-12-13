@@ -45,7 +45,7 @@ describe('portable ZIP packaging', () => {
       ])
     }
     const [zip] = await buildPortableZip(context)
-    expect(zip).toBe(join(outDir, 'Kudu-Portable-3.0.1-x64.zip'))
+    expect(zip).toBe(join(outDir, 'REDRUM-Portable-3.0.1-x64.zip'))
     for (const [file, contents] of [
       ['Kudu.exe', 'signed executable'],
       ['resources/app.asar', 'app code'],
@@ -58,7 +58,10 @@ describe('portable ZIP packaging', () => {
     await expect(readFile(join(resources, 'portable.json'))).rejects.toMatchObject({
       code: 'ENOENT'
     })
-    expect((await readdir(outDir)).sort()).toEqual(['Kudu-Portable-3.0.1-x64.zip', 'win-unpacked'])
+    expect((await readdir(outDir)).sort()).toEqual([
+      'REDRUM-Portable-3.0.1-x64.zip',
+      'win-unpacked'
+    ])
   }, 60000)
 
   it('does not create Windows archives for other platforms or unpacked-only builds', async () => {

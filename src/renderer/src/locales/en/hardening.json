@@ -54,7 +54,237 @@
     "unknownError": "Unknown error",
     "requiresSettingEnabled": "Enable \"{{label}}\" first",
     "adminRequired": "Try running as administrator",
-    "settingNotApplied": "The system did not report the change — it may need a restart, or the setting may be managed by another profile"
+    "settingNotApplied": "The system did not report the change — it may need a restart, or the setting may be managed by another profile",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows Telemetry",
+        "description": "Set diagnostic data collection to minimum (Security level only)"
+      },
+      "activity-history": {
+        "label": "Activity History",
+        "description": "Stop Windows from tracking and syncing your app and file usage"
+      },
+      "publish-activity": {
+        "label": "Publish User Activities",
+        "description": "Prevent Windows from publishing your activities to Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Feedback Prompts",
+        "description": "Disable periodic Microsoft feedback prompts and surveys"
+      },
+      "handwriting-telemetry": {
+        "label": "Handwriting Data",
+        "description": "Stop sending handwriting and typing data to Microsoft"
+      },
+      "input-personalization": {
+        "label": "Input Personalization",
+        "description": "Disable typing and inking personalization data collection"
+      },
+      "tailored-experiences": {
+        "label": "Tailored Experiences",
+        "description": "Stop Microsoft from using diagnostic data to personalize tips and ads"
+      },
+      "app-launch-tracking": {
+        "label": "App Launch Tracking",
+        "description": "Stop Windows from tracking which apps you open to \"improve\" Start menu"
+      },
+      "advertising-id": {
+        "label": "Advertising ID",
+        "description": "Disable the unique advertising ID that apps use to track you"
+      },
+      "suggested-content": {
+        "label": "Suggested Content in Settings",
+        "description": "Block Microsoft from showing app suggestions and ads in Settings"
+      },
+      "tips-notifications": {
+        "label": "Tips & Suggestions",
+        "description": "Disable Windows tips, tricks, and suggestion notifications"
+      },
+      "start-suggestions": {
+        "label": "Start Menu Suggestions",
+        "description": "Disable app suggestions (ads) in the Start menu"
+      },
+      "lock-screen-spotlight": {
+        "label": "Lock Screen Spotlight",
+        "description": "Disable Microsoft Spotlight ads and suggestions on the lock screen"
+      },
+      "silently-installed-apps": {
+        "label": "Silently Installed Apps",
+        "description": "Prevent Windows from automatically installing promoted apps"
+      },
+      "preinstalled-apps": {
+        "label": "Pre-installed App Suggestions",
+        "description": "Stop Windows from suggesting pre-installed apps you haven't used"
+      },
+      "bing-start-menu": {
+        "label": "Bing in Start Menu",
+        "description": "Stop search queries from being sent to Bing via Start menu"
+      },
+      "bing-web-search": {
+        "label": "Bing Web Results",
+        "description": "Disable web results in Windows Search — keep searches local only"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Disable Cortana — stops background resource usage and data collection"
+      },
+      "search-highlights": {
+        "label": "Search Highlights",
+        "description": "Disable trending search suggestions and web content in search box"
+      },
+      "store-search-suggestions": {
+        "label": "Store Search Suggestions",
+        "description": "Disable Microsoft Store search suggestions that send queries to Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Clipboard Cloud Sync",
+        "description": "Prevent clipboard data from being synced across devices via the cloud"
+      },
+      "clipboard-history": {
+        "label": "Clipboard History",
+        "description": "Disable clipboard history that stores copied text and images"
+      },
+      "settings-sync": {
+        "label": "Settings Sync",
+        "description": "Stop syncing Windows settings, themes, and passwords to your Microsoft account"
+      },
+      "find-my-device": {
+        "label": "Find My Device",
+        "description": "Disable location-based device tracking by Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Disable Microsoft Copilot AI assistant across Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Disable Windows Recall AI screenshot history that captures everything on screen"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Disable Click To Do AI text and image analysis on screen content"
+      },
+      "ai-service-autostart": {
+        "label": "AI Service Auto-Start",
+        "description": "Prevent AI services from automatically starting in the background"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose AI",
+        "description": "Disable Edge AI text composition and rewriting features"
+      },
+      "paint-ai": {
+        "label": "Paint AI Features",
+        "description": "Disable AI image generation features in Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Notepad AI Features",
+        "description": "Disable AI text rewriting features in Microsoft Notepad"
+      },
+      "service-diagtrack": {
+        "label": "DiagTrack Service",
+        "description": "Disable Connected User Experiences and Telemetry service"
+      },
+      "service-dmwappush": {
+        "label": "WAP Push Service",
+        "description": "Disable WAP Push Message routing service used for telemetry"
+      },
+      "service-delivery-optimization": {
+        "label": "Delivery Optimization",
+        "description": "Disable Windows Update P2P sharing — stops your PC from uploading update data to other devices"
+      },
+      "service-mapsbroker": {
+        "label": "Maps Broker",
+        "description": "Disable Downloaded Maps Manager — unnecessary background service"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Compatibility Appraiser",
+        "description": "Disable Microsoft telemetry collector for compatibility data"
+      },
+      "task-program-data-updater": {
+        "label": "Program Data Updater",
+        "description": "Disable background program telemetry upload task"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk Proxy",
+        "description": "Disable telemetry data collection via autochk proxy"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP Consolidator",
+        "description": "Disable Customer Experience Improvement Program data upload"
+      },
+      "task-usb-ceip": {
+        "label": "USB CEIP",
+        "description": "Disable USB device usage telemetry collection"
+      },
+      "task-disk-diagnostic": {
+        "label": "Disk Diagnostic Collector",
+        "description": "Disable disk diagnostic data collection and upload"
+      },
+      "task-feedback-dm": {
+        "label": "Feedback DM Client",
+        "description": "Disable feedback device management telemetry task"
+      },
+      "task-maps-update": {
+        "label": "Maps Update Task",
+        "description": "Disable automatic map data downloads in the background"
+      },
+      "task-maps-toast": {
+        "label": "Maps Toast Task",
+        "description": "Disable Maps notification task"
+      },
+      "edge-metrics": {
+        "label": "Edge Metrics Reporting",
+        "description": "Stop Edge from sending usage and crash metrics to Microsoft"
+      },
+      "edge-site-info": {
+        "label": "Edge Site Info Collection",
+        "description": "Stop Edge from sending site URLs to Microsoft to improve services"
+      },
+      "edge-personalization": {
+        "label": "Edge Personalization Reporting",
+        "description": "Stop Edge from sending browsing history for ad personalization"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge Copilot Page Access (CDP)",
+        "description": "Prevent Copilot from reading your page content via Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Edge Copilot Page Context",
+        "description": "Prevent Copilot from accessing page context for content analysis"
+      },
+      "edge-discover": {
+        "label": "Edge Discover Page Scanning",
+        "description": "Stop the Discover feature from scanning page content"
+      },
+      "edge-sidebar": {
+        "label": "Edge Sidebar",
+        "description": "Disable the Edge sidebar and its background data collection"
+      },
+      "edge-shopping": {
+        "label": "Edge Shopping Assistant",
+        "description": "Disable the shopping price comparison tracker in Edge"
+      },
+      "chrome-metrics": {
+        "label": "Chrome Metrics Reporting",
+        "description": "Stop Chrome from sending usage and crash metrics to Google"
+      },
+      "chrome-feedback": {
+        "label": "Chrome User Feedback",
+        "description": "Prevent Chrome from collecting and sending user feedback data"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome Extended Safe Browsing",
+        "description": "Stop Chrome from sending extended URL and download reports to Google"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox Telemetry",
+        "description": "Disable Firefox telemetry data collection and upload to Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox Default Browser Agent",
+        "description": "Disable the background agent that reports browser usage data to Mozilla"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetry & Data Collection",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Media",
     "categoryCommunication": "Communication",
-    "categoryUtility": "Utility"
+    "categoryUtility": "Utility",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D model viewer — rarely used by most users",
+      "Microsoft.BingNews": "News aggregator with ads",
+      "Microsoft.BingWeather": "Weather app with ads",
+      "Clipchamp.Clipchamp": "Video editor — promotes paid subscription",
+      "Microsoft.549981C3F5F10": "Voice assistant — uses background resources",
+      "Microsoft.WindowsFeedbackHub": "Feedback submission tool for Windows Insiders",
+      "Microsoft.GetHelp": "Windows help app — links to online support",
+      "microsoft.windowscommunicationsapps": "Built-in mail/calendar — most users prefer Outlook or webmail",
+      "Microsoft.WindowsMaps": "Windows Maps — most users prefer Google Maps in browser",
+      "Microsoft.News": "News feed with ads and tracking",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire with ads and Xbox integration",
+      "Microsoft.Getstarted": "Tips app — promotional content for Microsoft services",
+      "Microsoft.Todos": "Task management — redundant if using other tools",
+      "Microsoft.MixedReality.Portal": "VR/AR portal — unnecessary without VR headset",
+      "Microsoft.ZuneVideo": "Video player — most users prefer VLC or MPC",
+      "Microsoft.MicrosoftOfficeHub": "Office promotion hub — not the actual Office suite",
+      "Microsoft.Office.OneNote": "OneNote UWP app — desktop version is separate",
+      "Microsoft.OutlookForWindows": "New Outlook app — replaces Mail, uses web version",
+      "Microsoft.MSPaint": "Windows Paint app — remove only if you use a different image editor",
+      "Microsoft.People": "Contact aggregator — syncs with Microsoft account",
+      "Microsoft.YourPhone": "Phone-to-PC app — runs background services",
+      "Microsoft.PowerAutomateDesktop": "Desktop automation tool — enterprise feature",
+      "MicrosoftCorporationII.QuickAssist": "Remote assistance tool",
+      "Microsoft.SkypeApp": "Skype UWP — most users prefer Teams or Discord",
+      "Microsoft.MicrosoftStickyNotes": "Sticky notes — syncs with Microsoft account",
+      "MSTeams": "Teams personal edition — auto-starts and runs in background",
+      "Microsoft.WindowsSoundRecorder": "Simple voice recorder",
+      "MicrosoftWindows.Client.WebExperience": "Taskbar widgets — uses Edge WebView and background resources",
+      "Microsoft.XboxApp": "Xbox companion app",
+      "Microsoft.XboxGamingOverlay": "Game overlay — adds input latency",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox accessibility overlay",
+      "Microsoft.ZuneMusic": "Music player — deprecated, replaced by Media Player",
+      "Microsoft.BingSearch": "Bing search integration — web searches from taskbar",
+      "Microsoft.GamingApp": "Xbox PC app for game library and social features",
+      "Microsoft.Edge.GameAssist": "Edge game overlay assistant",
+      "Microsoft.Copilot": "AI assistant — runs background services and collects data",
+      "Microsoft.MicrosoftJournal": "Digital journal app — rarely used",
+      "Microsoft.Windows.DevHome": "Developer setup tool — unnecessary for most users",
+      "Microsoft.MSPaint3D": "3D painting app — deprecated by Microsoft",
+      "Microsoft.Print3D": "3D printing app — rarely used",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business analytics — enterprise feature",
+      "Microsoft.Office.Sway": "Presentation creator — web-based alternative exists",
+      "Microsoft.OneConnect": "Mobile plan management app",
+      "Microsoft.Microsoft365Companions": "Microsoft 365 promotional companion app",
+      "Microsoft.NetworkSpeedTest": "Speed test — web alternatives available",
+      "Microsoft.RemoteDesktop": "Remote desktop UWP client",
+      "Microsoft.XboxIdentityProvider": "Xbox sign-in framework — only needed for Xbox games",
+      "Microsoft.Xbox.TCUI": "Xbox UI framework — only needed for Xbox games",
+      "Microsoft.WindowsAlarms": "Alarms and timer app — remove if not needed",
+      "Microsoft.MicrosoftPCManager": "PC optimization tool — redundant with REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "AI hub for Copilot+ PCs — background AI services",
+      "MicrosoftCorporationII.MicrosoftFamily": "Family safety and parental controls",
+      "DellInc.DellSupportAssistforPCs": "Dell support tool — heavy on resources and notifications",
+      "DellInc.DellDigitalDelivery": "Dell software delivery service",
+      "DellInc.DellCommandUpdate": "Dell driver/BIOS updater",
+      "AD2F1837.HPPrinterControl": "HP printer management — unnecessary without HP printer",
+      "AD2F1837.HPWolfSecurity": "HP security suite — redundant with Windows Defender",
+      "E046963F.LenovoCompanion": "Lenovo system management — heavy background services",
+      "E0469640.LenovoUtility": "Lenovo utility tool",
+      "McAfee": "Pre-installed antivirus — redundant with Windows Defender",
+      "Norton": "Pre-installed antivirus — redundant with Windows Defender",
+      "WildTangentGames": "Pre-installed game platform — adware-like behavior",
+      "Disney.37853FC22B2CE": "Streaming app — pre-installed promotion",
+      "SpotifyAB.SpotifyMusic": "Music streaming — pre-installed promotion",
+      "BytedancePte.Ltd.TikTok": "Social media — pre-installed promotion",
+      "Facebook.InstagramBeta": "Social media — pre-installed promotion",
+      "Facebook.Facebook": "Social media — pre-installed promotion",
+      "king.com.CandyCrushSaga": "Pre-installed game with microtransactions",
+      "king.com.CandyCrushFriends": "Pre-installed game with microtransactions",
+      "king.com.BubbleWitch3Saga": "Pre-installed game with microtransactions",
+      "Gameloft.MarchofEmpires": "Pre-installed game with microtransactions",
+      "Gameloft.Asphalt8Airborne": "Pre-installed game with microtransactions",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Pre-installed casino game",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Pre-installed game with microtransactions",
+      "GameloftSA.DisneyMagicKingdoms": "Pre-installed game with microtransactions",
+      "Zynga.FarmVille2CountryEscape": "Pre-installed game with microtransactions",
+      "G5Entertainment.HiddenCity": "Pre-installed game with microtransactions",
+      "flaaboronlineGmbH.RoyalRevolt2": "Pre-installed game with microtransactions",
+      "4DF9E0F8.Netflix": "Streaming app — pre-installed promotion",
+      "AmazonVideo.PrimeVideo": "Streaming app — pre-installed promotion",
+      "HuluLLC.HuluPlus": "Streaming app — pre-installed promotion",
+      "7EE7776C.LinkedInforWindows": "Social media — pre-installed promotion",
+      "9E2F88E3.Twitter": "Social media — pre-installed promotion",
+      "Viber.Viber": "Messaging app — pre-installed promotion",
+      "PandoraMediaInc.29680B314EFC2": "Music streaming — pre-installed promotion",
+      "ClearChannelRadioDigital.iHeartRadio": "Radio streaming — pre-installed promotion",
+      "TuneIn.TuneInRadio": "Radio streaming — pre-installed promotion",
+      "CAF9E577.Plex": "Media server client — pre-installed promotion",
+      "SlingTV.SlingTV": "Live TV streaming — pre-installed promotion",
+      "ShazamEntertainmentLtd.Shazam": "Music recognition — pre-installed promotion",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Language learning — pre-installed promotion",
+      "Flipboard.Flipboard": "News aggregator — pre-installed promotion",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Photo editor — pre-installed promotion",
+      "AutodeskSketchBook.SketchBook": "Drawing app — pre-installed promotion",
+      "Drawboard.DrawboardPDF": "PDF editor — pre-installed promotion",
+      "Fitbit.FitbitCoach": "Fitness tracker — pre-installed promotion",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Photo editor — pre-installed promotion",
+      "AmazonMobileLLC.AmazonShopping": "Shopping app — pre-installed promotion",
+      "WinZipComputing.WinZipUniversal": "Archive tool — free alternatives available",
+      "AD2F1837.HPDesktopSupportUtilities": "HP desktop support utilities",
+      "AD2F1837.HPQuickDrop": "HP file transfer tool — runs background services",
+      "AD2F1837.HPSystemInformation": "HP system info tool — redundant with Windows",
+      "AD2F1837.HPPrivacySettings": "HP privacy configuration tool",
+      "AD2F1837.HPSupportAssistant": "HP support tool — heavy on resources and notifications",
+      "AD2F1837.HPEasyClean": "HP keyboard lock for cleaning",
+      "AD2F1837.HPSureShieldAI": "HP AI-based security — redundant with Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "HP AI features hub",
+      "AD2F1837.HPWorkWell": "HP wellness and productivity tracker",
+      "AD2F1837.HPPowerManager": "HP battery management tool",
+      "AD2F1837.myHP": "HP account and device management",
+      "DellInc.DellMobileConnect": "Dell phone integration — runs background services",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo enterprise settings service",
+      "Microsoft.3DBuilder": "3D modelling app retired by Microsoft in 2019",
+      "Microsoft.AppConnector": "Deprecated app-linking service",
+      "Microsoft.BingFoodAndDrink": "Discontinued Bing content app",
+      "Microsoft.BingHealthAndFitness": "Discontinued Bing content app",
+      "Microsoft.BingTranslator": "Superseded by the web version",
+      "Microsoft.BingTravel": "Discontinued Bing content app",
+      "Microsoft.BingFinance": "Discontinued Bing content app",
+      "Microsoft.BingSports": "Discontinued Bing content app",
+      "Microsoft.Office.Lens": "Document scanner, retired by Microsoft",
+      "Microsoft.Wallet": "Discontinued payment service",
+      "Microsoft.Whiteboard": "Collaborative whiteboard, needs a work or school account",
+      "UserExperienceImprovementProgram": "Telemetry component for the CEIP programme",
+      "Microsoft.CommsPhone": "Legacy Windows Phone calling app",
+      "Microsoft.WindowsPhone": "Legacy Windows Phone companion app",
+      "Microsoft.Messaging": "Legacy SMS app for Windows Phone",
+      "Microsoft.GroupMe10": "Group chat app bundled with Windows",
+      "Microsoft.MinecraftUWP": "Preinstalled trial on many OEM machines",
+      "ACGMediaPlayer": "Third-party media player bundled by OEMs",
+      "ActiproSoftwareLLC": "Developer control demo bundled by OEMs",
+      "DropboxOEM": "Preinstalled Dropbox promotion",
+      "EclipseManager": "Third-party app bundled by OEMs",
+      "OneCalendar": "Third-party calendar bundled by OEMs",
+      "RandomSaladGamesLLC": "Preinstalled casual games",
+      "Royal Revolt": "Preinstalled game with in-app purchases",
+      "Speed Test": "Preinstalled network speed test",
+      "Wunderlist": "Discontinued task app, replaced by To Do",
+      "HiddenCityMysteryofShadows": "Preinstalled game with in-app purchases",
+      "Dolby": "Dolby Atmos trial preinstalled by OEMs",
+      "Microsoft.HEIFImageExtension": "Codec for .heic images — removing this breaks Explorer photo thumbnails and opening iPhone .heic images",
+      "Microsoft.HEVCVideoExtension": "Codec for H.265 video — removing this breaks playback of H.265/HEVC video, including most phone recordings",
+      "Microsoft.VP9VideoExtensions": "Codec for VP9 video — removing this breaks playback of VP9 video, used by YouTube and WebM files",
+      "Microsoft.RawImageExtension": "Codec for camera RAW files — removing this breaks previewing camera RAW files in Explorer and Photos",
+      "Microsoft.WebpImageExtension": "Codec for .webp images — removing this breaks opening .webp images, which most websites now serve",
+      "Microsoft.WebMediaExtensions": "Codecs for OGG and WebM — removing this breaks playback of OGG and WebM media"
+    }
   },
   "serviceManager": {
     "pageTitle": "Services Manager",
@@ -131,11 +509,11 @@
     "disableSelectedButton": "Disable Selected ({{count}})",
     "enableSelectedButton": "Enable Selected ({{count}})",
     "enableStartTypeTitle": "Startup type to restore",
-    "infoBannerGreen": "Green",
+    "infoBannerGreen": "Light dot",
     "infoBannerSafeToDisable": "= safe to disable,",
-    "infoBannerAmber": "Amber",
+    "infoBannerAmber": "Amber dot",
     "infoBannerMayAffect": "= may affect functionality,",
-    "infoBannerRed": "Red",
+    "infoBannerRed": "Red dot",
     "infoBannerSystemCritical": "= system-critical.",
     "infoBannerUseRecommended": "Use \"Apply Recommended\" for a safe one-click preset.",
     "infoBannerReEnable": "Select a disabled service to turn it back on.",

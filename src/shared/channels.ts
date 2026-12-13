@@ -5,21 +5,9 @@ export const IPC = {
   CUSTOM_FOLDERS_REMOVE: 'custom-folders:remove',
   CUSTOM_FOLDERS_SCAN: 'custom-folders:scan',
   CUSTOM_FOLDERS_TRASH: 'custom-folders:trash',
-  APP_SPACE_SCAN: 'app-space:scan',
-  APP_SPACE_REVIEW: 'app-space:review',
-  APP_SPACE_RETAIN: 'app-space:retain',
   SCHEDULE_AUTHORIZE: 'schedule:authorize',
   SCHEDULE_RUNTIME: 'schedule:runtime',
   SCHEDULE_RUN_NOW: 'schedule:run-now',
-  STORAGE_HISTORY_LIST: 'storage-history:list',
-  STORAGE_HISTORY_ADD: 'storage-history:add',
-  STORAGE_HISTORY_CONFIGURE: 'storage-history:configure',
-  STORAGE_HISTORY_CAPTURE: 'storage-history:capture',
-  STORAGE_HISTORY_CANCEL: 'storage-history:cancel',
-  STORAGE_HISTORY_DELETE: 'storage-history:delete',
-  STORAGE_HISTORY_COMPARE: 'storage-history:compare',
-  STORAGE_HISTORY_EXPORT: 'storage-history:export',
-  STORAGE_HISTORY_OPEN: 'storage-history:open',
   RECOVERY_REMOVE: 'recovery:remove',
   RECOVERY_LIST: 'recovery:list',
   RECOVERY_RESTORE: 'recovery:restore',
@@ -104,14 +92,6 @@ export const IPC = {
   DEBLOATER_REMOVE: 'debloater:remove',
   DEBLOATER_REMOVE_PROGRESS: 'debloater:remove:progress',
 
-  // Duplicate Finder
-  DUPLICATES_SCAN: 'duplicates:scan',
-  DUPLICATES_DELETE: 'duplicates:delete',
-  DUPLICATES_CANCEL: 'duplicates:cancel',
-  DUPLICATES_PROGRESS: 'duplicates:progress',
-  DUPLICATES_SELECT_DIR: 'duplicates:select-dir',
-  DUPLICATES_OPEN_LOCATION: 'duplicates:open-location',
-
   // Disk analyzer
   DISK_ANALYZE: 'disk:analyze',
   DISK_DRIVES: 'disk:drives',
@@ -124,9 +104,6 @@ export const IPC = {
   DISK_REPAIR_PROGRESS: 'disk:repair:progress',
 
   // Disk maintenance (SSD TRIM)
-  DISK_TRIM_LIST: 'disk:trim:list',
-  DISK_TRIM_RUN: 'disk:trim:run',
-  DISK_TRIM_PROGRESS: 'disk:trim:progress',
 
   // Network cleanup
   NETWORK_SCAN: 'cleaner:network:scan',
@@ -249,6 +226,12 @@ export const IPC = {
   SOFTWARE_UPDATE_RUN: 'software-update:run',
   SOFTWARE_UPDATE_PROGRESS: 'software-update:progress',
 
+  // App Installer
+  APP_INSTALL_MANAGERS: 'app-install:managers',
+  APP_INSTALL_PLAN: 'app-install:plan',
+  APP_INSTALL_RUN: 'app-install:run',
+  APP_INSTALL_PROGRESS: 'app-install:progress',
+
   // Cloud Agent
   CLOUD_LINK: 'cloud:link',
   CLOUD_UNLINK: 'cloud:unlink',
@@ -277,30 +260,6 @@ export const IPC = {
   HISTORY_CHANGED: 'history:changed',
   CLOUD_HISTORY_CHANGED: 'cloud:history:changed',
 
-  // Large File Finder
-  LARGE_FILES_SCAN: 'large-files:scan',
-  LARGE_FILES_CANCEL: 'large-files:cancel',
-  LARGE_FILES_PROGRESS: 'large-files:progress',
-  LARGE_FILES_SELECT_DIR: 'large-files:select-dir',
-  LARGE_FILES_DELETE: 'large-files:delete',
-  LARGE_FILES_OPEN_LOCATION: 'large-files:open-location',
-
-  // Empty Folder Cleaner
-  EMPTY_FOLDERS_SCAN: 'empty-folders:scan',
-  EMPTY_FOLDERS_CANCEL: 'empty-folders:cancel',
-  EMPTY_FOLDERS_PROGRESS: 'empty-folders:progress',
-  EMPTY_FOLDERS_SELECT_DIR: 'empty-folders:select-dir',
-  EMPTY_FOLDERS_DELETE: 'empty-folders:delete',
-  EMPTY_FOLDERS_OPEN_LOCATION: 'empty-folders:open-location',
-
-  // File Shredder
-  SHREDDER_SELECT_FILES: 'shredder:select-files',
-  SHREDDER_SELECT_FOLDERS: 'shredder:select-folders',
-  SHREDDER_SHRED: 'shredder:shred',
-  SHREDDER_CANCEL: 'shredder:cancel',
-  SHREDDER_PROGRESS: 'shredder:progress',
-  SHREDDER_OPEN_LOCATION: 'shredder:open-location',
-
   // Game Mode
   GAME_MODE_ACTIVATE: 'game-mode:activate',
   GAME_MODE_DEACTIVATE: 'game-mode:deactivate',
@@ -311,10 +270,20 @@ export const IPC = {
 
   DIAGNOSTICS: 'performance:diagnostics',
 
-  // Downloads Review
-  DOWNLOADS_SCAN: 'downloads:scan',
-  DOWNLOADS_TRASH: 'downloads:trash',
-  DOWNLOADS_REVEAL: 'downloads:reveal',
+  // Optimizer — the tweak catalogue ported from redrum-optimizer-v1.0.1
+  TWEAKS_LIST: 'tweaks:list',
+  TWEAKS_SCAN: 'tweaks:scan',
+  TWEAKS_PLAN: 'tweaks:plan',
+  TWEAKS_APPLY: 'tweaks:apply',
+  TWEAKS_PRESET: 'tweaks:preset',
+  TWEAKS_PROGRESS: 'tweaks:progress',
+  TWEAKS_UNATTEND: 'tweaks:unattend',
+  TWEAKS_UNATTEND_SCRIPT: 'tweaks:unattend:script',
+  TWEAKS_UNATTEND_SAVE: 'tweaks:unattend:save',
+
+  // License status — read-only, replaces the MAS toggle v1.0.1 shipped
+  LICENSE_STATUS: 'license:status',
+  LICENSE_OPEN_ACTIVATION: 'license:open-activation',
 
   // Platform
   PLATFORM_INFO: 'platform:info',

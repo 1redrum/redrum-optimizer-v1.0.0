@@ -54,7 +54,237 @@
     "unknownError": "خطأ غير معروف",
     "requiresSettingEnabled": "قم بتمكين \"{{label}}\" أولاً",
     "adminRequired": "جرّب التشغيل كمسؤول",
-    "settingNotApplied": "لم يُبلغ النظام عن التغيير — قد يتطلب الأمر إعادة تشغيل، أو قد يكون الإعداد مُدارًا بواسطة ملف تعريف آخر"
+    "settingNotApplied": "لم يُبلغ النظام عن التغيير — قد يتطلب الأمر إعادة تشغيل، أو قد يكون الإعداد مُدارًا بواسطة ملف تعريف آخر",
+    "settings": {
+      "telemetry-level": {
+        "label": "قياس بُعدي لـ Windows",
+        "description": "خفض جمع بيانات التشخيص إلى الحد الأدنى (مستوى الأمان فقط)"
+      },
+      "activity-history": {
+        "label": "محفوظات النشاط",
+        "description": "منع Windows من تتبع استخدامك للتطبيقات والملفات ومزامنته"
+      },
+      "publish-activity": {
+        "label": "نشر أنشطة المستخدم",
+        "description": "منع Windows من إرسال أنشطتك إلى Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "طلبات الملاحظات",
+        "description": "تعطيل طلبات الملاحظات والاستطلاعات الدورية من Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "بيانات الكتابة بخط اليد",
+        "description": "إيقاف إرسال بيانات الكتابة بخط اليد والكتابة على لوحة المفاتيح إلى Microsoft"
+      },
+      "input-personalization": {
+        "label": "تخصيص الإدخال",
+        "description": "تعطيل جمع بيانات تخصيص الكتابة والقلم"
+      },
+      "tailored-experiences": {
+        "label": "التجارب المخصصة",
+        "description": "منع Microsoft من استخدام بيانات التشخيص لتخصيص التلميحات والإعلانات"
+      },
+      "app-launch-tracking": {
+        "label": "تتبع تشغيل التطبيقات",
+        "description": "منع Windows من تتبع التطبيقات التي تفتحها بهدف \"تحسين\" قائمة ابدأ"
+      },
+      "advertising-id": {
+        "label": "معرّف الإعلانات",
+        "description": "تعطيل معرّف الإعلانات الفريد الذي تستخدمه التطبيقات لتتبعك"
+      },
+      "suggested-content": {
+        "label": "المحتوى المقترح في الإعدادات",
+        "description": "منع Microsoft من عرض اقتراحات التطبيقات والإعلانات في الإعدادات"
+      },
+      "tips-notifications": {
+        "label": "التلميحات والاقتراحات",
+        "description": "تعطيل تلميحات Windows وحيله وإشعارات الاقتراحات"
+      },
+      "start-suggestions": {
+        "label": "اقتراحات قائمة ابدأ",
+        "description": "تعطيل اقتراحات التطبيقات (الإعلانات) في قائمة ابدأ"
+      },
+      "lock-screen-spotlight": {
+        "label": "Windows Spotlight على شاشة القفل",
+        "description": "تعطيل إعلانات واقتراحات Microsoft Spotlight على شاشة القفل"
+      },
+      "silently-installed-apps": {
+        "label": "التطبيقات المثبّتة بصمت",
+        "description": "منع Windows من تثبيت التطبيقات المروّج لها تلقائيًا"
+      },
+      "preinstalled-apps": {
+        "label": "اقتراحات التطبيقات المثبّتة مسبقًا",
+        "description": "منع Windows من اقتراح تطبيقات مثبّتة مسبقًا لم تستخدمها قط"
+      },
+      "bing-start-menu": {
+        "label": "Bing في قائمة ابدأ",
+        "description": "منع إرسال استعلامات البحث إلى Bing عبر قائمة ابدأ"
+      },
+      "bing-web-search": {
+        "label": "نتائج الويب من Bing",
+        "description": "تعطيل نتائج الويب في بحث Windows — اجعل البحث محليًا فقط"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "تعطيل Cortana — يوقف استهلاك الموارد في الخلفية وجمع البيانات"
+      },
+      "search-highlights": {
+        "label": "أبرز نتائج البحث",
+        "description": "تعطيل اقتراحات عمليات البحث الرائجة ومحتوى الويب في مربع البحث"
+      },
+      "store-search-suggestions": {
+        "label": "اقتراحات البحث في المتجر",
+        "description": "تعطيل اقتراحات البحث في Microsoft Store التي ترسل الاستعلامات إلى Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "مزامنة الحافظة عبر السحابة",
+        "description": "منع مزامنة بيانات الحافظة بين الأجهزة عبر السحابة"
+      },
+      "clipboard-history": {
+        "label": "محفوظات الحافظة",
+        "description": "تعطيل محفوظات الحافظة التي تحتفظ بالنصوص والصور المنسوخة"
+      },
+      "settings-sync": {
+        "label": "مزامنة الإعدادات",
+        "description": "إيقاف مزامنة إعدادات Windows وسماته وكلمات المرور مع حساب Microsoft الخاص بك"
+      },
+      "find-my-device": {
+        "label": "العثور على جهازي",
+        "description": "تعطيل تتبع الجهاز المستند إلى الموقع من قِبل Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "تعطيل مساعد الذكاء الاصطناعي Microsoft Copilot في Windows بأكمله"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "تعطيل Windows Recall، محفوظات لقطات الشاشة بالذكاء الاصطناعي التي تسجل كل ما يظهر على الشاشة"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "تعطيل تحليل النصوص والصور على الشاشة بالذكاء الاصطناعي في Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "التشغيل التلقائي لخدمات الذكاء الاصطناعي",
+        "description": "منع خدمات الذكاء الاصطناعي من بدء التشغيل تلقائيًا في الخلفية"
+      },
+      "edge-ai-features": {
+        "label": "ذكاء Edge الاصطناعي للتأليف",
+        "description": "تعطيل ميزات الذكاء الاصطناعي في Edge لتأليف النصوص وإعادة صياغتها"
+      },
+      "paint-ai": {
+        "label": "ميزات الذكاء الاصطناعي في الرسام",
+        "description": "تعطيل ميزات الذكاء الاصطناعي لإنشاء الصور في Microsoft الرسام"
+      },
+      "notepad-ai": {
+        "label": "ميزات الذكاء الاصطناعي في المفكرة",
+        "description": "تعطيل ميزات الذكاء الاصطناعي لإعادة صياغة النصوص في مفكرة Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "خدمة DiagTrack",
+        "description": "تعطيل خدمة تجارب المستخدم المتصلة والقياس البُعدي"
+      },
+      "service-dmwappush": {
+        "label": "خدمة WAP Push",
+        "description": "تعطيل خدمة توجيه رسائل WAP Push المستخدمة للقياس البُعدي"
+      },
+      "service-delivery-optimization": {
+        "label": "تحسين التسليم",
+        "description": "تعطيل مشاركة P2P في Windows Update — سيتوقف جهازك عن رفع بيانات التحديثات إلى أجهزة أخرى"
+      },
+      "service-mapsbroker": {
+        "label": "وسيط الخرائط",
+        "description": "تعطيل مدير الخرائط التي تم تنزيلها — خدمة خلفية غير ضرورية"
+      },
+      "task-compatibility-appraiser": {
+        "label": "مُقيّم التوافق",
+        "description": "تعطيل جامع القياس البُعدي من Microsoft لبيانات التوافق"
+      },
+      "task-program-data-updater": {
+        "label": "مُحدِّث بيانات البرامج",
+        "description": "تعطيل مهمة الخلفية التي ترفع القياس البُعدي للبرامج"
+      },
+      "task-autochk-proxy": {
+        "label": "وكيل autochk",
+        "description": "تعطيل جمع بيانات القياس البُعدي عبر وكيل autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "مُوحِّد CEIP",
+        "description": "تعطيل رفع بيانات برنامج تحسين تجربة العملاء"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP لأجهزة USB",
+        "description": "تعطيل جمع القياس البُعدي حول استخدام أجهزة USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "جامع تشخيصات القرص",
+        "description": "تعطيل جمع بيانات تشخيص القرص ورفعها"
+      },
+      "task-feedback-dm": {
+        "label": "عميل DM للملاحظات",
+        "description": "تعطيل مهمة القياس البُعدي لإدارة الأجهزة المرتبطة بالملاحظات"
+      },
+      "task-maps-update": {
+        "label": "مهمة تحديث الخرائط",
+        "description": "تعطيل التنزيل التلقائي لبيانات الخرائط في الخلفية"
+      },
+      "task-maps-toast": {
+        "label": "مهمة إشعارات الخرائط",
+        "description": "تعطيل مهمة الإشعارات في تطبيق الخرائط"
+      },
+      "edge-metrics": {
+        "label": "تقارير مقاييس Edge",
+        "description": "منع Edge من إرسال مقاييس الاستخدام والأعطال إلى Microsoft"
+      },
+      "edge-site-info": {
+        "label": "جمع معلومات المواقع في Edge",
+        "description": "منع Edge من إرسال عناوين URL للمواقع إلى Microsoft بهدف تحسين الخدمات"
+      },
+      "edge-personalization": {
+        "label": "تقارير التخصيص في Edge",
+        "description": "منع Edge من إرسال محفوظات الاستعراض لتخصيص الإعلانات"
+      },
+      "edge-copilot-cdp": {
+        "label": "وصول Copilot إلى الصفحات في Edge ‏(CDP)",
+        "description": "منع Copilot من قراءة محتوى صفحاتك عبر Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "سياق الصفحة لـ Copilot في Edge",
+        "description": "منع Copilot من الوصول إلى سياق الصفحة لتحليل المحتوى"
+      },
+      "edge-discover": {
+        "label": "فحص الصفحات بواسطة Discover في Edge",
+        "description": "منع ميزة Discover من فحص محتوى الصفحات"
+      },
+      "edge-sidebar": {
+        "label": "الشريط الجانبي في Edge",
+        "description": "تعطيل الشريط الجانبي في Edge وجمع البيانات الذي يجريه في الخلفية"
+      },
+      "edge-shopping": {
+        "label": "مساعد التسوق في Edge",
+        "description": "تعطيل أداة مقارنة الأسعار في Edge التي تتعقب مشترياتك"
+      },
+      "chrome-metrics": {
+        "label": "تقارير مقاييس Chrome",
+        "description": "منع Chrome من إرسال مقاييس الاستخدام والأعطال إلى Google"
+      },
+      "chrome-feedback": {
+        "label": "ملاحظات مستخدمي Chrome",
+        "description": "منع Chrome من جمع بيانات ملاحظات المستخدمين وإرسالها"
+      },
+      "chrome-extended-reporting": {
+        "label": "التصفح الآمن الموسّع في Chrome",
+        "description": "منع Chrome من إرسال تقارير موسّعة عن عناوين URL والتنزيلات إلى Google"
+      },
+      "firefox-telemetry": {
+        "label": "القياس البُعدي لـ Firefox",
+        "description": "تعطيل جمع بيانات القياس البُعدي في Firefox وإرسالها إلى Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "وكيل المستعرض الافتراضي في Firefox",
+        "description": "تعطيل وكيل الخلفية الذي يُبلّغ Mozilla ببيانات استخدام المستعرض"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "القياس عن بُعد وجمع البيانات",
@@ -119,7 +349,155 @@
     "categoryGaming": "الألعاب",
     "categoryMedia": "الوسائط",
     "categoryCommunication": "الاتصال",
-    "categoryUtility": "الأدوات"
+    "categoryUtility": "الأدوات",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "عارض نماذج ثلاثية الأبعاد — نادرًا ما يُستخدم",
+      "Microsoft.BingNews": "مُجمِّع أخبار مع إعلانات",
+      "Microsoft.BingWeather": "تطبيق طقس مع إعلانات",
+      "Clipchamp.Clipchamp": "محرر فيديو — يروّج لاشتراك مدفوع",
+      "Microsoft.549981C3F5F10": "مساعد صوتي — يستهلك الموارد في الخلفية",
+      "Microsoft.WindowsFeedbackHub": "أداة إرسال الملاحظات لأعضاء Windows Insider",
+      "Microsoft.GetHelp": "تطبيق تعليمات Windows — يحيل إلى الدعم عبر الإنترنت",
+      "microsoft.windowscommunicationsapps": "البريد والتقويم المدمجان — يفضّل معظم المستخدمين Outlook أو بريد الويب",
+      "Microsoft.WindowsMaps": "خرائط Windows — يفضّل معظم المستخدمين خرائط Google في المستعرض",
+      "Microsoft.News": "موجز أخبار مع إعلانات وتتبع",
+      "Microsoft.MicrosoftSolitaireCollection": "سوليتير مع إعلانات وتكامل مع Xbox",
+      "Microsoft.Getstarted": "تطبيق التلميحات — محتوى ترويجي لخدمات Microsoft",
+      "Microsoft.Todos": "إدارة المهام — زائدة عن الحاجة إذا كنت تستخدم أدوات أخرى",
+      "Microsoft.MixedReality.Portal": "بوابة الواقع الافتراضي/المعزز — غير ضرورية بدون سماعة رأس للواقع الافتراضي",
+      "Microsoft.ZuneVideo": "مشغل فيديو — يفضّل معظم المستخدمين VLC أو MPC",
+      "Microsoft.MicrosoftOfficeHub": "مركز الترويج لـ Office — وليس حزمة Office نفسها",
+      "Microsoft.Office.OneNote": "تطبيق OneNote بنظام UWP — إصدار سطح المكتب منفصل",
+      "Microsoft.OutlookForWindows": "تطبيق Outlook الجديد — يحل محل البريد ويستخدم إصدار الويب",
+      "Microsoft.MSPaint": "تطبيق الرسام في Windows — أزله فقط إذا كنت تستخدم محرر صور آخر",
+      "Microsoft.People": "مُجمِّع جهات اتصال — يتزامن مع حساب Microsoft",
+      "Microsoft.YourPhone": "تطبيق ربط الهاتف بالكمبيوتر — يشغّل خدمات في الخلفية",
+      "Microsoft.PowerAutomateDesktop": "أداة أتمتة سطح المكتب — ميزة للمؤسسات",
+      "MicrosoftCorporationII.QuickAssist": "أداة المساعدة عن بُعد",
+      "Microsoft.SkypeApp": "Skype بنظام UWP — يفضّل معظم المستخدمين Teams أو Discord",
+      "Microsoft.MicrosoftStickyNotes": "الملاحظات الملصقة — تتزامن مع حساب Microsoft",
+      "MSTeams": "إصدار Teams الشخصي — يبدأ تلقائيًا ويعمل في الخلفية",
+      "Microsoft.WindowsSoundRecorder": "مسجل صوت بسيط",
+      "MicrosoftWindows.Client.WebExperience": "أدوات شريط المهام — تستخدم Edge WebView وموارد في الخلفية",
+      "Microsoft.XboxApp": "تطبيق Xbox المصاحب",
+      "Microsoft.XboxGamingOverlay": "تراكب الألعاب — يزيد زمن استجابة الإدخال",
+      "Microsoft.XboxSpeechToTextOverlay": "تراكب إمكانية الوصول في Xbox",
+      "Microsoft.ZuneMusic": "مشغل موسيقى — متوقف، حل محله مشغل الوسائط",
+      "Microsoft.BingSearch": "تكامل بحث Bing — عمليات بحث على الويب من شريط المهام",
+      "Microsoft.GamingApp": "تطبيق Xbox للكمبيوتر بمكتبة ألعاب وميزات اجتماعية",
+      "Microsoft.Edge.GameAssist": "مساعد تراكب الألعاب في Edge",
+      "Microsoft.Copilot": "مساعد ذكاء اصطناعي — يشغّل خدمات في الخلفية ويجمع البيانات",
+      "Microsoft.MicrosoftJournal": "تطبيق يوميات رقمية — نادرًا ما يُستخدم",
+      "Microsoft.Windows.DevHome": "أداة إعداد للمطورين — غير ضرورية لمعظم المستخدمين",
+      "Microsoft.MSPaint3D": "تطبيق رسم ثلاثي الأبعاد — أوقفته Microsoft",
+      "Microsoft.Print3D": "تطبيق طباعة ثلاثية الأبعاد — نادرًا ما يُستخدم",
+      "Microsoft.MicrosoftPowerBIForWindows": "تحليلات الأعمال — ميزة للمؤسسات",
+      "Microsoft.Office.Sway": "أداة إنشاء عروض تقديمية — يوجد بديل عبر الويب",
+      "Microsoft.OneConnect": "تطبيق لإدارة باقات الهاتف المحمول",
+      "Microsoft.Microsoft365Companions": "تطبيق مصاحب ترويجي لـ Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "اختبار السرعة — تتوفر بدائل عبر الويب",
+      "Microsoft.RemoteDesktop": "عميل سطح المكتب البعيد بنظام UWP",
+      "Microsoft.XboxIdentityProvider": "إطار عمل تسجيل الدخول إلى Xbox — مطلوب لألعاب Xbox فقط",
+      "Microsoft.Xbox.TCUI": "إطار عمل واجهة Xbox — مطلوب لألعاب Xbox فقط",
+      "Microsoft.WindowsAlarms": "تطبيق المنبهات والساعة — أزله إذا لم تكن بحاجة إليه",
+      "Microsoft.MicrosoftPCManager": "أداة تحسين الكمبيوتر — زائدة عن الحاجة بوجود REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "مركز الذكاء الاصطناعي لأجهزة Copilot+ — خدمات ذكاء اصطناعي في الخلفية",
+      "MicrosoftCorporationII.MicrosoftFamily": "أمان العائلة والرقابة الأبوية",
+      "DellInc.DellSupportAssistforPCs": "أداة دعم Dell — ثقيلة على الموارد وكثيرة الإشعارات",
+      "DellInc.DellDigitalDelivery": "خدمة تسليم برامج Dell",
+      "DellInc.DellCommandUpdate": "أداة تحديث برامج التشغيل و BIOS من Dell",
+      "AD2F1837.HPPrinterControl": "إدارة طابعات HP — غير ضرورية بدون طابعة HP",
+      "AD2F1837.HPWolfSecurity": "حزمة أمان HP — زائدة عن الحاجة بوجود Windows Defender",
+      "E046963F.LenovoCompanion": "إدارة أنظمة Lenovo — خدمات خلفية ثقيلة",
+      "E0469640.LenovoUtility": "أداة Lenovo المساعدة",
+      "McAfee": "برنامج مكافحة فيروسات مثبّت مسبقًا — زائد عن الحاجة بوجود Windows Defender",
+      "Norton": "برنامج مكافحة فيروسات مثبّت مسبقًا — زائد عن الحاجة بوجود Windows Defender",
+      "WildTangentGames": "منصة ألعاب مثبّتة مسبقًا — تتصرف كبرنامج إعلاني",
+      "Disney.37853FC22B2CE": "تطبيق بث — ترويج مثبّت مسبقًا",
+      "SpotifyAB.SpotifyMusic": "بث موسيقي — ترويج مثبّت مسبقًا",
+      "BytedancePte.Ltd.TikTok": "وسائل تواصل اجتماعي — ترويج مثبّت مسبقًا",
+      "Facebook.InstagramBeta": "وسائل تواصل اجتماعي — ترويج مثبّت مسبقًا",
+      "Facebook.Facebook": "وسائل تواصل اجتماعي — ترويج مثبّت مسبقًا",
+      "king.com.CandyCrushSaga": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "king.com.CandyCrushFriends": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "king.com.BubbleWitch3Saga": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "Gameloft.MarchofEmpires": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "Gameloft.Asphalt8Airborne": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "لعبة كازينو مثبّتة مسبقًا",
+      "JEGOROVVLADIMIR.46390A297A2C4": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "GameloftSA.DisneyMagicKingdoms": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "Zynga.FarmVille2CountryEscape": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "G5Entertainment.HiddenCity": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "flaaboronlineGmbH.RoyalRevolt2": "لعبة مثبّتة مسبقًا بمعاملات صغيرة",
+      "4DF9E0F8.Netflix": "تطبيق بث — ترويج مثبّت مسبقًا",
+      "AmazonVideo.PrimeVideo": "تطبيق بث — ترويج مثبّت مسبقًا",
+      "HuluLLC.HuluPlus": "تطبيق بث — ترويج مثبّت مسبقًا",
+      "7EE7776C.LinkedInforWindows": "وسائل تواصل اجتماعي — ترويج مثبّت مسبقًا",
+      "9E2F88E3.Twitter": "وسائل تواصل اجتماعي — ترويج مثبّت مسبقًا",
+      "Viber.Viber": "تطبيق مراسلة — ترويج مثبّت مسبقًا",
+      "PandoraMediaInc.29680B314EFC2": "بث موسيقي — ترويج مثبّت مسبقًا",
+      "ClearChannelRadioDigital.iHeartRadio": "بث إذاعي — ترويج مثبّت مسبقًا",
+      "TuneIn.TuneInRadio": "بث إذاعي — ترويج مثبّت مسبقًا",
+      "CAF9E577.Plex": "عميل خادم وسائط — ترويج مثبّت مسبقًا",
+      "SlingTV.SlingTV": "بث تلفزيوني مباشر — ترويج مثبّت مسبقًا",
+      "ShazamEntertainmentLtd.Shazam": "التعرف على الموسيقى — ترويج مثبّت مسبقًا",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "تعلّم اللغات — ترويج مثبّت مسبقًا",
+      "Flipboard.Flipboard": "مُجمِّع أخبار — ترويج مثبّت مسبقًا",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "محرر صور — ترويج مثبّت مسبقًا",
+      "AutodeskSketchBook.SketchBook": "تطبيق رسم — ترويج مثبّت مسبقًا",
+      "Drawboard.DrawboardPDF": "محرر PDF — ترويج مثبّت مسبقًا",
+      "Fitbit.FitbitCoach": "متتبع اللياقة البدنية — ترويج مثبّت مسبقًا",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "محرر صور — ترويج مثبّت مسبقًا",
+      "AmazonMobileLLC.AmazonShopping": "تطبيق تسوق — ترويج مثبّت مسبقًا",
+      "WinZipComputing.WinZipUniversal": "أداة أرشفة — تتوفر بدائل مجانية",
+      "AD2F1837.HPDesktopSupportUtilities": "أدوات دعم أجهزة HP المكتبية",
+      "AD2F1837.HPQuickDrop": "أداة نقل الملفات من HP — تشغّل خدمات في الخلفية",
+      "AD2F1837.HPSystemInformation": "أداة معلومات النظام من HP — زائدة عن الحاجة بوجود Windows",
+      "AD2F1837.HPPrivacySettings": "أداة إعداد الخصوصية من HP",
+      "AD2F1837.HPSupportAssistant": "أداة دعم HP — ثقيلة على الموارد وكثيرة الإشعارات",
+      "AD2F1837.HPEasyClean": "قفل لوحة مفاتيح HP للتنظيف",
+      "AD2F1837.HPSureShieldAI": "أمان HP المستند إلى الذكاء الاصطناعي — زائد عن الحاجة بوجود Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "مركز ميزات الذكاء الاصطناعي من HP",
+      "AD2F1837.HPWorkWell": "متتبع العافية والإنتاجية من HP",
+      "AD2F1837.HPPowerManager": "أداة إدارة البطارية من HP",
+      "AD2F1837.myHP": "إدارة حساب HP والأجهزة",
+      "DellInc.DellMobileConnect": "تكامل هاتف Dell — يشغّل خدمات في الخلفية",
+      "E046963F.LenovoSettingsforEnterprise": "خدمة إعدادات المؤسسات من Lenovo",
+      "Microsoft.3DBuilder": "تطبيق نمذجة ثلاثية الأبعاد أوقفته Microsoft عام 2019",
+      "Microsoft.AppConnector": "خدمة ربط التطبيقات المتوقفة",
+      "Microsoft.BingFoodAndDrink": "تطبيق محتوى Bing المتوقف",
+      "Microsoft.BingHealthAndFitness": "تطبيق محتوى Bing المتوقف",
+      "Microsoft.BingTranslator": "حل محله إصدار الويب",
+      "Microsoft.BingTravel": "تطبيق محتوى Bing المتوقف",
+      "Microsoft.BingFinance": "تطبيق محتوى Bing المتوقف",
+      "Microsoft.BingSports": "تطبيق محتوى Bing المتوقف",
+      "Microsoft.Office.Lens": "ماسح ضوئي للمستندات، أوقفته Microsoft",
+      "Microsoft.Wallet": "خدمة دفع متوقفة",
+      "Microsoft.Whiteboard": "سبورة تعاونية، تتطلب حساب عمل أو مؤسسة تعليمية",
+      "UserExperienceImprovementProgram": "مكوّن القياس البُعدي لبرنامج CEIP",
+      "Microsoft.CommsPhone": "تطبيق مكالمات قديم من Windows Phone",
+      "Microsoft.WindowsPhone": "تطبيق مصاحب قديم لـ Windows Phone",
+      "Microsoft.Messaging": "تطبيق رسائل SMS قديم لـ Windows Phone",
+      "Microsoft.GroupMe10": "تطبيق دردشة جماعية يأتي مع Windows",
+      "Microsoft.MinecraftUWP": "إصدار تجريبي مثبّت مسبقًا على العديد من أجهزة الشركات المصنّعة",
+      "ACGMediaPlayer": "مشغل وسائط من جهة خارجية تقدمه الشركات المصنّعة",
+      "ActiproSoftwareLLC": "عرض توضيحي لعنصر تحكم للمطورين تقدمه الشركات المصنّعة",
+      "DropboxOEM": "ترويج لـ Dropbox مثبّت مسبقًا",
+      "EclipseManager": "تطبيق من جهة خارجية تقدمه الشركات المصنّعة",
+      "OneCalendar": "تقويم من جهة خارجية تقدمه الشركات المصنّعة",
+      "RandomSaladGamesLLC": "ألعاب عارضة مثبّتة مسبقًا",
+      "Royal Revolt": "لعبة مثبّتة مسبقًا بعمليات شراء داخل التطبيق",
+      "Speed Test": "اختبار سرعة شبكة مثبّت مسبقًا",
+      "Wunderlist": "تطبيق مهام متوقف، حل محله To Do",
+      "HiddenCityMysteryofShadows": "لعبة مثبّتة مسبقًا بعمليات شراء داخل التطبيق",
+      "Dolby": "إصدار تجريبي من Dolby Atmos تثبّته الشركات المصنّعة مسبقًا",
+      "Microsoft.HEIFImageExtension": "برنامج ترميز لصور ‎.heic — إزالته تعطّل صور الصور المصغّرة في مستكشف الملفات وفتح صور ‎.heic من iPhone",
+      "Microsoft.HEVCVideoExtension": "برنامج ترميز لفيديو H.265 — إزالته تعطّل تشغيل فيديو H.265/HEVC، بما في ذلك معظم التسجيلات من الهاتف",
+      "Microsoft.VP9VideoExtensions": "برنامج ترميز لفيديو VP9 — إزالته تعطّل تشغيل فيديو VP9 الذي يستخدمه YouTube وملفات WebM",
+      "Microsoft.RawImageExtension": "برنامج ترميز لملفات RAW من الكاميرات — إزالته تعطّل معاينة ملفات RAW في مستكشف الملفات وتطبيق الصور",
+      "Microsoft.WebpImageExtension": "برنامج ترميز لصور ‎.webp — إزالته تعطّل فتح صور ‎.webp التي تستخدمها معظم المواقع الآن",
+      "Microsoft.WebMediaExtensions": "برامج ترميز لـ OGG و WebM — إزالتها تعطّل تشغيل وسائط OGG و WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "إدارة الخدمات",

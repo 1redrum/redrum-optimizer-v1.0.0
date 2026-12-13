@@ -54,7 +54,237 @@
     "unknownError": "Unbekannter Fehler",
     "requiresSettingEnabled": "Aktivieren Sie zuerst „{{label}}“",
     "adminRequired": "Versuchen Sie, das Programm als Administrator auszuführen",
-    "settingNotApplied": "Das System hat die Änderung nicht bestätigt — möglicherweise ist ein Neustart erforderlich oder die Einstellung wird von einem anderen Profil verwaltet"
+    "settingNotApplied": "Das System hat die Änderung nicht bestätigt — möglicherweise ist ein Neustart erforderlich oder die Einstellung wird von einem anderen Profil verwaltet",
+    "settings": {
+      "telemetry-level": {
+        "label": "Windows-Telemetrie",
+        "description": "Erfassung von Diagnosedaten auf das Minimum setzen (nur Sicherheitsstufe)"
+      },
+      "activity-history": {
+        "label": "Aktivitätsverlauf",
+        "description": "Windows daran hindern, Ihre App- und Dateinutzung zu verfolgen und zu synchronisieren"
+      },
+      "publish-activity": {
+        "label": "Benutzeraktivitäten veröffentlichen",
+        "description": "Verhindern, dass Windows Ihre Aktivitäten an Microsoft übermittelt"
+      },
+      "feedback-frequency": {
+        "label": "Feedback-Aufforderungen",
+        "description": "Regelmäßige Microsoft-Feedbackaufforderungen und Umfragen deaktivieren"
+      },
+      "handwriting-telemetry": {
+        "label": "Handschriftdaten",
+        "description": "Keine Handschrift- und Eingabedaten mehr an Microsoft senden"
+      },
+      "input-personalization": {
+        "label": "Eingabepersonalisierung",
+        "description": "Datenerfassung zur Personalisierung von Tipp- und Stifteingaben deaktivieren"
+      },
+      "tailored-experiences": {
+        "label": "Maßgeschneiderte Erlebnisse",
+        "description": "Microsoft daran hindern, Diagnosedaten für personalisierte Tipps und Werbung zu nutzen"
+      },
+      "app-launch-tracking": {
+        "label": "Nachverfolgung von App-Starts",
+        "description": "Windows daran hindern, zur \"Verbesserung\" des Startmenüs zu verfolgen, welche Apps Sie öffnen"
+      },
+      "advertising-id": {
+        "label": "Werbe-ID",
+        "description": "Die eindeutige Werbe-ID deaktivieren, mit der Apps Sie verfolgen"
+      },
+      "suggested-content": {
+        "label": "Vorgeschlagene Inhalte in den Einstellungen",
+        "description": "Microsoft daran hindern, App-Vorschläge und Werbung in den Einstellungen anzuzeigen"
+      },
+      "tips-notifications": {
+        "label": "Tipps & Vorschläge",
+        "description": "Windows-Tipps, -Tricks und Vorschlagsbenachrichtigungen deaktivieren"
+      },
+      "start-suggestions": {
+        "label": "Startmenü-Vorschläge",
+        "description": "App-Vorschläge (Werbung) im Startmenü deaktivieren"
+      },
+      "lock-screen-spotlight": {
+        "label": "Blickpunkt auf dem Sperrbildschirm",
+        "description": "Microsoft-Blickpunkt-Werbung und -Vorschläge auf dem Sperrbildschirm deaktivieren"
+      },
+      "silently-installed-apps": {
+        "label": "Unbemerkt installierte Apps",
+        "description": "Verhindern, dass Windows beworbene Apps automatisch installiert"
+      },
+      "preinstalled-apps": {
+        "label": "Vorschläge zu vorinstallierten Apps",
+        "description": "Windows daran hindern, vorinstallierte Apps vorzuschlagen, die Sie nie genutzt haben"
+      },
+      "bing-start-menu": {
+        "label": "Bing im Startmenü",
+        "description": "Verhindern, dass Suchanfragen über das Startmenü an Bing gesendet werden"
+      },
+      "bing-web-search": {
+        "label": "Bing-Webergebnisse",
+        "description": "Webergebnisse in der Windows-Suche deaktivieren — nur lokal suchen"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Cortana deaktivieren — beendet Ressourcenverbrauch im Hintergrund und Datenerfassung"
+      },
+      "search-highlights": {
+        "label": "Suchhighlights",
+        "description": "Trend-Suchvorschläge und Webinhalte im Suchfeld deaktivieren"
+      },
+      "store-search-suggestions": {
+        "label": "Suchvorschläge im Store",
+        "description": "Suchvorschläge des Microsoft Store deaktivieren, die Anfragen an Microsoft senden"
+      },
+      "clipboard-sync": {
+        "label": "Cloud-Synchronisierung der Zwischenablage",
+        "description": "Verhindern, dass Daten der Zwischenablage über die Cloud zwischen Geräten synchronisiert werden"
+      },
+      "clipboard-history": {
+        "label": "Verlauf der Zwischenablage",
+        "description": "Den Verlauf der Zwischenablage deaktivieren, der kopierte Texte und Bilder speichert"
+      },
+      "settings-sync": {
+        "label": "Einstellungssynchronisierung",
+        "description": "Windows-Einstellungen, Designs und Kennwörter nicht mehr mit Ihrem Microsoft-Konto synchronisieren"
+      },
+      "find-my-device": {
+        "label": "Mein Gerät suchen",
+        "description": "Standortbasierte Geräteverfolgung durch Microsoft deaktivieren"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Den KI-Assistenten Microsoft Copilot in ganz Windows deaktivieren"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Den KI-Screenshot-Verlauf Windows Recall deaktivieren, der alles auf dem Bildschirm aufzeichnet"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Die KI-Text- und Bildanalyse von Click To Do für Bildschirminhalte deaktivieren"
+      },
+      "ai-service-autostart": {
+        "label": "Autostart von KI-Diensten",
+        "description": "Verhindern, dass KI-Dienste automatisch im Hintergrund starten"
+      },
+      "edge-ai-features": {
+        "label": "Edge Compose KI",
+        "description": "KI-Funktionen von Edge zum Verfassen und Umformulieren von Text deaktivieren"
+      },
+      "paint-ai": {
+        "label": "KI-Funktionen von Paint",
+        "description": "KI-Funktionen zur Bilderzeugung in Microsoft Paint deaktivieren"
+      },
+      "notepad-ai": {
+        "label": "KI-Funktionen von Notepad",
+        "description": "KI-Funktionen zum Umformulieren von Text in Microsoft Notepad deaktivieren"
+      },
+      "service-diagtrack": {
+        "label": "Dienst DiagTrack",
+        "description": "Den Dienst \"Benutzererfahrungen und Telemetrie\" deaktivieren"
+      },
+      "service-dmwappush": {
+        "label": "WAP-Push-Dienst",
+        "description": "Den für Telemetrie genutzten Dienst zur WAP-Push-Nachrichtenweiterleitung deaktivieren"
+      },
+      "service-delivery-optimization": {
+        "label": "Übermittlungsoptimierung",
+        "description": "P2P-Freigabe von Windows Update deaktivieren — Ihr PC lädt dann keine Updatedaten mehr zu anderen Geräten hoch"
+      },
+      "service-mapsbroker": {
+        "label": "Karten-Broker",
+        "description": "Den Manager für heruntergeladene Karten deaktivieren — unnötiger Hintergrunddienst"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Kompatibilitätsprüfung",
+        "description": "Den Microsoft-Telemetriesammler für Kompatibilitätsdaten deaktivieren"
+      },
+      "task-program-data-updater": {
+        "label": "Programmdaten-Updater",
+        "description": "Die Hintergrundaufgabe zum Hochladen von Programmtelemetrie deaktivieren"
+      },
+      "task-autochk-proxy": {
+        "label": "Autochk-Proxy",
+        "description": "Telemetriedatenerfassung über den Autochk-Proxy deaktivieren"
+      },
+      "task-ceip-consolidator": {
+        "label": "CEIP-Konsolidierung",
+        "description": "Das Hochladen von Daten des Programms zur Verbesserung der Benutzerfreundlichkeit deaktivieren"
+      },
+      "task-usb-ceip": {
+        "label": "USB-CEIP",
+        "description": "Telemetrieerfassung zur Nutzung von USB-Geräten deaktivieren"
+      },
+      "task-disk-diagnostic": {
+        "label": "Datenträgerdiagnose-Sammler",
+        "description": "Erfassung und Übermittlung von Datenträgerdiagnosedaten deaktivieren"
+      },
+      "task-feedback-dm": {
+        "label": "Feedback-DM-Client",
+        "description": "Die Telemetrieaufgabe zur Feedback-Geräteverwaltung deaktivieren"
+      },
+      "task-maps-update": {
+        "label": "Karten-Updateaufgabe",
+        "description": "Automatische Downloads von Kartendaten im Hintergrund deaktivieren"
+      },
+      "task-maps-toast": {
+        "label": "Karten-Benachrichtigungsaufgabe",
+        "description": "Die Benachrichtigungsaufgabe von Karten deaktivieren"
+      },
+      "edge-metrics": {
+        "label": "Edge-Metrikberichte",
+        "description": "Edge daran hindern, Nutzungs- und Absturzmetriken an Microsoft zu senden"
+      },
+      "edge-site-info": {
+        "label": "Edge-Erfassung von Websiteinformationen",
+        "description": "Edge daran hindern, Website-URLs zur Verbesserung der Dienste an Microsoft zu senden"
+      },
+      "edge-personalization": {
+        "label": "Edge-Personalisierungsberichte",
+        "description": "Edge daran hindern, den Browserverlauf zur Werbepersonalisierung zu senden"
+      },
+      "edge-copilot-cdp": {
+        "label": "Edge-Copilot-Seitenzugriff (CDP)",
+        "description": "Verhindern, dass Copilot Ihre Seiteninhalte über das Chrome DevTools Protocol liest"
+      },
+      "edge-copilot-page": {
+        "label": "Edge-Copilot-Seitenkontext",
+        "description": "Verhindern, dass Copilot zur Inhaltsanalyse auf den Seitenkontext zugreift"
+      },
+      "edge-discover": {
+        "label": "Edge-Discover-Seitenanalyse",
+        "description": "Die Funktion Discover daran hindern, Seiteninhalte zu analysieren"
+      },
+      "edge-sidebar": {
+        "label": "Edge-Randleiste",
+        "description": "Die Edge-Randleiste und ihre Datenerfassung im Hintergrund deaktivieren"
+      },
+      "edge-shopping": {
+        "label": "Edge-Einkaufsassistent",
+        "description": "Den Preisvergleichs-Tracker beim Einkaufen in Edge deaktivieren"
+      },
+      "chrome-metrics": {
+        "label": "Chrome-Metrikberichte",
+        "description": "Chrome daran hindern, Nutzungs- und Absturzmetriken an Google zu senden"
+      },
+      "chrome-feedback": {
+        "label": "Chrome-Benutzerfeedback",
+        "description": "Verhindern, dass Chrome Benutzerfeedbackdaten erfasst und sendet"
+      },
+      "chrome-extended-reporting": {
+        "label": "Chrome Erweitertes sicheres Browsen",
+        "description": "Chrome daran hindern, erweiterte URL- und Downloadberichte an Google zu senden"
+      },
+      "firefox-telemetry": {
+        "label": "Firefox-Telemetrie",
+        "description": "Erfassung und Übermittlung von Firefox-Telemetriedaten an Mozilla deaktivieren"
+      },
+      "firefox-default-agent": {
+        "label": "Firefox-Standardbrowser-Agent",
+        "description": "Den Hintergrunddienst deaktivieren, der Mozilla Daten zur Browsernutzung meldet"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetrie & Datenerfassung",
@@ -119,7 +349,155 @@
     "categoryGaming": "Gaming",
     "categoryMedia": "Medien",
     "categoryCommunication": "Kommunikation",
-    "categoryUtility": "Dienstprogramm"
+    "categoryUtility": "Dienstprogramm",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "3D-Modellbetrachter — von den meisten Nutzern selten verwendet",
+      "Microsoft.BingNews": "Nachrichtenaggregator mit Werbung",
+      "Microsoft.BingWeather": "Wetter-App mit Werbung",
+      "Clipchamp.Clipchamp": "Videoeditor — bewirbt ein kostenpflichtiges Abo",
+      "Microsoft.549981C3F5F10": "Sprachassistent — verbraucht Ressourcen im Hintergrund",
+      "Microsoft.WindowsFeedbackHub": "Tool zum Einreichen von Feedback für Windows-Insider",
+      "Microsoft.GetHelp": "Windows-Hilfe-App — verweist auf den Onlinesupport",
+      "microsoft.windowscommunicationsapps": "Integrierte Mail/Kalender-App — die meisten Nutzer bevorzugen Outlook oder Webmail",
+      "Microsoft.WindowsMaps": "Windows Karten — die meisten Nutzer bevorzugen Google Maps im Browser",
+      "Microsoft.News": "Nachrichtenfeed mit Werbung und Tracking",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitär mit Werbung und Xbox-Anbindung",
+      "Microsoft.Getstarted": "Tipps-App — Werbeinhalte für Microsoft-Dienste",
+      "Microsoft.Todos": "Aufgabenverwaltung — überflüssig, wenn Sie andere Tools nutzen",
+      "Microsoft.MixedReality.Portal": "VR/AR-Portal — ohne VR-Headset unnötig",
+      "Microsoft.ZuneVideo": "Videoplayer — die meisten Nutzer bevorzugen VLC oder MPC",
+      "Microsoft.MicrosoftOfficeHub": "Werbe-Hub für Office — nicht das eigentliche Office-Paket",
+      "Microsoft.Office.OneNote": "OneNote-UWP-App — die Desktopversion ist separat",
+      "Microsoft.OutlookForWindows": "Neue Outlook-App — ersetzt Mail, nutzt die Webversion",
+      "Microsoft.MSPaint": "Windows Paint — nur entfernen, wenn Sie einen anderen Bildeditor nutzen",
+      "Microsoft.People": "Kontaktaggregator — synchronisiert sich mit dem Microsoft-Konto",
+      "Microsoft.YourPhone": "App zur Handy-PC-Verbindung — betreibt Hintergrunddienste",
+      "Microsoft.PowerAutomateDesktop": "Desktop-Automatisierungstool — Unternehmensfunktion",
+      "MicrosoftCorporationII.QuickAssist": "Tool für Remoteunterstützung",
+      "Microsoft.SkypeApp": "Skype UWP — die meisten Nutzer bevorzugen Teams oder Discord",
+      "Microsoft.MicrosoftStickyNotes": "Kurznotizen — synchronisieren sich mit dem Microsoft-Konto",
+      "MSTeams": "Teams in der privaten Edition — startet automatisch und läuft im Hintergrund",
+      "Microsoft.WindowsSoundRecorder": "Einfaches Sprachaufzeichnungsgerät",
+      "MicrosoftWindows.Client.WebExperience": "Taskleisten-Widgets — nutzen Edge WebView und Ressourcen im Hintergrund",
+      "Microsoft.XboxApp": "Xbox-Begleit-App",
+      "Microsoft.XboxGamingOverlay": "Spiel-Overlay — erhöht die Eingabeverzögerung",
+      "Microsoft.XboxSpeechToTextOverlay": "Xbox-Barrierefreiheits-Overlay",
+      "Microsoft.ZuneMusic": "Musikplayer — eingestellt, ersetzt durch Media Player",
+      "Microsoft.BingSearch": "Bing-Suchintegration — Websuchen über die Taskleiste",
+      "Microsoft.GamingApp": "Xbox-PC-App für Spielebibliothek und soziale Funktionen",
+      "Microsoft.Edge.GameAssist": "Edge-Assistent für das Spiel-Overlay",
+      "Microsoft.Copilot": "KI-Assistent — betreibt Hintergrunddienste und sammelt Daten",
+      "Microsoft.MicrosoftJournal": "Digitale Journal-App — wird selten genutzt",
+      "Microsoft.Windows.DevHome": "Einrichtungstool für Entwickler — für die meisten Nutzer unnötig",
+      "Microsoft.MSPaint3D": "3D-Mal-App — von Microsoft eingestellt",
+      "Microsoft.Print3D": "3D-Druck-App — wird selten genutzt",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business-Analytics — Unternehmensfunktion",
+      "Microsoft.Office.Sway": "Präsentationsersteller — es gibt eine webbasierte Alternative",
+      "Microsoft.OneConnect": "App zur Verwaltung von Mobilfunktarifen",
+      "Microsoft.Microsoft365Companions": "Werbe-Begleit-App für Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Geschwindigkeitstest — es gibt Webalternativen",
+      "Microsoft.RemoteDesktop": "UWP-Client für Remotedesktop",
+      "Microsoft.XboxIdentityProvider": "Xbox-Anmeldeframework — nur für Xbox-Spiele nötig",
+      "Microsoft.Xbox.TCUI": "Xbox-UI-Framework — nur für Xbox-Spiele nötig",
+      "Microsoft.WindowsAlarms": "Wecker- und Timer-App — entfernen, falls nicht benötigt",
+      "Microsoft.MicrosoftPCManager": "PC-Optimierungstool — überflüssig neben REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "KI-Hub für Copilot+ PCs — KI-Dienste im Hintergrund",
+      "MicrosoftCorporationII.MicrosoftFamily": "Family Safety und Jugendschutz",
+      "DellInc.DellSupportAssistforPCs": "Dell-Supporttool — ressourcenhungrig und benachrichtigungsfreudig",
+      "DellInc.DellDigitalDelivery": "Dell-Dienst zur Softwarebereitstellung",
+      "DellInc.DellCommandUpdate": "Dell-Treiber-/BIOS-Updater",
+      "AD2F1837.HPPrinterControl": "HP-Druckerverwaltung — ohne HP-Drucker unnötig",
+      "AD2F1837.HPWolfSecurity": "HP-Sicherheitspaket — überflüssig neben Windows Defender",
+      "E046963F.LenovoCompanion": "Lenovo-Systemverwaltung — ressourcenhungrige Hintergrunddienste",
+      "E0469640.LenovoUtility": "Lenovo-Hilfsprogramm",
+      "McAfee": "Vorinstalliertes Antivirenprogramm — überflüssig neben Windows Defender",
+      "Norton": "Vorinstalliertes Antivirenprogramm — überflüssig neben Windows Defender",
+      "WildTangentGames": "Vorinstallierte Spieleplattform — verhält sich adwareähnlich",
+      "Disney.37853FC22B2CE": "Streaming-App — vorinstallierte Werbung",
+      "SpotifyAB.SpotifyMusic": "Musikstreaming — vorinstallierte Werbung",
+      "BytedancePte.Ltd.TikTok": "Soziales Netzwerk — vorinstallierte Werbung",
+      "Facebook.InstagramBeta": "Soziales Netzwerk — vorinstallierte Werbung",
+      "Facebook.Facebook": "Soziales Netzwerk — vorinstallierte Werbung",
+      "king.com.CandyCrushSaga": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "king.com.CandyCrushFriends": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "king.com.BubbleWitch3Saga": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "Gameloft.MarchofEmpires": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "Gameloft.Asphalt8Airborne": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Vorinstalliertes Casinospiel",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "GameloftSA.DisneyMagicKingdoms": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "Zynga.FarmVille2CountryEscape": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "G5Entertainment.HiddenCity": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "flaaboronlineGmbH.RoyalRevolt2": "Vorinstalliertes Spiel mit Mikrotransaktionen",
+      "4DF9E0F8.Netflix": "Streaming-App — vorinstallierte Werbung",
+      "AmazonVideo.PrimeVideo": "Streaming-App — vorinstallierte Werbung",
+      "HuluLLC.HuluPlus": "Streaming-App — vorinstallierte Werbung",
+      "7EE7776C.LinkedInforWindows": "Soziales Netzwerk — vorinstallierte Werbung",
+      "9E2F88E3.Twitter": "Soziales Netzwerk — vorinstallierte Werbung",
+      "Viber.Viber": "Messaging-App — vorinstallierte Werbung",
+      "PandoraMediaInc.29680B314EFC2": "Musikstreaming — vorinstallierte Werbung",
+      "ClearChannelRadioDigital.iHeartRadio": "Radiostreaming — vorinstallierte Werbung",
+      "TuneIn.TuneInRadio": "Radiostreaming — vorinstallierte Werbung",
+      "CAF9E577.Plex": "Medienserver-Client — vorinstallierte Werbung",
+      "SlingTV.SlingTV": "Live-TV-Streaming — vorinstallierte Werbung",
+      "ShazamEntertainmentLtd.Shazam": "Musikerkennung — vorinstallierte Werbung",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Sprachenlernen — vorinstallierte Werbung",
+      "Flipboard.Flipboard": "Nachrichtenaggregator — vorinstallierte Werbung",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Fotobearbeitung — vorinstallierte Werbung",
+      "AutodeskSketchBook.SketchBook": "Zeichen-App — vorinstallierte Werbung",
+      "Drawboard.DrawboardPDF": "PDF-Editor — vorinstallierte Werbung",
+      "Fitbit.FitbitCoach": "Fitness-Tracker — vorinstallierte Werbung",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Fotobearbeitung — vorinstallierte Werbung",
+      "AmazonMobileLLC.AmazonShopping": "Shopping-App — vorinstallierte Werbung",
+      "WinZipComputing.WinZipUniversal": "Archivierungstool — es gibt kostenlose Alternativen",
+      "AD2F1837.HPDesktopSupportUtilities": "HP-Hilfsprogramme für den Desktopsupport",
+      "AD2F1837.HPQuickDrop": "HP-Tool zur Dateiübertragung — betreibt Hintergrunddienste",
+      "AD2F1837.HPSystemInformation": "HP-Systeminfotool — überflüssig neben Windows",
+      "AD2F1837.HPPrivacySettings": "HP-Tool zur Datenschutzkonfiguration",
+      "AD2F1837.HPSupportAssistant": "HP-Supporttool — ressourcenhungrig und benachrichtigungsfreudig",
+      "AD2F1837.HPEasyClean": "HP-Tastatursperre zum Reinigen",
+      "AD2F1837.HPSureShieldAI": "KI-basierte HP-Sicherheit — überflüssig neben Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Hub für HP-KI-Funktionen",
+      "AD2F1837.HPWorkWell": "HP-Tracker für Wohlbefinden und Produktivität",
+      "AD2F1837.HPPowerManager": "HP-Tool zur Akkuverwaltung",
+      "AD2F1837.myHP": "HP-Konto- und Geräteverwaltung",
+      "DellInc.DellMobileConnect": "Dell-Handyanbindung — betreibt Hintergrunddienste",
+      "E046963F.LenovoSettingsforEnterprise": "Lenovo-Dienst für Unternehmenseinstellungen",
+      "Microsoft.3DBuilder": "3D-Modellierungs-App, 2019 von Microsoft eingestellt",
+      "Microsoft.AppConnector": "Eingestellter Dienst zur App-Verknüpfung",
+      "Microsoft.BingFoodAndDrink": "Eingestellte Bing-Inhalte-App",
+      "Microsoft.BingHealthAndFitness": "Eingestellte Bing-Inhalte-App",
+      "Microsoft.BingTranslator": "Durch die Webversion abgelöst",
+      "Microsoft.BingTravel": "Eingestellte Bing-Inhalte-App",
+      "Microsoft.BingFinance": "Eingestellte Bing-Inhalte-App",
+      "Microsoft.BingSports": "Eingestellte Bing-Inhalte-App",
+      "Microsoft.Office.Lens": "Dokumentenscanner, von Microsoft eingestellt",
+      "Microsoft.Wallet": "Eingestellter Bezahldienst",
+      "Microsoft.Whiteboard": "Kollaboratives Whiteboard, erfordert ein Geschäfts- oder Schulkonto",
+      "UserExperienceImprovementProgram": "Telemetriekomponente für das CEIP-Programm",
+      "Microsoft.CommsPhone": "Alte Windows-Phone-App zum Telefonieren",
+      "Microsoft.WindowsPhone": "Alte Windows-Phone-Begleit-App",
+      "Microsoft.Messaging": "Alte SMS-App für Windows Phone",
+      "Microsoft.GroupMe10": "Mit Windows gebündelte Gruppenchat-App",
+      "Microsoft.MinecraftUWP": "Auf vielen OEM-Geräten vorinstallierte Testversion",
+      "ACGMediaPlayer": "Von OEMs gebündelter Drittanbieter-Medienplayer",
+      "ActiproSoftwareLLC": "Von OEMs gebündelte Demo eines Entwickler-Steuerelements",
+      "DropboxOEM": "Vorinstallierte Dropbox-Werbung",
+      "EclipseManager": "Von OEMs gebündelte Drittanbieter-App",
+      "OneCalendar": "Von OEMs gebündelter Drittanbieter-Kalender",
+      "RandomSaladGamesLLC": "Vorinstallierte Gelegenheitsspiele",
+      "Royal Revolt": "Vorinstalliertes Spiel mit In-App-Käufen",
+      "Speed Test": "Vorinstallierter Netzwerk-Geschwindigkeitstest",
+      "Wunderlist": "Eingestellte Aufgaben-App, ersetzt durch To Do",
+      "HiddenCityMysteryofShadows": "Vorinstalliertes Spiel mit In-App-Käufen",
+      "Dolby": "Von OEMs vorinstallierte Testversion von Dolby Atmos",
+      "Microsoft.HEIFImageExtension": "Codec für .heic-Bilder — ohne ihn funktionieren Fotominiaturansichten im Explorer und das Öffnen von iPhone-.heic-Bildern nicht mehr",
+      "Microsoft.HEVCVideoExtension": "Codec für H.265-Video — ohne ihn lässt sich H.265/HEVC-Video nicht mehr abspielen, darunter die meisten Handyaufnahmen",
+      "Microsoft.VP9VideoExtensions": "Codec für VP9-Video — ohne ihn lässt sich VP9-Video nicht mehr abspielen, das YouTube und WebM-Dateien nutzen",
+      "Microsoft.RawImageExtension": "Codec für RAW-Kameradateien — ohne ihn lassen sich RAW-Kameradateien im Explorer und in Fotos nicht mehr vorschauen",
+      "Microsoft.WebpImageExtension": "Codec für .webp-Bilder — ohne ihn lassen sich .webp-Bilder nicht mehr öffnen, die inzwischen die meisten Websites ausliefern",
+      "Microsoft.WebMediaExtensions": "Codecs für OGG und WebM — ohne sie lassen sich OGG- und WebM-Medien nicht mehr abspielen"
+    }
   },
   "serviceManager": {
     "pageTitle": "Dienste-Manager",

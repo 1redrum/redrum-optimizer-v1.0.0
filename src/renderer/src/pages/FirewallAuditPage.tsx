@@ -35,10 +35,10 @@ const RISK_COLORS: Record<
   { dot: string; bg: string; border: string; text: string }
 > = {
   high: {
-    dot: '#ef4444',
-    bg: 'rgba(239,68,68,0.10)',
-    border: 'rgba(239,68,68,0.20)',
-    text: '#ef4444'
+    dot: 'var(--danger)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--bg-hover)',
+    text: 'var(--danger)'
   },
   medium: {
     dot: '#f4f4f5',
@@ -47,10 +47,10 @@ const RISK_COLORS: Record<
     text: '#f4f4f5'
   },
   low: {
-    dot: '#22c55e',
-    bg: 'rgba(34,197,94,0.10)',
-    border: 'rgba(34,197,94,0.20)',
-    text: '#22c55e'
+    dot: 'var(--text-primary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--bg-hover)',
+    text: 'var(--text-primary)'
   }
 }
 
@@ -269,8 +269,8 @@ export function FirewallAuditPage() {
               disabled={isBusy || staleCount === 0}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-medium transition-all"
               style={{
-                background: 'rgba(34,197,94,0.10)',
-                color: '#22c55e',
+                background: 'var(--bg-hover)',
+                color: 'var(--text-primary)',
                 border: '1px solid rgba(34,197,94,0.20)',
                 opacity: isBusy || staleCount === 0 ? 0.5 : 1
               }}
@@ -301,7 +301,7 @@ export function FirewallAuditPage() {
               disabled={isBusy || selectedCount === 0}
               className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-[13px] font-semibold text-white transition-all"
               style={{
-                background: selectedCount > 0 && !isBusy ? '#dc2626' : '#27272a',
+                background: selectedCount > 0 && !isBusy ? 'var(--bg-hover)' : '#27272a',
                 opacity: isBusy || selectedCount === 0 ? 0.5 : 1
               }}
             >
@@ -348,13 +348,7 @@ export function FirewallAuditPage() {
       {/* A partial rule set is still worth acting on, but it must not read as a
           complete audit — rules Windows never returned aren't "clean". */}
       {truncated && !scanning && (
-        <div
-          className="mb-5 flex items-start gap-2.5 rounded-xl p-3.5"
-          style={{
-            background: 'rgba(244, 244, 245, 0.08)',
-            border: '1px solid rgba(244, 244, 245, 0.3)'
-          }}
-        >
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl p-3.5">
           <AlertTriangle
             className="mt-px h-4 w-4 shrink-0"
             style={{ color: '#f4f4f5' }}
@@ -406,15 +400,15 @@ export function FirewallAuditPage() {
         <div
           className="mb-5 rounded-xl p-4"
           style={{
-            background: applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'rgba(34,197,94,0.06)',
-            border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.15)' : 'rgba(34,197,94,0.15)'}`
+            background: applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'var(--bg-hover)',
+            border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.15)' : 'var(--bg-hover)'}`
           }}
         >
           <div className="flex items-center gap-2">
             {applyResult.failed > 0 ? (
               <AlertTriangle className="h-4 w-4" style={{ color: '#f4f4f5' }} />
             ) : (
-              <CheckCircle2 className="h-4 w-4" style={{ color: '#22c55e' }} />
+              <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--text-primary)' }} />
             )}
             <span className="text-[13px] font-medium text-white">
               {t('applySucceeded', { count: applyResult.succeeded })}
@@ -516,7 +510,7 @@ export function FirewallAuditPage() {
                   type="checkbox"
                   checked={showBuiltin}
                   onChange={(e) => useFirewallStore.getState().setShowBuiltin(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer accent-amber-500"
+                  className="h-3.5 w-3.5 cursor-pointer accent-[var(--accent)]"
                 />
                 {t('showBuiltin', { count: builtinCount })}
               </label>
@@ -595,7 +589,7 @@ function RuleRow({ rule }: { rule: FirewallRule }) {
         type="checkbox"
         checked={rule.selected}
         onChange={() => useFirewallStore.getState().toggleRule(rule.name)}
-        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-amber-500"
+        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
         aria-label={`Select rule ${rule.displayName}`}
       />
       <div className="min-w-0 flex-1">
@@ -631,7 +625,7 @@ function RuleRow({ rule }: { rule: FirewallRule }) {
         {rule.programResolved && (
           <div
             className="mt-1 truncate font-mono text-[11px]"
-            style={{ color: rule.programExists ? 'var(--text-muted)' : '#ef4444' }}
+            style={{ color: rule.programExists ? 'var(--text-muted)' : 'var(--danger)' }}
             title={rule.programResolved}
           >
             {rule.programResolved}

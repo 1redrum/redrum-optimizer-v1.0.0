@@ -1,6 +1,5 @@
-import { useEffect, useCallback, useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Pause, Play } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { GaugeCard } from '@/components/perf/GaugeCard'
@@ -13,11 +12,26 @@ import { MemoryContext } from '@/components/perf/MemoryContext'
 import { TemperaturePanel } from '@/components/perf/TemperaturePanel'
 import { usePerfStore } from '@/stores/perf-store'
 import { formatBytes, formatSpeed } from '@/lib/utils'
-import { cn } from '@/lib/utils'
 import { createPerfSession } from '@/lib/perf-session'
+import { usePlatform } from '@/hooks/usePlatform'
+
+/**
+ * The greeting that opens the home page, by local clock.
+ *
+ * Split out so the boundaries are testable and obvious: morning until noon,
+ * afternoon until 19:00, evening after that.
+ */
+function greetingKeyForHour(
+  hour: number
+): 'greetingMorning' | 'greetingAfternoon' | 'greetingEvening' {
+  if (hour < 12) return 'greetingMorning'
+  if (hour < 19) return 'greetingAfternoon'
+  return 'greetingEvening'
+}
 
 export function PerformanceMonitorPage() {
   const { t } = useTranslation('performance')
+  const { userName } = usePlatform()
   const systemInfo = usePerfStore((s) => s.systemInfo)
   const snapshot = usePerfStore((s) => s.currentSnapshot)
   const history = usePerfStore((s) => s.history)
@@ -29,10 +43,8 @@ export function PerformanceMonitorPage() {
   const diskHealth = usePerfStore((s) => s.diskHealth)
   const setDiskHealth = usePerfStore((s) => s.setDiskHealth)
   const setMonitoring = usePerfStore((s) => s.setMonitoring)
-  const setTimeRange = usePerfStore((s) => s.setTimeRange)
   const reset = usePerfStore((s) => s.reset)
 
-  const [paused, setPaused] = useState(false)
   const [starting, setStarting] = useState(true)
   const [startError, setStartError] = useState(false)
 
@@ -69,80 +81,16 @@ export function PerformanceMonitorPage() {
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const togglePause = useCallback(async () => {
-    const current = session.current
-    if (!current || starting) return
-    setStarting(true)
-    try {
-      if (paused || startError) {
-        if (!(await current.start())) return
-        setPaused(false)
-        setStartError(false)
-        setMonitoring(true)
-      } else {
-        if (!(await current.pause())) return
-        setPaused(true)
-        setMonitoring(false)
-      }
-    } catch {
-      if (session.current === current) toast.error(t('failedToStartToast'))
-    } finally {
-      if (session.current === current) setStarting(false)
-    }
-  }, [paused, startError, starting, setMonitoring, t])
-
-  const timeRangeOptions: Array<{ value: '60s' | '5m' | '15m'; label: string }> = [
-    { value: '60s', label: '1m' },
-    { value: '5m', label: '5m' },
-    { value: '15m', label: '15m' }
-  ]
+  // The name is whatever the OS reports; when it cannot say, the greeting
+  // stands on its own rather than reading "Hello, undefined".
+  const baseGreeting = t('home.' + greetingKeyForHour(new Date().getHours()))
+  const greeting = userName
+    ? t('home.greetingWithName', { greeting: baseGreeting, name: userName })
+    : baseGreeting
 
   return (
     <div className="feature-page performance-page mx-auto max-w-[1320px]">
-      <PageHeader
-        title={t('pageTitle')}
-        description={t('pageDescription')}
-        action={
-          <>
-            {/* Time range pills */}
-            <div
-              className="flex rounded-lg p-0.5"
-              style={{ background: 'var(--bg-subtle-2)', border: '1px solid var(--border-medium)' }}
-            >
-              {timeRangeOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  onClick={() => setTimeRange(opt.value)}
-                  className={cn(
-                    'rounded-md px-3 py-1.5 text-[11px] font-semibold transition-all',
-                    timeRange === opt.value ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-300'
-                  )}
-                  style={
-                    timeRange === opt.value ? { background: 'rgba(244, 244, 245,0.1)' } : undefined
-                  }
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Pause/Resume */}
-            <button
-              onClick={togglePause}
-              disabled={starting}
-              className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-colors"
-              style={{
-                background: paused ? 'rgba(34,197,94,0.1)' : 'var(--bg-subtle-2)',
-                color: paused ? '#22c55e' : 'var(--text-secondary)',
-                border: `1px solid ${paused ? 'rgba(34,197,94,0.2)' : 'var(--border-medium)'}`
-              }}
-            >
-              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-              {startError ? t('apps.retry') : paused ? t('resume') : t('pause')}
-            </button>
-          </>
-        }
-      />
+      <PageHeader title={greeting} description={t('home.subtitle')} />
 
       <SystemInfoHeader info={systemInfo} uptime={snapshot?.uptime ?? 0} />
 

@@ -54,7 +54,237 @@
     "unknownError": "Neznámá chyba",
     "requiresSettingEnabled": "Nejprve povolte „{{label}}“",
     "adminRequired": "Zkuste spustit jako správce",
-    "settingNotApplied": "Systém změnu nepotvrdil — může být vyžadován restart nebo může být nastavení spravováno jiným profilem"
+    "settingNotApplied": "Systém změnu nepotvrdil — může být vyžadován restart nebo může být nastavení spravováno jiným profilem",
+    "settings": {
+      "telemetry-level": {
+        "label": "Telemetrie Windows",
+        "description": "Omezit shromažďování diagnostických dat na minimum (pouze úroveň Zabezpečení)"
+      },
+      "activity-history": {
+        "label": "Historie aktivit",
+        "description": "Zabránit Windows ve sledování a synchronizaci toho, jak používáte aplikace a soubory"
+      },
+      "publish-activity": {
+        "label": "Publikování aktivit uživatele",
+        "description": "Zabránit Windows v odesílání vašich aktivit společnosti Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Výzvy k zpětné vazbě",
+        "description": "Vypnout pravidelné výzvy k zpětné vazbě a průzkumy společnosti Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Data rukopisu",
+        "description": "Přestat odesílat společnosti Microsoft data o rukopisu a psaní"
+      },
+      "input-personalization": {
+        "label": "Přizpůsobení vstupu",
+        "description": "Vypnout shromažďování dat pro přizpůsobení psaní na klávesnici a perem"
+      },
+      "tailored-experiences": {
+        "label": "Přizpůsobená prostředí",
+        "description": "Zabránit společnosti Microsoft používat diagnostická data k přizpůsobení tipů a reklam"
+      },
+      "app-launch-tracking": {
+        "label": "Sledování spouštění aplikací",
+        "description": "Zabránit Windows sledovat, které aplikace otevíráte, kvůli \"vylepšení\" nabídky Start"
+      },
+      "advertising-id": {
+        "label": "ID pro reklamy",
+        "description": "Vypnout jedinečné reklamní ID, kterým vás aplikace sledují"
+      },
+      "suggested-content": {
+        "label": "Navrhovaný obsah v Nastavení",
+        "description": "Zabránit společnosti Microsoft zobrazovat návrhy aplikací a reklamy v Nastavení"
+      },
+      "tips-notifications": {
+        "label": "Tipy a návrhy",
+        "description": "Vypnout tipy, triky a oznámení s návrhy od Windows"
+      },
+      "start-suggestions": {
+        "label": "Návrhy v nabídce Start",
+        "description": "Vypnout návrhy aplikací (reklamy) v nabídce Start"
+      },
+      "lock-screen-spotlight": {
+        "label": "Zajímavosti Windows na obrazovce uzamčení",
+        "description": "Vypnout reklamy a návrhy Zajímavostí Microsoft na obrazovce uzamčení"
+      },
+      "silently-installed-apps": {
+        "label": "Tiše instalované aplikace",
+        "description": "Zabránit Windows automaticky instalovat propagované aplikace"
+      },
+      "preinstalled-apps": {
+        "label": "Návrhy předinstalovaných aplikací",
+        "description": "Zabránit Windows navrhovat předinstalované aplikace, které jste nikdy nepoužili"
+      },
+      "bing-start-menu": {
+        "label": "Bing v nabídce Start",
+        "description": "Zabránit odesílání vyhledávacích dotazů do Bingu z nabídky Start"
+      },
+      "bing-web-search": {
+        "label": "Webové výsledky Bingu",
+        "description": "Vypnout webové výsledky ve vyhledávání Windows — hledat jen místně"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Vypnout Cortanu — ukončí spotřebu prostředků na pozadí a shromažďování dat"
+      },
+      "search-highlights": {
+        "label": "Nejdůležitější body hledání",
+        "description": "Vypnout návrhy trendových dotazů a webový obsah ve vyhledávacím poli"
+      },
+      "store-search-suggestions": {
+        "label": "Návrhy hledání ve Storu",
+        "description": "Vypnout návrhy hledání v Microsoft Storu, které odesílají dotazy společnosti Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Cloudová synchronizace schránky",
+        "description": "Zabránit synchronizaci dat schránky mezi zařízeními prostřednictvím cloudu"
+      },
+      "clipboard-history": {
+        "label": "Historie schránky",
+        "description": "Vypnout historii schránky, která uchovává zkopírované texty a obrázky"
+      },
+      "settings-sync": {
+        "label": "Synchronizace nastavení",
+        "description": "Přestat synchronizovat nastavení, motivy a hesla Windows s vaším účtem Microsoft"
+      },
+      "find-my-device": {
+        "label": "Najít moje zařízení",
+        "description": "Vypnout sledování zařízení podle polohy, které provádí Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Vypnout asistenta AI Microsoft Copilot v celých Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Vypnout Windows Recall — historii snímků obrazovky vytvářenou AI, která zaznamenává vše, co je na obrazovce"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Vypnout analýzu textu a obrázků na obrazovce prováděnou AI ve funkci Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Automatické spouštění služeb AI",
+        "description": "Zabránit automatickému spouštění služeb AI na pozadí"
+      },
+      "edge-ai-features": {
+        "label": "AI pro psaní v Edgi",
+        "description": "Vypnout funkce AI prohlížeče Edge pro psaní a přepisování textu"
+      },
+      "paint-ai": {
+        "label": "Funkce AI v Malování",
+        "description": "Vypnout funkce AI pro generování obrázků v programu Microsoft Malování"
+      },
+      "notepad-ai": {
+        "label": "Funkce AI v Poznámkovém bloku",
+        "description": "Vypnout funkce AI pro přepisování textu v Poznámkovém bloku společnosti Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "Služba DiagTrack",
+        "description": "Vypnout službu Připojená uživatelská prostředí a telemetrie"
+      },
+      "service-dmwappush": {
+        "label": "Služba WAP Push",
+        "description": "Vypnout službu směrování zpráv WAP Push, která se používá pro telemetrii"
+      },
+      "service-delivery-optimization": {
+        "label": "Optimalizace doručování",
+        "description": "Vypnout sdílení P2P ve Windows Update — váš počítač přestane odesílat data aktualizací dalším zařízením"
+      },
+      "service-mapsbroker": {
+        "label": "Zprostředkovatel map",
+        "description": "Vypnout Správce stažených map — zbytečnou službu na pozadí"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Posuzovatel kompatibility",
+        "description": "Vypnout sběrač telemetrie společnosti Microsoft pro data o kompatibilitě"
+      },
+      "task-program-data-updater": {
+        "label": "Aktualizace dat programů",
+        "description": "Vypnout úlohu na pozadí, která odesílá telemetrii programů"
+      },
+      "task-autochk-proxy": {
+        "label": "Proxy autochk",
+        "description": "Vypnout shromažďování telemetrických dat přes proxy autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Konsolidátor CEIP",
+        "description": "Vypnout odesílání dat Programu pro zlepšování softwaru na základě zkušeností zákazníků"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP pro USB",
+        "description": "Vypnout shromažďování telemetrie o používání zařízení USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Sběrač diagnostiky disku",
+        "description": "Vypnout shromažďování a odesílání diagnostických dat disku"
+      },
+      "task-feedback-dm": {
+        "label": "Klient DM pro zpětnou vazbu",
+        "description": "Vypnout telemetrickou úlohu správy zařízení spojenou se zpětnou vazbou"
+      },
+      "task-maps-update": {
+        "label": "Úloha aktualizace map",
+        "description": "Vypnout automatické stahování dat map na pozadí"
+      },
+      "task-maps-toast": {
+        "label": "Úloha oznámení map",
+        "description": "Vypnout úlohu oznámení aplikace Mapy"
+      },
+      "edge-metrics": {
+        "label": "Hlášení metrik Edge",
+        "description": "Zabránit Edgi odesílat společnosti Microsoft metriky používání a pádů"
+      },
+      "edge-site-info": {
+        "label": "Shromažďování informací o webech v Edgi",
+        "description": "Zabránit Edgi odesílat adresy URL webů společnosti Microsoft kvůli zlepšování služeb"
+      },
+      "edge-personalization": {
+        "label": "Hlášení personalizace v Edgi",
+        "description": "Zabránit Edgi odesílat historii prohlížení pro personalizaci reklam"
+      },
+      "edge-copilot-cdp": {
+        "label": "Přístup Copilota ke stránkám v Edgi (CDP)",
+        "description": "Zabránit Copilotovi číst obsah vašich stránek přes Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Kontext stránky pro Copilota v Edgi",
+        "description": "Zabránit Copilotovi přistupovat ke kontextu stránky kvůli analýze obsahu"
+      },
+      "edge-discover": {
+        "label": "Skenování stránek funkcí Discover v Edgi",
+        "description": "Zabránit funkci Discover skenovat obsah stránek"
+      },
+      "edge-sidebar": {
+        "label": "Postranní panel Edge",
+        "description": "Vypnout postranní panel Edge a shromažďování dat, které provádí na pozadí"
+      },
+      "edge-shopping": {
+        "label": "Nákupní asistent Edge",
+        "description": "Vypnout v Edgi srovnávač cen, který sleduje vaše nákupy"
+      },
+      "chrome-metrics": {
+        "label": "Hlášení metrik Chrome",
+        "description": "Zabránit Chromu odesílat společnosti Google metriky používání a pádů"
+      },
+      "chrome-feedback": {
+        "label": "Zpětná vazba uživatelů Chrome",
+        "description": "Zabránit Chromu shromažďovat a odesílat data ze zpětné vazby uživatelů"
+      },
+      "chrome-extended-reporting": {
+        "label": "Rozšířené bezpečné prohlížení v Chromu",
+        "description": "Zabránit Chromu odesílat společnosti Google rozšířené zprávy o adresách URL a stahování"
+      },
+      "firefox-telemetry": {
+        "label": "Telemetrie Firefoxu",
+        "description": "Vypnout shromažďování a odesílání telemetrických dat Firefoxu společnosti Mozilla"
+      },
+      "firefox-default-agent": {
+        "label": "Agent výchozího prohlížeče Firefoxu",
+        "description": "Vypnout agenta na pozadí, který hlásí společnosti Mozilla data o používání prohlížeče"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetrie a shromažďování dat",
@@ -119,7 +349,155 @@
     "categoryGaming": "Hry",
     "categoryMedia": "Média",
     "categoryCommunication": "Komunikace",
-    "categoryUtility": "Nástroje"
+    "categoryUtility": "Nástroje",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Prohlížeč 3D modelů — používá se zřídka",
+      "Microsoft.BingNews": "Agregátor zpráv s reklamami",
+      "Microsoft.BingWeather": "Aplikace počasí s reklamami",
+      "Clipchamp.Clipchamp": "Editor videa — propaguje placené předplatné",
+      "Microsoft.549981C3F5F10": "Hlasový asistent — spotřebovává prostředky na pozadí",
+      "Microsoft.WindowsFeedbackHub": "Nástroj pro odesílání zpětné vazby pro účastníky Windows Insider",
+      "Microsoft.GetHelp": "Aplikace nápovědy Windows — odkazuje na online podporu",
+      "microsoft.windowscommunicationsapps": "Vestavěná Pošta/Kalendář — většina uživatelů dává přednost Outlooku nebo webmailu",
+      "Microsoft.WindowsMaps": "Mapy Windows — většina uživatelů dává přednost Mapám Google v prohlížeči",
+      "Microsoft.News": "Kanál zpráv s reklamami a sledováním",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire s reklamami a propojením s Xboxem",
+      "Microsoft.Getstarted": "Aplikace Tipy — propagační obsah služeb Microsoft",
+      "Microsoft.Todos": "Správa úkolů — nadbytečná, pokud používáte jiné nástroje",
+      "Microsoft.MixedReality.Portal": "Portál VR/AR — zbytečný bez náhlavní soupravy VR",
+      "Microsoft.ZuneVideo": "Přehrávač videa — většina uživatelů dává přednost VLC nebo MPC",
+      "Microsoft.MicrosoftOfficeHub": "Propagační rozcestník Office — není to samotný balík Office",
+      "Microsoft.Office.OneNote": "Aplikace OneNote UWP — verze pro počítač je samostatná",
+      "Microsoft.OutlookForWindows": "Nová aplikace Outlook — nahrazuje Poštu a používá webovou verzi",
+      "Microsoft.MSPaint": "Aplikace Malování — odeberte ji jen tehdy, pokud používáte jiný editor obrázků",
+      "Microsoft.People": "Agregátor kontaktů — synchronizuje se s účtem Microsoft",
+      "Microsoft.YourPhone": "Aplikace propojení telefonu a počítače — spouští služby na pozadí",
+      "Microsoft.PowerAutomateDesktop": "Nástroj pro automatizaci plochy — firemní funkce",
+      "MicrosoftCorporationII.QuickAssist": "Nástroj vzdálené pomoci",
+      "Microsoft.SkypeApp": "Skype UWP — většina uživatelů dává přednost Teams nebo Discordu",
+      "Microsoft.MicrosoftStickyNotes": "Rychlé poznámky — synchronizují se s účtem Microsoft",
+      "MSTeams": "Teams v osobní edici — spouští se sám a běží na pozadí",
+      "Microsoft.WindowsSoundRecorder": "Jednoduchý záznam zvuku",
+      "MicrosoftWindows.Client.WebExperience": "Widgety na hlavním panelu — používají Edge WebView a prostředky na pozadí",
+      "Microsoft.XboxApp": "Doprovodná aplikace Xbox",
+      "Microsoft.XboxGamingOverlay": "Herní překryv — zvyšuje latenci ovládání",
+      "Microsoft.XboxSpeechToTextOverlay": "Překryv usnadnění přístupu Xbox",
+      "Microsoft.ZuneMusic": "Hudební přehrávač — ukončen, nahrazen Přehrávačem médií",
+      "Microsoft.BingSearch": "Propojení s vyhledáváním Bing — webové hledání z hlavního panelu",
+      "Microsoft.GamingApp": "Aplikace Xbox pro PC s herní knihovnou a sociálními funkcemi",
+      "Microsoft.Edge.GameAssist": "Asistent herního překryvu v Edgi",
+      "Microsoft.Copilot": "Asistent AI — spouští služby na pozadí a shromažďuje data",
+      "Microsoft.MicrosoftJournal": "Aplikace digitálního deníku — používá se zřídka",
+      "Microsoft.Windows.DevHome": "Nástroj pro nastavení pro vývojáře — pro většinu uživatelů zbytečný",
+      "Microsoft.MSPaint3D": "Aplikace pro 3D malování — ukončena společností Microsoft",
+      "Microsoft.Print3D": "Aplikace pro 3D tisk — používá se zřídka",
+      "Microsoft.MicrosoftPowerBIForWindows": "Business analytics — firemní funkce",
+      "Microsoft.Office.Sway": "Tvůrce prezentací — existuje webová alternativa",
+      "Microsoft.OneConnect": "Aplikace pro správu mobilních tarifů",
+      "Microsoft.Microsoft365Companions": "Propagační doprovodná aplikace Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Test rychlosti — existují webové alternativy",
+      "Microsoft.RemoteDesktop": "Klient UWP Vzdálené plochy",
+      "Microsoft.XboxIdentityProvider": "Architektura přihlašování k Xboxu — potřebná jen pro hry Xbox",
+      "Microsoft.Xbox.TCUI": "Architektura rozhraní Xbox — potřebná jen pro hry Xbox",
+      "Microsoft.WindowsAlarms": "Aplikace Budíky a hodiny — odeberte ji, pokud ji nepotřebujete",
+      "Microsoft.MicrosoftPCManager": "Nástroj pro optimalizaci počítače — nadbytečný vedle REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Centrum AI pro počítače Copilot+ — služby AI na pozadí",
+      "MicrosoftCorporationII.MicrosoftFamily": "Rodinné zabezpečení a rodičovská kontrola",
+      "DellInc.DellSupportAssistforPCs": "Nástroj podpory Dell — náročný na prostředky a zahlcuje oznámeními",
+      "DellInc.DellDigitalDelivery": "Služba distribuce softwaru Dell",
+      "DellInc.DellCommandUpdate": "Nástroj Dell pro aktualizaci ovladačů a systému BIOS",
+      "AD2F1837.HPPrinterControl": "Správa tiskáren HP — zbytečná bez tiskárny HP",
+      "AD2F1837.HPWolfSecurity": "Bezpečnostní balík HP — nadbytečný vedle Windows Defenderu",
+      "E046963F.LenovoCompanion": "Správa systému Lenovo — náročné služby na pozadí",
+      "E0469640.LenovoUtility": "Nástroj Lenovo",
+      "McAfee": "Předinstalovaný antivirus — nadbytečný vedle Windows Defenderu",
+      "Norton": "Předinstalovaný antivirus — nadbytečný vedle Windows Defenderu",
+      "WildTangentGames": "Předinstalovaná herní platforma — chová se jako adware",
+      "Disney.37853FC22B2CE": "Streamovací aplikace — předinstalovaná propagace",
+      "SpotifyAB.SpotifyMusic": "Streamování hudby — předinstalovaná propagace",
+      "BytedancePte.Ltd.TikTok": "Sociální sítě — předinstalovaná propagace",
+      "Facebook.InstagramBeta": "Sociální sítě — předinstalovaná propagace",
+      "Facebook.Facebook": "Sociální sítě — předinstalovaná propagace",
+      "king.com.CandyCrushSaga": "Předinstalovaná hra s mikrotransakcemi",
+      "king.com.CandyCrushFriends": "Předinstalovaná hra s mikrotransakcemi",
+      "king.com.BubbleWitch3Saga": "Předinstalovaná hra s mikrotransakcemi",
+      "Gameloft.MarchofEmpires": "Předinstalovaná hra s mikrotransakcemi",
+      "Gameloft.Asphalt8Airborne": "Předinstalovaná hra s mikrotransakcemi",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Předinstalovaná kasinová hra",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Předinstalovaná hra s mikrotransakcemi",
+      "GameloftSA.DisneyMagicKingdoms": "Předinstalovaná hra s mikrotransakcemi",
+      "Zynga.FarmVille2CountryEscape": "Předinstalovaná hra s mikrotransakcemi",
+      "G5Entertainment.HiddenCity": "Předinstalovaná hra s mikrotransakcemi",
+      "flaaboronlineGmbH.RoyalRevolt2": "Předinstalovaná hra s mikrotransakcemi",
+      "4DF9E0F8.Netflix": "Streamovací aplikace — předinstalovaná propagace",
+      "AmazonVideo.PrimeVideo": "Streamovací aplikace — předinstalovaná propagace",
+      "HuluLLC.HuluPlus": "Streamovací aplikace — předinstalovaná propagace",
+      "7EE7776C.LinkedInforWindows": "Sociální sítě — předinstalovaná propagace",
+      "9E2F88E3.Twitter": "Sociální sítě — předinstalovaná propagace",
+      "Viber.Viber": "Aplikace pro zprávy — předinstalovaná propagace",
+      "PandoraMediaInc.29680B314EFC2": "Streamování hudby — předinstalovaná propagace",
+      "ClearChannelRadioDigital.iHeartRadio": "Streamování rádia — předinstalovaná propagace",
+      "TuneIn.TuneInRadio": "Streamování rádia — předinstalovaná propagace",
+      "CAF9E577.Plex": "Klient mediálního serveru — předinstalovaná propagace",
+      "SlingTV.SlingTV": "Streamování živé televize — předinstalovaná propagace",
+      "ShazamEntertainmentLtd.Shazam": "Rozpoznávání hudby — předinstalovaná propagace",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Výuka jazyků — předinstalovaná propagace",
+      "Flipboard.Flipboard": "Agregátor zpráv — předinstalovaná propagace",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Editor fotek — předinstalovaná propagace",
+      "AutodeskSketchBook.SketchBook": "Aplikace pro kreslení — předinstalovaná propagace",
+      "Drawboard.DrawboardPDF": "Editor PDF — předinstalovaná propagace",
+      "Fitbit.FitbitCoach": "Sledování kondice — předinstalovaná propagace",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Editor fotek — předinstalovaná propagace",
+      "AmazonMobileLLC.AmazonShopping": "Nákupní aplikace — předinstalovaná propagace",
+      "WinZipComputing.WinZipUniversal": "Nástroj pro archivaci — existují bezplatné alternativy",
+      "AD2F1837.HPDesktopSupportUtilities": "Nástroje podpory pro stolní počítače HP",
+      "AD2F1837.HPQuickDrop": "Nástroj HP pro přenos souborů — spouští služby na pozadí",
+      "AD2F1837.HPSystemInformation": "Nástroj HP s informacemi o systému — nadbytečný vedle Windows",
+      "AD2F1837.HPPrivacySettings": "Nástroj HP pro nastavení soukromí",
+      "AD2F1837.HPSupportAssistant": "Nástroj podpory HP — náročný na prostředky a zahlcuje oznámeními",
+      "AD2F1837.HPEasyClean": "Zámek klávesnice HP pro čištění",
+      "AD2F1837.HPSureShieldAI": "Zabezpečení HP založené na AI — nadbytečné vedle Windows Defenderu",
+      "AD2F1837.HPAIExperienceCenter": "Centrum funkcí AI od HP",
+      "AD2F1837.HPWorkWell": "Sledování pohody a produktivity HP",
+      "AD2F1837.HPPowerManager": "Nástroj HP pro správu baterie",
+      "AD2F1837.myHP": "Správa účtu a zařízení HP",
+      "DellInc.DellMobileConnect": "Propojení telefonu Dell — spouští služby na pozadí",
+      "E046963F.LenovoSettingsforEnterprise": "Služba podnikových nastavení Lenovo",
+      "Microsoft.3DBuilder": "Aplikace pro 3D modelování, kterou Microsoft v roce 2019 ukončil",
+      "Microsoft.AppConnector": "Ukončená služba propojování aplikací",
+      "Microsoft.BingFoodAndDrink": "Ukončená aplikace s obsahem Bing",
+      "Microsoft.BingHealthAndFitness": "Ukončená aplikace s obsahem Bing",
+      "Microsoft.BingTranslator": "Nahrazena webovou verzí",
+      "Microsoft.BingTravel": "Ukončená aplikace s obsahem Bing",
+      "Microsoft.BingFinance": "Ukončená aplikace s obsahem Bing",
+      "Microsoft.BingSports": "Ukončená aplikace s obsahem Bing",
+      "Microsoft.Office.Lens": "Skener dokumentů, ukončený společností Microsoft",
+      "Microsoft.Wallet": "Ukončená platební služba",
+      "Microsoft.Whiteboard": "Společná tabule, vyžaduje pracovní nebo školní účet",
+      "UserExperienceImprovementProgram": "Telemetrická součást programu CEIP",
+      "Microsoft.CommsPhone": "Stará aplikace pro volání z Windows Phone",
+      "Microsoft.WindowsPhone": "Stará doprovodná aplikace Windows Phone",
+      "Microsoft.Messaging": "Stará aplikace SMS pro Windows Phone",
+      "Microsoft.GroupMe10": "Aplikace pro skupinový chat dodávaná s Windows",
+      "Microsoft.MinecraftUWP": "Předinstalovaná zkušební verze na mnoha počítačích OEM",
+      "ACGMediaPlayer": "Mediální přehrávač třetí strany dodávaný výrobci OEM",
+      "ActiproSoftwareLLC": "Ukázka vývojářského ovládacího prvku dodávaná výrobci OEM",
+      "DropboxOEM": "Předinstalovaná propagace Dropboxu",
+      "EclipseManager": "Aplikace třetí strany dodávaná výrobci OEM",
+      "OneCalendar": "Kalendář třetí strany dodávaný výrobci OEM",
+      "RandomSaladGamesLLC": "Předinstalované nenáročné hry",
+      "Royal Revolt": "Předinstalovaná hra s nákupy v aplikaci",
+      "Speed Test": "Předinstalovaný test rychlosti sítě",
+      "Wunderlist": "Ukončená aplikace pro úkoly, nahrazena aplikací To Do",
+      "HiddenCityMysteryofShadows": "Předinstalovaná hra s nákupy v aplikaci",
+      "Dolby": "Zkušební verze Dolby Atmos předinstalovaná výrobci OEM",
+      "Microsoft.HEIFImageExtension": "Kodek pro obrázky .heic — jeho odebrání znemožní náhledy fotek v Průzkumníku a otevírání obrázků .heic z iPhonu",
+      "Microsoft.HEVCVideoExtension": "Kodek pro video H.265 — jeho odebrání znemožní přehrávání videa H.265/HEVC včetně většiny záznamů z telefonu",
+      "Microsoft.VP9VideoExtensions": "Kodek pro video VP9 — jeho odebrání znemožní přehrávání videa VP9, které používá YouTube a soubory WebM",
+      "Microsoft.RawImageExtension": "Kodek pro soubory RAW z fotoaparátů — jeho odebrání znemožní náhled souborů RAW v Průzkumníku a ve Fotkách",
+      "Microsoft.WebpImageExtension": "Kodek pro obrázky .webp — jeho odebrání znemožní otevírání obrázků .webp, které už používá většina webů",
+      "Microsoft.WebMediaExtensions": "Kodeky pro OGG a WebM — jejich odebrání znemožní přehrávání médií OGG a WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Správce služeb",

@@ -38,7 +38,7 @@ export function Onboarding({ onComplete }: OnboardingProps) {
     // reached. Quitting during that window used to lose the flag entirely and
     // the wizard came back on the next launch, forever (issue #269). The
     // preferences are all editable in Settings; the flag is not.
-    navigate('/')
+    navigate('/performance')
     await onComplete()
 
     try {
@@ -60,14 +60,14 @@ export function Onboarding({ onComplete }: OnboardingProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: 'rgba(0,0,0,0.85)' }}
+      style={{ background: 'rgba(0,0,0,0.6)' }}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
         className="relative w-full max-w-lg rounded-2xl p-8"
-        style={{ background: 'var(--card-bg)', border: '1px solid var(--border-medium)' }}
+        style={{ background: 'var(--flyout-bg)', border: '1px solid var(--border-strong)' }}
       >
         <AnimatePresence mode="wait">
           {step === 0 && <LanguageStep key="language" onNext={() => setStep(1)} />}
@@ -101,7 +101,7 @@ export function Onboarding({ onComplete }: OnboardingProps) {
               className="h-1.5 rounded-full transition-all duration-300"
               style={{
                 width: i === step ? 24 : 8,
-                background: i === step ? 'var(--accent)' : 'var(--bg-active)'
+                background: i === step ? 'var(--accent)' : 'var(--border-strong)'
               }}
             />
           ))}
@@ -139,12 +139,16 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
       <div className="flex flex-col items-center text-center">
         <div
           className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl"
-          style={{ background: 'var(--accent-muted-bg)' }}
+          style={{ background: 'var(--bg-hover)' }}
         >
-          <Globe className="h-8 w-8" style={{ color: 'var(--accent)' }} strokeWidth={1.5} />
+          <Globe className="h-8 w-8" style={{ color: 'var(--text-secondary)' }} strokeWidth={1.5} />
         </div>
-        <h2 className="mb-1 text-[18px] font-bold text-zinc-100">{t('chooseLanguageTitle')}</h2>
-        <p className="mb-5 text-[13px] text-zinc-500">{t('chooseLanguageDescription')}</p>
+        <h2 className="mb-1 text-[18px] font-bold text-[var(--text-primary)]">
+          {t('chooseLanguageTitle')}
+        </h2>
+        <p className="mb-5 text-[13px] text-[var(--text-muted)]">
+          {t('chooseLanguageDescription')}
+        </p>
 
         <div className="mb-6 grid max-h-[240px] w-full grid-cols-2 gap-1.5 overflow-y-auto rounded-xl p-1">
           {LANGUAGES.map((lang) => (
@@ -153,19 +157,19 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
               onClick={() => handleSelect(lang.code)}
               className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] transition-colors"
               style={{
-                background: selected === lang.code ? 'var(--accent-muted-bg)' : 'var(--bg-subtle)',
+                background: selected === lang.code ? 'var(--bg-hover)' : 'var(--bg-subtle)',
                 border:
                   selected === lang.code
-                    ? '1px solid var(--accent-muted-border)'
+                    ? '1px solid var(--border-strong)'
                     : '1px solid transparent',
-                color: selected === lang.code ? 'var(--accent)' : 'var(--text-secondary)'
+                color: selected === lang.code ? 'var(--text-primary)' : 'var(--text-secondary)'
               }}
             >
               <span className="font-medium">{lang.nativeName}</span>
               {selected === lang.code && (
                 <Check
                   className="ml-auto h-3.5 w-3.5 shrink-0"
-                  style={{ color: 'var(--accent)' }}
+                  style={{ color: 'var(--text-primary)' }}
                   strokeWidth={2.5}
                 />
               )}
@@ -175,8 +179,7 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
 
         <button
           onClick={onNext}
-          className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-          style={{ background: 'var(--accent)' }}
+          className="onboarding-primary flex items-center gap-2 px-8 py-3 text-[14px]"
         >
           {t('continue')} <ChevronRight className="h-4 w-4" />
         </button>
@@ -193,8 +196,10 @@ function WelcomeStep({ onBack, onNext }: { onBack: () => void; onNext: () => voi
     <StepWrapper>
       <div className="flex flex-col items-center text-center">
         <img src={logoSrc} alt="REDRUM" className="mb-5 h-20 w-20 rounded-2xl" />
-        <h2 className="mb-2 text-[22px] font-bold text-zinc-100">{t('welcomeTitle')}</h2>
-        <p className="mb-2 text-[13px] leading-relaxed text-zinc-400">
+        <h2 className="mb-2 text-[22px] font-bold text-[var(--text-primary)]">
+          {t('welcomeTitle')}
+        </h2>
+        <p className="mb-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
           {isWin ? t('welcomeDescriptionWindows') : t('welcomeDescriptionOther')}
         </p>
         <div className="mb-6 mt-4 flex gap-4">
@@ -205,15 +210,13 @@ function WelcomeStep({ onBack, onNext }: { onBack: () => void; onNext: () => voi
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-medium text-zinc-500 transition-colors"
-            style={{ border: '1px solid var(--border-medium)' }}
+            className="onboarding-ghost flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-medium"
           >
             <Globe className="h-3.5 w-3.5" />
           </button>
           <button
             onClick={onNext}
-            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-            style={{ background: 'var(--accent)' }}
+            className="onboarding-primary flex items-center gap-2 px-8 py-3 text-[14px]"
           >
             {t('getStarted')} <ChevronRight className="h-4 w-4" />
           </button>
@@ -228,11 +231,15 @@ function Feature({ icon: Icon, label }: { icon: typeof Sparkles; label: string }
     <div className="flex flex-col items-center gap-1.5">
       <div
         className="flex h-10 w-10 items-center justify-center rounded-xl"
-        style={{ background: 'var(--accent-muted-bg)' }}
+        style={{ background: 'var(--bg-hover)' }}
       >
-        <Icon className="h-4.5 w-4.5" style={{ color: 'var(--accent)' }} strokeWidth={1.8} />
+        <Icon
+          className="h-4.5 w-4.5"
+          style={{ color: 'var(--text-secondary)' }}
+          strokeWidth={1.8}
+        />
       </div>
-      <span className="text-[11px] font-medium text-zinc-500">{label}</span>
+      <span className="text-[11px] font-medium text-[var(--text-muted)]">{label}</span>
     </div>
   )
 }
@@ -254,8 +261,12 @@ function SettingsStep({
   return (
     <StepWrapper>
       <div>
-        <h2 className="mb-1 text-[18px] font-bold text-zinc-100">{t('recommendedSetupTitle')}</h2>
-        <p className="mb-6 text-[13px] text-zinc-500">{t('recommendedSetupDescription')}</p>
+        <h2 className="mb-1 text-[18px] font-bold text-[var(--text-primary)]">
+          {t('recommendedSetupTitle')}
+        </h2>
+        <p className="mb-6 text-[13px] text-[var(--text-muted)]">
+          {t('recommendedSetupDescription')}
+        </p>
 
         <div className="space-y-1">
           {!isPortable && (
@@ -284,15 +295,13 @@ function SettingsStep({
         <div className="mt-6 flex items-center justify-between">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-medium text-zinc-500 transition-colors"
-            style={{ border: '1px solid var(--border-medium)' }}
+            className="onboarding-ghost flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-medium"
           >
             <ChevronLeft className="h-3.5 w-3.5" /> {t('back')}
           </button>
           <button
             onClick={onNext}
-            className="flex items-center gap-2 rounded-xl px-6 py-2.5 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-            style={{ background: 'var(--accent)' }}
+            className="onboarding-primary flex items-center gap-2 px-6 py-2.5 text-[14px]"
           >
             {t('continue')} <ChevronRight className="h-4 w-4" />
           </button>
@@ -324,7 +333,7 @@ function SettingRow({
       }}
     >
       <div className="mr-4">
-        <p className="text-[13px] font-medium text-zinc-300">{label}</p>
+        <p className="text-[13px] font-medium text-[var(--text-secondary)]">{label}</p>
         <p className="mt-0.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
           {desc}
         </p>
@@ -364,12 +373,16 @@ function FinishStep({
       <div className="flex flex-col items-center text-center">
         <div
           className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl"
-          style={{ background: 'rgba(34,197,94,0.1)' }}
+          style={{ background: 'var(--bg-hover)' }}
         >
-          <Check className="h-8 w-8" style={{ color: '#22c55e' }} strokeWidth={1.8} />
+          <Check className="h-8 w-8" style={{ color: 'var(--text-primary)' }} strokeWidth={1.8} />
         </div>
-        <h2 className="mb-2 text-[18px] font-bold text-zinc-100">{t('allSetTitle')}</h2>
-        <p className="mb-1 text-[13px] leading-relaxed text-zinc-400">{t('allSetDescription')}</p>
+        <h2 className="mb-2 text-[18px] font-bold text-[var(--text-primary)]">
+          {t('allSetTitle')}
+        </h2>
+        <p className="mb-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+          {t('allSetDescription')}
+        </p>
         {scheduledClean && (
           <p className="text-[12px]" style={{ color: 'var(--accent)' }}>
             {t('firstScanScheduled')}
@@ -379,15 +392,13 @@ function FinishStep({
         <div className="mt-6 flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-medium text-zinc-500 transition-colors"
-            style={{ border: '1px solid var(--border-medium)' }}
+            className="onboarding-ghost flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-medium"
           >
             <ChevronLeft className="h-3.5 w-3.5" /> {t('back')}
           </button>
           <button
             onClick={onFinish}
-            className="flex items-center gap-2 rounded-xl px-8 py-3 text-[14px] font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-            style={{ background: 'var(--accent)' }}
+            className="onboarding-primary flex items-center gap-2 px-8 py-3 text-[14px]"
           >
             {t('startCleaning')} <Rocket className="h-4 w-4" />
           </button>

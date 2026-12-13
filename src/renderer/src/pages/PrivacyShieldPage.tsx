@@ -45,107 +45,125 @@ const categories: CategoryDef[] = [
     labelKey: 'privacyCategories.telemetryLabel',
     descriptionKey: 'privacyCategories.telemetryDescription',
     icon: Radio,
-    color: '#ef4444',
-    bg: 'rgba(239,68,68,0.08)',
-    border: 'rgba(239,68,68,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'ads',
     labelKey: 'privacyCategories.adsLabel',
     descriptionKey: 'privacyCategories.adsDescription',
     icon: Megaphone,
-    color: '#f4f4f5',
-    bg: 'rgba(244, 244, 245,0.08)',
-    border: 'rgba(244, 244, 245,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'search',
     labelKey: 'privacyCategories.searchLabel',
     descriptionKey: 'privacyCategories.searchDescription',
     icon: Search,
-    color: '#3b82f6',
-    bg: 'rgba(59,130,246,0.08)',
-    border: 'rgba(59,130,246,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'sync',
     labelKey: 'privacyCategories.syncLabel',
     descriptionKey: 'privacyCategories.syncDescription',
     icon: RefreshCw,
-    color: '#8b5cf6',
-    bg: 'rgba(139,92,246,0.08)',
-    border: 'rgba(139,92,246,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'services',
     labelKey: 'privacyCategories.servicesLabel',
     descriptionKey: 'privacyCategories.servicesDescription',
     icon: Eye,
-    color: '#14b8a6',
-    bg: 'rgba(20,184,166,0.08)',
-    border: 'rgba(20,184,166,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'tasks',
     labelKey: 'privacyCategories.tasksLabel',
     descriptionKey: 'privacyCategories.tasksDescription',
     icon: CalendarClock,
-    color: '#a3e635',
-    bg: 'rgba(163,230,53,0.08)',
-    border: 'rgba(163,230,53,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'kernel',
     labelKey: 'privacyCategories.kernelLabel',
     descriptionKey: 'privacyCategories.kernelDescription',
     icon: Cpu,
-    color: '#a855f7',
-    bg: 'rgba(168,85,247,0.08)',
-    border: 'rgba(168,85,247,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'network',
     labelKey: 'privacyCategories.networkLabel',
     descriptionKey: 'privacyCategories.networkDescription',
     icon: Globe,
-    color: '#d4d4d8',
-    bg: 'rgba(212, 212, 216,0.08)',
-    border: 'rgba(212, 212, 216,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'access',
     labelKey: 'privacyCategories.accessLabel',
     descriptionKey: 'privacyCategories.accessDescription',
     icon: Lock,
-    color: '#f97316',
-    bg: 'rgba(249,115,22,0.08)',
-    border: 'rgba(249,115,22,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'ai',
     labelKey: 'privacyCategories.aiLabel',
     descriptionKey: 'privacyCategories.aiDescription',
     icon: BrainCircuit,
-    color: '#ec4899',
-    bg: 'rgba(236,72,153,0.08)',
-    border: 'rgba(236,72,153,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   },
   {
     id: 'browser',
     labelKey: 'privacyCategories.browserLabel',
     descriptionKey: 'privacyCategories.browserDescription',
     icon: Compass,
-    color: '#0ea5e9',
-    bg: 'rgba(14,165,233,0.08)',
-    border: 'rgba(14,165,233,0.15)'
+    color: 'var(--text-secondary)',
+    bg: 'var(--bg-hover)',
+    border: 'var(--border-strong)'
   }
 ]
+
+/**
+ * The main process still ships every setting's English name and description,
+ * because the CLI and the error reports need them without a renderer. The UI
+ * resolves them through i18n instead, keyed by the setting's id, and falls back
+ * to that English — so a locale that has not been translated yet reads exactly
+ * as it did before, and a new setting never renders as a raw key.
+ */
+function useSettingText(): {
+  label: (s: { id: string; label: string }) => string
+  description: (s: { id: string; description: string }) => string
+} {
+  const { t } = useTranslation('hardening')
+  return {
+    label: (s) => t(`privacy.settings.${s.id}.label`, { defaultValue: s.label }),
+    description: (s) => t(`privacy.settings.${s.id}.description`, { defaultValue: s.description })
+  }
+}
 
 function ScoreRing({ score, size = 80 }: { score: number; size?: number }) {
   const r = (size - 6) / 2
   const circumference = 2 * Math.PI * r
   const offset = circumference - (score / 100) * circumference
-  const color = score >= 80 ? '#22c55e' : score >= 50 ? '#f4f4f5' : '#ef4444'
+  const color = score >= 80 ? 'var(--text-primary)' : score >= 50 ? '#f4f4f5' : 'var(--danger)'
 
   return (
     <div
@@ -225,6 +243,7 @@ export function PrivacyShieldPage({ embedded }: { embedded?: boolean }) {
 
 function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
   const { t } = useTranslation('hardening')
+  const settingText = useSettingText()
   // On macOS/Linux elevation happens per-action via a password prompt, so
   // "run as administrator" advice is meaningless there.
   const isWindows = usePlatform().platform === 'win32'
@@ -442,7 +461,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           const reason = result.errors[0]?.reason || t('privacy.unknownError')
           toast.error(
             t(isEnabling ? 'privacy.settingApplyFailed' : 'privacy.settingRevertFailed', {
-              label: setting.label
+              label: settingText.label(setting)
             }),
             { description: reason }
           )
@@ -450,14 +469,14 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           // Operation reported success but system state didn't change (e.g. needs admin)
           toast.error(
             t(isEnabling ? 'privacy.settingApplyFailed' : 'privacy.settingRevertFailed', {
-              label: setting.label
+              label: settingText.label(setting)
             }),
             { description: t(isWindows ? 'privacy.adminRequired' : 'privacy.settingNotApplied') }
           )
         } else {
           toast.success(
             t(newSetting.enabled ? 'privacy.settingEnabled' : 'privacy.settingDisabled', {
-              label: setting.label
+              label: settingText.label(setting)
             })
           )
         }
@@ -491,12 +510,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
         <button
           onClick={handleApplyAll}
           disabled={busy}
-          className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all disabled:opacity-30"
-          style={{
-            background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
-            color: '#fff',
-            boxShadow: '0 4px 20px rgba(34,197,94,0.2)'
-          }}
+          className="pulse-primary-action flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all disabled:opacity-30"
         >
           <ShieldCheck className="h-4 w-4" strokeWidth={2} />
           {t('privacy.protectAllButton', { count: unprotectedCount })}
@@ -544,9 +558,9 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           >
             <div className="flex items-center gap-2 mb-2">
               {unprotectedCount === 0 ? (
-                <ShieldCheck className="h-5 w-5 text-green-500" strokeWidth={1.8} />
+                <ShieldCheck className="h-5 w-5 text-[var(--text-primary)]" strokeWidth={1.8} />
               ) : (
-                <ShieldAlert className="h-5 w-5 text-amber-500" strokeWidth={1.8} />
+                <ShieldAlert className="h-5 w-5 text-[var(--warning)]" strokeWidth={1.8} />
               )}
               <span className="text-[13px] font-medium text-zinc-200">
                 {unprotectedCount === 0
@@ -564,7 +578,11 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                   style={{
                     width: `${(state.protected / state.total) * 100}%`,
                     background:
-                      state.score >= 80 ? '#22c55e' : state.score >= 50 ? '#f4f4f5' : '#ef4444'
+                      state.score >= 80
+                        ? 'var(--text-primary)'
+                        : state.score >= 50
+                          ? '#f4f4f5'
+                          : 'var(--danger)'
                   }}
                 />
               </div>
@@ -593,7 +611,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                     <div className="flex items-center gap-1.5">
                       <div
                         className="h-1.5 w-1.5 rounded-full"
-                        style={{ background: allGood ? '#22c55e' : cat.color }}
+                        style={{ background: allGood ? 'var(--text-primary)' : cat.color }}
                       />
                       <span className="text-[11px] text-zinc-400">
                         {t(cat.labelKey).split(' ')[0]}
@@ -601,7 +619,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                     </div>
                     <span
                       className="text-[11px] font-mono"
-                      style={{ color: allGood ? '#22c55e' : 'var(--text-muted)' }}
+                      style={{ color: allGood ? 'var(--text-primary)' : 'var(--text-muted)' }}
                     >
                       {protectedInCat}/{catSettings.length}
                     </span>
@@ -620,7 +638,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
         >
           <div className="flex items-center gap-3 mb-3">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-green-400 border-t-transparent" />
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--text-secondary)] border-t-transparent" />
             <span className="text-[13px] font-medium text-zinc-200">
               {progress
                 ? t('privacy.scanProgressChecking', { label: progress.currentLabel })
@@ -642,7 +660,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
               className="h-full rounded-full transition-all duration-300"
               style={{
                 width: `${progress ? (progress.current / progress.total) * 100 : 0}%`,
-                background: 'linear-gradient(90deg, #22c55e, #16a34a)'
+                background: 'var(--accent)'
               }}
             />
           </div>
@@ -663,17 +681,20 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                     className="flex items-center gap-1 rounded-md px-2 py-1"
                     style={{
                       background: isCurrent
-                        ? 'rgba(34,197,94,0.1)'
+                        ? 'var(--bg-active)'
                         : isDone
-                          ? 'rgba(34,197,94,0.06)'
+                          ? 'var(--bg-hover)'
                           : 'var(--bg-subtle)',
-                      border: `1px solid ${isCurrent ? 'rgba(34,197,94,0.2)' : isDone ? 'rgba(34,197,94,0.1)' : 'var(--border-subtle)'}`
+                      border: `1px solid ${isCurrent ? 'var(--border-strong)' : isDone ? 'var(--border-default)' : 'var(--border-subtle)'}`
                     }}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="h-3 w-3 text-green-500" strokeWidth={2} />
+                      <CheckCircle2
+                        className="h-3 w-3 text-[var(--text-primary)]"
+                        strokeWidth={2}
+                      />
                     ) : isCurrent ? (
-                      <div className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-green-400 border-t-transparent" />
+                      <div className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-[var(--text-secondary)] border-t-transparent" />
                     ) : (
                       <div
                         className="h-3 w-3 rounded-full"
@@ -683,7 +704,11 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                     <span
                       className="text-[10px] font-medium"
                       style={{
-                        color: isCurrent ? '#4ade80' : isDone ? '#4ade80' : 'var(--text-muted)'
+                        color: isCurrent
+                          ? 'var(--text-primary)'
+                          : isDone
+                            ? 'var(--text-primary)'
+                            : 'var(--text-muted)'
                       }}
                     >
                       {catLabel}
@@ -702,7 +727,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
           className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
         >
-          <Loader2 className="h-4 w-4 animate-spin text-green-400" />
+          <Loader2 className="h-4 w-4 animate-spin text-[var(--text-secondary)]" />
           <span className="text-[13px] text-zinc-400">{t('privacy.applyingProtections')}</span>
         </div>
       )}
@@ -712,12 +737,15 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
         <div
           className="mb-5 rounded-2xl p-4"
           style={{
-            background: applyResult.failed > 0 ? 'rgba(244, 244, 245,0.04)' : 'rgba(34,197,94,0.06)',
-            border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.1)' : 'rgba(34,197,94,0.1)'}`
+            background: 'var(--bg-subtle)',
+            border: '1px solid var(--border-default)'
           }}
         >
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" strokeWidth={1.8} />
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 text-[var(--text-primary)]"
+              strokeWidth={1.8}
+            />
             <div>
               <p className="text-[13px] font-medium text-zinc-200">
                 {t(
@@ -744,7 +772,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                   className="text-[11px] font-mono"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  {err.label}: {err.reason}
+                  {settingText.label(err)}: {err.reason}
                 </p>
               ))}
             </div>
@@ -779,7 +807,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                 key={cat.id}
                 className="overflow-hidden rounded-2xl"
                 style={{
-                  border: `1px solid ${allProtected ? 'rgba(34,197,94,0.15)' : cat.border}`,
+                  border: `1px solid ${allProtected ? 'var(--border-strong)' : cat.border}`,
                   opacity: isApplying ? 0.5 : 1,
                   pointerEvents: isApplying ? 'none' : 'auto'
                 }}
@@ -788,15 +816,15 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                 <button
                   onClick={() => usePrivacyStore.getState().toggleCategory(cat.id)}
                   className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors"
-                  style={{ background: allProtected ? 'rgba(34,197,94,0.03)' : 'var(--bg-subtle)' }}
+                  style={{ background: allProtected ? 'var(--bg-hover)' : 'var(--bg-subtle)' }}
                 >
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                    style={{ background: allProtected ? 'rgba(34,197,94,0.1)' : cat.bg }}
+                    style={{ background: allProtected ? 'var(--bg-active)' : cat.bg }}
                   >
                     <CatIcon
                       className="h-5 w-5"
-                      style={{ color: allProtected ? '#22c55e' : cat.color }}
+                      style={{ color: allProtected ? 'var(--text-primary)' : cat.color }}
                       strokeWidth={1.8}
                     />
                   </div>
@@ -809,7 +837,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                       {allProtected ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[11px] font-medium"
-                          style={{ background: 'rgba(34,197,94,0.1)', color: '#22c55e' }}
+                          style={{ color: 'var(--text-primary)' }}
                         >
                           {t('privacy.allProtectedBadge')}
                         </span>
@@ -836,7 +864,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                         }}
                         disabled={busy}
                         className="rounded-lg px-3 py-1.5 text-[11px] font-medium transition-colors disabled:opacity-40"
-                        style={{ background: 'rgba(34,197,94,0.1)', color: '#22c55e' }}
+                        style={{ color: 'var(--text-primary)' }}
                       >
                         {t('privacy.protectAllCategoryButton')}
                       </button>
@@ -844,9 +872,12 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                     {allProtected && (
                       <div
                         className="flex h-8 w-8 items-center justify-center rounded-full"
-                        style={{ background: 'rgba(34,197,94,0.1)' }}
+                        style={{ background: 'var(--bg-active)' }}
                       >
-                        <CheckCircle2 className="h-4 w-4 text-green-500" strokeWidth={2.5} />
+                        <CheckCircle2
+                          className="h-4 w-4 text-[var(--text-primary)]"
+                          strokeWidth={2.5}
+                        />
                       </div>
                     )}
                     <div
@@ -890,7 +921,7 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="text-[13px] font-medium text-zinc-300">
-                                {setting.label}
+                                {settingText.label(setting)}
                               </span>
                               {setting.requiresAdmin && (
                                 <span
@@ -905,11 +936,13 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                               )}
                             </div>
                             <p className="mt-0.5 text-[11px]" style={{ color: 'var(--text-dim)' }}>
-                              {setting.description}
+                              {settingText.description(setting)}
                             </p>
                             {depMissing && depSetting && (
                               <p className="mt-0.5 text-[10px]" style={{ color: 'var(--accent)' }}>
-                                {t('privacy.requiresSettingEnabled', { label: depSetting.label })}
+                                {t('privacy.requiresSettingEnabled', {
+                                  label: settingText.label(depSetting)
+                                })}
                               </p>
                             )}
                           </div>
@@ -919,7 +952,9 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
                             onClick={() => handleToggleSingle(setting.id)}
                             disabled={toggleDisabled}
                             className="toggle-switch relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60"
-                            style={{ background: setting.enabled ? '#22c55e' : 'var(--bg-active)' }}
+                            style={{
+                              background: setting.enabled ? 'var(--accent)' : 'var(--bg-active)'
+                            }}
                           >
                             <div
                               className="absolute top-0.5 h-5 w-5 rounded-full transition-all"
@@ -942,14 +977,11 @@ function PrivacySettingsPanel({ embedded }: { embedded?: boolean }) {
 
       {/* Admin warning */}
       {isWindows && state && unprotectedCount > 0 && (
-        <div
-          className="mt-4 flex items-start gap-3 rounded-2xl px-5 py-3"
-          style={{
-            background: 'rgba(244, 244, 245,0.04)',
-            border: '1px solid var(--accent-muted-bg)'
-          }}
-        >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500 mt-0.5" strokeWidth={1.8} />
+        <div className="mt-4 flex items-start gap-3 rounded-2xl px-5 py-3">
+          <AlertTriangle
+            className="h-4 w-4 shrink-0 text-[var(--warning)] mt-0.5"
+            strokeWidth={1.8}
+          />
           <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
             {t('privacy.adminWarning')}
           </p>

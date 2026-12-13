@@ -716,7 +716,7 @@ export function CleanerPage() {
   const highlight = (text: string) =>
     splitSearchHighlight(text, searchQuery).map((part, index) =>
       part.match ? (
-        <mark key={index} className="rounded-sm bg-amber-500/20 text-inherit">
+        <mark key={index} className="rounded-sm bg-[var(--bg-hover)] text-inherit">
           {part.text}
         </mark>
       ) : (
@@ -875,7 +875,7 @@ export function CleanerPage() {
                 {scanningCategory === cat.type ||
                 (cat.type === AI_TOOLS_VIEW && scanningCategory === CleanerType.App) ? (
                   <Loader2
-                    className="h-[17px] w-[17px] shrink-0 animate-spin text-amber-400"
+                    className="h-[17px] w-[17px] shrink-0 animate-spin text-[var(--accent)]"
                     strokeWidth={1.8}
                   />
                 ) : (
@@ -934,17 +934,13 @@ export function CleanerPage() {
           )}
 
           {failedCategories.length > 0 && store.status === ScanStatus.Complete && (
-            <div
-              className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3"
-              style={{
-                background: 'var(--accent-muted-bg)',
-                border: '1px solid rgba(244, 244, 245,0.12)'
-              }}
-            >
-              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
+            <div className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
               <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
                 {t('scannersFailed')}{' '}
-                <span className="text-amber-400 font-medium">{failedCategories.join(', ')}</span>
+                <span className="text-[var(--accent)] font-medium">
+                  {failedCategories.join(', ')}
+                </span>
               </p>
             </div>
           )}
@@ -952,14 +948,8 @@ export function CleanerPage() {
           {elevationSkipped.length > 0 &&
             store.status === ScanStatus.Complete &&
             !store.cleanSummary && (
-              <div
-                className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3"
-                style={{
-                  background: 'var(--accent-muted-bg)',
-                  border: '1px solid var(--accent-muted-border)'
-                }}
-              >
-                <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
+              <div className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3">
+                <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
                 <div className="flex-1 min-w-0">
                   <p className="text-[12px] text-zinc-300">
                     <span className="font-medium">
@@ -980,7 +970,7 @@ export function CleanerPage() {
                 {platform !== 'darwin' && (
                   <button
                     onClick={handleRelaunch}
-                    className="shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-medium text-amber-400 transition-colors hover:bg-amber-500/15"
+                    className="shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-medium text-[var(--accent)] transition-colors hover:bg-[var(--bg-hover)]"
                     style={{ border: '1px solid rgba(244, 244, 245,0.2)' }}
                   >
                     {t('relaunchAsAdmin')}
@@ -992,21 +982,15 @@ export function CleanerPage() {
           {(checkingBlockers || blockers.length > 0) &&
             store.status === ScanStatus.Complete &&
             !store.cleanSummary && (
-              <div
-                className="mb-5 flex items-start gap-3 rounded-2xl px-4 py-3"
-                style={{
-                  background: 'var(--accent-muted-bg)',
-                  border: '1px solid var(--accent-muted-border)'
-                }}
-              >
+              <div className="mb-5 flex items-start gap-3 rounded-2xl px-4 py-3">
                 {checkingBlockers ? (
                   <Loader2
-                    className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-amber-400"
+                    className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[var(--accent)]"
                     strokeWidth={1.8}
                   />
                 ) : (
                   <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
                     strokeWidth={1.8}
                   />
                 )}
@@ -1134,7 +1118,7 @@ export function CleanerPage() {
                     type="checkbox"
                     checked={selectedOnly}
                     onChange={(event) => setSelectedOnly(event.target.checked)}
-                    className="accent-amber-500"
+                    className="accent-[var(--accent)]"
                   />
                   {t('selectedOnly')}
                 </label>
@@ -1147,7 +1131,7 @@ export function CleanerPage() {
                     elsewhere: formatNumber(selectedElsewhere)
                   })}
                 </p>
-                <div className="flex gap-3 text-amber-500">
+                <div className="flex gap-3 text-[var(--accent)]">
                   <button
                     type="button"
                     disabled={!bulkSelectableIds.length}
@@ -1645,7 +1629,7 @@ export function CleanerPage() {
                                         [displayKey]: visibleLimit + 50
                                       }))
                                     }
-                                    className="w-full px-4 py-2.5 text-left pl-14 text-[12px] text-amber-500 hover:bg-[var(--bg-hover)]"
+                                    className="w-full px-4 py-2.5 text-left pl-14 text-[12px] text-[var(--accent)] hover:bg-[var(--bg-hover)]"
                                   >
                                     {t('showMoreItems', {
                                       count: formatNumber(

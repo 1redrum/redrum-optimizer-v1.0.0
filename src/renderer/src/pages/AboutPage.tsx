@@ -18,23 +18,23 @@ export function AboutPage() {
   return (
     <div className="about-page animate-fade-in">
       <div className="about-card">
-      <div className="about-hero">
-        <img src={logoSrc} alt="REDRUM" className="about-logo" />
-        <div className="about-hero-copy">
-          <h1>REDRUM V{APP_VERSION}</h1>
-          <p>Windows Optimizer · Desarrollado por Nyde</p>
-          <span className="about-stable">Versión estable</span>
-        </div>
-      </div>
-
-      <dl className="about-details">
-        {details.map((item) => (
-          <div key={item.label}>
-            <dt>{item.label}</dt>
-            <dd>{item.value}</dd>
+        <div className="about-hero">
+          <img src={logoSrc} alt="REDRUM" className="about-logo" />
+          <div className="about-hero-copy">
+            <h1>REDRUM V{APP_VERSION}</h1>
+            <p>Windows Optimizer · Desarrollado por Nyde</p>
+            <span className="about-stable">Versión estable</span>
           </div>
-        ))}
-      </dl>
+        </div>
+
+        <dl className="about-details">
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="about-support">

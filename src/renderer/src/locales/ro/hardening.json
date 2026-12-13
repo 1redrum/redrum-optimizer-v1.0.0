@@ -54,7 +54,237 @@
     "unknownError": "Eroare necunoscută",
     "requiresSettingEnabled": "Activați mai întâi „{{label}}”",
     "adminRequired": "Încercați să rulați ca administrator",
-    "settingNotApplied": "Sistemul nu a raportat modificarea — poate fi necesară o repornire sau setarea poate fi gestionată de alt profil"
+    "settingNotApplied": "Sistemul nu a raportat modificarea — poate fi necesară o repornire sau setarea poate fi gestionată de alt profil",
+    "settings": {
+      "telemetry-level": {
+        "label": "Telemetria Windows",
+        "description": "Reduceți la minimum colectarea datelor de diagnosticare (doar nivelul Securitate)"
+      },
+      "activity-history": {
+        "label": "Istoricul activității",
+        "description": "Împiedicați Windows să urmărească și să sincronizeze modul în care folosiți aplicațiile și fișierele"
+      },
+      "publish-activity": {
+        "label": "Publicarea activităților utilizatorului",
+        "description": "Împiedicați Windows să trimită activitățile dvs. către Microsoft"
+      },
+      "feedback-frequency": {
+        "label": "Solicitări de feedback",
+        "description": "Dezactivați solicitările periodice de feedback și sondajele Microsoft"
+      },
+      "handwriting-telemetry": {
+        "label": "Date de scriere de mână",
+        "description": "Opriți trimiterea către Microsoft a datelor de scriere de mână și de tastare"
+      },
+      "input-personalization": {
+        "label": "Personalizarea introducerii de date",
+        "description": "Dezactivați colectarea datelor de personalizare pentru tastare și scrierea cu creionul"
+      },
+      "tailored-experiences": {
+        "label": "Experiențe personalizate",
+        "description": "Împiedicați Microsoft să folosească datele de diagnosticare pentru a personaliza sfaturi și reclame"
+      },
+      "app-launch-tracking": {
+        "label": "Urmărirea lansării aplicațiilor",
+        "description": "Împiedicați Windows să urmărească ce aplicații deschideți, pentru a \"îmbunătăți\" meniul Start"
+      },
+      "advertising-id": {
+        "label": "ID de publicitate",
+        "description": "Dezactivați ID-ul unic de publicitate pe care aplicațiile îl folosesc pentru a vă urmări"
+      },
+      "suggested-content": {
+        "label": "Conținut sugerat în Setări",
+        "description": "Împiedicați Microsoft să afișeze sugestii de aplicații și reclame în Setări"
+      },
+      "tips-notifications": {
+        "label": "Sfaturi și sugestii",
+        "description": "Dezactivați sfaturile, trucurile și notificările cu sugestii ale Windows"
+      },
+      "start-suggestions": {
+        "label": "Sugestii în meniul Start",
+        "description": "Dezactivați sugestiile de aplicații (reclamele) din meniul Start"
+      },
+      "lock-screen-spotlight": {
+        "label": "Spotlight Windows pe ecranul de blocare",
+        "description": "Dezactivați reclamele și sugestiile Microsoft Spotlight de pe ecranul de blocare"
+      },
+      "silently-installed-apps": {
+        "label": "Aplicații instalate în mod silențios",
+        "description": "Împiedicați Windows să instaleze automat aplicațiile promovate"
+      },
+      "preinstalled-apps": {
+        "label": "Sugestii de aplicații preinstalate",
+        "description": "Împiedicați Windows să sugereze aplicații preinstalate pe care nu le-ați folosit niciodată"
+      },
+      "bing-start-menu": {
+        "label": "Bing în meniul Start",
+        "description": "Împiedicați trimiterea interogărilor de căutare către Bing din meniul Start"
+      },
+      "bing-web-search": {
+        "label": "Rezultate web Bing",
+        "description": "Dezactivați rezultatele web din căutarea Windows — căutați doar local"
+      },
+      "cortana": {
+        "label": "Cortana",
+        "description": "Dezactivați Cortana — oprește consumul de resurse în fundal și colectarea de date"
+      },
+      "search-highlights": {
+        "label": "Repere ale căutării",
+        "description": "Dezactivați sugestiile de căutări populare și conținutul web din caseta de căutare"
+      },
+      "store-search-suggestions": {
+        "label": "Sugestii de căutare din Store",
+        "description": "Dezactivați sugestiile de căutare din Microsoft Store, care trimit interogările către Microsoft"
+      },
+      "clipboard-sync": {
+        "label": "Sincronizarea în cloud a Clipboardului",
+        "description": "Împiedicați sincronizarea datelor din Clipboard între dispozitive prin cloud"
+      },
+      "clipboard-history": {
+        "label": "Istoricul Clipboardului",
+        "description": "Dezactivați istoricul Clipboardului, care păstrează textele și imaginile copiate"
+      },
+      "settings-sync": {
+        "label": "Sincronizarea setărilor",
+        "description": "Opriți sincronizarea setărilor, temelor și parolelor Windows cu contul dvs. Microsoft"
+      },
+      "find-my-device": {
+        "label": "Găsește-mi dispozitivul",
+        "description": "Dezactivați urmărirea dispozitivului pe baza locației, efectuată de Microsoft"
+      },
+      "copilot": {
+        "label": "Microsoft Copilot",
+        "description": "Dezactivați asistentul IA Microsoft Copilot în tot sistemul Windows"
+      },
+      "windows-recall": {
+        "label": "Windows Recall",
+        "description": "Dezactivați Windows Recall, istoricul de capturi de ecran creat de IA, care înregistrează tot ce apare pe ecran"
+      },
+      "click-to-do": {
+        "label": "Click To Do",
+        "description": "Dezactivați analiza IA a textului și a imaginilor de pe ecran efectuată de Click To Do"
+      },
+      "ai-service-autostart": {
+        "label": "Pornirea automată a serviciilor IA",
+        "description": "Împiedicați pornirea automată a serviciilor IA în fundal"
+      },
+      "edge-ai-features": {
+        "label": "IA de redactare din Edge",
+        "description": "Dezactivați funcțiile IA ale Edge pentru redactarea și rescrierea textului"
+      },
+      "paint-ai": {
+        "label": "Funcțiile IA din Paint",
+        "description": "Dezactivați funcțiile IA de generare a imaginilor din Microsoft Paint"
+      },
+      "notepad-ai": {
+        "label": "Funcțiile IA din Notepad",
+        "description": "Dezactivați funcțiile IA de rescriere a textului din Notepad-ul Microsoft"
+      },
+      "service-diagtrack": {
+        "label": "Serviciul DiagTrack",
+        "description": "Dezactivați serviciul Experiențe de utilizator conectat și telemetrie"
+      },
+      "service-dmwappush": {
+        "label": "Serviciul WAP Push",
+        "description": "Dezactivați serviciul de rutare a mesajelor WAP Push, folosit pentru telemetrie"
+      },
+      "service-delivery-optimization": {
+        "label": "Optimizarea livrării",
+        "description": "Dezactivați partajarea P2P din Windows Update — computerul nu va mai trimite date de actualizare către alte dispozitive"
+      },
+      "service-mapsbroker": {
+        "label": "Broker de hărți",
+        "description": "Dezactivați Managerul de hărți descărcate — serviciu de fundal inutil"
+      },
+      "task-compatibility-appraiser": {
+        "label": "Evaluator de compatibilitate",
+        "description": "Dezactivați colectorul de telemetrie Microsoft pentru datele de compatibilitate"
+      },
+      "task-program-data-updater": {
+        "label": "Actualizator de date ale programelor",
+        "description": "Dezactivați activitatea de fundal care încarcă telemetria programelor"
+      },
+      "task-autochk-proxy": {
+        "label": "Proxy autochk",
+        "description": "Dezactivați colectarea datelor de telemetrie prin proxy-ul autochk"
+      },
+      "task-ceip-consolidator": {
+        "label": "Consolidator CEIP",
+        "description": "Dezactivați încărcarea datelor Programului de îmbunătățire a experienței clienților"
+      },
+      "task-usb-ceip": {
+        "label": "CEIP pentru USB",
+        "description": "Dezactivați colectarea telemetriei privind utilizarea dispozitivelor USB"
+      },
+      "task-disk-diagnostic": {
+        "label": "Colector de diagnosticare a discului",
+        "description": "Dezactivați colectarea și încărcarea datelor de diagnosticare a discului"
+      },
+      "task-feedback-dm": {
+        "label": "Client DM pentru feedback",
+        "description": "Dezactivați activitatea de telemetrie de gestionare a dispozitivelor legată de feedback"
+      },
+      "task-maps-update": {
+        "label": "Activitate de actualizare a hărților",
+        "description": "Dezactivați descărcarea automată a datelor de hărți în fundal"
+      },
+      "task-maps-toast": {
+        "label": "Activitate de notificare a hărților",
+        "description": "Dezactivați activitatea de notificare a aplicației Hărți"
+      },
+      "edge-metrics": {
+        "label": "Raportarea valorilor din Edge",
+        "description": "Împiedicați Edge să trimită către Microsoft valori de utilizare și de blocare"
+      },
+      "edge-site-info": {
+        "label": "Colectarea informațiilor despre site-uri de către Edge",
+        "description": "Împiedicați Edge să trimită adresele URL ale site-urilor către Microsoft pentru îmbunătățirea serviciilor"
+      },
+      "edge-personalization": {
+        "label": "Raportarea personalizării din Edge",
+        "description": "Împiedicați Edge să trimită istoricul de navigare pentru personalizarea reclamelor"
+      },
+      "edge-copilot-cdp": {
+        "label": "Accesul Copilot la pagini în Edge (CDP)",
+        "description": "Împiedicați Copilot să citească conținutul paginilor dvs. prin Chrome DevTools Protocol"
+      },
+      "edge-copilot-page": {
+        "label": "Contextul paginii pentru Copilot în Edge",
+        "description": "Împiedicați Copilot să acceseze contextul paginii pentru analiza conținutului"
+      },
+      "edge-discover": {
+        "label": "Scanarea paginilor de către Discover în Edge",
+        "description": "Împiedicați funcția Discover să scaneze conținutul paginilor"
+      },
+      "edge-sidebar": {
+        "label": "Bara laterală Edge",
+        "description": "Dezactivați bara laterală Edge și colectarea de date pe care o face în fundal"
+      },
+      "edge-shopping": {
+        "label": "Asistentul de cumpărături Edge",
+        "description": "Dezactivați comparatorul de prețuri din Edge, care vă urmărește cumpărăturile"
+      },
+      "chrome-metrics": {
+        "label": "Raportarea valorilor din Chrome",
+        "description": "Împiedicați Chrome să trimită către Google valori de utilizare și de blocare"
+      },
+      "chrome-feedback": {
+        "label": "Feedbackul utilizatorilor Chrome",
+        "description": "Împiedicați Chrome să colecteze și să trimită date din feedbackul utilizatorilor"
+      },
+      "chrome-extended-reporting": {
+        "label": "Navigare sigură extinsă în Chrome",
+        "description": "Împiedicați Chrome să trimită către Google rapoarte extinse despre adrese URL și descărcări"
+      },
+      "firefox-telemetry": {
+        "label": "Telemetria Firefox",
+        "description": "Dezactivați colectarea și trimiterea către Mozilla a datelor de telemetrie Firefox"
+      },
+      "firefox-default-agent": {
+        "label": "Agentul de browser implicit Firefox",
+        "description": "Dezactivați agentul din fundal care raportează către Mozilla date despre utilizarea browserului"
+      }
+    }
   },
   "privacyCategories": {
     "telemetryLabel": "Telemetrie și colectare de date",
@@ -119,7 +349,155 @@
     "categoryGaming": "Jocuri",
     "categoryMedia": "Media",
     "categoryCommunication": "Comunicare",
-    "categoryUtility": "Utilitare"
+    "categoryUtility": "Utilitare",
+    "packages": {
+      "Microsoft.Microsoft3DViewer": "Vizualizator de modele 3D — rar folosit",
+      "Microsoft.BingNews": "Agregator de știri cu reclame",
+      "Microsoft.BingWeather": "Aplicație meteo cu reclame",
+      "Clipchamp.Clipchamp": "Editor video — promovează un abonament cu plată",
+      "Microsoft.549981C3F5F10": "Asistent vocal — consumă resurse în fundal",
+      "Microsoft.WindowsFeedbackHub": "Instrument de trimitere a feedbackului pentru membrii Windows Insider",
+      "Microsoft.GetHelp": "Aplicația de ajutor Windows — trimite la asistența online",
+      "microsoft.windowscommunicationsapps": "Mail/Calendar încorporate — majoritatea preferă Outlook sau webmail",
+      "Microsoft.WindowsMaps": "Hărți Windows — majoritatea preferă Google Maps în browser",
+      "Microsoft.News": "Flux de știri cu reclame și urmărire",
+      "Microsoft.MicrosoftSolitaireCollection": "Solitaire cu reclame și integrare Xbox",
+      "Microsoft.Getstarted": "Aplicația Sfaturi — conținut promoțional pentru serviciile Microsoft",
+      "Microsoft.Todos": "Gestionarea activităților — redundantă dacă folosiți alte instrumente",
+      "Microsoft.MixedReality.Portal": "Portal VR/AR — inutil fără cască VR",
+      "Microsoft.ZuneVideo": "Player video — majoritatea preferă VLC sau MPC",
+      "Microsoft.MicrosoftOfficeHub": "Vitrină promoțională Office — nu este suita Office propriu-zisă",
+      "Microsoft.Office.OneNote": "Aplicația UWP OneNote — versiunea pentru desktop este separată",
+      "Microsoft.OutlookForWindows": "Noua aplicație Outlook — înlocuiește Mail și folosește versiunea web",
+      "Microsoft.MSPaint": "Aplicația Paint din Windows — eliminați-o doar dacă folosiți alt editor de imagini",
+      "Microsoft.People": "Agregator de contacte — se sincronizează cu contul Microsoft",
+      "Microsoft.YourPhone": "Aplicație de legătură telefon-PC — rulează servicii în fundal",
+      "Microsoft.PowerAutomateDesktop": "Instrument de automatizare a desktopului — funcție pentru companii",
+      "MicrosoftCorporationII.QuickAssist": "Instrument de asistență la distanță",
+      "Microsoft.SkypeApp": "Skype UWP — majoritatea preferă Teams sau Discord",
+      "Microsoft.MicrosoftStickyNotes": "Note lipicioase — se sincronizează cu contul Microsoft",
+      "MSTeams": "Teams ediția personală — pornește singur și rulează în fundal",
+      "Microsoft.WindowsSoundRecorder": "Reportofon simplu",
+      "MicrosoftWindows.Client.WebExperience": "Widgeturi din bara de activități — folosesc Edge WebView și resurse în fundal",
+      "Microsoft.XboxApp": "Aplicația însoțitoare Xbox",
+      "Microsoft.XboxGamingOverlay": "Suprapunere de joc — crește latența comenzilor",
+      "Microsoft.XboxSpeechToTextOverlay": "Suprapunere de accesibilitate Xbox",
+      "Microsoft.ZuneMusic": "Player muzical — retras, înlocuit de Media Player",
+      "Microsoft.BingSearch": "Integrarea căutării Bing — căutări web din bara de activități",
+      "Microsoft.GamingApp": "Aplicația Xbox pentru PC, cu bibliotecă de jocuri și funcții sociale",
+      "Microsoft.Edge.GameAssist": "Asistentul de suprapunere de joc din Edge",
+      "Microsoft.Copilot": "Asistent IA — rulează servicii în fundal și colectează date",
+      "Microsoft.MicrosoftJournal": "Aplicație de jurnal digital — rar folosită",
+      "Microsoft.Windows.DevHome": "Instrument de configurare pentru dezvoltatori — inutil pentru majoritate",
+      "Microsoft.MSPaint3D": "Aplicație de pictură 3D — retrasă de Microsoft",
+      "Microsoft.Print3D": "Aplicație de imprimare 3D — rar folosită",
+      "Microsoft.MicrosoftPowerBIForWindows": "Analiză de business — funcție pentru companii",
+      "Microsoft.Office.Sway": "Creator de prezentări — există o alternativă web",
+      "Microsoft.OneConnect": "Aplicație de gestionare a abonamentelor mobile",
+      "Microsoft.Microsoft365Companions": "Aplicație însoțitoare promoțională pentru Microsoft 365",
+      "Microsoft.NetworkSpeedTest": "Test de viteză — există alternative web",
+      "Microsoft.RemoteDesktop": "Client UWP pentru Desktop la distanță",
+      "Microsoft.XboxIdentityProvider": "Cadru de conectare Xbox — necesar doar pentru jocurile Xbox",
+      "Microsoft.Xbox.TCUI": "Cadru de interfață Xbox — necesar doar pentru jocurile Xbox",
+      "Microsoft.WindowsAlarms": "Aplicația Alarme și ceas — eliminați-o dacă nu aveți nevoie de ea",
+      "Microsoft.MicrosoftPCManager": "Instrument de optimizare a PC-ului — redundant alături de REDRUM",
+      "Microsoft.Windows.Ai.Copilot.Provider": "Centru IA pentru PC-urile Copilot+ — servicii IA în fundal",
+      "MicrosoftCorporationII.MicrosoftFamily": "Siguranța familiei și control parental",
+      "DellInc.DellSupportAssistforPCs": "Instrument de asistență Dell — consumator de resurse și de notificări",
+      "DellInc.DellDigitalDelivery": "Serviciul Dell de livrare a software-ului",
+      "DellInc.DellCommandUpdate": "Instrumentul Dell de actualizare a driverelor și BIOS-ului",
+      "AD2F1837.HPPrinterControl": "Gestionarea imprimantelor HP — inutilă fără imprimantă HP",
+      "AD2F1837.HPWolfSecurity": "Suită de securitate HP — redundantă alături de Windows Defender",
+      "E046963F.LenovoCompanion": "Gestionarea sistemului Lenovo — servicii de fundal consumatoare",
+      "E0469640.LenovoUtility": "Utilitar Lenovo",
+      "McAfee": "Antivirus preinstalat — redundant alături de Windows Defender",
+      "Norton": "Antivirus preinstalat — redundant alături de Windows Defender",
+      "WildTangentGames": "Platformă de jocuri preinstalată — se comportă ca un adware",
+      "Disney.37853FC22B2CE": "Aplicație de streaming — promoție preinstalată",
+      "SpotifyAB.SpotifyMusic": "Streaming muzical — promoție preinstalată",
+      "BytedancePte.Ltd.TikTok": "Rețea socială — promoție preinstalată",
+      "Facebook.InstagramBeta": "Rețea socială — promoție preinstalată",
+      "Facebook.Facebook": "Rețea socială — promoție preinstalată",
+      "king.com.CandyCrushSaga": "Joc preinstalat cu microtranzacții",
+      "king.com.CandyCrushFriends": "Joc preinstalat cu microtranzacții",
+      "king.com.BubbleWitch3Saga": "Joc preinstalat cu microtranzacții",
+      "Gameloft.MarchofEmpires": "Joc preinstalat cu microtranzacții",
+      "Gameloft.Asphalt8Airborne": "Joc preinstalat cu microtranzacții",
+      "PlaytikaSantaMonica.CaesarsSlotsFreeCasino": "Joc de cazinou preinstalat",
+      "JEGOROVVLADIMIR.46390A297A2C4": "Joc preinstalat cu microtranzacții",
+      "GameloftSA.DisneyMagicKingdoms": "Joc preinstalat cu microtranzacții",
+      "Zynga.FarmVille2CountryEscape": "Joc preinstalat cu microtranzacții",
+      "G5Entertainment.HiddenCity": "Joc preinstalat cu microtranzacții",
+      "flaaboronlineGmbH.RoyalRevolt2": "Joc preinstalat cu microtranzacții",
+      "4DF9E0F8.Netflix": "Aplicație de streaming — promoție preinstalată",
+      "AmazonVideo.PrimeVideo": "Aplicație de streaming — promoție preinstalată",
+      "HuluLLC.HuluPlus": "Aplicație de streaming — promoție preinstalată",
+      "7EE7776C.LinkedInforWindows": "Rețea socială — promoție preinstalată",
+      "9E2F88E3.Twitter": "Rețea socială — promoție preinstalată",
+      "Viber.Viber": "Aplicație de mesagerie — promoție preinstalată",
+      "PandoraMediaInc.29680B314EFC2": "Streaming muzical — promoție preinstalată",
+      "ClearChannelRadioDigital.iHeartRadio": "Streaming radio — promoție preinstalată",
+      "TuneIn.TuneInRadio": "Streaming radio — promoție preinstalată",
+      "CAF9E577.Plex": "Client de server media — promoție preinstalată",
+      "SlingTV.SlingTV": "Streaming TV în direct — promoție preinstalată",
+      "ShazamEntertainmentLtd.Shazam": "Recunoaștere muzicală — promoție preinstalată",
+      "D5EA27B7.Duolingo-LearnLanguagesforFree": "Învățarea limbilor străine — promoție preinstalată",
+      "Flipboard.Flipboard": "Agregator de știri — promoție preinstalată",
+      "AdobeSystemsIncorporated.AdobePhotoshopExpress": "Editor foto — promoție preinstalată",
+      "AutodeskSketchBook.SketchBook": "Aplicație de desen — promoție preinstalată",
+      "Drawboard.DrawboardPDF": "Editor PDF — promoție preinstalată",
+      "Fitbit.FitbitCoach": "Monitor de fitness — promoție preinstalată",
+      "PicsArt-PhotoStudio.PicsArt-PhotoStudio": "Editor foto — promoție preinstalată",
+      "AmazonMobileLLC.AmazonShopping": "Aplicație de cumpărături — promoție preinstalată",
+      "WinZipComputing.WinZipUniversal": "Instrument de arhivare — există alternative gratuite",
+      "AD2F1837.HPDesktopSupportUtilities": "Utilitare de asistență HP pentru desktopuri",
+      "AD2F1837.HPQuickDrop": "Instrumentul HP de transfer de fișiere — rulează servicii în fundal",
+      "AD2F1837.HPSystemInformation": "Instrumentul HP de informații despre sistem — redundant alături de Windows",
+      "AD2F1837.HPPrivacySettings": "Instrumentul HP de configurare a confidențialității",
+      "AD2F1837.HPSupportAssistant": "Instrument de asistență HP — consumator de resurse și de notificări",
+      "AD2F1837.HPEasyClean": "Blocarea tastaturii HP pentru curățare",
+      "AD2F1837.HPSureShieldAI": "Securitatea HP bazată pe IA — redundantă alături de Windows Defender",
+      "AD2F1837.HPAIExperienceCenter": "Centrul funcțiilor IA de la HP",
+      "AD2F1837.HPWorkWell": "Monitorul HP de bunăstare și productivitate",
+      "AD2F1837.HPPowerManager": "Instrumentul HP de gestionare a bateriei",
+      "AD2F1837.myHP": "Gestionarea contului și a dispozitivelor HP",
+      "DellInc.DellMobileConnect": "Integrarea telefonului Dell — rulează servicii în fundal",
+      "E046963F.LenovoSettingsforEnterprise": "Serviciul Lenovo pentru setări de întreprindere",
+      "Microsoft.3DBuilder": "Aplicație de modelare 3D retrasă de Microsoft în 2019",
+      "Microsoft.AppConnector": "Serviciu de legare a aplicațiilor, retras",
+      "Microsoft.BingFoodAndDrink": "Aplicație de conținut Bing, retrasă",
+      "Microsoft.BingHealthAndFitness": "Aplicație de conținut Bing, retrasă",
+      "Microsoft.BingTranslator": "Înlocuită de versiunea web",
+      "Microsoft.BingTravel": "Aplicație de conținut Bing, retrasă",
+      "Microsoft.BingFinance": "Aplicație de conținut Bing, retrasă",
+      "Microsoft.BingSports": "Aplicație de conținut Bing, retrasă",
+      "Microsoft.Office.Lens": "Scaner de documente, retras de Microsoft",
+      "Microsoft.Wallet": "Serviciu de plată retras",
+      "Microsoft.Whiteboard": "Tablă colaborativă, necesită un cont de serviciu sau de școală",
+      "UserExperienceImprovementProgram": "Componentă de telemetrie pentru programul CEIP",
+      "Microsoft.CommsPhone": "Aplicație veche de apeluri Windows Phone",
+      "Microsoft.WindowsPhone": "Aplicație însoțitoare veche pentru Windows Phone",
+      "Microsoft.Messaging": "Aplicație veche de SMS pentru Windows Phone",
+      "Microsoft.GroupMe10": "Aplicație de chat de grup livrată împreună cu Windows",
+      "Microsoft.MinecraftUWP": "Versiune de încercare preinstalată pe multe mașini OEM",
+      "ACGMediaPlayer": "Player media terț livrat de producătorii OEM",
+      "ActiproSoftwareLLC": "Demonstrație a unui control pentru dezvoltatori, livrată de producătorii OEM",
+      "DropboxOEM": "Promoție Dropbox preinstalată",
+      "EclipseManager": "Aplicație terță livrată de producătorii OEM",
+      "OneCalendar": "Calendar terț livrat de producătorii OEM",
+      "RandomSaladGamesLLC": "Jocuri casual preinstalate",
+      "Royal Revolt": "Joc preinstalat cu achiziții în aplicație",
+      "Speed Test": "Test preinstalat de viteză a rețelei",
+      "Wunderlist": "Aplicație de activități retrasă, înlocuită de To Do",
+      "HiddenCityMysteryofShadows": "Joc preinstalat cu achiziții în aplicație",
+      "Dolby": "Versiune de încercare Dolby Atmos preinstalată de producătorii OEM",
+      "Microsoft.HEIFImageExtension": "Codec pentru imaginile .heic — eliminarea lui strică miniaturile fotografiilor în Explorer și deschiderea imaginilor .heic de pe iPhone",
+      "Microsoft.HEVCVideoExtension": "Codec pentru videoclipurile H.265 — eliminarea lui strică redarea videoclipurilor H.265/HEVC, inclusiv a majorității înregistrărilor de pe telefon",
+      "Microsoft.VP9VideoExtensions": "Codec pentru videoclipurile VP9 — eliminarea lui strică redarea videoclipurilor VP9, folosite de YouTube și de fișierele WebM",
+      "Microsoft.RawImageExtension": "Codec pentru fișierele RAW de la camere — eliminarea lui strică previzualizarea fișierelor RAW în Explorer și în Fotografii",
+      "Microsoft.WebpImageExtension": "Codec pentru imaginile .webp — eliminarea lui strică deschiderea imaginilor .webp, pe care majoritatea site-urilor le folosesc acum",
+      "Microsoft.WebMediaExtensions": "Codecuri pentru OGG și WebM — eliminarea lor strică redarea conținutului OGG și WebM"
+    }
   },
   "serviceManager": {
     "pageTitle": "Manager de servicii",

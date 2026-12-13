@@ -250,8 +250,8 @@ export function CloudPage() {
             <div
               className="flex h-12 w-12 items-center justify-center rounded-2xl"
               style={{
-                background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)',
-                boxShadow: '0 0 24px rgba(244, 244, 245,0.25)'
+                background: 'linear-gradient(135deg, var(--p-white), var(--p-muted))',
+                boxShadow: '0 0 24px rgba(255, 255, 255, 0.22)'
               }}
             >
               <Cloud className="h-6 w-6 text-black" strokeWidth={2} />
@@ -372,9 +372,9 @@ export function CloudPage() {
       >
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl mt-0.5"
-          style={{ background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.2)' }}
+          style={{ background: 'var(--bg-hover)', border: '1px solid rgba(59,130,246,0.2)' }}
         >
-          <Crown className="h-[18px] w-[18px] text-blue-400" strokeWidth={1.8} />
+          <Crown className="h-[18px] w-[18px] text-[var(--text-secondary)]" strokeWidth={1.8} />
         </div>
         <div>
           <h4 className="text-[13px] font-semibold text-zinc-200 mb-1">
@@ -504,12 +504,12 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle: string }
 
 const TIER_COLORS: Record<string, { bg: string; border: string; text: string }> = {
   basic: {
-    bg: 'color-mix(in srgb, var(--info), transparent 89%)',
+    bg: 'var(--bg-hover)',
     border: 'color-mix(in srgb, var(--info), transparent 72%)',
     text: 'var(--info)'
   },
   pro: {
-    bg: 'color-mix(in srgb, var(--warning), transparent 89%)',
+    bg: 'var(--bg-hover)',
     border: 'color-mix(in srgb, var(--warning), transparent 72%)',
     text: 'var(--warning)'
   }
@@ -607,7 +607,10 @@ function PlanCard({
       {highlight && (
         <div
           className="absolute -top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-          style={{ background: 'linear-gradient(135deg, #f4f4f5, #a1a1aa)', color: '#000' }}
+          style={{
+            background: 'linear-gradient(135deg, var(--p-white), var(--p-muted))',
+            color: '#000'
+          }}
         >
           <Crown className="h-3 w-3" strokeWidth={2.5} />
           PRO
@@ -629,7 +632,7 @@ function PlanCard({
           <div key={i} className="flex items-start gap-2">
             <Check
               className="h-3.5 w-3.5 mt-0.5 shrink-0"
-              style={{ color: highlight ? '#f4f4f5' : '#22c55e' }}
+              style={{ color: highlight ? 'var(--text-primary)' : 'var(--text-secondary)' }}
               strokeWidth={2.5}
             />
             <span className="text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
@@ -700,13 +703,7 @@ function LinkedCloudSettings({
   return (
     <>
       {subscriptionRequired && (
-        <div
-          className="mb-7 flex items-start gap-4 rounded-2xl p-5"
-          style={{
-            background: 'var(--accent-muted-bg)',
-            border: '1px solid var(--accent-muted-border)'
-          }}
-        >
+        <div className="mb-7 flex items-start gap-4 rounded-2xl p-5">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
             style={{ background: 'var(--accent)', color: 'var(--text-on-accent)' }}
@@ -743,13 +740,13 @@ function LinkedCloudSettings({
               style={{
                 background:
                   cloudStatus?.status === 'connected'
-                    ? '#22c55e'
+                    ? 'var(--text-primary)'
                     : cloudStatus?.status === 'connecting'
                       ? '#f4f4f5'
                       : cloudStatus?.status === 'disconnected'
                         ? '#f4f4f5'
                         : cloudStatus?.status === 'error'
-                          ? '#ef4444'
+                          ? 'var(--danger)'
                           : '#71717a'
               }}
             />
@@ -780,7 +777,7 @@ function LinkedCloudSettings({
           <div className="flex items-start gap-2 py-2 px-0.5 -mt-2 mb-1">
             <span
               className="text-[12px] leading-snug"
-              style={{ color: cloudStatus.status === 'error' ? '#ef4444' : '#f4f4f5' }}
+              style={{ color: cloudStatus.status === 'error' ? 'var(--danger)' : '#f4f4f5' }}
             >
               {cloudStatus.error}
             </span>
@@ -958,8 +955,8 @@ function LinkedCloudSettings({
         <button
           onClick={onUnlink}
           disabled={cloudUnlinking}
-          className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[12px] font-medium text-red-400 transition-colors"
-          style={{ border: '1px solid rgba(239,68,68,0.2)' }}
+          className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[12px] font-medium text-[var(--danger)] transition-colors"
+          style={{ border: '1px solid var(--border-strong)' }}
         >
           <Unlink className="h-3.5 w-3.5" strokeWidth={1.8} />
           {cloudUnlinking ? t('unlinking') : t('unlinkDevice')}

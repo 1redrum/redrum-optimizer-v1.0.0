@@ -37,7 +37,7 @@
   "featureAlertsDesc": "Notificaciones configurables para amenazas, desviaciones de cumplimiento, eventos de sistema sin conexión y nuevas vulnerabilidades. Integre con correo electrónico, Slack y webhooks.",
   "plansTitle": "Precios sencillos",
   "plansSubtitle": "Desde $5/mes · Cancele en cualquier momento, sin contrato",
-  "planBasicName": "Basic",
+  "planBasicName": "Básico",
   "planBasicPrice": "$5",
   "planBasicPeriod": "/ dispositivo / mes",
   "planBasicFeature1": "Panel en la nube y telemetría en vivo",

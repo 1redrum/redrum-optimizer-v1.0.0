@@ -1,6 +1,13 @@
 export interface PlatformInfo {
   isPortable?: boolean
   platform: 'win32' | 'darwin' | 'linux'
+  /**
+   * The account name of whoever is signed in, for the greeting on the home
+   * page. Optional because `os.userInfo()` throws on a host with no passwd
+   * entry for the uid (some containers), and a missing name only costs the
+   * greeting its second half.
+   */
+  userName?: string
   features: {
     registry: boolean
     debloater: boolean
@@ -1243,50 +1250,6 @@ export type TrimSupport = 'supported' | 'disabled' | 'unsupported' | 'macos-mana
 export type TrimStatus =
   'recently-trimmed' | 'ok' | 'recommended' | 'not-applicable' | 'disabled' | 'unknown'
 
-/**
- * One row in the Disk Maintenance UI.
- * `id` is the stable key — Windows: drive letter ('C'); Linux: mountpoint; macOS: BSD name.
- */
-export interface TrimDriveInfo {
-  id: string
-  letter?: string
-  mountPoint?: string
-  label: string
-  totalSize: number
-  freeSpace: number
-  mediaType: TrimMediaType
-  busType?: string
-  filesystem?: string
-  isRemovable: boolean
-  isEncrypted: boolean
-  trimSupport: TrimSupport
-  status: TrimStatus
-  statusReason: string
-  lastTrimAt: number | null
-  estimatedDiscardBytes?: number
-}
-
-export interface TrimRunResult {
-  driveId: string
-  success: boolean
-  needsAdmin?: boolean
-  throttled?: boolean
-  bytesDiscarded?: number
-  durationMs: number
-  exitCode: number | null
-  summary: string
-  log: string
-  timestamp: number
-}
-
-export interface TrimProgress {
-  driveId: string
-  phase: 'starting' | 'running' | 'done' | 'failed'
-  /** -1 = indeterminate (Windows Optimize-Volume doesn't report clean percentages) */
-  percent: number
-  message: string
-}
-
 // ─── Threat Monitor ────────────────────────────────────────
 
 export interface FlaggedConnection {
@@ -1380,167 +1343,6 @@ export interface BreachAcknowledgeResult {
   acknowledged: number
 }
 
-// ─── Large File Finder ────────────────────────────────────
-
-export interface LargeFileScanOptions {
-  directory: string
-  minFileSize: number
-  maxDepth: number
-  excludePatterns: string[]
-}
-
-export interface LargeFileEntry {
-  path: string
-  name: string
-  size: number
-  lastModified: number
-  extension: string
-}
-
-export interface LargeFileScanResult {
-  files: LargeFileEntry[]
-  totalFilesScanned: number
-  duration: number
-  cancelled: boolean
-}
-
-export interface LargeFileScanProgress {
-  currentPath: string
-  filesScanned: number
-  largeFilesFound: number
-  progress: number
-}
-
-export type LargeFileDeleteMode = 'recycle' | 'permanent'
-
-export interface LargeFileDeleteResult {
-  deleted: number
-  failed: number
-  spaceRecovered: number
-  errors: { path: string; reason: string }[]
-}
-
-// ─── Empty Folder Cleaner ─────────────────────────────────
-
-export interface EmptyFolderScanOptions {
-  directory: string
-  maxDepth: number
-  excludePatterns: string[]
-}
-
-export interface EmptyFolderEntry {
-  path: string
-  name: string
-  depth: number
-}
-
-export interface EmptyFolderScanResult {
-  folders: EmptyFolderEntry[]
-  totalFoldersScanned: number
-  duration: number
-  cancelled: boolean
-}
-
-export interface EmptyFolderScanProgress {
-  currentPath: string
-  foldersScanned: number
-  emptyFound: number
-  progress: number
-}
-
-export type EmptyFolderDeleteMode = 'recycle' | 'permanent'
-
-export interface EmptyFolderDeleteResult {
-  deleted: number
-  failed: number
-  errors: { path: string; reason: string }[]
-}
-
-// ─── File Shredder ───────────────────────────────────────
-
-export interface ShredderEntry {
-  path: string
-  name: string
-  size: number
-  isDirectory: boolean
-}
-
-export interface ShredderProgress {
-  currentPath: string
-  filesShredded: number
-  totalFiles: number
-  bytesShredded: number
-  totalBytes: number
-  progress: number
-}
-
-export interface ShredderResult {
-  shredded: number
-  failed: number
-  bytesShredded: number
-  duration: number
-  errors: { path: string; reason: string }[]
-  cancelled: boolean
-}
-
-// ─── Duplicate Finder ─────────────────────────────────────
-
-export interface DuplicateScanOptions {
-  directory: string
-  minFileSize: number
-  maxFileSize: number | null
-  excludePatterns: string[]
-  extensionFilter: string[]
-  maxDepth: number
-}
-
-export interface DuplicateFile {
-  path: string
-  size: number
-  lastModified: number
-  /** The file has other hard links, so deleting it would free no space. */
-  hardLinked?: boolean
-}
-
-export interface DuplicateGroup {
-  hash: string
-  fullHash: string
-  fileSize: number
-  files: DuplicateFile[]
-  reclaimableSpace: number
-}
-
-export interface DuplicateScanResult {
-  groups: DuplicateGroup[]
-  totalDuplicates: number
-  totalReclaimable: number
-  totalFilesScanned: number
-  duration: number
-  cancelled: boolean
-}
-
-export type DuplicateScanPhase = 'walking' | 'grouping' | 'partial-hash' | 'full-hash' | 'complete'
-
-export interface DuplicateScanProgress {
-  phase: DuplicateScanPhase
-  currentPath: string
-  filesScanned: number
-  duplicatesFound: number
-  reclaimableSpace: number
-  progress: number
-  filesToHash?: number
-  filesHashed?: number
-}
-
-export type DuplicateDeleteMode = 'recycle' | 'permanent'
-
-export interface DuplicateDeleteResult {
-  deleted: number
-  failed: number
-  spaceRecovered: number
-  errors: { path: string; reason: string }[]
-}
-
 // ─── Context Menu Cleaner ──────────────────────────────────────────────
 
 export type ContextMenuEntryKind = 'verb' | 'handler'
@@ -1617,24 +1419,51 @@ export interface ContextMenuApplyProgress {
   currentLabel: string
 }
 
-export interface AppSpaceEntry {
-  id: string
+// ─── App installer ──────────────────────────────────────────
+
+/**
+ * The two package managers the app catalogue carries ids for. The updater
+ * also speaks scoop and npm, but no catalogue entry names a package on
+ * either, so offering them here would only ever fail.
+ */
+export type InstallManager = 'winget' | 'choco'
+
+/** One catalogue app, already resolved to a manager and that manager's id. */
+export interface InstallRequestItem {
+  /** Catalogue id, echoed back in results so a row can be matched to its app. */
+  appId: string
   name: string
-  publisher: string
-  installedBytes: number | null
-  programId: string | null
-  cacheBytes: number
-  cacheItems: number
-  rules: Array<{ id: string; name: string; category: string }>
-}
-export interface AppSpaceReport {
-  entries: AppSpaceEntry[]
-  scannedAt: number
-  unavailableRules: number
-  inventoryAvailable: boolean
+  manager: InstallManager
+  packageId: string
 }
 
-export interface AppSpaceReview {
-  token: string
-  results: ScanResult[]
+/** A catalogue app that could not be turned into a request, and why. */
+export interface SkippedInstall {
+  appId: string
+  name: string
+  reason: 'no-package' | 'manager-unavailable' | 'unknown-app' | 'invalid-package-id'
 }
+
+export interface InstallProgress {
+  current: number
+  total: number
+  /** Display name of the app being installed, for the progress line. */
+  currentApp: string
+  percent: number
+  status: 'in-progress' | 'done' | 'failed'
+}
+
+export interface InstallResult {
+  succeeded: number
+  failed: number
+  errors: {
+    appId: string
+    name: string
+    reason: string
+    /** A command the user can run by hand when REDRUM has nothing left to try. */
+    suggestedCommands?: string[]
+  }[]
+}
+
+/** Which of the two managers are installed on this machine. */
+export type InstallManagerAvailability = Record<InstallManager, boolean>

@@ -193,7 +193,7 @@ export function CustomFoldersPanel() {
       </ul>
       {busy && <p role="status">{t('customFolderWorking')}</p>}
       {error && (
-        <p role="alert" className="break-words text-red-400">
+        <p role="alert" className="break-words text-[var(--danger)]">
           {error}
         </p>
       )}
@@ -224,7 +224,9 @@ export function CustomFoldersPanel() {
               skipped: result.skipped
             })}
           </p>
-          {result.limited && <p className="text-xs text-amber-500">{t('customFolderLimited')}</p>}
+          {result.limited && (
+            <p className="text-xs text-[var(--accent)]">{t('customFolderLimited')}</p>
+          )}
           <p className="text-xs">
             {t('customFolderSelection', {
               count: selectedFiles.length,

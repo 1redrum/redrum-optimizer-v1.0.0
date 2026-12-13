@@ -1,15 +1,16 @@
 export type RecoveryTarget =
   | { kind: 'registry-dword'; key: string; name: string }
+  | { kind: 'registry-string'; key: string; name: string }
   | { kind: 'task-enabled'; name: string }
   | { kind: 'service-start'; name: string }
 export type RecoveryValue =
-  number | boolean | null | { start: number; delayed: number | null; running: boolean }
+  number | boolean | string | null | { start: number; delayed: number | null; running: boolean }
 export interface RecoveryEntry {
   version: 1
   id: string
   createdAt: string
   updatedAt: string
-  source: 'privacy' | 'services' | 'registry'
+  source: 'privacy' | 'services' | 'registry' | 'tweaks'
   label: string
   target: RecoveryTarget
   before: RecoveryValue
@@ -60,7 +61,7 @@ export function validateRecoveryEntry(value: unknown): value is RecoveryEntry {
   if (!value || typeof value !== 'object') return false
   const e = value as RecoveryEntry
   if (e.version !== 1 || !/^[a-f0-9-]{36}$/.test(e.id) || !e.target) return false
-  if (!['privacy', 'services', 'registry'].includes(e.source)) return false
+  if (!['privacy', 'services', 'registry', 'tweaks'].includes(e.source)) return false
   if (!['pending', 'ready', 'restored', 'failed', 'conflict'].includes(e.status)) return false
   if (typeof e.label !== 'string' || e.label.length > 512) return false
   if (!Number.isFinite(Date.parse(e.createdAt)) || !Number.isFinite(Date.parse(e.updatedAt)))
@@ -69,18 +70,28 @@ export function validateRecoveryEntry(value: unknown): value is RecoveryEntry {
   if (t.kind === 'registry-dword') {
     return (
       typeof t.key === 'string' &&
-      /^HK(CU|LM)\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(t.key) &&
+      /^HK(CU|LM)\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.key) &&
       typeof t.name === 'string' &&
-      /^[A-Za-z0-9_ .()-]{1,128}$/.test(t.name) &&
+      /^[A-Za-z0-9_ .(){}-]{1,128}$/.test(t.name) &&
       [e.before, e.after].every(
         (v) => v === null || (Number.isInteger(v) && Number(v) >= 0 && Number(v) <= 0xffffffff)
       )
     )
   }
+  if (t.kind === 'registry-string') {
+    return (
+      typeof t.key === 'string' &&
+      /^HK(CU|LM)\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.key) &&
+      typeof t.name === 'string' &&
+      /^[A-Za-z0-9_ .(){}-]{1,128}$/.test(t.name) &&
+      // null records "the value did not exist", so restoring deletes it again.
+      [e.before, e.after].every((v) => v === null || (typeof v === 'string' && v.length <= 1024))
+    )
+  }
   if (t.kind === 'task-enabled')
     return (
       typeof t.name === 'string' &&
-      /^\\[A-Za-z0-9_ .()\\-]{1,512}$/.test(t.name) &&
+      /^\\[A-Za-z0-9_ .(){}\\-]{1,512}$/.test(t.name) &&
       typeof e.before === 'boolean' &&
       typeof e.after === 'boolean'
     )
