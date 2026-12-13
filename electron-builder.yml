@@ -40,11 +40,11 @@ win:
 nsis:
   oneClick: true
   # Must stay in sync with win.requestedExecutionLevel above.
-  # requestedExecutionLevel only patches the manifest of REDRUM.exe — it has no
-  # effect on the installer. Left per-user (the default), the installer compiles
-  # with `RequestExecutionLevel user`, so it never elevates and then drops an
-  # admin-manifested exe into the user-writable %LOCALAPPDATA%\Programs. Going
-  # per-machine makes the installer request elevation up front, installs to
+  # requestedExecutionLevel only patches the manifest of REDRUM Optimizer.exe, so
+  # it has no effect on the installer. Left per-user (the default), the installer
+  # compiles with `RequestExecutionLevel user`, so it never elevates and then
+  # drops an admin-manifested exe into the user-writable %LOCALAPPDATA%\Programs.
+  # Going per-machine makes the installer request elevation up front, installs to
   # Program Files.
   perMachine: true
   allowToChangeInstallationDirectory: false

@@ -153,8 +153,34 @@ describe('the run allowlist', () => {
 })
 
 describe('environment expansion', () => {
+  /**
+   * The variable is set here rather than using `%SystemRoot%`, which only exists
+   * on Windows: that way round the test was not asserting that expansion works,
+   * it was asserting which OS it ran on — green locally and red on the Linux and
+   * macOS runners, which is where it surfaced.
+   */
   it('expands a variable that exists', () => {
-    expect(expandEnv('%SystemRoot%\\System32')).not.toContain('%SystemRoot%')
+    process.env.TWEAK_TEST_ROOT = 'C:\\Windows'
+    try {
+      expect(expandEnv('%TWEAK_TEST_ROOT%\\System32')).toBe('C:\\Windows\\System32')
+    } finally {
+      delete process.env.TWEAK_TEST_ROOT
+    }
+  })
+
+  /**
+   * This is what `expandEnv`'s `?? process.env[name.toUpperCase()]` is for. On
+   * Windows `process.env` is case-insensitive and `%systemroot%` resolves on its
+   * own; on Linux it is case-sensitive, and without the fallback a catalogue
+   * entry written in lower case would stay literal there.
+   */
+  it('falls back to the upper-case name where the environment is case-sensitive', () => {
+    process.env.TWEAK_TEST_CASE = 'resolved'
+    try {
+      expect(expandEnv('%tweak_test_case%')).toBe('resolved')
+    } finally {
+      delete process.env.TWEAK_TEST_CASE
+    }
   })
 
   /**
