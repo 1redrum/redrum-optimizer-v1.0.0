@@ -235,7 +235,11 @@ export function OptimizerPage() {
         </section>
 
         {/* ── Filters ───────────────────────────────────────────────── */}
-        <div className="space-y-2">
+        {/*
+          Boxed like the presets above it. Four controls stacked loose on the
+          page read as page furniture; inside one card they read as one filter.
+        */}
+        <div className="space-y-3 rounded-xl border border-[var(--border-default)] bg-[var(--card-bg)] p-4">
           <div className="relative">
             <Search
               size={14}
@@ -318,11 +322,28 @@ export function OptimizerPage() {
 
         {/* ── The list ──────────────────────────────────────────────── */}
         {loading ? (
-          <div className="flex items-center justify-center py-12 text-[var(--text-dim)]">
+          <div
+            role="status"
+            className="flex flex-col items-center justify-center gap-3 py-16 text-[var(--text-dim)]"
+          >
             <Loader2 size={20} className="animate-spin" aria-hidden />
+            <p className="text-xs">{t('scanning')}</p>
           </div>
         ) : visible.length === 0 ? (
-          <EmptyState icon={Search} title={t('empty.title')} description={t('empty.description')} />
+          <EmptyState
+            icon={Search}
+            title={t('empty.title')}
+            description={t('empty.description')}
+            action={
+              <button
+                type="button"
+                onClick={() => store.getState().resetFilters()}
+                className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
+              >
+                {t('empty.action')}
+              </button>
+            }
+          />
         ) : (
           <div className="space-y-1.5">
             {visible.map((tweak) => (

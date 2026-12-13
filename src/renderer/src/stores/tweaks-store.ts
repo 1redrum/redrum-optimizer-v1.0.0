@@ -64,6 +64,8 @@ interface TweaksState {
   setStateFilter: (filter: StateFilter) => void
   setSearch: (search: string) => void
   toggleRisk: (risk: TweakRisk) => void
+  /** Puts the four filters back to "show everything". Leaves the selection alone. */
+  resetFilters: () => void
 
   toggle: (id: string) => void
   select: (ids: string[]) => void
@@ -114,6 +116,19 @@ export const useTweaksStore = create<TweaksState>((set) => ({
       if (risks.has(risk)) risks.delete(risk)
       else risks.add(risk)
       return { risks }
+    }),
+  /**
+   * The empty list offers this, because four filters stack and the combination
+   * that hides all 120 tweaks is not always obvious from looking at them. It
+   * deliberately keeps `selected`: clearing a filter should not throw away the
+   * tweaks the user already ticked.
+   */
+  resetFilters: () =>
+    set({
+      group: 'all',
+      stateFilter: 'all',
+      search: '',
+      risks: new Set<TweakRisk>(ALL_RISKS)
     }),
 
   toggle: (id) =>

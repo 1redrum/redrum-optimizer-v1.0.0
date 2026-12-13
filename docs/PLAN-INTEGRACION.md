@@ -12,8 +12,8 @@
 > | 3 — OptimizerPage + panel de licencia + paleta de marca | hecha |
 > | 4 — App Installer (350 apps × choco/winget) | hecha |
 > | 5 — Unattended Setup (UI del generador) | hecha |
-> | 6 — Rediseño de navegación y pulido | **siguiente** |
-> | 7 — i18n: nuevos namespaces × 32 idiomas | pendiente (14 ya cubiertos) |
+> | 6 — Rediseño de navegación y pulido | hecha |
+> | 7 — i18n: nuevos namespaces × 32 idiomas | **siguiente** (14 ya cubiertos) |
 > | 8 — Cierre: `npm run check`, prueba manual en Windows, changelog | pendiente |
 >
 > **Lo que ya funciona:** `npm run build` pasa. 3975 tests en verde; la suite
@@ -25,6 +25,23 @@
 > winget/choco), su capa IPC y `AppInstallerPage` en `/installer`. El plan se
 > calcula sin tocar la máquina, así que la página puede decir de antemano qué
 > app no se puede instalar y por qué.
+>
+> La fase 6 reorganiza la barra lateral en cuatro grupos con título —
+> **Optimize**, **Clean & Protect**, **Manage**, con Inicio suelto arriba — y
+> sube Unattended Setup a Optimize, junto a Optimizer y Bloatware Remover: las
+> tres páginas portadas de v1.0.1 comparten modelo (elegir ajustes declarativos,
+> revisar, aplicar) y estaba enterrada bajo Software, donde se leía como un
+> gestor de paquetes. También limpia lo que apuntaba a páginas que ya no
+> existen: cinco entradas de `page-experiences.ts` y tres contadores de badge
+> (`/threat-monitor`, `/cve`, `/breach-monitor`, `/cloud`,
+> `/performance-diagnostics`). `/optimizer` no tenía entrada de experiencia, así
+> que su cabecera salía sin el rótulo de familia ni los tres pasos que sí
+> muestran sus dos páginas hermanas; ahora las 33 rutas tienen experiencia y no
+> sobra ninguna. El centinela `KUDU_SYSTEM_PROTECTION_DISABLED` del aviso 7 pasa
+> a `REDRUM_`. En las tres páginas nuevas, los filtros del Optimizer van dentro
+> de una tarjeta como los presets, el estado de carga dice qué está leyendo en
+> vez de girar en silencio, y los dos estados vacíos ofrecen quitar los filtros
+> en vez de dejar al usuario encallado.
 >
 > La fase 5 añade `shared/tweaks/script.ts`, que convierte los ajustes
 > declarativos en el PowerShell del primer inicio, y `UnattendedPage` en

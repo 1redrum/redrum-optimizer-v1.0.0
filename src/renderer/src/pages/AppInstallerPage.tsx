@@ -393,6 +393,21 @@ export function AppInstallerPage() {
           icon={Search}
           title={t('appInstaller.noResultsTitle')}
           description={t('appInstaller.noResultsDescription', { query: query.trim() })}
+          action={
+            // The search and the category narrow independently, so an empty
+            // catalogue is often the category, not the words typed. Clearing
+            // both is the one move that always brings the 350 apps back.
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('')
+                setCategory('all')
+              }}
+              className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
+            >
+              {t('appInstaller.clearFilters')}
+            </button>
+          }
         />
       ) : (
         <div className="space-y-3">

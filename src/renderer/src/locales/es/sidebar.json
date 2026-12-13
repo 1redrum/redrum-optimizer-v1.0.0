@@ -3,6 +3,8 @@
   "subtitle": "LIMPIADOR DEL SISTEMA",
   "dashboard": "Inicio",
   "securityHeading": "Protección",
+  "optimizeHeading": "Optimizar",
+  "cleanProtectHeading": "Limpiar y proteger",
   "malwareScanner": "Escáner de malware",
   "threatMonitor": "Monitor de amenazas",
   "systemHardening": "Refuerzo del sistema",

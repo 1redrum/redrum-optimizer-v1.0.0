@@ -46,6 +46,7 @@
   "preset.dropped": "{{count}} se han dejado fuera: son irreversibles o debilitan una protección. Selecciónalos tú si los quieres.",
   "empty.title": "Nada coincide con estos filtros",
   "empty.description": "Prueba otro grupo, o amplía los niveles de riesgo que estás mostrando.",
+  "empty.action": "Quitar los filtros",
   "mapped.title": "Ya está en esta app",
   "mapped.description": "En v1.0.1 eran herramientas. REDRUM ya hace cada una de ellas bien, con reglas de exclusión y forma de deshacer, así que viven en sus propias páginas y no aquí.",
   "apply.button": "Revisar y aplicar",

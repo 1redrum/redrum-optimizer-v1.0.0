@@ -46,6 +46,7 @@
   "preset.dropped": "{{count}} left out — they are irreversible or weaken a security control. Select them yourself if you want them.",
   "empty.title": "Nothing matches these filters",
   "empty.description": "Try a different group, or widen the risk levels you are showing.",
+  "empty.action": "Clear filters",
   "mapped.title": "Already in this app",
   "mapped.description": "These were tools in v1.0.1. REDRUM already does each one properly, with exclusion rules and an undo path, so they live in their own pages rather than here.",
   "apply.button": "Review and apply",

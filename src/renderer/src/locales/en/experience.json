@@ -145,7 +145,8 @@
     "installSelected": "Install them at once",
     "chooseSetup": "Choose Setup options",
     "pickTweaks": "Pick the tweaks",
-    "saveAnswerFile": "Save the answer file"
+    "saveAnswerFile": "Save the answer file",
+    "readState": "Read the current state"
   },
   "routes": {
     "downloads": "Review forgotten downloads and choose what to keep.",
@@ -182,7 +183,10 @@
     "storageHistory": "See what is growing. Save local folder snapshots and compare where storage has changed.",
     "recovery": "A clear way back. Review supported changes and the restore details before undoing anything.",
     "diagnostics": "Turn a slow moment into evidence. Record locally, inspect the data, and choose whether to request Cloud AI analysis.",
-    "appSpace": "See reported app sizes alongside measured, reviewable cache and logs."
+    "appSpace": "See reported app sizes alongside measured, reviewable cache and logs.",
+    "optimizer": "Tune Windows the way you want it. Every tweak is read from your machine first, so you see what is already set before you change anything.",
+    "installer": "Set up a new machine in one pass. Browse the catalogue, pick what you need, and install it all at once.",
+    "unattended": "Decide how Windows installs itself. Choose the Setup options and tweaks, then save the answer file."
   },
   "home": {
     "eyebrow": "OPTIMIZE. PROTECT. EMPOWER.",

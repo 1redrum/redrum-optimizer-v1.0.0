@@ -206,6 +206,7 @@
     "blockedNotice_other": "{{count}} apps seleccionadas no se pueden instalar con este gestor y se omitirán.",
     "noResultsTitle": "Ninguna app coincide",
     "noResultsDescription": "Nada del catálogo coincide con «{{query}}». Pruebe con una búsqueda más corta o quite el filtro de categoría.",
+    "clearFilters": "Ver todas las aplicaciones",
     "windowsOnlyTitle": "Solo en Windows",
     "windowsOnlyDescription": "El instalador de apps usa winget y Chocolatey, que solo existen en Windows.",
     "installedToast_one": "{{count}} app instalada",

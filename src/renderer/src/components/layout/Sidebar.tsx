@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Sparkles,
+  SlidersHorizontal,
   Database,
   Zap,
   HardDrive,
@@ -12,13 +13,11 @@ import {
   Info,
   ShieldAlert,
   Shield,
-  Radar,
   Trash2,
   Download,
   CalendarClock,
   Gamepad2,
   RotateCcw,
-  Bug,
   ChevronRight,
   CopyCheck,
   FileUp,
@@ -35,19 +34,14 @@ import {
   PackageMinus,
   PackagePlus,
   FileCode2,
-  Cloud,
-  Mail,
   MousePointerClick,
   X
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { LucideIcon } from 'lucide-react'
-import { useThreatMonitorStore } from '@/stores/threat-monitor-store'
 import { useUpdaterStore } from '@/stores/updater-store'
 import { useDriverStore } from '@/stores/driver-store'
 import { useGameModeStore } from '@/stores/game-mode-store'
-import { useCveStore } from '@/stores/cve-store'
-import { useBreachStore } from '@/stores/breach-store'
 import { usePlatform } from '@/hooks/usePlatform'
 import { useSettingsStore } from '@/stores/settings-store'
 
@@ -75,6 +69,16 @@ interface NavGroup {
   items: NavItemDef[]
 }
 
+/**
+ * Four groups, in the order the work usually happens: tune the machine, clean
+ * and protect it, then manage what is installed on it. Home stays ungrouped at
+ * the top because it is the landing page, not a category.
+ *
+ * Optimizer, Bloatware Remover and Unattended Setup are the three pages ported
+ * from v1.0.1 and they share one model — pick declarative tweaks, review, apply
+ * — so they sit together under Optimize. Unattended Setup used to live under
+ * Software, where it read as a package manager and nobody found it.
+ */
 const navGroups: NavGroup[] = [
   {
     items: [
@@ -83,9 +87,15 @@ const navGroups: NavGroup[] = [
         labelKey: 'dashboard',
         label: 'Home',
         path: '/performance'
-      },
+      }
+    ]
+  },
+  {
+    headingKey: 'optimizeHeading',
+    heading: 'Optimize',
+    items: [
       {
-        icon: Sparkles,
+        icon: SlidersHorizontal,
         labelKey: 'optimizer:title',
         label: 'Optimizer',
         path: '/optimizer'
@@ -96,6 +106,33 @@ const navGroups: NavGroup[] = [
         label: 'Bloatware Remover',
         path: '/debloater'
       },
+      {
+        icon: FileCode2,
+        labelKey: 'optimizer:unattended.pageTitle',
+        label: 'Unattended Setup',
+        path: '/unattended'
+      },
+      {
+        icon: Zap,
+        labelKey: 'performance',
+        label: 'Performance',
+        path: '/services',
+        children: [
+          {
+            icon: Server,
+            labelKey: 'hardening:serviceManager.pageTitle',
+            label: 'Services',
+            path: '/services'
+          },
+          { icon: Gamepad2, labelKey: 'gameMode', label: 'Game Mode', path: '/game-mode' }
+        ]
+      }
+    ]
+  },
+  {
+    headingKey: 'cleanProtectHeading',
+    heading: 'Clean & Protect',
+    items: [
       {
         icon: Sparkles,
         labelKey: 'cleaner',
@@ -138,70 +175,6 @@ const navGroups: NavGroup[] = [
             path: '/privacy'
           },
           { icon: Flame, labelKey: 'firewallAudit', label: 'Firewall Audit', path: '/firewall' }
-        ]
-      },
-      {
-        icon: Zap,
-        labelKey: 'performance',
-        label: 'Performance',
-        path: '/services',
-        children: [
-          {
-            icon: Server,
-            labelKey: 'hardening:serviceManager.pageTitle',
-            label: 'Services',
-            path: '/services'
-          },
-          { icon: Gamepad2, labelKey: 'gameMode', label: 'Game Mode', path: '/game-mode' }
-        ]
-      }
-    ]
-  },
-  {
-    headingKey: 'maintainHeading',
-    items: [
-      {
-        icon: Package,
-        labelKey: 'software',
-        label: 'Software',
-        path: '/software',
-        children: [
-          {
-            icon: PackagePlus,
-            labelKey: 'updates:appInstaller.pageTitle',
-            label: 'App Installer',
-            path: '/installer'
-          },
-          {
-            icon: FileCode2,
-            labelKey: 'optimizer:unattended.pageTitle',
-            label: 'Unattended Setup',
-            path: '/unattended'
-          },
-          {
-            icon: Download,
-            labelKey: 'updates:softwareUpdater.pageTitle',
-            label: 'Software Updates',
-            path: '/updates'
-          },
-          {
-            icon: Cpu,
-            labelKey: 'updates:driverManager.pageTitle',
-            label: 'Driver Updates',
-            path: '/drivers'
-          },
-          {
-            icon: Trash2,
-            labelKey: 'uninstaller:pageTitle',
-            label: 'Uninstaller',
-            path: '/uninstaller'
-          },
-          {
-            icon: MousePointerClick,
-            labelKey: 'contextMenu:pageTitle',
-            label: 'Context Menu',
-            path: '/context-menu'
-          }
         ]
       },
       {
@@ -269,6 +242,50 @@ const navGroups: NavGroup[] = [
             path: '/disk-maintenance'
           }
         ]
+      }
+    ]
+  },
+  {
+    headingKey: 'maintainHeading',
+    heading: 'Manage',
+    items: [
+      {
+        icon: Package,
+        labelKey: 'software',
+        label: 'Software',
+        path: '/software',
+        children: [
+          {
+            icon: PackagePlus,
+            labelKey: 'updates:appInstaller.pageTitle',
+            label: 'App Installer',
+            path: '/installer'
+          },
+          {
+            icon: Download,
+            labelKey: 'updates:softwareUpdater.pageTitle',
+            label: 'Software Updates',
+            path: '/updates'
+          },
+          {
+            icon: Cpu,
+            labelKey: 'updates:driverManager.pageTitle',
+            label: 'Driver Updates',
+            path: '/drivers'
+          },
+          {
+            icon: Trash2,
+            labelKey: 'uninstaller:pageTitle',
+            label: 'Uninstaller',
+            path: '/uninstaller'
+          },
+          {
+            icon: MousePointerClick,
+            labelKey: 'contextMenu:pageTitle',
+            label: 'Context Menu',
+            path: '/context-menu'
+          }
+        ]
       },
       {
         icon: History,
@@ -316,16 +333,7 @@ function useBadgeCounts(): Record<string, number> {
   )
   const updaterApps = useUpdaterStore((s) => s.apps)
   const driverUpdates = useDriverStore((s) => s.updates)
-  const threatSnapshot = useThreatMonitorStore((s) => s.snapshot)
-  const threatCount =
-    (threatSnapshot?.flaggedConnections.length ?? 0) + (threatSnapshot?.flaggedDns.length ?? 0)
   const gameModeActive = useGameModeStore((s) => s.active)
-  const cveTotal = useCveStore((s) => s.total)
-  const breachEmails = useBreachStore((s) => s.emails)
-  const breachTotal = breachEmails.reduce(
-    (sum, e) => sum + e.breaches.filter((b) => !b.acknowledgedAt).length,
-    0
-  )
 
   const softwareUpdateCount = softwareUpdaterNotifications ? updaterApps.length : 0
   const updatesCount = softwareUpdateCount + driverUpdates.length
@@ -334,10 +342,7 @@ function useBadgeCounts(): Record<string, number> {
     '/updates': softwareUpdateCount,
     '/software': updatesCount,
     '/drivers': driverUpdates.length,
-    '/threat-monitor': threatCount,
-    '/game-mode': gameModeActive ? 1 : 0,
-    '/cve': cveTotal,
-    '/breach-monitor': breachTotal
+    '/game-mode': gameModeActive ? 1 : 0
   }
 }
 
@@ -366,9 +371,10 @@ export function Sidebar() {
   const filteredNavGroups = navGroups.map((group) => ({
     ...group,
     items: group.items
+      // Bloatware Remover is a top-level item now, so its platform check has to
+      // run here; as a child it was filtered one level down.
       .filter((item) => {
-        if (item.path === '/registry' && !features.registry) return false
-        if (item.path === '/game-mode' && !features.gameMode) return false
+        if (item.path === '/debloater' && !features.debloater) return false
         return true
       })
       .map((item) => {
@@ -376,7 +382,6 @@ export function Sidebar() {
         const filtered = item.children.filter((child) => {
           if (child.path === '/game-mode' && !features.gameMode) return false
           if (child.path === '/registry' && !features.registry) return false
-          if (child.path === '/debloater' && !features.debloater) return false
           if (child.path === '/drivers' && !features.drivers) return false
           if (child.path === '/context-menu' && !features.contextMenu) return false
           if (child.path === '/firewall' && !features.firewallAudit) return false
@@ -452,7 +457,9 @@ export function Sidebar() {
                   className="text-[10px] font-semibold uppercase tracking-[0.15em]"
                   style={{ color: 'var(--text-faint)' }}
                 >
-                  {group.heading ?? (group.headingKey ? t(group.headingKey) : '')}
+                  {group.headingKey
+                    ? t(group.headingKey, { defaultValue: group.heading ?? '' })
+                    : (group.heading ?? '')}
                 </span>
                 <div className="h-px flex-1" style={{ background: 'var(--border-subtle)' }} />
               </div>

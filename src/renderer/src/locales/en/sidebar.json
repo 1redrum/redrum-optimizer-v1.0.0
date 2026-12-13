@@ -3,6 +3,8 @@
   "subtitle": "SYSTEM CLEANER",
   "dashboard": "Home",
   "securityHeading": "Protection",
+  "optimizeHeading": "Optimize",
+  "cleanProtectHeading": "Clean & Protect",
   "malwareScanner": "Malware Scanner",
   "threatMonitor": "Threat Monitor",
   "systemHardening": "System Hardening",
