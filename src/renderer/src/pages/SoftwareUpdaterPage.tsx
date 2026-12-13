@@ -20,6 +20,7 @@ import {
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { StatCard } from '@/components/shared/StatCard'
+import { cn } from '@/lib/utils'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { ErrorAlert } from '@/components/shared/ErrorAlert'
 import { useUpdaterStore, severityOrder, appKey } from '@/stores/updater-store'
@@ -42,29 +43,24 @@ const WINDOWS_MANAGER_OPTIONS: { id: WindowsPackageManager; label: string }[] = 
 ]
 const DEFAULT_WINDOWS_MANAGERS: WindowsPackageManager[] = ['winget', 'choco', 'scoop', 'npm']
 
+// The severity chips sit on the brand's neutral axis. Only "major" keeps a
+// colour, because it is the only one that is a warning; the rest said the same
+// thing three times in three different hues.
 const SEVERITY_STYLES_BASE = {
   major: {
-    bg: 'rgba(239,68,68,0.08)',
-    border: 'rgba(239,68,68,0.18)',
-    text: '#f87171',
+    text: 'var(--danger)',
     labelKey: 'softwareUpdater.severityMajor'
   },
   minor: {
-    bg: 'rgba(244, 244, 245,0.08)',
-    border: 'rgba(244, 244, 245,0.18)',
-    text: '#ffffff',
+    text: 'var(--text-primary)',
     labelKey: 'softwareUpdater.severityMinor'
   },
   patch: {
-    bg: 'rgba(34,197,94,0.08)',
-    border: 'rgba(34,197,94,0.18)',
-    text: '#4ade80',
+    text: 'var(--text-secondary)',
     labelKey: 'softwareUpdater.severityPatch'
   },
   unknown: {
-    bg: 'rgba(113,113,122,0.08)',
-    border: 'rgba(113,113,122,0.18)',
-    text: '#a1a1aa',
+    text: 'var(--text-dim)',
     labelKey: 'softwareUpdater.severityUpdate'
   }
 }
@@ -408,7 +404,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
                     <Package className="h-3 w-3" strokeWidth={2} />
                   )}
                   {label}
-                  {notInstalled && <span className="text-[10px] text-red-400">·</span>}
+                  {notInstalled && <span className="text-[10px] text-[var(--danger)]">·</span>}
                 </button>
               )
             })}
@@ -470,7 +466,10 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
                   >
                     {t(labelKey)}
                     {severityFilter === key && (
-                      <CheckCircle2 className="ml-auto h-3 w-3 text-amber-400" strokeWidth={2} />
+                      <CheckCircle2
+                        className="ml-auto h-3 w-3 text-[var(--accent)]"
+                        strokeWidth={2}
+                      />
                     )}
                   </button>
                 ))}
@@ -520,7 +519,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
                   >
                     {t(labelKey)}
                     {sortField === field && (
-                      <span className="ml-auto text-amber-400 text-[10px]">
+                      <span className="ml-auto text-[var(--accent)] text-[10px]">
                         {sortDirection === 'asc'
                           ? t('softwareUpdater.sortAsc')
                           : t('softwareUpdater.sortDesc')}
@@ -536,25 +535,19 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
 
       {/* Package manager not available warning */}
       {hasChecked && !packageManagerAvailable && (
-        <div
-          className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
-          style={{
-            background: 'rgba(239,68,68,0.04)',
-            border: '1px solid rgba(239,68,68,0.1)'
-          }}
-        >
-          <AlertTriangle className="h-5 w-5 shrink-0 text-red-400" strokeWidth={1.8} />
+        <div className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--danger)]" strokeWidth={1.8} />
           <p className="text-[12px] text-zinc-400">
             {platform === 'win32' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.noWindowsManager')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.windowsManagerHint')}
               </>
             ) : packageManagerName === 'brew' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.brewNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.brewRequired')}{' '}
@@ -565,7 +558,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
               </>
             ) : packageManagerName === 'winget' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.wingetNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.wingetRequired')}{' '}
@@ -576,7 +569,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
               </>
             ) : packageManagerName === 'choco' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.chocoNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.chocoRequired')}{' '}
@@ -587,27 +580,27 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
               </>
             ) : packageManagerName === 'apt' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.aptNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.aptRequired')}
               </>
             ) : packageManagerName === 'dnf' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.dnfNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.dnfRequired')}
               </>
             ) : packageManagerName === 'pacman' ? (
               <>
-                <span className="font-semibold text-red-400">
+                <span className="font-semibold text-[var(--danger)]">
                   {t('softwareUpdater.packageManagerNotFound.pacmanNotFound')}
                 </span>{' '}
                 — {t('softwareUpdater.packageManagerNotFound.pacmanRequired')}
               </>
             ) : (
-              <span className="font-semibold text-red-400">
+              <span className="font-semibold text-[var(--danger)]">
                 {t('softwareUpdater.packageManagerNotFound.noPackageManager')}
               </span>
             )}
@@ -617,18 +610,15 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
 
       {/* Managers that were reachable but failed to report — partial results */}
       {hasChecked && packageManagerAvailable && failedManagers.length > 0 && (
-        <div
-          className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4"
-          style={{
-            background: 'rgba(244, 244, 245,0.04)',
-            border: '1px solid rgba(244, 244, 245,0.12)'
-          }}
-        >
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" strokeWidth={1.8} />
+        <div className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4">
+          <AlertTriangle
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--warning)]"
+            strokeWidth={1.8}
+          />
           <div className="flex flex-col gap-1 text-[12px] text-zinc-400">
             {failedManagers.map((m) => (
               <p key={m.name}>
-                <span className="font-semibold text-amber-400">
+                <span className="font-semibold text-[var(--accent)]">
                   {t('softwareUpdater.managerScanFailed', {
                     manager: WINDOWS_MANAGER_OPTIONS.find((o) => o.id === m.name)?.label ?? m.name
                   })}
@@ -691,7 +681,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-amber-400" strokeWidth={2} />
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" strokeWidth={2} />
               <span className="text-[13px] font-medium text-zinc-200">
                 {t('softwareUpdater.updatingProgress', {
                   app: progress.currentApp,
@@ -717,7 +707,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
             />
           </div>
           {progress.status === 'failed' && (
-            <p className="mt-2 text-[11px] text-red-400">
+            <p className="mt-2 text-[11px] text-[var(--danger)]">
               {t('softwareUpdater.failedToUpdate', { app: progress.currentApp })}
             </p>
           )}
@@ -726,21 +716,18 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
 
       {/* Update result banner */}
       {updateResult && (
-        <div
-          className="mb-5 flex items-center gap-3 rounded-2xl p-4"
-          style={{
-            background: updateResult.failed === 0 ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-            border: `1px solid ${updateResult.failed === 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
-          }}
-        >
+        <div className="mb-5 flex items-center gap-3">
           {updateResult.failed === 0 ? (
-            <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" strokeWidth={1.8} />
+            <CheckCircle2
+              className="h-5 w-5 shrink-0 text-[var(--text-primary)]"
+              strokeWidth={1.8}
+            />
           ) : (
-            <XCircle className="h-5 w-5 text-red-500 shrink-0" strokeWidth={1.8} />
+            <XCircle className="h-5 w-5 text-[var(--danger)] shrink-0" strokeWidth={1.8} />
           )}
           <div className="text-[13px] text-zinc-200">
             {updateResult.succeeded > 0 && (
-              <span className="text-green-400">
+              <span className="text-[var(--text-primary)]">
                 {updateResult.succeeded !== 1
                   ? t('softwareUpdater.updateResultAppsUpdatedPlural', {
                       count: updateResult.succeeded
@@ -750,7 +737,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
             )}
             {updateResult.succeeded > 0 && updateResult.failed > 0 && <span> — </span>}
             {updateResult.failed > 0 && (
-              <span className="text-red-400">
+              <span className="text-[var(--danger)]">
                 {t('softwareUpdater.updateResultFailed', { count: updateResult.failed })}
               </span>
             )}
@@ -830,15 +817,19 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
           <button
             onClick={handleUpdateSelected}
             disabled={selectedCount === 0 || updating}
-            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all disabled:opacity-30"
-            style={{
-              background:
-                selectedCount > 0
-                  ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'
-                  : 'var(--bg-hover)',
-              color: selectedCount > 0 ? '#052e16' : 'var(--text-muted)',
-              border: selectedCount > 0 ? 'none' : '1px solid var(--border-medium)'
-            }}
+            className={cn(
+              'flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all disabled:opacity-30',
+              selectedCount > 0 && 'pulse-primary-action'
+            )}
+            style={
+              selectedCount > 0
+                ? undefined
+                : {
+                    background: 'var(--bg-hover)',
+                    color: 'var(--text-muted)',
+                    border: '1px solid var(--border-medium)'
+                  }
+            }
           >
             <Download className="h-4 w-4" strokeWidth={2} />
             {t('softwareUpdater.updateSelectedButton', { count: selectedCount })}
@@ -872,7 +863,7 @@ export function SoftwareUpdaterPage({ embedded }: { embedded?: boolean }) {
       {/* Loading state */}
       {loading && (
         <div className="flex flex-col items-center justify-center py-16">
-          <Loader2 className="h-10 w-10 animate-spin text-amber-400 mb-4" strokeWidth={1.5} />
+          <Loader2 className="h-10 w-10 animate-spin text-[var(--accent)] mb-4" strokeWidth={1.5} />
           <p className="text-[13px] text-zinc-400">{t('softwareUpdater.checkingForUpdates')}</p>
           <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
             {t('softwareUpdater.checkingSubtext')}
@@ -1032,7 +1023,7 @@ function AppRow({
       {/* App icon */}
       <div
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-        style={{ background: severity.bg }}
+        style={{ background: 'var(--bg-hover)' }}
       >
         <Package className="h-5 w-5" style={{ color: severity.text }} strokeWidth={1.8} />
       </div>
@@ -1041,14 +1032,7 @@ function AppRow({
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2.5">
           <span className="text-[13px] font-medium text-zinc-200 truncate">{app.name}</span>
-          <span
-            className="rounded-md px-2 py-0.5 text-[10px] font-medium shrink-0"
-            style={{
-              background: severity.bg,
-              border: `1px solid ${severity.border}`,
-              color: severity.text
-            }}
-          >
+          <span className="shrink-0 text-[10px] font-medium" style={{ color: severity.text }}>
             {severity.label}
           </span>
         </div>
@@ -1089,8 +1073,8 @@ function AppRow({
       <button
         onClick={onUpdate}
         disabled={updating}
-        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-green-400 transition-all hover:bg-green-500/10 disabled:opacity-30 shrink-0"
-        style={{ border: '1px solid rgba(34,197,94,0.15)' }}
+        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-all hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 shrink-0"
+        style={{ border: '1px solid var(--border-strong)' }}
       >
         <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
         {t('softwareUpdater.updateButton')}
@@ -1113,7 +1097,7 @@ function IgnoredRow({ app, onUnignore }: { app: UpdatableApp; onUnignore: () => 
     >
       <div
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-        style={{ background: 'rgba(113,113,122,0.08)' }}
+        style={{ background: 'var(--bg-hover)' }}
       >
         <EyeOff className="h-4 w-4 text-zinc-500" strokeWidth={1.8} />
       </div>

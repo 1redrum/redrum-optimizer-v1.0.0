@@ -22,7 +22,7 @@ import type { LicenseReport, LicenseState, LicensedProduct } from '@shared/licen
  * read on #0B0B0B and on #FFFFFF, and no single value does both.
  */
 const STATE_STYLE: Record<LicenseState, { icon: typeof BadgeCheck; text: string; bg: string }> = {
-  licensed: { icon: BadgeCheck, text: 'var(--state-ok)', bg: 'var(--state-ok-bg)' },
+  licensed: { icon: BadgeCheck, text: 'var(--text-primary)', bg: 'var(--bg-hover)' },
   grace: { icon: ShieldAlert, text: 'var(--risk-medium)', bg: 'var(--risk-medium-bg)' },
   notification: { icon: ShieldAlert, text: 'var(--risk-high)', bg: 'var(--risk-high-bg)' },
   unlicensed: {

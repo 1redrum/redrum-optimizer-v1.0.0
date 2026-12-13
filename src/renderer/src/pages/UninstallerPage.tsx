@@ -69,10 +69,10 @@ const SORT_LABEL_KEYS: Record<string, string> = {
 }
 
 function safetyScoreColor(score: number): { bg: string; text: string } {
-  if (score >= 8) return { bg: 'rgba(34,197,94,0.10)', text: '#22c55e' }
-  if (score >= 5) return { bg: 'rgba(244, 244, 245,0.10)', text: '#f4f4f5' }
-  if (score >= 3) return { bg: 'rgba(249,115,22,0.10)', text: '#f97316' }
-  return { bg: 'rgba(239,68,68,0.10)', text: '#ef4444' }
+  if (score >= 8) return { bg: 'var(--bg-hover)', text: 'var(--text-primary)' }
+  if (score >= 5) return { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' }
+  if (score >= 3) return { bg: 'var(--bg-hover)', text: 'var(--warning)' }
+  return { bg: 'var(--bg-hover)', text: 'var(--danger)' }
 }
 
 function safetyIcon(score: number) {
@@ -587,7 +587,7 @@ export function UninstallerPage() {
                   >
                     {t(labelKey)}
                     {sortField === field && (
-                      <span className="ml-auto text-amber-400 text-[10px]">
+                      <span className="ml-auto text-[var(--accent)] text-[10px]">
                         {sortDirection === 'asc' ? t('sortAscending') : t('sortDescending')}
                       </span>
                     )}
@@ -603,10 +603,10 @@ export function UninstallerPage() {
           <button
             onClick={() => setConfirmBatch(true)}
             disabled={uninstalling}
-            className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium text-red-400 transition-all disabled:opacity-30"
+            className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-medium text-[var(--danger)] transition-all disabled:opacity-30"
             style={{
-              background: 'rgba(239,68,68,0.06)',
-              border: '1px solid rgba(239,68,68,0.15)'
+              background: 'var(--bg-hover)',
+              border: '1px solid var(--border-strong)'
             }}
           >
             <Trash2 className="h-4 w-4" strokeWidth={1.8} />
@@ -622,7 +622,7 @@ export function UninstallerPage() {
         noRecentLaunchPrograms.length > 0 &&
         filterMode === 'all' && (
           <div
-            className="mb-5 flex items-center justify-between rounded-2xl px-5 py-4 cursor-pointer transition-colors hover:border-amber-500/20"
+            className="mb-5 flex items-center justify-between rounded-2xl px-5 py-4 cursor-pointer transition-colors hover:border-[var(--border-strong)]"
             style={{
               background: 'rgba(244, 244, 245,0.04)',
               border: '1px solid var(--accent-muted-bg)'
@@ -630,7 +630,7 @@ export function UninstallerPage() {
             onClick={() => useUninstallerStore.getState().setFilterMode('no-recent-launch')}
           >
             <div className="flex items-center gap-3">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" strokeWidth={1.8} />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
               <div>
                 <p className="text-[13px] font-medium text-zinc-200">
                   {noRecentLaunchPrograms.length !== 1
@@ -654,7 +654,7 @@ export function UninstallerPage() {
             </div>
             <span
               className="rounded-full px-3 py-1 text-[11px] font-medium"
-              style={{ background: 'rgba(244, 244, 245,0.1)', color: 'var(--accent-hover)' }}
+              style={{ color: 'var(--accent-hover)' }}
             >
               {t('unusedBannerViewButton')}
             </span>
@@ -662,16 +662,10 @@ export function UninstallerPage() {
         )}
 
       {/* Info banner */}
-      <div
-        className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
-        style={{
-          background: 'rgba(244, 244, 245,0.04)',
-          border: '1px solid rgba(244, 244, 245,0.08)'
-        }}
-      >
-        <Shield className="h-5 w-5 shrink-0 text-amber-500" strokeWidth={1.8} />
+      <div className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4">
+        <Shield className="h-5 w-5 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
         <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-semibold text-amber-500">{t('nativeUninstallLabel')}</span> —{' '}
+          <span className="font-semibold text-[var(--warning)]">{t('nativeUninstallLabel')}</span> —{' '}
           {t('nativeUninstallDescription')}
           <span className="mt-2 block">{t('launchHistoryLimitations')}</span>
         </p>
@@ -697,7 +691,7 @@ export function UninstallerPage() {
         >
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-amber-400" strokeWidth={2} />
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" strokeWidth={2} />
               <span className="text-[13px] font-medium text-zinc-200">
                 {progress.phase === 'uninstalling'
                   ? t('progressUninstalling', { programName: progress.currentProgram })
@@ -737,14 +731,17 @@ export function UninstallerPage() {
         <div
           className="mb-5 flex items-center gap-3 rounded-2xl p-4"
           style={{
-            background: uninstallResult.success ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-            border: `1px solid ${uninstallResult.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
+            background: uninstallResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)',
+            border: `1px solid ${uninstallResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
           }}
         >
           {uninstallResult.success ? (
-            <CheckCircle2 className="h-5 w-5 text-green-500 shrink-0" strokeWidth={1.8} />
+            <CheckCircle2
+              className="h-5 w-5 text-[var(--text-primary)] shrink-0"
+              strokeWidth={1.8}
+            />
           ) : (
-            <Shield className="h-5 w-5 text-red-500 shrink-0" strokeWidth={1.8} />
+            <Shield className="h-5 w-5 text-[var(--danger)] shrink-0" strokeWidth={1.8} />
           )}
           <div className="text-[13px] text-zinc-200">
             {uninstallResult.success ? (
@@ -752,7 +749,7 @@ export function UninstallerPage() {
                 {t('successfullyUninstalled')}{' '}
                 <span className="font-medium">{uninstallResult.programName}</span>
                 {uninstallResult.leftoversCleaned > 0 && (
-                  <span className="text-green-400">
+                  <span className="text-[var(--text-primary)]">
                     {' '}
                     —{' '}
                     {uninstallResult.leftoversCleaned !== 1
@@ -786,7 +783,7 @@ export function UninstallerPage() {
               <button
                 onClick={() => setConfirmForceRemove(lastFailedProgramRef.current)}
                 disabled={uninstalling}
-                className="ml-auto shrink-0 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-amber-400 transition-all hover:bg-amber-500/10 disabled:opacity-30"
+                className="ml-auto shrink-0 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[var(--accent)] transition-all hover:bg-[var(--bg-hover)] disabled:opacity-30"
                 style={{ border: '1px solid rgba(244, 244, 245,0.15)' }}
               >
                 <Trash2 className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -822,7 +819,7 @@ export function UninstallerPage() {
       {/* Loading state */}
       {loading && (
         <div className="flex flex-col items-center justify-center py-16">
-          <Loader2 className="h-10 w-10 animate-spin text-amber-400 mb-4" strokeWidth={1.5} />
+          <Loader2 className="h-10 w-10 animate-spin text-[var(--accent)] mb-4" strokeWidth={1.5} />
           <p className="text-[13px] text-zinc-400">{t('loadingInstalledPrograms')}</p>
         </div>
       )}
@@ -841,7 +838,7 @@ export function UninstallerPage() {
 
       {hasLoaded && !loading && programs.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16">
-          <CheckCircle2 className="h-10 w-10 text-green-500 mb-4" strokeWidth={1.5} />
+          <CheckCircle2 className="h-10 w-10 text-[var(--text-primary)] mb-4" strokeWidth={1.5} />
           <p className="text-[13px] text-zinc-400">{t('noInstalledProgramsFound')}</p>
         </div>
       )}
@@ -872,17 +869,17 @@ export function UninstallerPage() {
               {filteredPrograms.length > 0 &&
               selectablePrograms.length > 0 &&
               selectablePrograms.every((p) => selectedIds.has(p.id)) ? (
-                <CheckSquare className="h-4.5 w-4.5 text-amber-400" strokeWidth={1.8} />
+                <CheckSquare className="h-4.5 w-4.5 text-[var(--accent)]" strokeWidth={1.8} />
               ) : filteredPrograms.some((p) => selectedIds.has(p.id)) ? (
-                <MinusSquare className="h-4.5 w-4.5 text-amber-400" strokeWidth={1.8} />
+                <MinusSquare className="h-4.5 w-4.5 text-[var(--accent)]" strokeWidth={1.8} />
               ) : (
                 <Square className="h-4.5 w-4.5" strokeWidth={1.8} />
               )}
             </button>
             {filterMode === 'no-recent-launch' ? (
-              <AlertTriangle className="h-4.5 w-4.5 text-amber-400" strokeWidth={1.8} />
+              <AlertTriangle className="h-4.5 w-4.5 text-[var(--warning)]" strokeWidth={1.8} />
             ) : (
-              <Package className="h-4.5 w-4.5 text-amber-400" strokeWidth={1.8} />
+              <Package className="h-4.5 w-4.5 text-[var(--accent)]" strokeWidth={1.8} />
             )}
             <span className="text-[13px] font-semibold text-zinc-200">
               {filterMode === 'no-recent-launch'
@@ -930,7 +927,7 @@ export function UninstallerPage() {
                       className="shrink-0 text-zinc-500 hover:text-zinc-300 transition-colors disabled:opacity-30"
                     >
                       {isSelected ? (
-                        <CheckSquare className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
+                        <CheckSquare className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
                       ) : (
                         <Square className="h-5 w-5" strokeWidth={1.8} />
                       )}
@@ -938,9 +935,7 @@ export function UninstallerPage() {
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                       style={{
-                        background: noRecentLaunch
-                          ? 'rgba(244, 244, 245,0.1)'
-                          : 'rgba(139,92,246,0.1)'
+                        background: noRecentLaunch ? 'rgba(244, 244, 245,0.1)' : 'var(--bg-hover)'
                       }}
                     >
                       {noRecentLaunch ? (
@@ -952,7 +947,7 @@ export function UninstallerPage() {
                       ) : (
                         <Package
                           className="h-5 w-5"
-                          style={{ color: '#a78bfa' }}
+                          style={{ color: 'var(--text-dim)' }}
                           strokeWidth={1.8}
                         />
                       )}
@@ -973,10 +968,7 @@ export function UninstallerPage() {
                         {noRecentLaunch && (
                           <span
                             className="rounded-md px-2 py-0.5 text-[10px] font-medium shrink-0"
-                            style={{
-                              background: 'rgba(244, 244, 245,0.1)',
-                              color: 'var(--accent-hover)'
-                            }}
+                            style={{ color: 'var(--accent-hover)' }}
                           >
                             {t('noRecentLaunchBadge')}
                           </span>
@@ -1100,8 +1092,8 @@ export function UninstallerPage() {
                       <button
                         onClick={() => setConfirmProgram(prog)}
                         disabled={uninstalling}
-                        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-red-400 transition-all hover:bg-red-500/10 disabled:opacity-30"
-                        style={{ border: '1px solid rgba(239,68,68,0.15)' }}
+                        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[var(--danger)] transition-all hover:bg-[var(--bg-hover)] disabled:opacity-30"
+                        style={{ border: '1px solid var(--border-strong)' }}
                       >
                         <Trash2 className="h-3.5 w-3.5" strokeWidth={1.8} />
                         {t('uninstallButton')}

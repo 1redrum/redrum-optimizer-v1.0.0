@@ -125,7 +125,7 @@ export function DownloadsReviewPage() {
         </div>
         <div
           className="mt-5 flex items-start gap-2 rounded-xl p-3 text-xs leading-relaxed"
-          style={{ background: 'var(--accent-muted-bg)', color: 'var(--text-secondary)' }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
           {t('safety')}

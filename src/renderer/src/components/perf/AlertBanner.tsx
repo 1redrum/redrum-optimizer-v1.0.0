@@ -36,14 +36,13 @@ export const AlertBanner = memo(function AlertBanner({ snapshot, history }: Aler
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, height: 0 }}
             className="flex items-center gap-3 rounded-xl px-4 py-3"
-            style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' }}
           >
             <AlertTriangle
               className="h-4 w-4 shrink-0"
-              style={{ color: '#ef4444' }}
+              style={{ color: 'var(--danger)' }}
               strokeWidth={2}
             />
-            <span className="flex-1 text-[12px] font-medium" style={{ color: '#fca5a5' }}>
+            <span className="flex-1 text-[12px] font-medium" style={{ color: 'var(--danger)' }}>
               {alert.message}
             </span>
             <button

@@ -184,7 +184,7 @@ export function CleanSummary({ summary, onRelaunchAsAdmin, platform }: CleanSumm
               animate={{ scale: 1 }}
               transition={{ delay: 0.15, type: 'spring', stiffness: 400, damping: 15 }}
             >
-              <CheckCircle2 className="h-6 w-6 text-green-500" strokeWidth={1.8} />
+              <CheckCircle2 className="h-6 w-6 text-[var(--text-primary)]" strokeWidth={1.8} />
             </motion.div>
             <h3 className="text-[15px] font-semibold text-zinc-100">
               {summary.errors.length || summary.filesSkipped
@@ -291,14 +291,14 @@ export function CleanSummary({ summary, onRelaunchAsAdmin, platform }: CleanSumm
               border: '1px solid var(--accent-muted-border)'
             }}
           >
-            <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
             <p className="flex-1 text-[12px]" style={{ color: 'var(--text-muted)' }}>
               {t('permissionError')}
             </p>
             {platform !== 'darwin' && (
               <button
                 onClick={onRelaunchAsAdmin}
-                className="shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-medium text-amber-400 transition-colors hover:bg-amber-500/15"
+                className="shrink-0 rounded-lg px-3 py-1.5 text-[12px] font-medium text-[var(--accent)] transition-colors hover:bg-[var(--bg-hover)]"
                 style={{ border: '1px solid rgba(244, 244, 245,0.2)' }}
               >
                 {t('relaunchAsAdmin')}

@@ -46,7 +46,7 @@ function StateIcon({ state }: { state: TweakState | undefined }) {
     !state || state.applied === null
       ? { Icon: CircleHelp, tone: 'text-[var(--text-dim)]', labelKey: 'state.unknown' }
       : state.applied === true
-        ? { Icon: CircleCheck, tone: 'text-[var(--success)]', labelKey: 'state.applied' }
+        ? { Icon: CircleCheck, tone: 'text-[var(--text-primary)]', labelKey: 'state.applied' }
         : state.applied === 'partial'
           ? { Icon: CircleDashed, tone: 'text-[var(--warning)]', labelKey: 'state.partial' }
           : { Icon: CircleDashed, tone: 'text-[var(--text-dim)]', labelKey: 'state.notApplied' }

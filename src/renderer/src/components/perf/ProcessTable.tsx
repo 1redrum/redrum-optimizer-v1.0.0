@@ -72,7 +72,7 @@ export function ProcessTable() {
       onClick={() => setSort(column)}
       className={cn(
         'flex items-center gap-1 text-left text-[11px] font-semibold uppercase tracking-wider transition-colors',
-        sortColumn === column ? 'text-amber-400' : 'text-zinc-600 hover:text-zinc-400'
+        sortColumn === column ? 'text-[var(--accent)]' : 'text-zinc-600 hover:text-zinc-400'
       )}
       style={{ width }}
     >
@@ -82,9 +82,9 @@ export function ProcessTable() {
   )
 
   function cpuBarColor(pct: number): string {
-    if (pct >= 50) return '#ef4444'
+    if (pct >= 50) return 'var(--danger)'
     if (pct >= 20) return '#f4f4f5'
-    return '#22c55e'
+    return 'var(--text-primary)'
   }
 
   return (
@@ -191,7 +191,7 @@ export function ProcessTable() {
                 disabled={!p.birthToken || killing}
                 title={!p.birthToken ? t('apps.identityUnavailable') : undefined}
                 className="rounded-lg px-2 py-1 text-[10px] font-medium transition-all disabled:opacity-40"
-                style={{ background: 'rgba(239,68,68,0.08)', color: '#ef4444' }}
+                style={{ background: 'var(--bg-hover)', color: 'var(--danger)' }}
               >
                 {t('endButton')}
               </button>

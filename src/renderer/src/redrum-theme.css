@@ -72,29 +72,34 @@
   /* Estados. Son el único sitio donde esta interfaz usa color y no gris: un
      "irreversible" tiene que leerse como un aviso y no como otro tono neutro.
 
-     Cada uno tiene variante oscura y clara porque un mismo hex no sirve para las
-     dos: un tono que se lee sobre #0B0B0B queda lavado sobre blanco. Los de aquí
-     van medidos contra la superficie sobre la que se pintan de verdad. */
+     El color vive solo en el texto y en el icono. El fondo y el borde de cada
+     píldora son los mismos neutros para los cuatro niveles: una pastilla teñida
+     por nivel llenaba las listas de recuadros de colores, y el nivel ya se lee
+     en la palabra.
+
+     Cada tono tiene variante oscura y clara porque un mismo hex no sirve para
+     las dos: el que se lee sobre #0B0B0B queda lavado sobre blanco. Van medidos
+     contra el neutro sobre el que se pintan de verdad. */
   --risk-low: var(--p-text-secondary);
   --risk-low-bg: rgba(255, 255, 255, 0.06);
   --risk-low-border: rgba(255, 255, 255, 0.14);
   --risk-medium: #eab308;
-  --risk-medium-bg: rgba(234, 179, 8, 0.12);
-  --risk-medium-border: rgba(234, 179, 8, 0.3);
+  --risk-medium-bg: rgba(255, 255, 255, 0.06);
+  --risk-medium-border: rgba(255, 255, 255, 0.14);
   --risk-high: #f97316;
-  --risk-high-bg: rgba(249, 115, 22, 0.12);
-  --risk-high-border: rgba(249, 115, 22, 0.3);
+  --risk-high-bg: rgba(255, 255, 255, 0.06);
+  --risk-high-border: rgba(255, 255, 255, 0.14);
   --risk-irreversible: #ef4444;
-  --risk-irreversible-bg: rgba(239, 68, 68, 0.12);
-  --risk-irreversible-border: rgba(239, 68, 68, 0.35);
+  --risk-irreversible-bg: rgba(255, 255, 255, 0.06);
+  --risk-irreversible-border: rgba(255, 255, 255, 0.14);
   --state-ok: #10b981;
-  --state-ok-bg: rgba(16, 185, 129, 0.12);
+  --state-ok-bg: rgba(255, 255, 255, 0.06);
 
   /* Estados semánticos, en los tonos que se leen sobre fondo oscuro */
   --success: #10b981;
   --danger: #f87171;
   --warning: #eab308;
-  --info: #60a5fa;
+  --info: var(--p-text-secondary);
 
   /* Texto sobre botones blancos */
   --text-on-accent: var(--p-black);
@@ -172,20 +177,20 @@
   --risk-low-bg: rgba(11, 11, 11, 0.05);
   --risk-low-border: rgba(11, 11, 11, 0.16);
   --risk-medium: #92400e;
-  --risk-medium-bg: rgba(146, 64, 14, 0.1);
-  --risk-medium-border: rgba(146, 64, 14, 0.28);
+  --risk-medium-bg: rgba(11, 11, 11, 0.05);
+  --risk-medium-border: rgba(11, 11, 11, 0.16);
   --risk-high: #9a3412;
-  --risk-high-bg: rgba(154, 52, 18, 0.1);
-  --risk-high-border: rgba(154, 52, 18, 0.28);
+  --risk-high-bg: rgba(11, 11, 11, 0.05);
+  --risk-high-border: rgba(11, 11, 11, 0.16);
   --risk-irreversible: #b91c1c;
-  --risk-irreversible-bg: rgba(185, 28, 28, 0.1);
-  --risk-irreversible-border: rgba(185, 28, 28, 0.3);
+  --risk-irreversible-bg: rgba(11, 11, 11, 0.05);
+  --risk-irreversible-border: rgba(11, 11, 11, 0.16);
   --state-ok: #047857;
-  --state-ok-bg: rgba(4, 120, 87, 0.1);
+  --state-ok-bg: rgba(11, 11, 11, 0.05);
   --warning: #92400e;
   --success: #047857;
   --danger: #b91c1c;
-  --info: #1d4ed8;
+  --info: var(--p-muted);
   /* Los colores de estado que la app pinta con clases fijas de Tailwind
      (text-red-400, text-green-500…) no giran con el tema por sí solos: son un
      hex, no un token. Pero en Tailwind 4 cada paso de la escala es una variable
@@ -666,4 +671,138 @@
   width: 22px;
   height: 22px;
   background: var(--p-black);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Navegación: cristal oscuro
+
+   El hover de la barra lateral era un rectángulo de relleno plano.
+   Aquí cada entrada se comporta como una lámina de cristal: un
+   degradado muy tenue de arriba abajo, un borde de un píxel y un
+   brillo interior en el canto superior, que es lo que lee como
+   cristal. Sin color: sólo luz sobre el negro de la paleta.
+
+   El borde vive siempre (transparente en reposo) para que al pasar
+   el ratón no salte el layout un píxel.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  --nav-glass-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.028) 100%
+  );
+  --nav-glass-border: rgba(255, 255, 255, 0.09);
+  --nav-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 18px rgba(0, 0, 0, 0.45);
+  --nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+.light {
+  --nav-glass-bg: linear-gradient(180deg, rgba(11, 11, 11, 0.055) 0%, rgba(11, 11, 11, 0.02) 100%);
+  --nav-glass-border: rgba(11, 11, 11, 0.08);
+  --nav-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 14px rgba(11, 11, 11, 0.08);
+  --nav-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px rgba(11, 11, 11, 0.1);
+}
+
+.calm-nav-item {
+  border: 1px solid transparent;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.18s ease;
+}
+.calm-nav-item:hover,
+.calm-nav-item[aria-current='page']:hover {
+  background: var(--nav-glass-bg) !important;
+  border-color: var(--nav-glass-border);
+  box-shadow: var(--nav-glass-shadow);
+}
+.calm-nav-item[aria-current='page'] {
+  border-color: var(--nav-glass-border);
+}
+
+/* Los submenús reciben el mismo cristal, más tenue: están un nivel
+   por debajo y no deben competir con la entrada que los abre. */
+.sidebar-submenu-item {
+  border: 1px solid transparent;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.16s ease;
+}
+.sidebar-submenu-item:hover {
+  background: var(--nav-glass-bg);
+  border-color: var(--nav-glass-border);
+}
+
+/* Prefers-reduced-motion: el cristal se queda, el recorrido no. */
+@media (prefers-reduced-motion: reduce) {
+  .calm-nav-item,
+  .sidebar-submenu-item {
+    transition: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Familias de página
+
+   pulse.css pinta el icono del epígrafe y la ilustración de cada
+   herramienta de un color distinto según la familia: verde para
+   protección, azul para almacenamiento. Eso es el arcoíris que la
+   paleta vino a quitar, así que las tres vuelven al acento neutro.
+   ─────────────────────────────────────────────────────────────── */
+.pulse-page-header[data-family='protection'] .pulse-page-kicker svg,
+.pulse-page-header[data-family='storage'] .pulse-page-kicker svg,
+.pulse-page-header[data-family='performance'] .pulse-page-kicker svg,
+.pulse-page-header[data-family='home'] .pulse-page-kicker svg {
+  color: var(--accent);
+}
+.pulse-tool-art[data-family='protection'],
+.pulse-tool-art[data-family='storage'],
+.pulse-tool-art[data-family='performance'] {
+  --art-color: var(--accent);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Asistente de bienvenida
+   ───────────────────────────────────────────────────────────────
+   El asistente se dibuja en un contenedor fijo fuera de .app-content, y las
+   reglas del botón principal de la app (.pulse-primary-action) están escritas
+   bajo ese selector. Nunca le llegaban: sus botones se quedaron con el radio
+   de 12px y sin el blanco del hover mientras el resto de la app ya era una
+   píldora. Aquí van las mismas reglas con un selector que sí lo alcanza.
+
+   Los colores salen de los mismos tokens que usa .pulse-primary-action, así
+   que el modo claro invierte solo, sin una segunda copia de esto. */
+.onboarding-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+.onboarding-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.onboarding-ghost {
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+.onboarding-ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-primary,
+  .onboarding-ghost {
+    transition: none;
+  }
 }

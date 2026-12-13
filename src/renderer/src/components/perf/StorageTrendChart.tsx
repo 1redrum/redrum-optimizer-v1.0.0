@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { chartTooltipPropsWithGuide } from '@/lib/chart-theme'
 import {
   ResponsiveContainer,
   LineChart,
@@ -53,12 +54,7 @@ export function StorageTrendChart({ snapshots }: { snapshots: StorageSnapshotSum
             <Tooltip
               labelFormatter={(time) => new Date(Number(time)).toLocaleString()}
               formatter={(value) => [formatBytes(Number(value)), t('storageTrend.size')]}
-              contentStyle={{
-                background: 'var(--flyout-bg)',
-                border: '1px solid var(--border-strong)',
-                borderRadius: 8,
-                color: 'var(--text-primary)'
-              }}
+              {...chartTooltipPropsWithGuide}
             />
             <Line
               dataKey="bytes"

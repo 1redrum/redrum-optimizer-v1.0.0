@@ -114,5 +114,13 @@
     "explanation": "Un uso elevado de RAM por sí solo no significa presión de memoria. Compare la RAM disponible, el margen de memoria confirmada y la paginación sostenida con las ralentizaciones reales. La memoria confirmada es la memoria que Windows se compromete a respaldar con RAM o archivos de paginación, no el uso del archivo de paginación. Las páginas leídas pueden incluir archivos ejecutables y asignados en memoria, además de archivos de paginación, por lo que un pico breve no demuestra falta de RAM. El crecimiento del conjunto de trabajo puede reflejar almacenamiento en caché normal o nuevos procesos de la aplicación. Cierre las pestañas que no use o guarde su trabajo y salga de una aplicación normalmente antes de considerar Finalizar proceso.",
     "lastAvailable": "Última RAM disponible observada | en pausa o desactualizada",
     "loading": "Recopilando contadores de memoria de Windows..."
+  },
+  "home": {
+    "greetingMorning": "Buenos días",
+    "greetingAfternoon": "Buenas tardes",
+    "greetingEvening": "Buenas noches",
+    "greetingWithName": "{{greeting}}, {{name}}",
+    "subtitle": "Esto es lo que está haciendo su PC ahora mismo.",
+    "subtitleIdle": "Su PC de un vistazo."
   }
 }

@@ -18,20 +18,34 @@ const categoryColors: Record<
   BloatwareApp['category'],
   { bg: string; text: string; labelKey: string }
 > = {
+  // One hue per category was decoration: the label already says which it is.
+  // They all sit on the brand's neutral axis now.
   microsoft: {
-    bg: 'rgba(59,130,246,0.1)',
-    text: '#3b82f6',
+    bg: 'var(--bg-hover)',
+    text: 'var(--text-secondary)',
     labelKey: 'debloater.categoryMicrosoft'
   },
-  oem: { bg: 'rgba(239,68,68,0.1)', text: '#ef4444', labelKey: 'debloater.categoryOem' },
-  gaming: { bg: 'rgba(168,85,247,0.1)', text: '#a855f7', labelKey: 'debloater.categoryGaming' },
-  media: { bg: 'rgba(236,72,153,0.1)', text: '#ec4899', labelKey: 'debloater.categoryMedia' },
+  oem: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)', labelKey: 'debloater.categoryOem' },
+  gaming: {
+    bg: 'var(--bg-hover)',
+    text: 'var(--text-secondary)',
+    labelKey: 'debloater.categoryGaming'
+  },
+  media: {
+    bg: 'var(--bg-hover)',
+    text: 'var(--text-secondary)',
+    labelKey: 'debloater.categoryMedia'
+  },
   communication: {
-    bg: 'rgba(20,184,166,0.1)',
-    text: '#14b8a6',
+    bg: 'var(--bg-hover)',
+    text: 'var(--text-secondary)',
     labelKey: 'debloater.categoryCommunication'
   },
-  utility: { bg: 'rgba(244, 244, 245,0.1)', text: '#f4f4f5', labelKey: 'debloater.categoryUtility' }
+  utility: {
+    bg: 'var(--bg-hover)',
+    text: 'var(--text-primary)',
+    labelKey: 'debloater.categoryUtility'
+  }
 }
 
 export function DebloaterPage({ embedded }: { embedded?: boolean }) {
@@ -195,11 +209,8 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
       {embedded && <div className="mb-5 flex justify-end">{headerAction}</div>}
 
       {/* Warning */}
-      <div
-        className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
-        style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.08)' }}
-      >
-        <Shield className="h-5 w-5 shrink-0 text-red-500" strokeWidth={1.8} />
+      <div className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4">
+        <Shield className="h-5 w-5 shrink-0 text-[var(--danger)]" strokeWidth={1.8} />
         <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
           {t('debloater.irreversibleWarning')}
         </p>
@@ -223,13 +234,10 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
       )}
 
       {removing && removeProgress && (
-        <div
-          className="mb-5 rounded-2xl p-4"
-          style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.08)' }}
-        >
+        <div className="mb-5 rounded-2xl p-4">
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-red-400" strokeWidth={2} />
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--danger)]" strokeWidth={2} />
               <span className="text-[13px] font-medium text-zinc-200">
                 {t('debloater.removingProgress', {
                   current: removeProgress.current,
@@ -262,18 +270,15 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
       )}
 
       {removeResult && (
-        <div
-          className="mb-5 flex items-center gap-3 rounded-2xl p-4"
-          style={{ background: 'rgba(34,197,94,0.06)', border: '1px solid rgba(34,197,94,0.1)' }}
-        >
-          <CheckCircle2 className="h-5 w-5 text-green-500" strokeWidth={1.8} />
+        <div className="mb-5 flex items-center gap-3 rounded-2xl p-4">
+          <CheckCircle2 className="h-5 w-5 text-[var(--text-primary)]" strokeWidth={1.8} />
           <p className="text-[13px] text-zinc-200">
             {t(
               removeResult.removed !== 1 ? 'debloater.removedAppsPlural' : 'debloater.removedApps',
               { count: removeResult.removed }
             )}
             {removeResult.failed > 0 && (
-              <span className="text-red-400">
+              <span className="text-[var(--danger)]">
                 {' '}
                 {t('debloater.failedCount', { count: removeResult.failed })}
               </span>
@@ -348,7 +353,7 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
                   const allSelected = filtered.every((a) => a.selected)
                   store.getState().selectFiltered(filter, !allSelected)
                 }}
-                className="accent-amber-500"
+                className="accent-[var(--accent)]"
               />
             </div>
             <span>
@@ -363,8 +368,8 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
               key={app.id}
               className="flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors"
               style={{
-                background: app.selected ? 'rgba(239,68,68,0.04)' : 'var(--bg-subtle)',
-                border: `1px solid ${app.selected ? 'rgba(239,68,68,0.1)' : 'var(--border-subtle)'}`
+                background: app.selected ? 'var(--bg-hover)' : 'var(--bg-subtle)',
+                border: `1px solid ${app.selected ? 'var(--bg-hover)' : 'var(--border-subtle)'}`
               }}
             >
               {/* Checkbox */}
@@ -373,7 +378,7 @@ export function DebloaterPage({ embedded }: { embedded?: boolean }) {
                   type="checkbox"
                   checked={app.selected}
                   readOnly
-                  className="pointer-events-none accent-amber-500 cursor-pointer"
+                  className="pointer-events-none accent-[var(--accent)] cursor-pointer"
                 />
               </div>
 

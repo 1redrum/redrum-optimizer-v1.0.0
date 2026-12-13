@@ -165,7 +165,7 @@ export function ThreatMonitorPage() {
         )}
         <span
           className="ml-auto font-medium"
-          style={{ color: totalThreats > 0 ? '#ef4444' : '#22c55e' }}
+          style={{ color: totalThreats > 0 ? 'var(--danger)' : 'var(--text-primary)' }}
         >
           {totalThreats > 0
             ? totalThreats > 1
@@ -188,11 +188,11 @@ export function ThreatMonitorPage() {
       {flaggedConnections.length > 0 && (
         <section className="mb-8">
           <h2 className="mb-3 flex items-center gap-2 text-[14px] font-semibold text-zinc-300">
-            <Wifi className="h-4 w-4 text-red-400" strokeWidth={2} />
+            <Wifi className="h-4 w-4 text-[var(--danger)]" strokeWidth={2} />
             {t('flaggedConnections')}
             <span
               className="ml-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none"
-              style={{ background: '#ef4444', color: '#fff' }}
+              style={{ background: 'var(--bg-hover)', color: '#fff' }}
             >
               {flaggedConnections.length}
             </span>
@@ -209,11 +209,11 @@ export function ThreatMonitorPage() {
       {flaggedDns.length > 0 && (
         <section>
           <h2 className="mb-3 flex items-center gap-2 text-[14px] font-semibold text-zinc-300">
-            <Globe className="h-4 w-4 text-red-400" strokeWidth={2} />
+            <Globe className="h-4 w-4 text-[var(--danger)]" strokeWidth={2} />
             {t('flaggedDnsEntries')}
             <span
               className="ml-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none"
-              style={{ background: '#ef4444', color: '#fff' }}
+              style={{ background: 'var(--bg-hover)', color: '#fff' }}
             >
               {flaggedDns.length}
             </span>
@@ -245,10 +245,7 @@ function CloudAction({ label, onClick }: { label: string; onClick: () => void })
 function ConnectionRow({ conn }: { conn: FlaggedConnection }) {
   const { t } = useTranslation('threatMonitor')
   return (
-    <div
-      className="flex items-center gap-4 rounded-lg px-4 py-3 text-[13px]"
-      style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.1)' }}
-    >
+    <div className="flex items-center gap-4 rounded-lg px-4 py-3 text-[13px]">
       <div className="min-w-0 flex-1">
         <span className="font-medium text-zinc-200">{conn.remoteAddress}</span>
         <span className="text-zinc-500">:{conn.remotePort}</span>
@@ -260,8 +257,8 @@ function ConnectionRow({ conn }: { conn: FlaggedConnection }) {
         <span
           className="rounded px-2 py-0.5 font-medium uppercase"
           style={{
-            background: conn.matchType === 'cidr' ? 'rgba(249,115,22,0.1)' : 'rgba(239,68,68,0.1)',
-            color: conn.matchType === 'cidr' ? '#f97316' : '#ef4444'
+            background: conn.matchType === 'cidr' ? 'rgba(249,115,22,0.1)' : 'var(--bg-hover)',
+            color: conn.matchType === 'cidr' ? 'var(--warning)' : 'var(--danger)'
           }}
         >
           {conn.matchType}
@@ -277,10 +274,7 @@ function ConnectionRow({ conn }: { conn: FlaggedConnection }) {
 
 function DnsRow({ entry }: { entry: FlaggedDnsEntry }) {
   return (
-    <div
-      className="flex items-center gap-4 rounded-lg px-4 py-3 text-[13px]"
-      style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.1)' }}
-    >
+    <div className="flex items-center gap-4 rounded-lg px-4 py-3 text-[13px]">
       <div className="min-w-0 flex-1">
         <span className="font-medium text-zinc-200">{entry.domain}</span>
         {entry.resolvedAddress && (

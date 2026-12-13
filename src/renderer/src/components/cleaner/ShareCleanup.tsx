@@ -117,13 +117,7 @@ function ShareDesigner({ data, onClose }: { data: CleanupShareData; onClose: () 
           <X size={18} />
         </button>
       </div>
-      <div
-        className="mb-4 rounded-xl p-4"
-        style={{
-          background: 'var(--accent-muted-bg)',
-          border: '1px solid var(--accent-muted-border)'
-        }}
-      >
+      <div className="mb-4">
         <h3 className="text-sm font-semibold">{t('share.communityTitle')}</h3>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t('share.communityDescription')}

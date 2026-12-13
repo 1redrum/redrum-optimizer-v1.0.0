@@ -26,24 +26,24 @@ import type { ServiceScanProgress, WindowsService, ServiceCategory } from '@shar
 
 const SAFETY_COLORS = {
   safe: {
-    dot: 'var(--success)',
-    bg: 'color-mix(in srgb, var(--success), transparent 91%)',
-    border: 'color-mix(in srgb, var(--success), transparent 74%)'
+    dot: 'var(--text-primary)',
+    bg: 'transparent',
+    border: 'var(--border-default)'
   },
   caution: {
     dot: 'var(--warning)',
-    bg: 'color-mix(in srgb, var(--warning), transparent 91%)',
-    border: 'color-mix(in srgb, var(--warning), transparent 74%)'
+    bg: 'transparent',
+    border: 'var(--border-default)'
   },
   unsafe: {
     dot: 'var(--danger)',
-    bg: 'color-mix(in srgb, var(--danger), transparent 91%)',
-    border: 'color-mix(in srgb, var(--danger), transparent 74%)'
+    bg: 'transparent',
+    border: 'var(--border-default)'
   }
 } as const
 
 const STATUS_COLORS: Record<string, string> = {
-  Running: 'var(--success)',
+  Running: 'var(--text-primary)',
   Stopped: 'var(--text-secondary)',
   StartPending: 'var(--warning)',
   StopPending: 'var(--warning)',
@@ -350,9 +350,9 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
               disabled={isBusy || totalSafeToDisable === 0}
               className="service-recommended-action flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all"
               style={{
-                background: 'color-mix(in srgb, var(--success), transparent 88%)',
-                color: 'var(--success)',
-                border: '1px solid color-mix(in srgb, var(--success), transparent 68%)'
+                background: 'var(--bg-hover)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-strong)'
               }}
             >
               <Sparkles className="h-4 w-4" strokeWidth={2} />
@@ -419,8 +419,8 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
         <div
           className="service-manager-guide mb-5 flex items-start gap-3 rounded-2xl px-5 py-4"
           style={{
-            background: 'var(--accent-muted-bg)',
-            border: '1px solid color-mix(in srgb, var(--warning), transparent 72%)'
+            background: 'var(--card-bg)',
+            border: '1px solid var(--border-default)'
           }}
         >
           <Shield
@@ -429,7 +429,7 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
             strokeWidth={2}
           />
           <div className="text-[13px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-semibold" style={{ color: 'var(--success)' }}>
+            <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
               {t('serviceManager.infoBannerGreen')}
             </span>{' '}
             {t('serviceManager.infoBannerSafeToDisable')}{' '}
@@ -495,16 +495,15 @@ export function ServiceManagerPage({ embedded }: { embedded?: boolean }) {
         <div
           className="mb-5 rounded-xl p-4"
           style={{
-            background:
-              applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'rgba(34,197,94,0.06)',
-            border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.15)' : 'rgba(34,197,94,0.15)'}`
+            background: applyResult.failed > 0 ? 'rgba(244, 244, 245,0.06)' : 'var(--bg-hover)',
+            border: `1px solid ${applyResult.failed > 0 ? 'rgba(244, 244, 245,0.15)' : 'var(--bg-hover)'}`
           }}
         >
           <div className="flex items-center gap-2">
             {applyResult.failed > 0 ? (
               <AlertTriangle className="h-4 w-4" style={{ color: '#f4f4f5' }} />
             ) : (
-              <CheckCircle2 className="h-4 w-4" style={{ color: '#22c55e' }} />
+              <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--text-primary)' }} />
             )}
             <span className="text-[13px] font-medium text-white">
               {t(
@@ -852,7 +851,7 @@ function ServiceRow({ service: svc }: { service: WindowsService }) {
             <span
               className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold"
               style={{
-                background: 'color-mix(in srgb, var(--danger), transparent 86%)',
+                background: 'var(--bg-hover)',
                 color: 'var(--danger)'
               }}
             >
@@ -893,7 +892,7 @@ function ServiceRow({ service: svc }: { service: WindowsService }) {
         </span>
         {/* Make it obvious that selecting a disabled service restores it */}
         {isDisabled && svc.selected && (
-          <span className="ml-1 text-[11px] font-semibold" style={{ color: 'var(--success)' }}>
+          <span className="ml-1 text-[11px] font-semibold" style={{ color: 'var(--text-primary)' }}>
             → {t(START_TYPE_KEY_MAP[enableStartType])}
           </span>
         )}

@@ -53,23 +53,27 @@ function formatRelativeTime(ts: number | null, never: string): string {
 }
 
 function MediaIcon({ type }: { type: TrimMediaType }) {
-  if (type === 'NVMe') return <Cpu className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
-  if (type === 'SSD') return <Database className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
+  if (type === 'NVMe') return <Cpu className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
+  if (type === 'SSD') return <Database className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
   return <HardDrive className="h-5 w-5" strokeWidth={1.8} style={{ color: 'var(--text-muted)' }} />
 }
 
 function StatusPill({ status, reason }: { status: TrimStatus; reason: string }) {
   const styles: Record<TrimStatus, { bg: string; color: string; label: string }> = {
-    'recently-trimmed': { bg: 'rgba(34,197,94,0.12)', color: '#22c55e', label: 'Recently trimmed' },
-    ok: { bg: 'rgba(63,63,70,0.4)', color: 'var(--text-muted)', label: 'OK' },
+    'recently-trimmed': {
+      bg: 'var(--bg-hover)',
+      color: 'var(--text-primary)',
+      label: 'Recently trimmed'
+    },
+    ok: { bg: 'var(--bg-hover)', color: 'var(--text-muted)', label: 'OK' },
     recommended: { bg: 'rgba(244, 244, 245,0.12)', color: '#f4f4f5', label: 'Recommended' },
     'not-applicable': {
-      bg: 'rgba(63,63,70,0.4)',
+      bg: 'var(--bg-hover)',
       color: 'var(--text-muted)',
       label: 'Not applicable'
     },
-    disabled: { bg: 'rgba(239,68,68,0.12)', color: '#ef4444', label: 'Disabled' },
-    unknown: { bg: 'rgba(63,63,70,0.4)', color: 'var(--text-muted)', label: 'Unknown' }
+    disabled: { bg: 'var(--bg-hover)', color: 'var(--danger)', label: 'Disabled' },
+    unknown: { bg: 'var(--bg-hover)', color: 'var(--text-muted)', label: 'Unknown' }
   }
   const s = styles[status]
   return (
@@ -214,7 +218,7 @@ export function DiskMaintenancePage() {
         style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-default)' }}
       >
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" strokeWidth={1.8} />
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" strokeWidth={1.8} />
           <div>
             <p className="text-[13px] font-medium text-zinc-200">{t('trimInfoTitle')}</p>
             <p className="mt-1 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
@@ -355,7 +359,7 @@ function DriveRow({
           onChange={onToggle}
           disabled={!selectable || runState === 'running'}
           aria-label={`Select ${drive.label}`}
-          className="h-4 w-4 shrink-0 cursor-pointer accent-amber-500 disabled:cursor-not-allowed disabled:opacity-30"
+          className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
         />
         <div
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
@@ -407,7 +411,7 @@ function DriveRow({
           className="mt-3 flex items-center gap-3 rounded-xl px-3 py-2"
           style={{ background: 'var(--bg-subtle)' }}
         >
-          <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-400" strokeWidth={2} />
+          <RefreshCw className="h-3.5 w-3.5 animate-spin text-[var(--accent)]" strokeWidth={2} />
           <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
             {progressMessage ?? t('trimRunningMessage')}
           </p>
@@ -418,24 +422,27 @@ function DriveRow({
         <div
           className="mt-3 rounded-xl px-3 py-2"
           style={{
-            background: result.success ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-            border: `1px solid ${result.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
+            background: result.success ? 'var(--bg-hover)' : 'var(--bg-hover)',
+            border: `1px solid ${result.success ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
           }}
         >
           <div className="flex items-center gap-2">
             {result.success ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-green-500" strokeWidth={1.8} />
+              <CheckCircle2
+                className="h-4 w-4 shrink-0 text-[var(--text-primary)]"
+                strokeWidth={1.8}
+              />
             ) : result.needsAdmin ? (
-              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
+              <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
             ) : (
-              <XCircle className="h-4 w-4 shrink-0 text-red-400" strokeWidth={1.8} />
+              <XCircle className="h-4 w-4 shrink-0 text-[var(--danger)]" strokeWidth={1.8} />
             )}
             <p className="text-[12px] text-zinc-300">{result.summary}</p>
           </div>
           {result.log && (
             <button
               onClick={onToggleLog}
-              className="mt-2 text-[11px] font-medium text-amber-500 hover:text-amber-400"
+              className="mt-2 text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent)]"
             >
               {showLog ? t('hideLog') : t('showLog')}
             </button>

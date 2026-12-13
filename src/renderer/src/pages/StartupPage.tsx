@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
+import { chartTooltipProps } from '@/lib/chart-theme'
 import {
   Zap,
   Shield,
@@ -47,14 +48,14 @@ import type { StartupItem, StartupBootTrace } from '@shared/types'
 const impactStyles: Record<StartupItem['impact'], { bg: string; text: string }> = {
   high: { bg: 'var(--risk-irreversible-bg)', text: 'var(--danger)' },
   medium: { bg: 'var(--bg-subtle-2)', text: 'var(--text-primary)' },
-  low: { bg: 'var(--state-ok-bg)', text: 'var(--success)' },
+  low: { bg: 'var(--bg-hover)', text: 'var(--text-primary)' },
   none: { bg: 'var(--bg-subtle-2)', text: 'var(--text-muted)' }
 }
 
 const impactBarColors: Record<string, string> = {
   high: 'var(--danger)',
   medium: 'var(--text-primary)',
-  low: 'var(--success)'
+  low: 'var(--text-primary)'
 }
 
 const sourceKeys: Record<StartupItem['source'], string> = {
@@ -71,7 +72,7 @@ const sourceKeys: Record<StartupItem['source'], string> = {
 }
 
 function safetyScoreColor(score: number): { bg: string; text: string } {
-  if (score >= 8) return { bg: 'var(--state-ok-bg)', text: 'var(--success)' }
+  if (score >= 8) return { bg: 'var(--bg-hover)', text: 'var(--text-primary)' }
   if (score >= 5) return { bg: 'var(--bg-subtle-2)', text: 'var(--text-primary)' }
   if (score >= 3) return { bg: 'var(--risk-high-bg)', text: 'var(--risk-high)' }
   return { bg: 'var(--risk-irreversible-bg)', text: 'var(--danger)' }
@@ -133,7 +134,7 @@ function BootTracePanel({ trace, loading }: { trace: StartupBootTrace | null; lo
         style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
       >
         <div className="flex items-center gap-3">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-700 border-t-amber-500" />
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-zinc-700 border-t-[var(--accent)]" />
           <span className="text-[13px] text-zinc-500">{t('bootTraceAnalyzing')}</span>
         </div>
       </div>
@@ -229,7 +230,7 @@ function BootTracePanel({ trace, loading }: { trace: StartupBootTrace | null; lo
               <span className="font-semibold text-zinc-300">{formatMs(trace.totalBootMs)}</span>
             </span>
             {highCount > 0 && (
-              <span className="text-red-400/80">
+              <span className="text-[var(--danger)]">
                 {highCount === 1
                   ? t('bootTraceHighImpactApp', { count: highCount })
                   : t('bootTraceHighImpactApps', { count: highCount })}
@@ -306,17 +307,7 @@ function BootTracePanel({ trace, loading }: { trace: StartupBootTrace | null; lo
                       tickLine={false}
                     />
                     <Tooltip
-                      cursor={{ fill: 'var(--bg-subtle)' }}
-                      contentStyle={{
-                        background: 'var(--card-bg)',
-                        border: '1px solid var(--border-strong)',
-                        borderRadius: 12,
-                        fontSize: 12,
-                        color: 'var(--text-primary)',
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.4)'
-                      }}
-                      labelStyle={{ color: 'var(--text-primary)' }}
-                      itemStyle={{ color: 'var(--text-secondary)' }}
+                      {...chartTooltipProps}
                       formatter={(value: unknown) => [
                         formatMs(value as number),
                         t('chartTooltipDelay')
@@ -369,16 +360,7 @@ function BootTracePanel({ trace, loading }: { trace: StartupBootTrace | null; lo
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{
-                      background: 'var(--card-bg)',
-                      border: '1px solid var(--border-strong)',
-                      borderRadius: 12,
-                      fontSize: 12,
-                      color: 'var(--text-primary)',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.4)'
-                    }}
-                    labelStyle={{ color: 'var(--text-primary)' }}
-                    itemStyle={{ color: 'var(--text-secondary)' }}
+                    {...chartTooltipProps}
                     formatter={(value: unknown) => [formatMs(value as number), '']}
                   />
                 </PieChart>
@@ -712,7 +694,7 @@ export function StartupPage() {
                     {item.stale && (
                       <span
                         className="flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
-                        style={{ background: 'rgba(244, 244, 245,0.10)', color: '#f4f4f5' }}
+                        style={{ color: '#f4f4f5' }}
                         title={t('staleTooltip')}
                       >
                         <PackageX className="h-3 w-3" strokeWidth={1.8} />
@@ -833,7 +815,7 @@ export function StartupPage() {
                   </button>
                   <button
                     onClick={() => store.getState().setDeleteTarget(item)}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:text-red-400"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:text-[var(--danger)]"
                     style={{ background: 'var(--bg-subtle)' }}
                     title={t('removeButtonTitle', { name: item.displayName })}
                   >

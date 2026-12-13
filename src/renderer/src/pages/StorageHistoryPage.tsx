@@ -135,7 +135,7 @@ export function StorageHistoryPage() {
         </Link>
       </div>
       {error && (
-        <p role="alert" className="rounded-lg border border-red-500 p-3">
+        <p role="alert" className="rounded-lg border border-[var(--danger)] p-3">
           {error}
         </p>
       )}

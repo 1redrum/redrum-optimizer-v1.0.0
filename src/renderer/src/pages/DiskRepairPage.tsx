@@ -138,7 +138,7 @@ export function DiskRepairPage() {
         style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-default)' }}
       >
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" strokeWidth={1.8} />
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" strokeWidth={1.8} />
           <div>
             <p className="text-[13px] font-medium text-zinc-200">{t('repairTitle')}</p>
             <p className="mt-1 text-[12px]" style={{ color: 'var(--text-secondary)' }}>
@@ -155,7 +155,7 @@ export function DiskRepairPage() {
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
         >
           <div className="flex items-center gap-3 mb-3">
-            <RefreshCw className="h-4 w-4 animate-spin text-amber-400" strokeWidth={2} />
+            <RefreshCw className="h-4 w-4 animate-spin text-[var(--accent)]" strokeWidth={2} />
             <span className="text-[13px] font-medium text-zinc-200">
               {repairProgress.tool === 'sfc'
                 ? t('repairProgressSfc')
@@ -198,7 +198,7 @@ export function DiskRepairPage() {
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: 'rgba(244, 244, 245,0.1)' }}
               >
-                <ShieldCheck className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
+                <ShieldCheck className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] font-medium text-zinc-200">{t('dismCardTitle')}</p>
@@ -237,29 +237,35 @@ export function DiskRepairPage() {
             <div
               className="mt-4 rounded-xl px-4 py-3"
               style={{
-                background: dismResult.success ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-                border: `1px solid ${dismResult.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
+                background: dismResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)',
+                border: `1px solid ${dismResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
               }}
             >
               <div className="flex items-center gap-2">
                 {dismResult.success ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" strokeWidth={1.8} />
+                  <CheckCircle2
+                    className="h-4 w-4 text-[var(--text-primary)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : dismResult.needsAdmin ? (
-                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" strokeWidth={1.8} />
+                  <ShieldAlert
+                    className="h-4 w-4 text-[var(--warning)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : (
-                  <XCircle className="h-4 w-4 text-red-400 shrink-0" strokeWidth={1.8} />
+                  <XCircle className="h-4 w-4 text-[var(--danger)] shrink-0" strokeWidth={1.8} />
                 )}
                 <p className="text-[12px] text-zinc-300">{dismResult.summary}</p>
               </div>
               {dismResult.requiresReboot && (
-                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-400">
+                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--accent)]">
                   <AlertTriangle className="h-3 w-3" strokeWidth={2} /> {t('restartRecommended')}
                 </p>
               )}
               {dismResult.log && (
                 <button
                   onClick={() => setShowRepairLog(showRepairLog === 'dism' ? null : 'dism')}
-                  className="mt-2 text-[11px] font-medium text-amber-500 hover:text-amber-400"
+                  className="mt-2 text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   {showRepairLog === 'dism' ? t('hideLog') : t('showLog')}
                 </button>
@@ -287,7 +293,7 @@ export function DiskRepairPage() {
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: 'rgba(244, 244, 245,0.1)' }}
               >
-                <Wrench className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
+                <Wrench className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] font-medium text-zinc-200">{t('sfcCardTitle')}</p>
@@ -326,29 +332,35 @@ export function DiskRepairPage() {
             <div
               className="mt-4 rounded-xl px-4 py-3"
               style={{
-                background: sfcResult.success ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-                border: `1px solid ${sfcResult.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
+                background: sfcResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)',
+                border: `1px solid ${sfcResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
               }}
             >
               <div className="flex items-center gap-2">
                 {sfcResult.success ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" strokeWidth={1.8} />
+                  <CheckCircle2
+                    className="h-4 w-4 text-[var(--text-primary)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : sfcResult.needsAdmin ? (
-                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" strokeWidth={1.8} />
+                  <ShieldAlert
+                    className="h-4 w-4 text-[var(--warning)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : (
-                  <XCircle className="h-4 w-4 text-red-400 shrink-0" strokeWidth={1.8} />
+                  <XCircle className="h-4 w-4 text-[var(--danger)] shrink-0" strokeWidth={1.8} />
                 )}
                 <p className="text-[12px] text-zinc-300">{sfcResult.summary}</p>
               </div>
               {sfcResult.requiresReboot && (
-                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-400">
+                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--accent)]">
                   <AlertTriangle className="h-3 w-3" strokeWidth={2} /> {t('restartRecommended')}
                 </p>
               )}
               {sfcResult.log && (
                 <button
                   onClick={() => setShowRepairLog(showRepairLog === 'sfc' ? null : 'sfc')}
-                  className="mt-2 text-[11px] font-medium text-amber-500 hover:text-amber-400"
+                  className="mt-2 text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   {showRepairLog === 'sfc' ? t('hideLog') : t('showLog')}
                 </button>
@@ -376,7 +388,7 @@ export function DiskRepairPage() {
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: 'rgba(244, 244, 245,0.1)' }}
               >
-                <HardDrive className="h-5 w-5 text-amber-400" strokeWidth={1.8} />
+                <HardDrive className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">
                 <p className="text-[13px] font-medium text-zinc-200">{t('chkdskCardTitle')}</p>
@@ -415,29 +427,35 @@ export function DiskRepairPage() {
             <div
               className="mt-4 rounded-xl px-4 py-3"
               style={{
-                background: chkdskResult.success ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)',
-                border: `1px solid ${chkdskResult.success ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'}`
+                background: chkdskResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)',
+                border: `1px solid ${chkdskResult.success ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
               }}
             >
               <div className="flex items-center gap-2">
                 {chkdskResult.success ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" strokeWidth={1.8} />
+                  <CheckCircle2
+                    className="h-4 w-4 text-[var(--text-primary)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : chkdskResult.needsAdmin ? (
-                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" strokeWidth={1.8} />
+                  <ShieldAlert
+                    className="h-4 w-4 text-[var(--warning)] shrink-0"
+                    strokeWidth={1.8}
+                  />
                 ) : (
-                  <XCircle className="h-4 w-4 text-red-400 shrink-0" strokeWidth={1.8} />
+                  <XCircle className="h-4 w-4 text-[var(--danger)] shrink-0" strokeWidth={1.8} />
                 )}
                 <p className="text-[12px] text-zinc-300">{chkdskResult.summary}</p>
               </div>
               {chkdskResult.requiresReboot && (
-                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-400">
+                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--accent)]">
                   <AlertTriangle className="h-3 w-3" strokeWidth={2} /> {t('restartRecommended')}
                 </p>
               )}
               {chkdskResult.log && (
                 <button
                   onClick={() => setShowRepairLog(showRepairLog === 'chkdsk' ? null : 'chkdsk')}
-                  className="mt-2 text-[11px] font-medium text-amber-500 hover:text-amber-400"
+                  className="mt-2 text-[11px] font-medium text-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   {showRepairLog === 'chkdsk' ? t('hideLog') : t('showLog')}
                 </button>

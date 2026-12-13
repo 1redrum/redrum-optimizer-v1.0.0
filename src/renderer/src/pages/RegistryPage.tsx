@@ -54,20 +54,20 @@ const riskKeyMap: Record<RegistryEntry['risk'], string> = {
 const typeColors: Record<CardType, { bg: string; text: string }> = {
   obsolete: { bg: 'var(--bg-hover)', text: 'var(--text-muted)' },
   invalid: { bg: 'rgba(244, 244, 245,0.1)', text: '#f4f4f5' },
-  orphaned: { bg: 'rgba(59,130,246,0.1)', text: '#3b82f6' },
-  broken: { bg: 'rgba(239,68,68,0.1)', text: '#ef4444' },
-  vulnerability: { bg: 'rgba(168,85,247,0.1)', text: '#a855f7' },
-  privacy: { bg: 'rgba(236,72,153,0.1)', text: '#ec4899' }, // kept for type compat
-  performance: { bg: 'rgba(20,184,166,0.1)', text: '#14b8a6' },
-  network: { bg: 'rgba(99,102,241,0.1)', text: '#6366f1' },
-  service: { bg: 'rgba(251,146,60,0.1)', text: '#fb923c' },
-  task: { bg: 'rgba(163,230,53,0.1)', text: '#a3e635' }
+  orphaned: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  broken: { bg: 'var(--bg-hover)', text: 'var(--danger)' },
+  vulnerability: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  privacy: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' }, // kept for type compat
+  performance: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  network: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  service: { bg: 'rgba(251,146,60,0.1)', text: 'var(--warning)' },
+  task: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' }
 }
 
 const riskColors: Record<RegistryEntry['risk'], string> = {
-  low: '#22c55e',
+  low: 'var(--text-primary)',
   medium: '#f4f4f5',
-  high: '#ef4444'
+  high: 'var(--danger)'
 }
 
 interface CardDef {
@@ -162,7 +162,7 @@ function HealthRing({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={isComplete ? '#22c55e' : color}
+          stroke={isComplete ? 'var(--text-primary)' : color}
           strokeWidth={3}
           strokeDasharray={circumference}
           strokeDashoffset={offset}
@@ -172,7 +172,7 @@ function HealthRing({
       </svg>
       <span
         className="absolute text-[10px] font-bold"
-        style={{ color: isComplete ? '#22c55e' : color }}
+        style={{ color: isComplete ? 'var(--text-primary)' : color }}
       >
         {isComplete ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : `${percent}%`}
       </span>
@@ -367,9 +367,9 @@ function RegistryPageContent() {
         className="mb-5 flex items-center gap-3 rounded-2xl px-5 py-4"
         style={{ background: 'var(--accent-muted-bg)', border: '1px solid var(--accent-muted-bg)' }}
       >
-        <Shield className="h-5 w-5 shrink-0 text-amber-500" strokeWidth={1.8} />
+        <Shield className="h-5 w-5 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
         <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-          <span className="font-semibold text-amber-500">{t('advancedFeatureLabel')}</span> —{' '}
+          <span className="font-semibold text-[var(--accent)]">{t('advancedFeatureLabel')}</span> —{' '}
           {t('advancedFeatureDescription')}
         </p>
       </div>
@@ -388,8 +388,8 @@ function RegistryPageContent() {
           </div>
           <button
             onClick={handleScanCancel}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-medium text-red-400 transition-all hover:text-red-300"
-            style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' }}
+            className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-medium text-[var(--danger)] transition-all hover:text-[var(--danger)]"
+            style={{ background: 'var(--bg-hover)', border: '1px solid var(--border-strong)' }}
           >
             <StopCircle className="h-3.5 w-3.5" strokeWidth={2} /> {t('cancelButton')}
           </button>
@@ -404,7 +404,7 @@ function RegistryPageContent() {
         >
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-amber-400" />
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
               <span className="text-[13px] font-medium text-zinc-200">{t('fixingEntries')}</span>
             </div>
             <span className="font-mono text-[12px]" style={{ color: 'var(--text-secondary)' }}>
@@ -429,10 +429,10 @@ function RegistryPageContent() {
             </p>
             <button
               onClick={handleFixCancel}
-              className="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-red-400 transition-all hover:text-red-300"
+              className="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[var(--danger)] transition-all hover:text-[var(--danger)]"
               style={{
-                background: 'rgba(239,68,68,0.08)',
-                border: '1px solid rgba(239,68,68,0.15)'
+                background: 'var(--bg-hover)',
+                border: '1px solid var(--border-strong)'
               }}
             >
               <StopCircle className="h-3 w-3" strokeWidth={2} /> {t('cancelButton')}
@@ -445,22 +445,22 @@ function RegistryPageContent() {
         <div
           className="mb-5 overflow-hidden rounded-2xl"
           style={{
-            border: `1px solid ${fixResult.failed > 0 ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'}`
+            border: `1px solid ${fixResult.failed > 0 ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
           }}
         >
           <div
             className="flex items-center gap-3 p-4"
             style={{
-              background: fixResult.failed > 0 ? 'rgba(239,68,68,0.04)' : 'rgba(34,197,94,0.06)'
+              background: fixResult.failed > 0 ? 'var(--bg-hover)' : 'var(--bg-hover)'
             }}
           >
-            <CheckCircle2 className="h-5 w-5 text-green-500" strokeWidth={1.8} />
+            <CheckCircle2 className="h-5 w-5 text-[var(--text-primary)]" strokeWidth={1.8} />
             <p className="flex-1 text-[13px] text-zinc-200">
               {t('fixedEntries', { count: fixResult.fixed })}
               {fixResult.failed > 0 && (
                 <button
                   onClick={() => useRegistryStore.getState().setShowFailures(!showFailures)}
-                  className="ml-2 text-red-400 underline decoration-red-400/30 hover:decoration-red-400 transition-colors"
+                  className="ml-2 text-[var(--danger)] underline decoration-[var(--danger)] hover:decoration-[var(--danger)] transition-colors"
                 >
                   {t('failedCount', { count: fixResult.failed })} —{' '}
                   {showFailures ? t('failedHideDetails') : t('failedShowDetails')}
@@ -479,10 +479,10 @@ function RegistryPageContent() {
                       i < fixResult.failures.length - 1 ? '1px solid var(--bg-subtle)' : 'none'
                   }}
                 >
-                  <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400" />
+                  <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--danger)]" />
                   <div className="min-w-0">
                     <p className="text-[12px] text-zinc-300">{f.issue}</p>
-                    <p className="mt-0.5 text-[11px] text-red-400/80">{f.reason}</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--danger)]">{f.reason}</p>
                   </div>
                 </div>
               ))}
@@ -541,7 +541,7 @@ function RegistryPageContent() {
                 key={cardIndex}
                 className="overflow-hidden rounded-2xl"
                 style={{
-                  border: `1px solid ${isClean ? 'rgba(34,197,94,0.15)' : allSelected ? color.text + '20' : 'var(--border-default)'}`,
+                  border: `1px solid ${isClean ? 'var(--bg-hover)' : allSelected ? color.text + '20' : 'var(--border-default)'}`,
                   opacity: fixing ? 0.5 : 1,
                   pointerEvents: fixing ? 'none' : 'auto'
                 }}
@@ -551,7 +551,7 @@ function RegistryPageContent() {
                   className="flex items-center gap-4 px-5 py-4"
                   style={{
                     background: isClean
-                      ? 'rgba(34,197,94,0.03)'
+                      ? 'var(--bg-hover)'
                       : allSelected
                         ? color.bg
                         : 'var(--bg-subtle)'
@@ -578,7 +578,7 @@ function RegistryPageContent() {
                       {isClean ? (
                         <span
                           className="rounded-full px-2 py-0.5 text-[11px] font-medium"
-                          style={{ background: 'rgba(34,197,94,0.1)', color: '#22c55e' }}
+                          style={{ color: 'var(--text-primary)' }}
                         >
                           {t('allClear')}
                         </span>
@@ -598,7 +598,7 @@ function RegistryPageContent() {
                           {highRiskCount > 0 && (
                             <span
                               className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                              style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}
+                              style={{ color: 'var(--danger)' }}
                             >
                               {t('highRisk', { count: highRiskCount })}
                             </span>
@@ -606,7 +606,7 @@ function RegistryPageContent() {
                           {mediumRiskCount > 0 && highRiskCount === 0 && (
                             <span
                               className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                              style={{ background: 'rgba(244, 244, 245,0.1)', color: '#f4f4f5' }}
+                              style={{ color: '#f4f4f5' }}
                             >
                               {t('mediumRisk', { count: mediumRiskCount })}
                             </span>
@@ -621,10 +621,10 @@ function RegistryPageContent() {
                           style={{
                             color:
                               healthPercent! >= 80
-                                ? '#22c55e'
+                                ? 'var(--text-primary)'
                                 : healthPercent! >= 50
                                   ? '#f4f4f5'
-                                  : '#ef4444'
+                                  : 'var(--danger)'
                           }}
                         >
                           {' '}
@@ -676,9 +676,9 @@ function RegistryPageContent() {
                   {isClean && (
                     <div
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-                      style={{ background: 'rgba(34,197,94,0.1)' }}
+                      style={{ background: 'var(--bg-hover)' }}
                     >
-                      <Check className="h-4 w-4 text-green-500" strokeWidth={2.5} />
+                      <Check className="h-4 w-4 text-[var(--text-primary)]" strokeWidth={2.5} />
                     </div>
                   )}
                 </div>
@@ -706,7 +706,7 @@ function RegistryPageContent() {
                             type="checkbox"
                             checked={entry.selected}
                             readOnly
-                            className="pointer-events-none accent-amber-500"
+                            className="pointer-events-none accent-[var(--accent)]"
                           />
                         </div>
                         <div className="flex-1 min-w-0">

@@ -195,9 +195,9 @@ export function OptimizerPage() {
           fix belong here.
         */}
         {!elevated && tweaks.some((x) => x.requiresAdmin) && (
-          <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2.5">
+          <div className="flex items-start gap-2.5">
             <Shield size={15} className="mt-0.5 shrink-0 text-[var(--warning)]" aria-hidden />
-            <p className="text-xs text-[var(--text-muted)]">{t('notElevated')}</p>
+            <p className="text-xs text-[var(--warning)]">{t('notElevated')}</p>
           </div>
         )}
 

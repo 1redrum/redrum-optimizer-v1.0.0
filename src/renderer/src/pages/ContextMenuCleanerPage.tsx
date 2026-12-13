@@ -36,18 +36,18 @@ import type {
 const WIN11_NOTICE_KEY = 'kudu.contextMenu.win11Notice.dismissed'
 
 const SOURCE_PILL_COLOR: Record<ContextMenuSource, { bg: string; text: string }> = {
-  '7-Zip': { bg: 'rgba(59,130,246,0.10)', text: '#60a5fa' },
-  WinRAR: { bg: 'rgba(168,85,247,0.10)', text: '#c084fc' },
-  OneDrive: { bg: 'rgba(14,165,233,0.10)', text: '#38bdf8' },
-  'Notepad++': { bg: 'rgba(34,197,94,0.10)', text: '#4ade80' },
-  VSCode: { bg: 'rgba(99,102,241,0.10)', text: '#818cf8' },
-  Defender: { bg: 'rgba(34,197,94,0.10)', text: '#22c55e' },
-  Git: { bg: 'rgba(244,114,22,0.10)', text: '#fb923c' },
-  Dropbox: { bg: 'rgba(59,130,246,0.10)', text: '#60a5fa' },
-  'Google Drive': { bg: 'rgba(244, 244, 245,0.10)', text: '#ffffff' },
-  PowerToys: { bg: 'rgba(168,85,247,0.10)', text: '#c084fc' },
-  Microsoft: { bg: 'rgba(20,184,166,0.10)', text: '#2dd4bf' },
-  Windows: { bg: 'rgba(20,184,166,0.10)', text: '#2dd4bf' },
+  '7-Zip': { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  WinRAR: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  OneDrive: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  'Notepad++': { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  VSCode: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  Defender: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  Git: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  Dropbox: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  'Google Drive': { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  PowerToys: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  Microsoft: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  Windows: { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
   Unknown: { bg: 'var(--bg-hover)', text: 'var(--text-muted)' }
 }
 
@@ -57,14 +57,14 @@ const SOURCE_PILL_COLOR: Record<ContextMenuSource, { bg: string; text: string }>
 const HIDDEN_SOURCES: ReadonlySet<ContextMenuSource> = new Set(['Microsoft', 'Windows', 'Defender'])
 
 const GROUP_PALETTE: ReadonlyArray<{ bg: string; text: string }> = [
-  { bg: 'rgba(59,130,246,0.10)', text: '#60a5fa' },
-  { bg: 'rgba(168,85,247,0.10)', text: '#c084fc' },
-  { bg: 'rgba(14,165,233,0.10)', text: '#38bdf8' },
-  { bg: 'rgba(34,197,94,0.10)', text: '#4ade80' },
-  { bg: 'rgba(99,102,241,0.10)', text: '#818cf8' },
-  { bg: 'rgba(244,114,22,0.10)', text: '#fb923c' },
-  { bg: 'rgba(244, 244, 245,0.10)', text: '#ffffff' },
-  { bg: 'rgba(20,184,166,0.10)', text: '#2dd4bf' }
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' },
+  { bg: 'var(--bg-hover)', text: 'var(--text-secondary)' }
 ]
 
 function colorForBinary(name: string): { bg: string; text: string } {
@@ -306,16 +306,10 @@ function ContextMenuCleanerPageContent() {
       />
 
       {showWin11 && (
-        <div
-          className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4"
-          style={{
-            background: 'var(--accent-muted-bg)',
-            border: '1px solid var(--accent-muted-bg)'
-          }}
-        >
-          <Shield className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" strokeWidth={1.8} />
+        <div className="mb-5 flex items-start gap-3 rounded-2xl px-5 py-4">
+          <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
           <div className="flex-1 text-[12px]">
-            <p className="font-semibold text-amber-500">{t('win11NoticeTitle')}</p>
+            <p className="font-semibold text-[var(--accent)]">{t('win11NoticeTitle')}</p>
             <p className="mt-0.5" style={{ color: 'var(--text-muted)' }}>
               {t('win11NoticeBody')}
             </p>
@@ -345,8 +339,8 @@ function ContextMenuCleanerPageContent() {
           </div>
           <button
             onClick={handleScanCancel}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-medium text-red-400 transition-all hover:text-red-300"
-            style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.15)' }}
+            className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[12px] font-medium text-[var(--danger)] transition-all hover:text-[var(--danger)]"
+            style={{ background: 'var(--bg-hover)', border: '1px solid var(--border-strong)' }}
           >
             <StopCircle className="h-3.5 w-3.5" strokeWidth={2} /> {t('cancelButton')}
           </button>
@@ -359,7 +353,7 @@ function ContextMenuCleanerPageContent() {
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-default)' }}
         >
           <div className="mb-3 flex items-center gap-2.5">
-            <Loader2 className="h-4 w-4 animate-spin text-amber-400" />
+            <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
             <span className="text-[13px] font-medium text-zinc-200">{t('applyingTitle')}</span>
             <span
               className="ml-auto font-mono text-[12px]"
@@ -390,16 +384,16 @@ function ContextMenuCleanerPageContent() {
         <div
           className="mb-5 overflow-hidden rounded-2xl"
           style={{
-            border: `1px solid ${applyResult.failed > 0 ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'}`
+            border: `1px solid ${applyResult.failed > 0 ? 'var(--bg-hover)' : 'var(--bg-hover)'}`
           }}
         >
           <div
             className="flex items-center gap-3 p-4"
             style={{
-              background: applyResult.failed > 0 ? 'rgba(239,68,68,0.04)' : 'rgba(34,197,94,0.06)'
+              background: applyResult.failed > 0 ? 'var(--bg-hover)' : 'var(--bg-hover)'
             }}
           >
-            <CheckCircle2 className="h-5 w-5 text-green-500" strokeWidth={1.8} />
+            <CheckCircle2 className="h-5 w-5 text-[var(--text-primary)]" strokeWidth={1.8} />
             <p className="flex-1 text-[13px] text-zinc-200">
               {applyResult.succeeded === 1
                 ? t('applyDoneSuccess', { count: applyResult.succeeded })
@@ -407,7 +401,7 @@ function ContextMenuCleanerPageContent() {
               {applyResult.failed > 0 && (
                 <button
                   onClick={() => useContextMenuStore.getState().setShowErrors(!showErrors)}
-                  className="ml-2 text-red-400 underline decoration-red-400/30 hover:decoration-red-400 transition-colors"
+                  className="ml-2 text-[var(--danger)] underline decoration-[var(--danger)] hover:decoration-[var(--danger)] transition-colors"
                 >
                   {t('applyDoneFailureCount', { count: applyResult.failed })} —{' '}
                   {showErrors ? t('applyHideFailures') : t('applyShowFailures')}
@@ -426,10 +420,10 @@ function ContextMenuCleanerPageContent() {
                       i < applyResult.errors.length - 1 ? '1px solid var(--bg-subtle)' : 'none'
                   }}
                 >
-                  <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400" />
+                  <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--danger)]" />
                   <div className="min-w-0">
                     <p className="text-[12px] text-zinc-300">{err.displayName}</p>
-                    <p className="mt-0.5 text-[11px] text-red-400/80">{err.reason}</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--danger)]">{err.reason}</p>
                   </div>
                 </div>
               ))}
@@ -606,15 +600,15 @@ function ContextMenuCleanerPageContent() {
           </button>
           <button
             onClick={() => handleApply('enable')}
-            className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-medium text-emerald-400 transition-colors"
-            style={{ background: 'rgba(34,197,94,0.08)' }}
+            className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-medium text-[var(--text-primary)] transition-colors"
+            style={{ background: 'var(--bg-hover)' }}
           >
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} /> {t('enableSelected')}
           </button>
           <button
             onClick={() => setPendingDelete(buildRequests('delete'))}
-            className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-medium text-red-400 transition-colors"
-            style={{ background: 'rgba(239,68,68,0.08)' }}
+            className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-medium text-[var(--danger)] transition-colors"
+            style={{ background: 'var(--bg-hover)' }}
           >
             <Trash2 className="h-3.5 w-3.5" strokeWidth={2} /> {t('deleteSelected')}
           </button>
@@ -622,18 +616,12 @@ function ContextMenuCleanerPageContent() {
       )}
 
       {requiresAdminInSelection && selectedCount > 0 && !applying && (
-        <div
-          className="mb-3 flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-[12px]"
-          style={{
-            background: 'rgba(244, 244, 245,0.06)',
-            border: '1px solid rgba(244, 244, 245,0.18)'
-          }}
-        >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" strokeWidth={1.8} />
+        <div className="mb-3 flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-[12px]">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--warning)]" strokeWidth={1.8} />
           <span className="flex-1 text-zinc-300">{t('elevationPrompt')}</span>
           <button
             onClick={() => window.kudu.elevationRelaunch?.().catch(() => {})}
-            className="rounded-md px-3 py-1 text-[11px] font-medium text-amber-400"
+            className="rounded-md px-3 py-1 text-[11px] font-medium text-[var(--accent)]"
             style={{ background: 'rgba(244, 244, 245,0.10)' }}
           >
             {t('elevationRelaunch')}
@@ -744,7 +732,7 @@ function EntryRow({ entry, isLast, onToggle, onAction }: EntryRowProps) {
           checked={entry.selected}
           disabled={entry.protected}
           onChange={onToggle}
-          className="accent-amber-500"
+          className="accent-[var(--accent)]"
           aria-label={`select ${entry.displayName}`}
         />
       </div>
@@ -779,7 +767,7 @@ function EntryRow({ entry, isLast, onToggle, onAction }: EntryRowProps) {
             <span
               title={t('adminTooltip')}
               className="rounded px-1.5 py-0.5 text-[10px] font-medium"
-              style={{ background: 'rgba(244, 244, 245,0.10)', color: '#f4f4f5' }}
+              style={{ color: '#f4f4f5' }}
             >
               {t('adminBadge')}
             </span>
@@ -798,8 +786,8 @@ function EntryRow({ entry, isLast, onToggle, onAction }: EntryRowProps) {
         <span
           className="rounded-md px-2 py-0.5 text-[11px] font-medium"
           style={{
-            background: entry.status === 'enabled' ? 'rgba(34,197,94,0.10)' : 'var(--bg-hover)',
-            color: entry.status === 'enabled' ? '#22c55e' : 'var(--text-muted)'
+            background: entry.status === 'enabled' ? 'var(--bg-hover)' : 'var(--bg-hover)',
+            color: entry.status === 'enabled' ? 'var(--text-primary)' : 'var(--text-muted)'
           }}
         >
           {entry.status === 'enabled' ? t('statusEnabled') : t('statusDisabled')}
@@ -833,18 +821,18 @@ function EntryRow({ entry, isLast, onToggle, onAction }: EntryRowProps) {
                 onClick={() => onAction('enable')}
                 title={t('actionEnable')}
                 className="flex h-7 w-7 items-center justify-center rounded-md transition-colors"
-                style={{ background: 'rgba(34,197,94,0.10)' }}
+                style={{ background: 'var(--bg-hover)' }}
               >
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2} />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--text-primary)]" strokeWidth={2} />
               </button>
             )}
             <button
               onClick={() => onAction('delete')}
               title={t('actionDelete')}
               className="flex h-7 w-7 items-center justify-center rounded-md transition-colors"
-              style={{ background: 'rgba(239,68,68,0.08)' }}
+              style={{ background: 'var(--bg-hover)' }}
             >
-              <Trash2 className="h-3.5 w-3.5 text-red-400" strokeWidth={2} />
+              <Trash2 className="h-3.5 w-3.5 text-[var(--danger)]" strokeWidth={2} />
             </button>
           </div>
         )}

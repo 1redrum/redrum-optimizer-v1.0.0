@@ -23,18 +23,18 @@ const variantConfig = {
     iconBg: 'var(--accent-muted-bg)',
     iconColor: 'var(--accent)',
     accentLine: 'var(--accent-muted-border)',
-    glowClass: 'glow-amber'
+    glowClass: ''
   },
   success: {
-    iconBg: 'color-mix(in srgb, var(--success), transparent 88%)',
-    iconColor: 'var(--success)',
-    accentLine: 'color-mix(in srgb, var(--success), transparent 58%)',
-    glowClass: 'glow-green'
+    iconBg: 'var(--bg-hover)',
+    iconColor: 'var(--text-primary)',
+    accentLine: 'var(--border-medium)',
+    glowClass: ''
   },
   danger: {
-    iconBg: 'color-mix(in srgb, var(--danger), transparent 88%)',
+    iconBg: 'var(--bg-hover)',
     iconColor: 'var(--danger)',
-    accentLine: 'color-mix(in srgb, var(--danger), transparent 64%)',
+    accentLine: 'var(--border-medium)',
     glowClass: ''
   }
 }

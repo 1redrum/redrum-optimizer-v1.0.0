@@ -122,11 +122,7 @@ export function EmptyFolderCleanerPage() {
       {/* Protected note */}
       <div
         className="mb-4 flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-[12px]"
-        style={{
-          background: 'rgba(34,197,94,0.06)',
-          color: '#6ee7b7',
-          border: '1px solid rgba(34,197,94,0.1)'
-        }}
+        style={{ color: 'var(--text-primary)' }}
       >
         <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.8} />
         {t('protectedNote')}
@@ -163,7 +159,7 @@ export function EmptyFolderCleanerPage() {
           <button
             onClick={handleCancel}
             className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-medium transition-colors"
-            style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}
+            style={{ background: 'var(--bg-hover)', color: 'var(--danger)' }}
           >
             <X className="h-4 w-4" strokeWidth={2} />
             {t('cancelScan')}
@@ -174,7 +170,7 @@ export function EmptyFolderCleanerPage() {
           onClick={() => setShowSettings((s) => !s)}
           className={cn(
             'ml-auto flex items-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors',
-            showSettings ? 'text-amber-400' : 'text-zinc-500 hover:text-zinc-300'
+            showSettings ? 'text-[var(--accent)]' : 'text-zinc-500 hover:text-zinc-300'
           )}
         >
           <Settings2 className="h-4 w-4" strokeWidth={1.8} />
@@ -335,7 +331,7 @@ export function EmptyFolderCleanerPage() {
                     onClick={() => store.setDeleteMode('recycle')}
                     className={cn(
                       'px-3 py-1.5 text-[12px] font-medium transition-colors',
-                      store.deleteMode === 'recycle' ? 'text-amber-400' : 'text-zinc-500'
+                      store.deleteMode === 'recycle' ? 'text-[var(--accent)]' : 'text-zinc-500'
                     )}
                     style={
                       store.deleteMode === 'recycle'
@@ -349,11 +345,11 @@ export function EmptyFolderCleanerPage() {
                     onClick={() => store.setDeleteMode('permanent')}
                     className={cn(
                       'px-3 py-1.5 text-[12px] font-medium transition-colors',
-                      store.deleteMode === 'permanent' ? 'text-red-400' : 'text-zinc-500'
+                      store.deleteMode === 'permanent' ? 'text-[var(--danger)]' : 'text-zinc-500'
                     )}
                     style={
                       store.deleteMode === 'permanent'
-                        ? { background: 'rgba(239,68,68,0.1)' }
+                        ? { background: 'var(--bg-hover)' }
                         : undefined
                     }
                   >
@@ -379,9 +375,9 @@ export function EmptyFolderCleanerPage() {
                     style={{
                       background:
                         store.deleteMode === 'permanent'
-                          ? 'rgba(239,68,68,0.12)'
+                          ? 'var(--bg-hover)'
                           : 'rgba(244, 244, 245,0.12)',
-                      color: store.deleteMode === 'permanent' ? '#ef4444' : 'var(--accent)'
+                      color: store.deleteMode === 'permanent' ? 'var(--danger)' : 'var(--accent)'
                     }}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -405,7 +401,7 @@ export function EmptyFolderCleanerPage() {
                       type="checkbox"
                       checked={store.selectedPaths.has(folder.path)}
                       onChange={() => store.togglePath(folder.path)}
-                      className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded accent-amber-500"
+                      className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded accent-[var(--accent)]"
                     />
                     <FolderX
                       className="h-4 w-4 shrink-0"
@@ -450,7 +446,7 @@ export function EmptyFolderCleanerPage() {
           className="mb-5 flex items-center gap-3 rounded-2xl p-5"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}
         >
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-transparent" />
           <span className="text-[13px] font-medium text-white">{t('deleting')}</span>
         </div>
       )}

@@ -143,7 +143,7 @@ export function FileShredderPage() {
               <button
                 onClick={() => setShowConfirm(true)}
                 className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-colors"
-                style={{ background: 'rgba(239,68,68,0.12)', color: '#ef4444' }}
+                style={{ background: 'var(--bg-hover)', color: 'var(--danger)' }}
               >
                 <ShieldAlert className="h-4 w-4" strokeWidth={2} />
                 {store.entries.length === 1
@@ -159,7 +159,7 @@ export function FileShredderPage() {
               <button
                 onClick={handleCancel}
                 className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-medium transition-colors"
-                style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444' }}
+                style={{ background: 'var(--bg-hover)', color: 'var(--danger)' }}
               >
                 <X className="h-4 w-4" strokeWidth={2} />
                 {t('cancelShred')}
@@ -183,7 +183,7 @@ export function FileShredderPage() {
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
-                  background: '#ef4444',
+                  background: 'var(--bg-hover)',
                   width: `${Math.min(100, store.progress.progress)}%`
                 }}
               />
@@ -304,7 +304,7 @@ export function FileShredderPage() {
                 </button>
                 <button
                   onClick={() => store.removeEntry(entry.path)}
-                  className="shrink-0 text-zinc-600 hover:text-red-400"
+                  className="shrink-0 text-zinc-600 hover:text-[var(--danger)]"
                   title={t('remove')}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -352,7 +352,7 @@ function StatCard({ label, value, accent }: { label: string; value: string; acce
       </div>
       <div
         className="mt-1 text-[18px] font-bold"
-        style={{ color: accent ? '#ef4444' : 'var(--text-primary)' }}
+        style={{ color: accent ? 'var(--danger)' : 'var(--text-primary)' }}
       >
         {value}
       </div>

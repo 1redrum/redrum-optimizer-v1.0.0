@@ -26,17 +26,15 @@ export function RiskBadge({ risk, compact }: { risk: TweakRisk; compact?: boolea
   const style = STYLES[risk]
   const Icon = style.icon
   // Read from the theme rather than held here, so the badge follows light
-  // and dark instead of being legible in only one of them.
-  const colors = {
-    background: `var(--risk-${style.token}-bg)`,
-    color: `var(--risk-${style.token})`,
-    borderColor: `var(--risk-${style.token}-border)`
-  }
+  // and dark instead of being legible in only one of them. The level is carried
+  // by the icon, the word and the text colour alone: the tinted pill behind it
+  // was one more coloured rectangle in a UI that had too many.
+  const colors = { color: `var(--risk-${style.token})` }
   const label = t(`risk.${risk}`)
 
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
+      className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium"
       style={colors}
       // The title carries the consequence, not a repeat of the label — a tooltip
       // that says "High: high" is worse than no tooltip.
