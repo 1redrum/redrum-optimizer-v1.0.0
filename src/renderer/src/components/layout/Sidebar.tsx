@@ -19,10 +19,6 @@ import {
   Gamepad2,
   RotateCcw,
   ChevronRight,
-  CopyCheck,
-  FileUp,
-  FolderX,
-  ShieldAlert as ShieldAlertIcon,
   Wrench,
   Eraser,
   Cpu,
@@ -52,7 +48,7 @@ interface SubItemDef {
   path: string
   badge?: boolean
   cloudTier?: 'basic' | 'pro'
-  section?: 'storageOverview' | 'storageFileCleanup' | 'storageDiskCare'
+  section?: 'storageOverview' | 'storageDiskCare'
 }
 
 interface NavItemDef {
@@ -196,37 +192,6 @@ const navGroups: NavGroup[] = [
             labelKey: 'disk:storage.title',
             label: 'Storage History',
             path: '/storage-history'
-          },
-          {
-            icon: FileUp,
-            labelKey: 'downloads:pageTitle',
-            label: 'Downloads Review',
-            path: '/downloads',
-            section: 'storageFileCleanup'
-          },
-          {
-            icon: CopyCheck,
-            labelKey: 'duplicates:pageTitle',
-            label: 'Duplicate Finder',
-            path: '/duplicates'
-          },
-          {
-            icon: FileUp,
-            labelKey: 'largeFiles:pageTitle',
-            label: 'Large File Finder',
-            path: '/large-files'
-          },
-          {
-            icon: FolderX,
-            labelKey: 'emptyFolders:pageTitle',
-            label: 'Empty Folder Cleaner',
-            path: '/empty-folders'
-          },
-          {
-            icon: ShieldAlertIcon,
-            labelKey: 'fileShredder:pageTitle',
-            label: 'File Shredder',
-            path: '/file-shredder'
           },
           {
             icon: Wrench,

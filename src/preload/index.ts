@@ -1,4 +1,3 @@
-import type { DownloadsScanResult, DownloadsTrashResult } from '../shared/downloads-review'
 import type {
   CustomFolder,
   CustomFolderScan,
@@ -82,23 +81,6 @@ import type {
   FileTypeInfo,
   CloudActionEntry,
   ThreatSnapshot,
-  DuplicateScanOptions,
-  DuplicateScanResult,
-  DuplicateScanProgress,
-  DuplicateDeleteMode,
-  DuplicateDeleteResult,
-  ShredderEntry,
-  ShredderProgress,
-  ShredderResult,
-  LargeFileScanOptions,
-  LargeFileScanResult,
-  LargeFileScanProgress,
-  LargeFileDeleteMode,
-  LargeFileDeleteResult,
-  EmptyFolderScanOptions,
-  EmptyFolderScanResult,
-  EmptyFolderScanProgress,
-  EmptyFolderDeleteResult,
   GameModeConfig,
   GameModeActivateResult,
   GameModeDeactivateResult,
@@ -806,86 +788,6 @@ const api = {
       cidrs: number
     } | null
   }> => ipcRenderer.invoke(IPC.CLOUD_GET_STATUS),
-
-  // Duplicate Finder
-  duplicatesSelectDir: (): Promise<string | null> => ipcRenderer.invoke(IPC.DUPLICATES_SELECT_DIR),
-  duplicatesScan: (options: DuplicateScanOptions): Promise<DuplicateScanResult> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_SCAN, options),
-  duplicatesCancel: (): Promise<void> => ipcRenderer.invoke(IPC.DUPLICATES_CANCEL),
-  duplicatesDelete: (paths: string[], mode: DuplicateDeleteMode): Promise<DuplicateDeleteResult> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_DELETE, paths, mode),
-  duplicatesOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.DUPLICATES_OPEN_LOCATION, filePath),
-  onDuplicatesProgress: (callback: (data: DuplicateScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: DuplicateScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.DUPLICATES_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.DUPLICATES_PROGRESS, handler)
-    }
-  },
-
-  // Large File Finder
-  largeFilesSelectDir: (): Promise<string | null> => ipcRenderer.invoke(IPC.LARGE_FILES_SELECT_DIR),
-  largeFilesScan: (options: LargeFileScanOptions): Promise<LargeFileScanResult> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_SCAN, options),
-  largeFilesCancel: (): Promise<void> => ipcRenderer.invoke(IPC.LARGE_FILES_CANCEL),
-  largeFilesDelete: (paths: string[], mode: LargeFileDeleteMode): Promise<LargeFileDeleteResult> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_DELETE, paths, mode),
-  largeFilesOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.LARGE_FILES_OPEN_LOCATION, filePath),
-  onLargeFilesProgress: (callback: (data: LargeFileScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: LargeFileScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.LARGE_FILES_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.LARGE_FILES_PROGRESS, handler)
-    }
-  },
-
-  // Downloads Review
-  downloadsScan: (): Promise<DownloadsScanResult> => ipcRenderer.invoke(IPC.DOWNLOADS_SCAN),
-  downloadsTrash: (scanId: string, ids: string[]): Promise<DownloadsTrashResult> =>
-    ipcRenderer.invoke(IPC.DOWNLOADS_TRASH, scanId, ids),
-  downloadsReveal: (scanId: string, id: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.DOWNLOADS_REVEAL, scanId, id),
-
-  // Empty Folder Cleaner
-  emptyFoldersSelectDir: (): Promise<string | null> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_SELECT_DIR),
-  emptyFoldersScan: (options: EmptyFolderScanOptions): Promise<EmptyFolderScanResult> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_SCAN, options),
-  emptyFoldersCancel: (): Promise<void> => ipcRenderer.invoke(IPC.EMPTY_FOLDERS_CANCEL),
-  emptyFoldersDelete: (paths: string[], mode: string): Promise<EmptyFolderDeleteResult> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_DELETE, paths, mode),
-  emptyFoldersOpenLocation: (folderPath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.EMPTY_FOLDERS_OPEN_LOCATION, folderPath),
-  onEmptyFoldersProgress: (callback: (data: EmptyFolderScanProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: EmptyFolderScanProgress) =>
-      callback(data)
-    ipcRenderer.on(IPC.EMPTY_FOLDERS_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.EMPTY_FOLDERS_PROGRESS, handler)
-    }
-  },
-
-  // File Shredder
-  shredderSelectFiles: (): Promise<ShredderEntry[]> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SELECT_FILES),
-  shredderSelectFolders: (): Promise<ShredderEntry[]> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SELECT_FOLDERS),
-  shredderShred: (paths: string[]): Promise<ShredderResult> =>
-    ipcRenderer.invoke(IPC.SHREDDER_SHRED, paths),
-  shredderCancel: (): Promise<void> => ipcRenderer.invoke(IPC.SHREDDER_CANCEL),
-  shredderOpenLocation: (filePath: string): Promise<void> =>
-    ipcRenderer.invoke(IPC.SHREDDER_OPEN_LOCATION, filePath),
-  onShredderProgress: (callback: (data: ShredderProgress) => void) => {
-    const handler = (_event: Electron.IpcRendererEvent, data: ShredderProgress) => callback(data)
-    ipcRenderer.on(IPC.SHREDDER_PROGRESS, handler)
-    return () => {
-      ipcRenderer.removeListener(IPC.SHREDDER_PROGRESS, handler)
-    }
-  },
 
   // Threat Monitor
   threatMonitorGetSnapshot: (): Promise<ThreatSnapshot | null> =>

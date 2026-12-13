@@ -1,4 +1,3 @@
-import { registerDownloadsReviewIpc } from './downloads-review.ipc'
 import { registerCustomFoldersIpc } from './custom-folders.ipc'
 import { registerAppSpaceIpc } from './app-space.ipc'
 import { registerAppPrivacyIpc } from './app-privacy.ipc'
@@ -25,7 +24,6 @@ import { registerDebloaterIpc } from './debloater.ipc'
 import { registerTweaksIpc } from './tweaks.ipc'
 import { registerDiskAnalyzerIpc } from './disk-analyzer.ipc'
 import { registerDiskTrimIpc } from './disk-trim.ipc'
-import { registerDuplicateFinderIpc } from './duplicate-finder.ipc'
 import { registerNetworkCleanupIpc } from './network-cleanup.ipc'
 import { registerMalwareScannerIpc } from './malware-scanner.ipc'
 import { registerPrivacyShieldIpc } from './privacy-shield.ipc'
@@ -44,9 +42,6 @@ import { registerPrivacyTracesIpc } from './privacy-traces.ipc'
 import { showOpenDialog } from './open-dialog'
 import { registerDatabaseOptimizerIpc } from './database-optimizer.ipc'
 import { registerCloudAgentIpc } from './cloud-agent.ipc'
-import { registerLargeFileFinderIpc } from './large-file-finder.ipc'
-import { registerEmptyFolderCleanerIpc } from './empty-folder-cleaner.ipc'
-import { registerFileShredderIpc } from './file-shredder.ipc'
 import { registerGameModeIpc, refreshGameDetector } from './game-mode.ipc'
 import { registerCveScannerIpc } from './cve-scanner.ipc'
 import { registerBreachMonitorIpc } from './breach-monitor.ipc'
@@ -106,7 +101,6 @@ function currentUserName(): string | undefined {
 
 export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerCustomFoldersIpc(getWindow)
-  registerDownloadsReviewIpc()
   registerAppSpaceIpc()
   registerAppPrivacyIpc()
   registerRecoveryIpc()
@@ -128,9 +122,6 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerStorageHistoryIpc(getWindow)
   registerDiskAnalyzerIpc(getWindow)
   registerDiskTrimIpc(getWindow)
-  registerDuplicateFinderIpc(getWindow)
-  registerLargeFileFinderIpc(getWindow)
-  registerEmptyFolderCleanerIpc(getWindow)
   registerNetworkCleanupIpc()
   registerMalwareScannerIpc(getWindow)
   registerUninstallLeftoversIpc(getWindow)
@@ -148,7 +139,6 @@ export function registerCleanerIpc(getWindow: WindowGetter): void {
   registerBreachMonitorIpc()
   registerStartupSafetyIpc()
   registerProgramSafetyIpc()
-  registerFileShredderIpc(getWindow)
   registerGameModeIpc(getWindow)
 
   // Cleaner: open file/folder location in system file manager

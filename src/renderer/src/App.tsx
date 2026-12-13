@@ -1,4 +1,3 @@
-import { DownloadsReviewPage } from './pages/DownloadsReviewPage'
 import { AppSpacePage } from './pages/AppSpacePage'
 import { StorageHistoryPage } from './pages/StorageHistoryPage'
 import { useEffect, useState } from 'react'
@@ -19,10 +18,6 @@ import { SoftwareUpdaterPage } from './pages/SoftwareUpdaterPage'
 import { AppInstallerPage } from './pages/AppInstallerPage'
 import { DriverManagerPage } from './pages/DriverManagerPage'
 import { DiskAnalyzerPage } from './pages/DiskAnalyzerPage'
-import { DuplicateFinderPage } from './pages/DuplicateFinderPage'
-import { LargeFileFinderPage } from './pages/LargeFileFinderPage'
-import { EmptyFolderCleanerPage } from './pages/EmptyFolderCleanerPage'
-import { FileShredderPage } from './pages/FileShredderPage'
 import { DiskRepairPage } from './pages/DiskRepairPage'
 import { DiskMaintenancePage } from './pages/DiskMaintenancePage'
 import { SettingsPage } from './pages/SettingsPage'
@@ -164,12 +159,7 @@ export function App() {
             <Route path="/startup" element={<StartupPage />} />
             <Route path="/storage-history" element={<StorageHistoryPage />} />
             <Route path="/disk" element={<DiskAnalyzerPage />} />
-            <Route path="/duplicates" element={<DuplicateFinderPage />} />
             <Route path="/app-space" element={<AppSpacePage />} />
-            <Route path="/large-files" element={<LargeFileFinderPage />} />
-            <Route path="/downloads" element={<DownloadsReviewPage />} />
-            <Route path="/empty-folders" element={<EmptyFolderCleanerPage />} />
-            <Route path="/file-shredder" element={<FileShredderPage />} />
             <Route path="/disk-repair" element={<DiskRepairPage />} />
             <Route path="/disk-maintenance" element={<DiskMaintenancePage />} />
             <Route path="/network" element={<NetworkCleanupPage />} />

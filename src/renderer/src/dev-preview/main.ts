@@ -17,7 +17,9 @@ if (cloudPreview !== 'unlinked') settings.cloud.apiKey = 'preview-only'
 settings.dashboardView =
   localStorage.getItem('kudu-preview-dashboard-view') === 'advanced' ? 'advanced' : 'simple'
 settings.theme = new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark'
-settings.language = 'en'
+// ?lang=es renders the preview in any shipped locale, which is the only way
+// to catch English text that never went through i18n.
+settings.language = new URLSearchParams(location.search).get('lang') ?? 'en'
 settings.schedules = empty
   ? []
   : [
@@ -128,67 +130,6 @@ const reads: Record<string, (...args: any[]) => unknown> = {
     limited: false
   }),
   customFoldersTrash: (_scanId: string, ids: string[]) => ({ trashedIds: ids, skippedIds: [] }),
-  downloadsScan: () => ({
-    scanId: 'preview-downloads',
-    directory: 'C:\\Users\\Preview\\Downloads',
-    skipped: 7,
-    limited: false,
-    files: empty
-      ? []
-      : [
-          {
-            id: 'download-1',
-            name: 'Windows_11_23H2_English_x64.iso',
-            size: 5.4 * GB,
-            modified: now - 210 * 86400000,
-            kind: 'diskImage'
-          },
-          {
-            id: 'download-2',
-            name: 'Photos-backup-2025.zip',
-            size: 2.1 * GB,
-            modified: now - 182 * 86400000,
-            kind: 'archive'
-          },
-          {
-            id: 'download-3',
-            name: 'NVIDIA-566.36-desktop-driver.exe',
-            size: 820 * 1024 ** 2,
-            modified: now - 123 * 86400000,
-            kind: 'installer'
-          },
-          {
-            id: 'download-4',
-            name: 'VSCodeUserSetup-x64-1.94.2.exe',
-            size: 110 * 1024 ** 2,
-            modified: now - 68 * 86400000,
-            kind: 'installer'
-          },
-          {
-            id: 'download-5',
-            name: 'October-project-delivery.zip',
-            size: 64 * 1024 ** 2,
-            modified: now - 45 * 86400000,
-            kind: 'archive'
-          },
-          {
-            id: 'download-6',
-            name: 'Signed-contract.pdf',
-            size: 3 * 1024 ** 2,
-            modified: now - 92 * 86400000,
-            kind: 'other'
-          },
-          {
-            id: 'download-7',
-            name: 'Latest-invoice.pdf',
-            size: 1 * 1024 ** 2,
-            modified: now - 2 * 86400000,
-            kind: 'other'
-          }
-        ]
-  }),
-  downloadsTrash: (_scanId: string, ids: string[]) => ({ trashedIds: ids, skippedIds: [] }),
-  downloadsReveal: () => undefined,
   appSpaceRetain: () => undefined,
   appSpaceScan: () => ({
     scannedAt: Date.now(),
@@ -615,11 +556,6 @@ const reads: Record<string, (...args: any[]) => unknown> = {
           lastUsed: [now - 86400000, now - 120 * 86400000, 0, 0, now - 180 * 86400000, -1][i]
         }))
   }),
-  duplicatesSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  largeFilesSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  emptyFoldersSelectDir: () => 'C:\\Users\\Preview\\Downloads',
-  shredderSelectFiles: () => [],
-  shredderSelectFolders: () => [],
   cveFetch: () => ({ vulnerabilities: [], total: 0 }),
   breachMonitorFetch: () => ({ emails: [], breaches: [] })
 }

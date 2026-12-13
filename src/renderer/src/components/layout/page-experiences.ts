@@ -43,7 +43,6 @@ export interface PageExperience {
 // Each tool describes its own workflow. These are instructions, never progress or scan results.
 export const pageExperiences: Record<string, PageExperience> = {
   '/app-space': { key: 'appSpace', icon: AppWindow, family: 'storage' },
-  '/downloads': { key: 'downloads', icon: Download, family: 'storage' },
   '/storage-history': {
     key: 'storageHistory',
     icon: FolderClock,
@@ -85,30 +84,6 @@ export const pageExperiences: Record<string, PageExperience> = {
     icon: HardDrive,
     family: 'storage',
     steps: ['chooseDrive', 'analyze', 'exploreFolders']
-  },
-  '/duplicates': {
-    key: 'duplicates',
-    icon: CopyCheck,
-    family: 'storage',
-    steps: ['chooseFolder', 'compareCopies', 'keepOriginal']
-  },
-  '/large-files': {
-    key: 'largeFiles',
-    icon: FileUp,
-    family: 'storage',
-    steps: ['chooseFolder', 'sortSize', 'reviewDelete']
-  },
-  '/empty-folders': {
-    key: 'emptyFolders',
-    icon: FolderX,
-    family: 'storage',
-    steps: ['chooseFolder', 'findEmpty', 'reviewDelete']
-  },
-  '/file-shredder': {
-    key: 'shredder',
-    icon: Eraser,
-    family: 'storage',
-    steps: ['addFiles', 'reviewPaths', 'confirmShred']
   },
   '/disk-repair': {
     key: 'repair',
